@@ -83,7 +83,7 @@ def paper_page(C, P, prev_next):
 <div class="sec"><h2>Results</h2>{D["results_html"]}{results}</div>
 <div class="sec"><h2>Takeaways</h2>{D["takeaways_html"]}</div>
 <div class="pn">{prev_next}</div>
-<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+<div class="foot">This is an independent summary written in our own words from the paper. Diagrams and charts are our own drawings; figures are not copied. Numbers are the authors' reported results. The paper and its figures belong to its authors and publisher: read and cite the original via the links above.</div>
 </div></body></html>"""
 
 def conf_page(C, prev_next):
@@ -122,7 +122,7 @@ def index_page(confs):
 <p>{total} papers from OSDI, MLSys, EuroSys, SIGCOMM and NeurIPS, 2024 to 2026, chosen for inference and serving, training, Mixture-of-Experts, KV cache, scheduling and networking for ML. Click a year for its summary; open the details for every paper's problem, method and results, explained with diagrams.</p></div>
 <div class="controls"><input id="q" placeholder="Filter by topic or conference…"></div>
 <div id="list">{cards}</div>
-<div class="foot">Summaries are written from the papers and their abstracts. Each paper page links to the original.</div>
+<div class="foot">Independent summaries written in our own words; no paper text or figures are reproduced. Each paper page links to the original, which belongs to its authors and publisher.</div>
 <script>
 document.querySelectorAll(".yr .head").forEach(function(h){{ h.onclick=function(){{ h.parentNode.classList.toggle("open"); }}; }});
 if(location.hash){{ var el=document.querySelector(location.hash); if(el) el.classList.add("open"); }}

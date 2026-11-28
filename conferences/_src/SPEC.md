@@ -58,3 +58,10 @@ Conferences and ids: `sigcomm` (ACM SIGCOMM), `osdi` (USENIX OSDI), `eurosys` (A
 ## Checking
 `python3 validate.py <conf>-<year> ...` checks the schema, limits and slug uniqueness, and does an HTTP HEAD/GET on every
 `url` and `pdf` (expects 200 or a redirect). Fix until every file you own prints PASS.
+
+## Copyright rules (for anyone adding papers)
+- Write every sentence yourself from your understanding of the paper. Never paste or lightly edit the abstract or body text.
+- Do not copy figures, tables or screenshots. Redraw the idea as ASCII and give numbers as a `results_chart`, which is our own drawing of reported facts.
+- Never commit a paper PDF to this repo (`.gitignore` blocks it). Link to the official page or the authors' copy instead, even for papers behind the ACM paywall.
+- Short quotations are allowed only when marked with quote marks and essential; prefer paraphrase.
+- Before committing, run `python3 check_overlap.py <conf-year> <slug> <paper.pdf or URL>` and reword anything it flags (12 or more identical words in a row).
