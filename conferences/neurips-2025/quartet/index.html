@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quartet: Native FP4 Training Can Be Optimal for Large Language Models · NeurIPS 2025</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← NeurIPS 2025</a><div class="ttl">Quartet: Native FP4 Training Can Be Optimal for Large Language Models</div></div>
+<div class="meta"><span>NeurIPS 2025</span><span>Roberto Castro et al. (IST Austria, MIT, ETH Zurich, NeuralMagic)</span><span class="tags"><span class="tagc">low-precision training</span><span class="tagc">quantization</span></span><span><a href="https://openreview.net/forum?id=XMzxZ6h68o" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://arxiv.org/pdf/2505.14669" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Quartet makes fully MXFP4 training competitive with FP16 and FP8; its kernels reach up to about 2x over FP8 on the forward pass and about 1.6x for overall training on an RTX 5090 (paper), with no headline number in the abstract.</p></div>
+<div class="sec"><h2>Problem</h2><p>Frontier training compute doubles every few months, and the most direct lever on its cost is the precision of the matrix multiplies that dominate it. Training has moved from FP16 to FP8 (DeepSeek-V3 is an example). Blackwell adds hardware MXFP4 and NVFP4, where moving from 8 to 4 bits roughly doubles arithmetic throughput and halves energy.</p>
+<p>Prior 4-bit training schemes (LUQ, HALO, Jetfire, LSS) either degrade badly, become unstable on long runs, or keep some matrix multiplies in higher precision, which forfeits the speedup. And because a 4-bit model needs more parameters or data for the same loss, a raw throughput gain does not by itself say whether 4-bit training is worth it.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Precision-aware scaling law.</strong> The authors fit a Chinchilla-style law L(N, D) on FP8 baselines and model each quantized method as an effective parameter count effN x N and an effective data count effD x D. Fitting effN and effD per method gives a single comparison, and combined with measured speedups it predicts which precision reaches a target loss fastest.</p>
+<p><strong>What controls each factor.</strong> effN tracks the mean squared error of the forward-pass quantization, and effD tracks the bias of the backward gradient estimator, measured with a misalignment metric. A good 4-bit method must therefore have a low-error forward pass and a backward pass whose gradients stay well aligned with the true ones.</p>
+<p><strong>Quartet.</strong> Forward: weights and activations are Hadamard-rotated and quantized to MXFP4 with a clipping rule from QuEST, minimizing error. Backward: gradients are quantized to MXFP4 with round-to-nearest, which the authors found to balance quadratic error and magnitude alignment better than stochastic rounding (an earlier draft concluded the opposite because of an implementation bug, which the final paper corrects). All three matrix multiplications of each linear layer run in MXFP4.</p>
+<p><strong>Kernels.</strong> Custom CUDA kernels for the Blackwell RTX 5090 fuse the Hadamard transform, quantization and scale computation with CUTLASS MXFP4 GEMMs so that the extra work does not eat the precision gain.</p><div class="dg"><div class="cap">Quartet linear layer, forward and backward</div><pre class="ascii">forward:  X --Hadamard--&gt; QuEST clip+round --&gt; MXFP4 --+
+          W --Hadamard--&gt; QuEST clip+round --&gt; MXFP4 --+--&gt; MXFP4 GEMM -&gt; Y
+          (low MSE -&gt; high parameter efficiency effN)
+
+backward: dY --&gt; round-to-nearest --&gt; MXFP4 --&gt; MXFP4 GEMMs -&gt; dX, dW
+          (low error AND aligned gradients -&gt; high data efficiency effD)</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Llama-style models are pretrained on C4 at several tokens-per-parameter ratios, with a 7B stability run and few-shot evaluations (HellaSwag, WinoGrande, ARC-easy) on 100M to 1.6B models. Baselines are LUQ in INT4 and FP4, HALO, Jetfire adapted to FP4, and LSS in INT4, all with identical setups.</p>
+<p>Quartet has the lowest loss at every data ratio; against LUQ-INT4, the strongest prior method, it improves relative loss by 10% at 100 tokens per parameter and reaches the same loss with roughly 15% fewer parameters and 5x less data. Jetfire and HALO are unstable in FP4 and LSS diverges beyond 50 tokens per parameter. On an RTX 5090 the forward pass is up to 2x faster than CUTLASS MXFP8 and 4x faster than BF16; the backward pass is up to 1.5x and 2.6x faster, giving overall training speedups of about 1.6x over FP8 and 2.9x over BF16.</p><div class="chart"><div class="cap">Training speedup of Quartet on RTX 5090 (transformer block)</div><svg viewBox="0 0 640 106" role="img" aria-label="Training speedup of Quartet on RTX 5090 (transformer block)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">BF16</text><rect x="170" y="13" width="134.5" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="310.5" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">FP8 (relative to BF16)</text><rect x="170" y="43" width="243.4" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="419.4" y="57" font-size="13" fill="currentColor">1.81x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">Quartet MXFP4</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">2.9x</text></svg><div class="note">Section 5: overall training speedup up to about 1.6x over FP8 and 2.9x over BF16 (batch 64, sequence 512).</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Judge low-precision training by its scaling law, not by speed or loss alone: effective parameters and effective data are the two numbers that matter.</li>
+<li>Forward precision should minimize error; backward precision should keep gradients aligned. The two passes are tuned for different goals.</li>
+<li>With both, plus kernels that fuse the rotations, MXFP4 can be the compute-optimal choice on Blackwell.</li>
+<li>Limitation: tested on a single consumer GPU, one data format and models up to 7B; large-scale distributed FP4 training is left open.</li>
+</ul></div>
+<div class="pn"><a href="../sageattention3/">← SageAttention3: Microscaling FP4 Attention for Inf</a><a href="../diloco-scaling-laws/">Communication-Efficient Language Model Training Sc →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

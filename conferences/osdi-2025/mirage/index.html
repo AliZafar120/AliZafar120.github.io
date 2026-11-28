@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirage: A Multi-Level Superoptimizer for Tensor Programs · OSDI 2025</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← OSDI 2025</a><div class="ttl">Mirage: A Multi-Level Superoptimizer for Tensor Programs</div></div>
+<div class="meta"><span>OSDI 2025</span><span>Mengdi Wu et al. (Carnegie Mellon University, Peking University, Pennsylvania State University, Purdue University, Weizmann Institute of Science)</span><span class="tags"><span class="tagc">ML compilers</span><span class="tagc">GPU kernels</span></span><span><a href="https://www.usenix.org/conference/osdi25/presentation/wu-mengdi" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://www.usenix.org/system/files/osdi25-wu-mengdi.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Up to 3.3x faster than the best existing approaches on common DNN benchmarks, and it rediscovers FlashAttention and FlashDecoding while finding variants up to 2.2x faster for some cases (Section 1 and Section 8).</p></div>
+<div class="sec"><h2>Problem</h2><p>A GPU program has three levels: kernels launched on the device, thread blocks that cooperate through shared memory, and threads with registers. Optimizations live at all three. <strong>Algebraic transformations</strong> (reassociating matrix products, fusing normalizations) change what is computed at the kernel level. <strong>Schedule transformations</strong> (tiling, loop order, memory placement) change how a block computes it. And some of the biggest wins come from <strong>custom kernels</strong> that do both, such as FlashAttention, which restructures softmax so attention never materializes the score matrix in device memory.</p>
+<p>Existing optimizers specialize. TASO and PET only rewrite the operator graph and hand each operator to a library; Triton, TVM and Ansor only schedule a given operator; TensorRT and FlashAttention ship hand-tuned kernels. An optimization like fusing RMSNorm into the following matmul by reordering the division and the product, or fusing QKNorm into attention, needs an algebraic change plus a new block-level schedule plus a new kernel, and no single tool can express that search.</p>
+<p>Searching a multi-level space has two hard parts: it is enormous, and because the candidates change the arithmetic, they are not obviously equivalent to the input, so a verifier is needed that handles non-linear operators like exponentials and divisions.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>µGraphs.</strong> A µGraph nests three graphs. The kernel graph has operators over device-memory tensors; a kernel operator can be a <em>graph-defined</em> operator whose body is a block graph over shared-memory tensors with explicit tile mapping from device tensors to blocks, plus for-loop structure; block operators can in turn be defined by thread graphs over registers. Standard kernels (matmul, elementwise, reductions, exp, division) and tensor layout operations exist at each level. FlashAttention, RMSNorm-matmul fusion and LoRA adapter folding are all single µGraphs.</p>
+<p><strong>Search with abstraction-based pruning.</strong> Mirage generates candidate µGraphs incrementally, level by level. To prune, it associates each tensor with an <strong>abstract expression</strong> summarizing how it was computed, and discards partial graphs whose expressions cannot lead to the target's expression. The paper shows that under this abstraction the search still finds the optimal µGraph within the considered operator set, so pruning does not lose the best candidate. Multi-threading speeds up generation, and an ILP solver (Z3) picks tensor layouts for the final kernels.</p>
+<p><strong>Probabilistic equivalence verification.</strong> A candidate must equal the input program for all inputs. Mirage restricts programs to a fragment called LAX (linear algebra plus a limited use of division and exponentiation) and evaluates both µGraphs on random inputs drawn from two finite fields Z_p and Z_q, two because of exponentiation. A theorem extending polynomial identity testing shows that for LAX programs the probability of accepting a non-equivalent µGraph can be made arbitrarily small, and finite fields avoid floating-point error in the comparison.</p>
+<p><strong>Code generation.</strong> The best verified µGraph is lowered to CUDA, choosing grid dimensions to fill all SMs (108 on A100, 132 on H100). Mirage is open source and later became the base of the MPK mega-kernel compiler (OSDI 2026).</p><div class="dg"><div class="cap">A µGraph spans the GPU hierarchy</div><pre class="ascii">kernel graph (device memory)
+   X --+--&gt; [ graph-defined kernel K ] --&gt; Y
+        \         |
+         \        v  block graph (shared memory), for-loop over tiles
+          \     tile(X) -&gt; matmul -&gt; exp -&gt; sum -&gt; div -&gt; tile(Y)
+                               |
+                               v  thread graph (registers): per-element ops
+one representation holds algebra + schedule + custom-kernel structure</pre></div><div class="dg"><div class="cap">Superoptimization loop</div><pre class="ascii">input program (LAX)
+   |  generate candidate µGraphs level by level
+   v
+abstract-expression pruning  (drop partial graphs that cannot match)
+   |
+   v
+probabilistic equivalence check (random inputs in a finite field)
+   |  equivalent candidates
+   v
+profile on GPU -&gt; best µGraph -&gt; layout ILP -&gt; CUDA kernel</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Evaluated on NVIDIA A100 and H100 GPUs (40 GB) with six benchmarks drawn from current models: RMSNorm followed by matmul, grouped-query attention from LLaMA-2-70B (tensor parallel across four GPUs), LoRA, an MLP, QKNorm attention from nGPT and Chameleon, and more; end-to-end runs cover Chameleon, nGPT, LLaMA-3 and LoRA. Baselines are PyTorch with torch.compile and FlashAttention kernels, TASO/PET, TensorRT and TensorRT-LLM, FlashAttention and FlashDecoding, and Triton, all in half precision.</p>
+<p>Mirage beats the best existing approach by <strong>up to 3.3x</strong> across the benchmarks. For RMSNorm plus matmul the discovered fused µGraph is 1.5x faster on A100 and 1.9x on H100 than hand-written kernels; for attention it rediscovers FlashAttention and FlashDecoding and finds variants up to 2.2x faster in some settings because it also searches grid dimensions and parallelization axes; QKNorm fusion saves up to 1.4x of kernel time; for LoRA it merges the two low-rank products with the base matmul. An ablation (Table 5) measures how multi-threading and abstract expressions reduce search time for RMSNorm.</p><div class="chart"><div class="cap">Speedup over the best existing approach (Section 8)</div><svg viewBox="0 0 640 166" role="img" aria-label="Speedup over the best existing approach (Section 8)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Best existing kernel</text><rect x="170" y="13" width="118.2" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="294.2" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">RMSNorm+MatMul (A100)</text><rect x="170" y="43" width="177.3" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="353.3" y="57" font-size="13" fill="currentColor">1.5x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">RMSNorm+MatMul (H100)</text><rect x="170" y="73" width="224.5" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="400.5" y="87" font-size="13" fill="currentColor">1.9x</text><text x="162" y="117" text-anchor="end" font-size="13" fill="currentColor">Attention (best case)</text><rect x="170" y="103" width="260.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="436.0" y="117" font-size="13" fill="currentColor">2.2x</text><text x="162" y="147" text-anchor="end" font-size="13" fill="currentColor">Best benchmark</text><rect x="170" y="133" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="147" font-size="13" fill="currentColor">3.3x</text></svg><div class="note">Section 8: RMSNorm+MatMul 1.5x on A100 and 1.9x on H100, attention variants up to 2.2x over FlashAttention/FlashDecoding, up to 3.3x across benchmarks (Figure 7).</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>The best GPU kernels combine algebraic and schedule changes; a search that sees only one level cannot find them.</li>
+<li>Probabilistic equivalence over finite fields makes it practical to verify candidates that change the arithmetic, including divisions and exponentials.</li>
+<li>Abstract expressions turn an intractable search into one with an optimality guarantee under the abstraction.</li>
+<li>Mirage is the foundation of MPK (OSDI 2026), which fuses whole models into one persistent kernel.</li>
+<li>Limitation: restricted to LAX programs and operators in its library; search is offline and per shape.</li>
+</ul></div>
+<div class="pn"><a href="../wlb-llm/">← WLB-LLM: Workload-Balanced 4D Parallelism for Larg</a><a href="../waferllm/">WaferLLM: Large Language Model Inference at Wafer  →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

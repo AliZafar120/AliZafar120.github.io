@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAP: SPMD DNN Training on Heterogeneous GPU Clusters with Automated Program Synthesis · EuroSys 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← EuroSys 2024</a><div class="ttl">HAP: SPMD DNN Training on Heterogeneous GPU Clusters with Automated Program Synthesis</div></div>
+<div class="meta"><span>EuroSys 2024</span><span>Shiwei Zhang et al. (University of Hong Kong, Alibaba Group)</span><span class="tags"><span class="tagc">DNN training</span><span class="tagc">collective communication</span></span><span><a href="https://arxiv.org/abs/2401.05965" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://arxiv.org/pdf/2401.05965" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Up to 2.41x speedup over existing systems on a heterogeneous 64-GPU cluster, with competitive performance on homogeneous clusters and only seconds of program synthesis time (from the abstract and Section 7).</p></div>
+<div class="sec"><h2>Problem</h2><p>SPMD parallelism generalizes data and intra-op model parallelism: every device runs the same program on a shard of each tensor, and collectives (all-gather, reduce-scatter, all-reduce, all-to-all) convert between sharding layouts. It scales well because compilation time does not grow with device count, and it is how MoE and Megatron-style models are trained. Yet almost all SPMD systems were built for homogeneous clusters.</p>
+<p>On a heterogeneous cluster three coupled decisions appear. Which dimension to shard each tensor on, how large each device's shard should be, and how to implement each collective. The paper shows the coupling with a Transformer run on two P100s and two A100s: shards proportional to compute speed win when computation dominates, but even shards win when communication dominates, because collective time is set by the largest shard. The best ratio sits between the two and differs per layer.</p>
+<p>Communication primitives add their own trap. NCCL all-gather and reduce-scatter require equal shard sizes, so uneven shards must be padded and trimmed, wasting bandwidth; the alternative, a group of broadcasts, avoids padding but pays more launch overhead. Which is faster depends on how skewed the ratios are, so the choice cannot be made before the ratios are known. The same holds for sufficient factor broadcasting, which replaces all-reduce on a gradient by all-gather on its low-rank factors and whose benefit depends on batch size and device speed.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Iterative optimization.</strong> HAP has two components that take turns. The program synthesizer finds the best distributed program Q for fixed sharding ratios B; the load balancer finds the best B for fixed Q. Starting from ratios proportional to device FLOPS, it alternates until the pair stops changing or oscillates, and keeps the best pair seen.</p>
+<p><strong>Cost model.</strong> Because collectives synchronize all devices, the program is divided into stages, each a collective followed by computation. Iteration time is the sum over stages of the collective time plus the slowest device's compute time. Compute time is linear in the sharding ratio (from profiled FLOPS); collective time is a fitted linear model of NCCL latency and bandwidth applied to the largest shard. The model correlates with measured time at 0.970.</p>
+<p><strong>Program synthesis.</strong> Instead of rewriting the single-device program operator by operator, HAP synthesizes a program on a distributed instruction set (sharded placeholders and parameters, computation, collectives) whose semantics match the original under a background theory of Hoare triples derived automatically from the single-device graph. Syntax-guided synthesis with an A* search explores partial, possibly incorrect programs and validates the result, which lets it discover alternative but equivalent implementations, including where to insert sufficient factor broadcasting and which all-gather variant to use.</p>
+<p><strong>Load balancer.</strong> With Q fixed, the per-stage ratios are the variables of a linear program solved with an off-the-shelf solver (CBC); independent segments are solved separately, so this step takes under a millisecond.</p>
+<p><strong>Runtime.</strong> HAP is implemented on PyTorch (about 2800 lines of Rust for the synthesizer plus Python glue). A virtual device can be a GPU or a whole machine; inside a machine ordinary data parallelism runs over NVLink, and each cross-machine collective becomes gather or reduce to GPU 0, a global collective, then scatter or broadcast. The user API mirrors PyTorch DDP: pass a single-device model and a cluster spec, get a distributed model back.</p><div class="dg"><div class="cap">HAP alternating optimization</div><pre class="ascii">single-device program  +  cluster spec (FLOPS per device, NCCL latency/bw)
+          |
+          v           ratios B fixed
++--------------------+  -------------&gt;  +------------------------------+
+| program synthesizer|                  | distributed program Q        |
+| syntax-guided A*   |                  | shard dims, all-gather impl, |
+| equivalence via    |                  | sufficient factor broadcast  |
+| Hoare-triple theory|  &lt;-------------  +------------------------------+
++--------------------+   program Q fixed           |
+          ^                                        v
+          |                              +----------------------+
+    new ratios B                         | load balancer: LP    |
+          +----------------------------- | per-stage ratios     |
+                                         +----------------------+
+cost(Q,B) = sum over stages [ comm(largest shard) + max_j comp_j(B_j) ]</pre></div></div>
+<div class="sec"><h2>Results</h2><p>The testbed is 8 cloud machines with 64 GPUs: two machines with 8 V100s each (NVLink inside) and six with 8 P100s each, about 10.4 Gbps between machines. Models are VGG19, ViT, BERT-Base and a BERT-MoE with GShard-style expert layers, trained with weak scaling. Baselines are data parallelism with even ratios (DP-EV), with compute-proportional ratios (DP-CP), DeepSpeed (ZeRO plus MoE sharding) and TAG, a heterogeneity-aware system limited to data and inter-op parallelism.</p>
+<p>On the heterogeneous cluster HAP reaches <strong>2.41x</strong> speedup on VGG19 at 32 GPUs, where it switches the communication-heavy fully connected layers to model parallelism, and <strong>28%</strong> speedup on BERT-Base at 64 GPUs; on ViT it matches DP-CP and on BERT-MoE it rediscovers a strategy as good as DeepSpeed's hand-designed expert sharding, which the DP baselines cannot even run without going out of memory. On a homogeneous 32-P100 subset it still beats the best baseline by up to 217%, 19%, 22% and 13% on the four models.</p>
+<p>The ablation attributes most of the gain to the program synthesizer, with the load balancer second; communication optimization contributes little on this cluster because the GPU speed gap is modest. A case study with 2 A100s and 2 P100s shows uneven expert placement giving up to 64% speedup over DeepSpeed, which must pad experts to a multiple of the device count. Synthesis takes a few seconds for a 24-layer model.</p><div class="chart"><div class="cap">Speedup over the best baseline on the heterogeneous 64-GPU cluster</div><svg viewBox="0 0 640 106" role="img" aria-label="Speedup over the best baseline on the heterogeneous 64-GPU cluster"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Best baseline</text><rect x="170" y="13" width="161.8" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="337.8" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">HAP, BERT-Base (64 GPUs)</text><rect x="170" y="43" width="207.1" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="383.1" y="57" font-size="13" fill="currentColor">1.28x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">HAP, VGG19 (32 GPUs)</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">2.41x</text></svg><div class="note">Section 7.2 and Figure 13: up to 2.41x on VGG19 (32 GPUs) and 28% on BERT-Base (64 GPUs); ViT roughly matches DP-CP.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Heterogeneous SPMD training is a joint problem: sharding dimension, sharding ratio and collective implementation cannot be chosen independently.</li>
+<li>Program synthesis with an equivalence theory lets the planner find alternative implementations (uneven shards, sufficient factor broadcasting) that rewrite-rule systems never generate.</li>
+<li>Alternating a combinatorial search with a linear program is a cheap way to approach a joint optimum; synthesis finishes in seconds.</li>
+<li>Limitation: the cost model assumes stage-level synchronization and NCCL-style collectives, the heterogeneous testbed had only two GPU types, and communication optimizations mattered little where the speed gap was small.</li>
+<li>Follow-ups on heterogeneous training (HetAuto, HARP, HAPT) at later venues cite HAP as the SPMD baseline.</li>
+</ul></div>
+<div class="pn"><a href="../orion-gpu-sharing/">← Orion: Interference-aware, Fine-grained GPU Sharin</a><a href="../dynapipe/">DynaPipe: Optimizing Multi-task Training through D →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

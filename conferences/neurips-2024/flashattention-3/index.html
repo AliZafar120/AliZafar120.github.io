@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision · NeurIPS 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← NeurIPS 2024</a><div class="ttl">FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision</div></div>
+<div class="meta"><span>NeurIPS 2024</span><span>Jay Shah et al. (Colfax Research, Meta, NVIDIA, Georgia Tech, Princeton University, Together AI)</span><span class="tags"><span class="tagc">attention kernels</span></span><span><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/7ede97c3e082c6df10a8d6103a2eebd2-Abstract-Conference.html" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/7ede97c3e082c6df10a8d6103a2eebd2-Paper-Conference.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> 1.5 to 2.0x faster than FlashAttention-2 on H100, reaching up to 840 TFLOPs/s in BF16 (85% utilization) and 1.3 PFLOPs/s in FP8, with FP8 numerical error 2.6x lower than a baseline FP8 attention (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>Attention is the main cost of long-context Transformers because the score matrix grows quadratically in sequence length. FlashAttention fused the whole computation into one kernel so the N by N score matrix never touches HBM, and FlashAttention-2 improved parallelism across the sequence. Both were designed for Ampere.</p>
+<p>Hopper changed the execution model. Matrix multiplies are issued as asynchronous warpgroup instructions (WGMMA), bulk tile loads go through the Tensor Memory Accelerator (TMA) without occupying threads, and FP8 Tensor Cores double arithmetic throughput. A kernel written in the old synchronous style leaves all of this idle: the authors measured FlashAttention-2 at about 35% of peak on H100 while cuBLAS GEMM reaches 80 to 85%.</p>
+<p>The obstacle is a data dependence. Softmax needs the row maximum of the scores from the first GEMM before the second GEMM can consume the probabilities, and softmax runs on the comparatively slow multi-function units (exponentials) rather than on Tensor Cores. In a naive schedule the Tensor Cores wait for softmax every block. FP8 adds a second obstacle: LLM activations have outlier features, and quantizing them per tensor destroys accuracy.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Producer-consumer warp specialization.</strong> Each thread block splits its warps into a producer group that issues TMA loads of K and V tiles into a circular shared-memory buffer, and consumer warpgroups that run WGMMA on those tiles. Register reallocation (setmaxnreg) moves registers from the producer, which needs few, to the consumers, which need many for accumulators. Synchronization is through hardware barriers, so loads for block j+1 are in flight while block j is being multiplied.</p>
+<p><strong>Pingpong scheduling between warpgroups.</strong> Two consumer warpgroups alternate: while one performs its GEMMs on the Tensor Cores, the other performs softmax on the multi-function units. Named barriers force this alternation so the two kinds of units stay busy at the same time.</p>
+<p><strong>Intra-warpgroup two-stage pipelining.</strong> Inside one warpgroup the loop is rewritten so that the softmax of score block j runs while the asynchronous WGMMA for block j+1 (QK) and the PV multiply for block j-1 are executing. This breaks the sequential chain GEMM, softmax, GEMM at the cost of a few extra registers.</p>
+<p><strong>FP8 path.</strong> WGMMA in FP8 requires operands laid out differently (K-major for V), so the kernel transposes V tiles in shared memory. To preserve accuracy it quantizes Q, K and V per block rather than per tensor, and applies a random orthogonal (Hadamard) transform to Q and K beforehand (incoherent processing), which spreads outliers so the block scales are not dominated by a single feature. The attention output is unchanged because the transform cancels in the dot product.</p>
+<p>The backward pass gets the same warp specialization and GEMM-softmax overlap, reaching 1.5 to 1.75x over FlashAttention-2.</p><div class="dg"><div class="cap">Warp-specialized pipeline inside one thread block</div><pre class="ascii">producer warp:  TMA load K0,V0 | TMA load K1,V1 | TMA load K2,V2 | ...
+                   |                |                |
+shared memory:  [slot0]-----&gt;  [slot1]-----&gt;  [slot2]-----&gt;  (circular buffer)
+                   v                v                v
+consumer WG 1:  GEMM QK0  softmax0 GEMM PV0 | GEMM QK2 ...
+consumer WG 2:           GEMM QK1  softmax1  GEMM PV1 | ...
+                 ^ Tensor Cores busy on WG1 while WG2 runs softmax (pingpong)</pre></div><div class="dg"><div class="cap">Two-stage softmax/GEMM overlap in one warpgroup</div><pre class="ascii">iteration j:   WGMMA  S(j+1) = Q K(j+1)^T   (async, Tensor Cores)
+               softmax on S(j)               (multi-function units)
+               WGMMA  O += P(j-1) V(j-1)     (async, Tensor Cores)
+FlashAttention-2 did: GEMM -&gt; wait -&gt; softmax -&gt; wait -&gt; GEMM</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Benchmarked on an H100 80GB SXM5 with hidden size 2048, head dimensions 64, 128 and 256, sequence lengths 512 to 16k, against a standard PyTorch implementation, FlashAttention-2, a Triton FlashAttention-2 using Hopper instructions, and NVIDIA's cuDNN attention.</p>
+<p>In BF16 the forward pass is 1.5 to 2.0x faster than FlashAttention-2 and up to 3 to 16x faster than standard attention, reaching 840 TFLOPs/s (85% of peak). For sequences of 1k and above it also beats cuDNN. The backward pass is 1.5 to 1.75x faster than FlashAttention-2. The FP8 forward pass reaches 1.3 PFLOPs/s.</p>
+<p>An ablation with fixed shape (batch 4, sequence 8448, 16 heads, head dim 128) shows the algorithmic changes alone, warp specialization plus GEMM-softmax pipelining, lift throughput from 570 to 661 TFLOPs. FP8 with block quantization and incoherent processing has 2.6x lower RMS error than per-tensor FP8 attention on inputs with outlier features.</p><div class="chart"><div class="cap">Attention speed on H100 relative to FlashAttention-2</div><svg viewBox="0 0 640 106" role="img" aria-label="Attention speed on H100 relative to FlashAttention-2"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">FlashAttention-2</text><rect x="170" y="13" width="195.0" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="371.0" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">FlashAttention-3 forward (up to)</text><rect x="170" y="43" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="57" font-size="13" fill="currentColor">2x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">FlashAttention-3 backward (up to)</text><rect x="170" y="73" width="341.2" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="517.2" y="87" font-size="13" fill="currentColor">1.75x</text></svg><div class="note">Abstract and Section 4.1: forward pass 1.5 to 2.0x, backward pass 1.5 to 1.75x; the upper ends are shown.</div></div><div class="dg"><div class="cap">Sketch of the result</div><pre class="ascii">H100 forward throughput (TFLOPs/s), head dim 128, long sequences
+standard PyTorch   |####                                   ~ far below
+FlashAttention-2   |###########################            ~ 35% of peak
+FlashAttention-3   |##########################################  840 (85%)
+FA-3 FP8           |################################################...  1300</pre></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Kernel speed on new GPUs comes from matching the hardware's execution model (asynchrony, warp specialization) rather than only from reducing memory traffic.</li>
+<li>The softmax dependence is not fundamental: with two-stage pipelining the exponentials hide under the next block's matrix multiply.</li>
+<li>FP8 attention is usable only with outlier handling; block scaling plus a Hadamard rotation gave 2.6x lower error than per-tensor FP8.</li>
+<li>FlashAttention-3 became the default attention backend for Hopper in vLLM, SGLang and PyTorch; FlashAttention-4 and SageAttention3 later extended the same ideas to Blackwell and FP4.</li>
+<li>Limitation: the kernel is Hopper specific and FP8 is forward-pass only in the paper.</li>
+</ul></div>
+<div class="pn"><span></span><a href="../sglang/">SGLang: Efficient Execution of Structured Language →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

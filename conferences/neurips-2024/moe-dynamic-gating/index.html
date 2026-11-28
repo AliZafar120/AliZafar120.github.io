@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toward Efficient Inference for Mixture of Experts · NeurIPS 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← NeurIPS 2024</a><div class="ttl">Toward Efficient Inference for Mixture of Experts</div></div>
+<div class="meta"><span>NeurIPS 2024</span><span>Haiyang Huang et al. (Duke University, Meta, University of Pennsylvania)</span><span class="tags"><span class="tagc">MoE systems</span><span class="tagc">LLM serving</span></span><span><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/98bf3b8505c611ac21055dd9d355c66e-Abstract-Conference.html" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/98bf3b8505c611ac21055dd9d355c66e-Paper-Conference.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Dynamic gating raises maximum throughput 6.21 to 11.55x for language modeling, 5.75 to 10.98x for the MT encoder and 2.58 to 5.71x for the MT decoder, reduces memory up to 1.36x, and expert buffering cuts static memory allocation by 1.47x (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>In a sparse MoE layer each token is routed to one or two of many expert FFNs; with expert parallelism the experts live on different GPUs, and tokens travel to their experts and back through two all-to-all exchanges. Training frameworks (here Fairseq) implement the gate with a fixed <em>expert capacity</em>: every expert receives a buffer of the same size, filled with real tokens and padded with placeholders, and tokens beyond capacity are dropped or overflowed. This keeps tensor shapes static, which training wants.</p>
+<p>At inference the static capacity is wasteful. The paper's profile shows the gate itself is a major latency and memory contributor: large dispatch masks (tokens by experts by capacity) are materialized, placeholders are communicated and computed, and the fixed shape forces small batch sizes. Load across experts is also skewed at inference because the token distribution differs from training, so the GPU hosting a hot expert is the straggler of each layer. Finally all experts occupy GPU memory even though only a few are active at any moment.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Characterization.</strong> Two workloads are profiled, a language model and an encoder-decoder machine-translation model, on multi-GPU clusters, breaking latency and memory down by component. MoE inference comes out 15x (LM) and 3x (MT) slower than FLOP-equivalent dense models, with the gating function and all-to-all communication the dominant terms.</p>
+<p><strong>Dynamic gating.</strong> The gate no longer produces a padded dispatch mask. It computes assignment indices and sorted decision vectors, sends each expert exactly the tokens routed to it (variable-size buffers in the all-to-all), and runs the expert on exactly those tokens. Placeholder communication and computation disappear and activation memory shrinks (79.6% for LM at batch 8), which in turn allows much larger batches.</p>
+<p><strong>Expert buffering.</strong> Expert activations show temporal locality: the same experts stay hot across consecutive batches. Each GPU keeps a fixed-size cache of expert weights in GPU memory and the remaining experts in CPU memory, bringing an expert in on a miss. A LIFO replacement policy is shown to approach Belady's optimal miss rate. This reduces static GPU memory by 1.47x at the cost of occasional transfer latency.</p>
+<p><strong>Load balancing.</strong> Expert loads are tracked at runtime, and when some experts (and their GPUs) are oversubscribed, tokens are redistributed to keep per-GPU work even, reducing stragglers and out-of-memory risk.</p><div class="dg"><div class="cap">Static capacity gating versus dynamic gating</div><pre class="ascii">static (Fairseq):  expert buffers all size C, padded with placeholders
+  E0 [t t t t t t t t]   E1 [t t . . . . . .]   E2 [t t t . . . . .]
+  all-to-all moves and FFNs compute the dots too
+
+dynamic:           each expert gets exactly its tokens
+  E0 [t t t t t t t t]   E1 [t t]               E2 [t t t]
+  -&gt; less traffic, less memory, larger batches fit</pre></div><div class="dg"><div class="cap">Expert buffering on one GPU</div><pre class="ascii">GPU memory: [hot expert cache: E3 E7 E12 ...] (fixed size, LIFO)
+CPU memory: [all other experts ...............]
+batch k routes to E7 -&gt; hit; routes to E20 -&gt; miss -&gt; copy E20 in, evict</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Baselines are Fairseq's MoE implementation, Tutel, FasterMoE and Megablocks, re-implemented or adapted for inference with token dropping disabled to preserve output quality. Experiments run on two clusters named Apple (multi-node, used for the characterization) and Pear (single node, NVIDIA Ampere GPUs), on language modeling and machine translation workloads with batch sizes up to 96.</p>
+<p>Dynamic gating increases single-node LM throughput by 6.21x over Fairseq and 3.32x over Tutel, MT encoder throughput by 5.75x and 5.33x, and MT decoder throughput by 2.58x and 1.88x; across two and four nodes the gains over Fairseq reach 11.55x, 10.98x and 5.71x. It beats FasterMoE by up to 2.49x at equal batch size and overtakes Megablocks at batch sizes of 32 and above (1.46x at batch 80). Activation memory falls from 6.29 GB to 1.28 GB for LM at batch 8, allowing 8x larger batches. Expert buffering with a LIFO cache tracks Belady's MIN closely, and shrinking the cache to one expert saves 32% of static memory in the MT setting.</p><div class="chart"><div class="cap">Language-model inference throughput relative to Fairseq static gating</div><svg viewBox="0 0 640 106" role="img" aria-label="Language-model inference throughput relative to Fairseq static gating"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Fairseq (static gating)</text><rect x="170" y="13" width="33.8" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="209.8" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">Dynamic gating, 1 node</text><rect x="170" y="43" width="209.7" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="385.7" y="57" font-size="13" fill="currentColor">6.21x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">Dynamic gating, 4 nodes</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">11.55x</text></svg><div class="note">Section 7.1: dynamic gating gives 6.21x on a single node and up to 11.55x across four nodes versus Fairseq; 3.32x versus Tutel on one node.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Training-time conveniences (fixed expert capacity, padded dispatch masks) are the main inference inefficiency of early MoE stacks; variable-size dispatch fixes them.</li>
+<li>Expert access has temporal locality, so a small GPU cache backed by CPU memory can hold a model that does not otherwise fit.</li>
+<li>Inference load across experts is skewed and differs from training, so load balancing must happen at runtime.</li>
+<li>Later MoE serving systems (DeepSpeed-MoE inference, MoE-Infinity, vExpert at NeurIPS 2026) adopted dropless dispatch, expert caching and runtime rebalancing as standard components.</li>
+<li>Limitation: results are on Fairseq-era models and clusters, and expert buffering trades memory for transfer latency that grows with miss rate.</li>
+</ul></div>
+<div class="pn"><a href="../llm-ltr-scheduling/">← Efficient LLM Scheduling by Learning to Rank</a><a href="../v-shape-pipeline/">Pipeline Parallelism with Controllable Memory →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

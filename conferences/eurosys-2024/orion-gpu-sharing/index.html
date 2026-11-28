@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orion: Interference-aware, Fine-grained GPU Sharing for ML Applications · EuroSys 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← EuroSys 2024</a><div class="ttl">Orion: Interference-aware, Fine-grained GPU Sharing for ML Applications</div></div>
+<div class="meta"><span>EuroSys 2024</span><span>Foteini Strati et al. (ETH Zurich)</span><span class="tags"><span class="tagc">GPU scheduling</span><span class="tagc">model serving</span></span><span><a href="https://anakli.inf.ethz.ch/papers/orion_eurosys24.pdf" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://anakli.inf.ethz.ch/papers/orion_eurosys24.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Orion keeps p99 latency of a high-priority inference job close to its dedicated-GPU value while raising per-GPU request throughput by up to 7.3x when colocating best-effort inference, and saves up to 1.49x in training cost when colocating training jobs (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>The paper starts from utilization traces. On a V100, popular inference and training workloads keep compute throughput utilization between 18% and 72% and memory bandwidth utilization between 21% and 49%, even with no input or communication stalls. The reason is structural: a DNN is a chain of data-dependent kernels, each short, and a convolution that saturates the SMs leaves memory bandwidth idle while a batch-norm that saturates bandwidth leaves compute idle.</p>
+<p>A toy experiment makes the point. Two Conv2d kernels colocated on separate streams run no faster than sequentially (0.98x), two BatchNorm kernels gain 1.08x, but a Conv2d next to a BatchNorm finishes 1.41x faster than running them back to back, because their resource demands are complementary.</p>
+<p>Existing sharing does not exploit this. Temporal sharing (Gandiva, Salus, Clockwork, TGS) runs one job at a time and suffers head-of-line blocking when an inference request arrives behind a training iteration. MIG partitions are coarse and slow to reconfigure. MPS and CUDA streams let kernels overlap but with no control over who runs with whom, so the high-priority job's tail latency explodes. REEF schedules by kernel size and priority but ignores compute versus memory intensity, so it either interferes or starves the best-effort job.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Kernel interception.</strong> Orion is a dynamically linked library under PyTorch (about 3000 lines of C++/CUDA) that wraps CUDA runtime, cuDNN and cuBLAS entry points. Each client's kernel launches and memory operations are redirected into a per-client software queue instead of going to the GPU, so a scheduler thread decides the submission order.</p>
+<p><strong>Offline profiling.</strong> Before deployment, each workload is run once under Nsight Systems and Nsight Compute. For every kernel Orion records its duration, the number of SMs it needs (from blocks, threads, registers and shared memory), and whether roofline analysis classifies it as compute-bound or memory-bound (a kernel is labeled by whichever utilization exceeds 60%; tiny kernels with neither are marked unknown and allowed to run with anything). It also records the high-priority job's request latency or iteration time on a dedicated GPU.</p>
+<p><strong>Scheduling policy.</strong> The scheduler polls the queues. High-priority kernels are submitted immediately on a high-priority CUDA stream. A best-effort kernel is submitted on its own stream only if no high-priority kernel is running, or if it needs fewer SMs than a threshold and has the opposite resource profile to the high-priority kernel currently running. Because GPUs cannot preempt a running kernel, Orion also tracks the expected duration of outstanding best-effort kernels (using CUDA events to poll completion without blocking) and stops submitting when that total exceeds <code>DUR_THRESHOLD</code>, 2.5% of the high-priority request latency by default. Multiple best-effort clients are served round-robin.</p>
+<p><strong>Memory operations.</strong> Memory allocations and copies are passed through, preserving blocking and asynchronous semantics; synchronizing operations such as <code>cudaMalloc</code> cause Orion to synchronize all clients to keep memory accesses valid. Orion assumes the colocated jobs fit in GPU memory and leaves swapping to orthogonal mechanisms.</p><div class="dg"><div class="cap">Orion architecture and admission test for a best-effort kernel</div><pre class="ascii">offline: Nsight profiles -&gt; per kernel {duration, SMs, compute|memory bound}
+
+client HP (inference) --launch--&gt; [queue HP] --always-----&gt; stream HP (prio)
+client BE (training)  --launch--&gt; [queue BE] --admit?-----&gt;  stream BE
+                                                  |                  \
+        Orion scheduler thread (per GPU) ---------+                   GPU
+        admit a BE kernel only if:                                   /
+          no HP kernel running                                SMs + HBM
+          OR (BE.sm_needed &lt; SM_THRESHOLD
+              AND BE.profile != HP.profile)   e.g. conv (compute) + BN (mem)
+          AND outstanding BE work &lt; DUR_THRESHOLD (2.5% of HP latency)</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Experiments ran on an NVIDIA V100-16GB (Google Cloud n1-standard-8) with a generalization check on an A100-40GB, using ResNet50, ResNet101, MobileNetV2, BERT and Transformer for three colocation cases: high-priority inference with best-effort training (inf-train), training with training (train-train) and inference with best-effort inference (inf-inf). Inference arrivals follow uniform, Poisson or the Apollo autonomous-driving trace; baselines are temporal sharing, CUDA streams, MPS, REEF-N (the NVIDIA variant of REEF) and Tick-Tock, with dedicated GPUs as the ideal.</p>
+<p>For inf-train, REEF's p99 inference latency averaged 3.44x the ideal on the Apollo trace and 2.5x with Poisson arrivals, while Orion stayed within 14% of ideal, 2.3 to 3x lower than REEF, and raised aggregate throughput by up to 1.3x (Apollo) and 2.3x (Poisson) over a dedicated inference GPU. Colocating training with inference on one GPU instead of two saved 1.26x to 1.49x in cost (Table 4). Orion raised the inference job's average compute throughput utilization from 7% to 36% and memory bandwidth utilization from 10% to 47%.</p>
+<p>For train-train, Orion kept the high-priority job within 16% of its dedicated throughput and cut makespan and cost by 1.29x versus sequential execution, where MPS managed 1.14x. For inf-inf, p99 stayed within 22% (Apollo) and 15% (Poisson) of ideal while aggregate throughput rose up to 2x and 7.3x. With five inference clients on an A100, MPS was 2.2x over ideal p99 and REEF 21% over, Orion 9%. Interception overhead was under 1%.</p><div class="chart"><div class="cap">p99 latency of high-priority inference, inf-train, Apollo trace (relative to dedicated GPU)</div><svg viewBox="0 0 640 106" role="img" aria-label="p99 latency of high-priority inference, inf-train, Apollo trace (relative to dedicated GPU)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Dedicated GPU (ideal)</text><rect x="170" y="13" width="113.4" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="289.4" y="27" font-size="13" fill="currentColor">1x ideal</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">Orion</text><rect x="170" y="43" width="129.2" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="305.2" y="57" font-size="13" fill="currentColor">1.14x ideal</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">REEF-N</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">3.44x ideal</text></svg><div class="note">Section 6.2.1: REEF&#x27;s inference latency is on average 3.44x the ideal for the Apollo trace; Orion keeps p99 within 14% of ideal on average across colocated training jobs (Figure 6).</div></div><div class="dg"><div class="cap">Sketch of the result</div><pre class="ascii">compute util of ResNet50 inference alone vs. with Orion + BE training (Fig 8)
+ alone : |#....|#....|#....|#....|   avg  7%   (bursts, idle between requests)
+ Orion : |####.|###..|####.|###..|   avg 36%   (BE kernels fill the gaps,
+                                                p99 of inference within 14%)</pre></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>GPU underutilization is a property of the kernel stream, not of batch size: fix it by overlapping kernels with complementary resource profiles from different jobs.</li>
+<li>Interference awareness needs three signals per kernel: compute versus memory boundness, SM footprint and expected duration; the ablation shows the first two matter about equally.</li>
+<li>Without kernel preemption, throttling outstanding best-effort work (the duration threshold) is what protects tail latency.</li>
+<li>Limitations: offline profiling per workload, no modeling of cache or PCIe interference, clients must fit in GPU memory together, and LLMs were out of scope because of their memory footprint.</li>
+<li>Later GPU-sharing work (FreeRide, PairSight, Taming GPU underutilization) built on the compute/memory colocation idea.</li>
+</ul></div>
+<div class="pn"><a href="../aceso/">← Aceso: Efficient Parallel DNN Training through Ite</a><a href="../hap-spmd/">HAP: SPMD DNN Training on Heterogeneous GPU Cluste →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

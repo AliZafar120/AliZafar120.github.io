@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zeppelin: Balancing Variable-length Workloads in Data Parallel Large Model Training · EuroSys 2026</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← EuroSys 2026</a><div class="ttl">Zeppelin: Balancing Variable-length Workloads in Data Parallel Large Model Training</div></div>
+<div class="meta"><span>EuroSys 2026</span><span>Chang Chen et al. (Peking University, ETH Zurich, Chinese University of Hong Kong, Shanghai AI Laboratory, MIT)</span><span class="tags"><span class="tagc">LLM training</span><span class="tagc">collective communication</span></span><span><a href="https://arxiv.org/abs/2509.21841" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://arxiv.org/pdf/2509.21841" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> An average 2.80x speedup (up to 6.60x) over state-of-the-art variable-length training methods across models, datasets and 16 to 128 GPUs (from the abstract and evaluation).</p></div>
+<div class="sec"><h2>Problem</h2><p>Real pretraining and fine-tuning data is variable length, and modern recipes mix long documents (tens or hundreds of thousands of tokens) with short ones in the same batch. In data parallel training each rank gets a share of the batch. Frameworks balance that share by tokens, which balances the linear layers, embeddings and MLPs, whose cost is linear in tokens.</p>
+<p>Attention breaks this. Its cost is quadratic in sequence length, so a rank that received one 64K-token sequence does far more attention work than a rank that received sixty-four 1K-token sequences with the same token count. Packing short sequences together (as Qwen and DeepSeek pipelines do) also computes attention across sequence boundaries unless masked, adding waste.</p>
+<p>The alternative, context parallelism that splits every sequence evenly across GPUs (Transformer Engine's ring attention, or the all-gather variant used for Llama 3), balances compute and memory but makes every sequence pay key-value exchange over the network. Short sequences have a poor compute-to-communication ratio, so for batches full of them the inter-node links, roughly ten times slower than NVLink, become the bottleneck. Hybrid methods leave GPU-NIC utilization uneven, with some ranks' NICs saturated while others sit idle.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Sequence partitioner.</strong> Zeppelin classifies each sequence by how much attention compute it has per byte of key-value traffic. Short sequences go to a <em>local zone</em> and are computed on a single GPU with no communication. Medium sequences go to an <em>intra-node zone</em>, split across GPUs of one node where NVLink bandwidth hides the exchange. Long sequences go to an <em>inter-node zone</em>, where their heavy attention compute can overlap even inter-node transfers. Two algorithms run in order, inter-node partitioning then intra-node partitioning, adjusting the zone thresholds until every rank's token capacity constraint is met.</p>
+<p><strong>Attention engine.</strong> Each ring attention group processes three queues, one per zone. Within a queue, sequences are cut into 2G equal chunks for a group of size G, so that the ring is load balanced regardless of the mix of lengths in the queue, and the causal mask does not leave the last ranks with all the work.</p>
+<p><strong>Communication routing layer.</strong> Instead of each GPU pushing its inter-node traffic through the NIC bound to it, inter-node transfers are done in three steps: scatter the payload across the node's GPUs over NVLink, send each slice through a different NIC in parallel, and gather on the destination node. The paper derives the resulting cost in terms of intra- and inter-node bandwidth and shows it exploits the roughly 10x bandwidth gap between the two.</p>
+<p><strong>Remapping layer.</strong> Before and after the linear modules, tokens are redistributed so that every rank holds an equal token count for the MLPs, then returned to the attention-optimized placement. Which tokens move where is solved as a minimum-cost flow problem that minimizes the maximum communication any single rank must perform.</p><div class="dg"><div class="cap">Three attention zones and the remap around linear layers</div><pre class="ascii">batch: [64K seq][16K seq][16K seq][1K x 60 ...]
+          |         |        |         |
+partitioner:  inter-node    intra-node     local (no comm)
+          |              |                 |
+        ring over nodes  ring within node  single GPU
+        via routing layer (scatter -&gt; all NICs -&gt; gather)
+          \              |                 /
+           +---- remap (min-cost flow) ---+   -&gt; token-balanced layout
+                     [ MLP / linear layers on every rank, equal tokens ]
+           +---- remap back ---------------+   -&gt; next attention layer</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Evaluated on three clusters: nodes of 8 A800 GPUs (400 GB/s intra-node, 4x200 Gbps inter-node), nodes of 8 H800 GPUs, and nodes of 8 H200 GPUs with 8x400 Gbps networking, at 16 to 128 GPUs. Models are LLaMA 3B, 7B, 13B and 30B plus an 8x550M MoE; datasets are arXiv, GitHub and ProLong64k, with batch token budgets up to 256K. Baselines are Transformer Engine context parallelism (even splitting), the LLaMA 3 all-gather context parallelism, and a FLOP-balanced hybrid data parallel method.</p>
+<p>Zeppelin achieves an <strong>average 2.80x speedup</strong> over the best of these, and <strong>up to 6.60x</strong> on specific configurations. Gains hold across model sizes and datasets and grow with cluster size, since the baselines' inter-node communication share rises with scale while Zeppelin keeps short sequences off the network entirely.</p><div class="chart"><div class="cap">Training throughput relative to best baseline</div><svg viewBox="0 0 640 106" role="img" aria-label="Training throughput relative to best baseline"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Best baseline</text><rect x="170" y="13" width="59.1" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="235.1" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">Zeppelin (average)</text><rect x="170" y="43" width="165.5" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="341.5" y="57" font-size="13" fill="currentColor">2.8x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">Zeppelin (best case)</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">6.6x</text></svg><div class="note">Abstract: average 2.80x and up to 6.60x speedup over state-of-the-art variable-length training methods (Transformer Engine CP, LLaMA 3 CP, hybrid DP).</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Token balance and attention balance are different things; a layout good for MLPs is bad for attention and the two should be remapped between.</li>
+<li>Where a sequence runs (one GPU, one node, many nodes) should follow its compute-to-communication ratio, which is set by its length.</li>
+<li>Scattering inter-node traffic across all of a node's NICs is a general trick for breaking GPU-NIC affinity bottlenecks.</li>
+<li>Limitation: the partitioner and min-cost-flow remap are solved per batch and assume the length distribution is known when the batch is formed; the paper's MoE result is for a small model.</li>
+</ul></div>
+<div class="pn"><a href="../laminar/">← Laminar: A Scalable Asynchronous RL Post-Training </a><a href="../flashoverlap/">Efficient and Adaptable Overlapping for Computatio →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

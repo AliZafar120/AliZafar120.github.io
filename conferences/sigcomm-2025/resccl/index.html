@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResCCL: Resource-Efficient Scheduling for Collective Communication · SIGCOMM 2025</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← SIGCOMM 2025</a><div class="ttl">ResCCL: Resource-Efficient Scheduling for Collective Communication</div></div>
+<div class="meta"><span>SIGCOMM 2025</span><span>Tongrui Liu et al. (Northeastern University, Alibaba Cloud, SIAT CAS)</span><span class="tags"><span class="tagc">collective communication</span><span class="tagc">GPU scheduling</span></span><span><a href="https://ennanzhai.github.io/pub/sigcomm25-resccl.pdf" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://ennanzhai.github.io/pub/sigcomm25-resccl.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> ResCCL delivers up to 2.5x higher bandwidth than NCCL and MSCCL running the same algorithms, uses 77.8% fewer SM resources with 41.6% higher thread-block utilization, and raises Megatron training throughput by up to 39% (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>A collective library has two parts: an algorithm (the data transfer plan) and a backend that turns it into GPU kernels, assigning thread blocks (TBs) on streaming multiprocessors (SMs) and CPU threads to drive NVLink and RDMA. Research has focused on algorithms; ResCCL argues the backend wastes much of their benefit. Communication already costs 17% to 43% of iteration time when training GPT-3-13B on DGX-H100 with 400 Gb/s InfiniBand.</p>
+<p>NCCL, RCCL and MSCCL statically assign one TB per GPU peer link. Since only some links are active at any step, many TBs idle; extra channels added for pipelining sat idle 98.2% of the time in the paper's measurements. Execution proceeds lazily by micro-batch, re-running the algorithm several times per synchronization and leaving bubbles. Uncoordinated TBs create false dependencies and contention. Every TB on communication is an SM taken from computation.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Primitive-level task graph.</strong> ResCCL lowers an algorithm into transmission tasks (send, recv, recvReduceCopy on chunks) with a DAG of data dependencies, and models link contention when tasks share a link, plus per-task time from link latency and bandwidth.</p>
+<p><strong>Global scheduling (HPDS).</strong> Instead of looping the algorithm per micro-batch, a hierarchical priority-based dynamic scheduler builds sub-pipelines: it repeatedly selects ready tasks without dependencies or link conflicts, by priority, and appends them to a global pipeline where each scheduled task executes its invocations for all micro-batches. This fills bubbles and keeps every link busy.</p>
+<p><strong>State-based TB allocation.</strong> Tasks whose execution does not overlap in time share a TB, so the number of TBs follows actual concurrency rather than the number of connections, cutting SM use.</p>
+<p><strong>Lightweight kernels.</strong> The schedule is compiled into compact communication kernels that avoid runtime interpretation of the algorithm. Integrating with Megatron needs only a relink.</p><div class="dg"><div class="cap">NCCL-style backend versus ResCCL</div><pre class="ascii">NCCL/MSCCL: one TB per peer link, micro-batch by micro-batch
+  TB(link A) |##..##....##..|   idle most of the time
+  TB(link B) |..##....##....|   bubbles between micro-batches
+ResCCL: algorithm -&gt; task DAG (send/recvReduceCopy) -&gt; HPDS scheduler
+  TB 1 |A0 A1 A2 B0 B1 B2|  tasks that never overlap share a TB
+  TB 2 |C0 C1 C2 D0 D1 D2|  each task runs all micro-batches
+  -&gt; fewer SMs for comms, links busy, compiled lightweight kernels</pre></div></div>
+<div class="sec"><h2>Results</h2><p>The testbed has four nodes with 8 NVIDIA A100 80GB GPUs each (32 GPUs) over RoCE, with extra experiments on V100 clusters with 100G RoCE. Algorithms come from NCCL, MSCCLang experts, TACCL and TECCL; baselines are NCCL and MSCCL running the same algorithms. End-to-end training uses Megatron-LM with GPT-3 and T5 of various sizes.</p>
+<p>ResCCL improves bandwidth by 6.7% to 2.5x over NCCL and 10.7% to 2.5x over MSCCL. Compared with MSCCL it reduces thread consumption by up to 77.8% and idle time by 41.6%. In Megatron, training throughput rises 18% to 39% over native Megatron and 7.1% to 1.8x over Megatron with MSCCL, with up to 11% to 20% for larger GPT-3 models (6.7B to 45B).</p><div class="chart"><div class="cap">Peak improvements of ResCCL</div><svg viewBox="0 0 640 106" role="img" aria-label="Peak improvements of ResCCL"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Baseline (NCCL)</text><rect x="170" y="13" width="156.0" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="332.0" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">Collective bandwidth</text><rect x="170" y="43" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="57" font-size="13" fill="currentColor">2.5x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">Megatron throughput</text><rect x="170" y="73" width="216.8" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="392.8" y="87" font-size="13" fill="currentColor">1.39x</text></svg><div class="note">Abstract: up to 2.5x bandwidth over NCCL and MSCCL; up to 39% (1.39x) Megatron throughput over native Megatron.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Collective performance is algorithm plus execution; a synthesized schedule run on a static backend leaves most of its gain unused.</li>
+<li>SMs spent on communication are taken from compute, so resource efficiency is a first-class goal for overlap-heavy training.</li>
+<li>Limitation: evaluated at 32 GPUs; how the global scheduler scales to thousands of ranks and dynamic MoE traffic is open.</li>
+</ul></div>
+<div class="pn"><a href="../syccl/">← SyCCL: Exploiting Symmetry for Efficient Collectiv</a><a href="../alibaba-stellar/">Alibaba Stellar: A New Generation RDMA Network for →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

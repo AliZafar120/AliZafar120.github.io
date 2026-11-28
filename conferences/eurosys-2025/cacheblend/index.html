@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion · EuroSys 2025</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← EuroSys 2025</a><div class="ttl">CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion</div></div>
+<div class="meta"><span>EuroSys 2025</span><span>Jiayi Yao et al. (Chinese University of Hong Kong Shenzhen, University of Chicago, Stanford University, Microsoft Research)</span><span class="tags"><span class="tagc">LLM serving</span><span class="tagc">KV cache</span></span><span><a href="https://arxiv.org/abs/2405.16444" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://arxiv.org/pdf/2405.16444" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> TTFT reduced by 2.2x to 3.3x and throughput raised by 2.8x to 5x compared with full KV recompute, with no loss in generation quality (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>Retrieval-augmented generation builds each prompt from a system prefix, a few retrieved chunks and the user question. The chunks are reused across requests, so caching their KV should save the prefill. <strong>Prefix caching</strong>, as in vLLM or SGLang, reuses KV only for an exact prefix of the prompt, so only the first chunk ever hits. <strong>Full KV reuse</strong> (PromptCache style) precomputes each chunk independently and stitches the caches together with adjusted positions, but a chunk's cached K and V were computed without attending to the chunks before it, so <strong>cross-attention</strong> between chunks is lost. The paper's example is a question whose answer needs numbers from two different chunks; with full reuse the model cannot relate them.</p>
+<p>So operators face a choice between recomputing the whole prompt (slow, expensive TTFT) or reusing caches blindly (fast, worse answers). The paper's observation is that most tokens' K and V change very little when cross-attention is restored; only a minority of tokens have a large deviation.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Selective KV recompute.</strong> For each layer, CacheBlend takes the loaded KV of all chunks and recomputes K and V for a chosen subset of tokens, called <strong>HKVD tokens</strong> (high KV deviation). The recomputed values replace the cached ones for those tokens and attention is then run normally, so the selected tokens regain their cross-chunk context and the others keep their cached values.</p>
+<p><strong>Gradual filtering.</strong> Computing the deviation for every token on every layer would cost as much as full prefill. CacheBlend computes it exactly on the first layer or two, picks the top tokens, and on later layers only re-evaluates tokens selected on the previous layer, relying on the observation that tokens with high deviation on one layer tend to have it on the next. The recompute ratio settles around 10% to 15% of tokens per layer.</p>
+<p><strong>Pipelining with KV loading.</strong> Because recompute is a small fraction of prefill, it can be hidden behind I/O: while layer i is recomputed, layer i+1's cache is being fetched. A controller picks the recompute ratio so that the per-layer recompute time matches the per-layer load time from whatever device holds the cache (DRAM, NVMe, or remote storage). This lets the KV store sit on cheaper, slower media without lengthening TTFT.</p>
+<p><strong>Implementation.</strong> Built on vLLM; the released code became part of LMCache.</p><div class="dg"><div class="cap">Prefix caching, full reuse, and CacheBlend</div><pre class="ascii">prompt: [sys][chunk A][chunk B][chunk C][question]
+prefix caching : [hit ][miss  ][miss   ][miss   ][miss]  -&gt; near-full prefill
+full KV reuse  : [hit ][hit   ][hit    ][hit    ][comp]  -&gt; B,C never saw A
+CacheBlend     : load KV of A,B,C ; per layer recompute ~15% HKVD tokens
+                 layer l:  select tokens from layer l-1&#x27;s picks
+                           K,V[selected] = recompute ; others = cached
+                           attention over all -&gt; next layer</pre></div><div class="dg"><div class="cap">Overlapping recompute with cache loading</div><pre class="ascii">storage --load KV layer 1--|--load KV layer 2--|--load KV layer 3--|
+GPU                        |--recompute l=1----|--recompute l=2----|...
+recompute ratio tuned so recompute(l) &lt;= load(l+1): TTFT ~ load time</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Evaluated with Mistral-7B, Yi-34B and Llama-70B on NVIDIA A40 GPUs with 128 GB of RAM and a 1 TB NVMe SSD, on multi-hop QA (2WikiMQA, Musique) and summarization (SAMSum, MultiNews). Baselines were full KV recompute, prefix caching, full KV reuse, and the MapReduce and MapRerank prompting alternatives.</p>
+<p>CacheBlend lowered TTFT by <strong>2.2x to 3.3x</strong> versus full recompute and raised throughput by <strong>2.8x to 5x</strong> at comparable latency, with F1 and Rouge-L within 0.02 of full recompute. Against full KV reuse it recovered 0.1 to 0.2 absolute F1 on QA and 0.03 to 0.25 Rouge-L on summarization, which is the quality that blind reuse loses.</p><div class="chart"><div class="cap">TTFT speedup over full KV recompute (abstract range)</div><svg viewBox="0 0 640 106" role="img" aria-label="TTFT speedup over full KV recompute (abstract range)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Full KV recompute</text><rect x="170" y="13" width="118.2" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="294.2" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">CacheBlend (low end)</text><rect x="170" y="43" width="260.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="436.0" y="57" font-size="13" fill="currentColor">2.2x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">CacheBlend (high end)</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">3.3x</text></svg><div class="note">Abstract: CacheBlend reduces TTFT by 2.2x to 3.3x versus full KV recompute across the three models and datasets; per-dataset values are in Section 6.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Cross-attention between retrieved chunks is concentrated in a small set of tokens; recomputing those is enough to recover full-prefill quality.</li>
+<li>Selecting tokens on an early layer and carrying the choice forward makes the selection cost negligible.</li>
+<li>Once recompute is a small fraction of prefill, KV caches can be stored on slow media and loading becomes the only visible cost.</li>
+<li>The approach is the basis of the LMCache project and influenced later RAG-aware KV reuse work.</li>
+<li>Limitation: it assumes chunk boundaries are known and caches are precomputed per chunk; very small chunks or heavy chunk interaction push the recompute ratio up.</li>
+</ul></div>
+<div class="pn"><a href="../hcache/">← Fast State Restoration in LLM Serving with HCache</a><a href="../pensieve/">Stateful Large Language Model Serving with Pensiev →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

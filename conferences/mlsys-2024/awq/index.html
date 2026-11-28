@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration · MLSys 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← MLSys 2024</a><div class="ttl">AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration</div></div>
+<div class="meta"><span>MLSys 2024</span><span>Ji Lin et al. (MIT, Shanghai Jiao Tong University, NVIDIA, Tsinghua University, MIT-IBM Watson AI Lab, UMass Amherst)</span><span class="tags"><span class="tagc">quantization</span><span class="tagc">LLM serving</span></span><span><a href="https://proceedings.mlsys.org/paper_files/paper/2024/hash/42a452cbafa9dd64e9ba4aa95cc1ef21-Abstract-Conference.html" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://proceedings.mlsys.org/paper_files/paper/2024/file/42a452cbafa9dd64e9ba4aa95cc1ef21-Paper-Conference.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Better perplexity than round-to-nearest and GPTQ across LLaMA and Llama-2 sizes, and more than 3x speedup over the Hugging Face FP16 implementation on desktop and mobile GPUs, enough to run Llama-2-70B on a mobile GPU (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>On edge devices LLM inference runs at batch size 1. The paper profiles Llama-2-7B on an RTX 4090: generating 20 tokens takes 310 ms while processing a 200-token prompt takes only 10 ms, and the generation phase has very low arithmetic intensity. The cost is dominated by <strong>loading weights</strong>, not by activations, so weight-only quantization (W4A16) is the right lever: it quarters the bytes moved per step.</p>
+<p>The obstacle is accuracy. Plain round-to-nearest (RTN) INT3 or INT4 hurts perplexity. GPTQ compensates errors with second-order information, but it reconstructs layer outputs on a calibration set and can overfit to it, which is a problem for generalist and multi-modal models. Keeping a small set of important weights in FP16 fixes accuracy but creates mixed-precision kernels that are slow.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Salient channels by activation.</strong> AWQ finds that protecting about 0.1% to 1% of weight channels sharply reduces quantization error, and that the right channels to protect are those whose <em>input activations</em> are large, because they process the most important features. Weight magnitude is a poor indicator.</p>
+<p><strong>Scaling instead of mixed precision.</strong> The analysis of quantization error shows that multiplying a salient channel by a factor s greater than 1 before quantization, and dividing the corresponding activation by s, reduces that channel's relative error while every weight stays INT4. The inverse scale is folded into the preceding operator, so there is no runtime cost.</p>
+<p><strong>Search, not training.</strong> The per-channel scales are parameterized by the average activation magnitude raised to a power alpha, and alpha is chosen by a grid search (20 points) that minimizes the output error of each layer on a small calibration set from the Pile. No backpropagation or reconstruction is involved, which is why the method generalizes to instruction-tuned and vision-language models.</p>
+<p><strong>TinyChat.</strong> To turn memory savings into speed, the authors build an inference framework with on-the-fly dequantization fused into the matrix-vector and matrix-matrix kernels (dequantized weights never touch DRAM), SIMD-aware weight packing for ARM CPUs, and kernel fusion for attention, layer norm and projections. Grouped quantization with group size 128 is used throughout.</p><div class="dg"><div class="cap">Activation-aware scaling of salient channels</div><pre class="ascii">calibration activations X ---&gt; per-channel mean |x_j|
+                                    |
+                     s_j = mean|x_j| ^ alpha   (alpha: grid search)
+                                    |
+   W (FP16)  --- multiply column j by s_j ---&gt; W&#x27; --- INT4 group quant --&gt;
+   X         --- divide channel j by s_j ---&gt; folded into previous op
+
+   salient channel j: larger s_j -&gt; smaller relative rounding error
+   all weights stay INT4, no FP16 islands, no mixed-precision kernel</pre></div><div class="dg"><div class="cap">TinyChat decode step</div><pre class="ascii">DRAM: INT4 weights (1/4 bytes)
+        |  load
+        v
+  [ fused kernel: unpack -&gt; dequant to FP16 in registers -&gt; GEMV ]
+        |
+  activations FP16 -&gt; next layer (fused norm / attention kernels)</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Quantization quality is measured mainly by WikiText-2 perplexity on LLaMA and Llama-2 (7B to 70B) with INT3 and INT4 group-128 weights, against RTN and GPTQ with and without reordering. In Table 4 of the paper AWQ gives the best perplexity in every configuration, for example Llama-2-7B INT3: RTN 6.66, GPTQ 6.43, AWQ 6.24 (FP16 is 5.47). It also quantizes Mistral-7B and Mixtral-8x7B, instruction-tuned Vicuna and the multi-modal OpenFlamingo-9B and LLaVA-13B.</p>
+<p>On the systems side, TinyChat with 4-bit AWQ reaches more than <strong>3x</strong> speedup over the Hugging Face FP16 implementation across model families on desktop and mobile GPUs. The paper reports running Llama-2-70B on a single Jetson Orin with 64 GB and a 13B model at about 30 tokens/s on a laptop RTX 4070 with 8 GB.</p><div class="chart"><div class="cap">Llama-2-7B INT3 g128 WikiText-2 perplexity (lower is better)</div><svg viewBox="0 0 640 136" role="img" aria-label="Llama-2-7B INT3 g128 WikiText-2 perplexity (lower is better)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">RTN</text><rect x="170" y="13" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="566.0" y="27" font-size="13" fill="currentColor">6.66PPL</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">GPTQ</text><rect x="170" y="43" width="376.5" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="552.5" y="57" font-size="13" fill="currentColor">6.43PPL</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">GPTQ-R</text><rect x="170" y="73" width="375.9" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="551.9" y="87" font-size="13" fill="currentColor">6.42PPL</text><text x="162" y="117" text-anchor="end" font-size="13" fill="currentColor">AWQ</text><rect x="170" y="103" width="365.4" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="541.4" y="117" font-size="13" fill="currentColor">6.24PPL</text></svg><div class="note">Table 4 of the paper; FP16 reference is 5.47.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>For batch-1 generation, weight bytes are the bottleneck, so weight-only 4-bit quantization pays off directly in latency.</li>
+<li>Importance is a property of activations: scale salient channels instead of keeping them in high precision.</li>
+<li>No reconstruction means less overfitting to calibration data, which matters for general-purpose and multi-modal models.</li>
+<li>AWQ became one of the most widely deployed LLM quantization formats; the paper notes adoption in FastChat, vLLM, Hugging Face TGI and LMDeploy.</li>
+<li>Limitation: W4A16 does not speed up large-batch, compute-bound serving, which is what Atom and later QServe address.</li>
+</ul></div>
+<div class="pn"><span></span><a href="../atom/">Atom: Low-Bit Quantization for Efficient and Accur →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

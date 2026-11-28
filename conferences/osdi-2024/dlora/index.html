@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dLoRA: Dynamically Orchestrating Requests and Adapters for LoRA LLM Serving · OSDI 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← OSDI 2024</a><div class="ttl">dLoRA: Dynamically Orchestrating Requests and Adapters for LoRA LLM Serving</div></div>
+<div class="meta"><span>OSDI 2024</span><span>Bingyang Wu et al. (Peking University, Shanghai AI Lab)</span><span class="tags"><span class="tagc">LoRA serving</span><span class="tagc">LLM serving</span></span><span><a href="https://www.usenix.org/conference/osdi24/presentation/wu-bingyang" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://www.usenix.org/system/files/osdi24-wu-bingyang.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Up to 57.9x and 26.0x higher throughput than vLLM and HuggingFace PEFT under an SLO, and up to 1.8x lower average latency than the concurrent S-LoRA (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>LoRA fine-tuning adds a pair of low-rank matrices to the linear layers of a frozen base model, so hundreds of specialized models share one set of base weights. A serving system can run a request in <strong>merged</strong> mode, adding the adapter into the base weights so the forward pass is exactly the base model's cost, or in <strong>unmerged</strong> mode, computing the base GEMM for a batch of requests plus a separate small GEMM per adapter, which allows requests of different adapters in one batch.</p>
+<p>The paper's first observation is that unmerged batching is not always better: when traffic is skewed to one adapter, the extra adapter GEMMs are pure overhead compared with merged inference; when traffic is diverse, merged mode forces tiny per-adapter batches. Which is better changes with the request mix over time.</p>
+<p>The second observation is cluster-level. Replicas receive requests round-robin or by adapter, but because outputs have unpredictable lengths, some replicas end up with many long-running requests while others idle; replaying an Azure function trace onto eight replicas shows large queuing on a few replicas. Adapters are also pinned to replicas, so a burst for one adapter cannot spread.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Dynamic cross-adapter batching.</strong> Each worker keeps the base model and a set of adapters in GPU memory. It runs in merged mode while requests concentrate on one adapter, and <strong>unmerges</strong> (subtracts the adapter back out) to batch across adapters when the mix becomes diverse. Merging and unmerging cost a few matrix additions, so switching too often wastes time; dLoRA tunes a switching threshold from the observed request pattern.</p>
+<p><strong>Credit-based batch generator.</strong> To keep requests of less popular adapters from starving while merged mode favors the dominant adapter, each adapter accumulates credits while its requests wait; the generator forms batching plans that maximize efficiency subject to the credits, so fairness across adapters is preserved.</p>
+<p><strong>Request-adapter co-migration.</strong> A global controller places adapters on replicas with a workload-aware placement (popular adapters replicated, memory respected). At runtime it monitors queueing and, when a replica is overloaded, migrates requests together with their KV cache and, if needed, the adapter itself to an underloaded replica. Because both the requests and the adapter move, the destination does not need the adapter preloaded. The migration decision is formulated as an optimization over the predicted load of replicas.</p>
+<p>dLoRA is implemented on top of vLLM with CUDA kernels for the unmerged adapter computation and Ray for the cluster layer.</p><div class="dg"><div class="cap">Merged versus unmerged inference and dynamic switching</div><pre class="ascii">merged (one adapter a):   y = (W + B_a A_a) x        base cost only
+unmerged (adapters a,b):  y = W [x_a x_b] + [B_a A_a x_a | B_b A_b x_b]
+                          base GEMM over the whole batch + small GEMMs
+
+worker state machine (credit-based, threshold tuned per pattern):
+  skewed traffic  ----merge a----&gt;  MERGED(a)
+  diverse traffic &lt;---unmerge a---  UNMERGED</pre></div><div class="dg"><div class="cap">Cluster-level request-adapter co-migration</div><pre class="ascii">           +------------------------------+
+           | global controller            |
+           | placement + load monitoring  |
+           +------+----------------+------+
+                  |                |
+  replica 0 (overloaded)   replica 1 (idle)
+  [req1 adapter a]--KV cache + adapter a--&gt;[req1 adapter a]
+  [req2 adapter a]                          continues decoding here
+  [req3 adapter b]</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Evaluated with Llama-2 7B, 13B and 70B base models and 128 LoRA adapters each, driving requests from two Azure function traces (MAF1, MAF2) with ShareGPT-like lengths. The metric is maximum throughput under an SLO on average latency per output token (0.5 s, about 10x a single decode iteration). Baselines are vLLM with a uniform allocation of adapters to replicas and HuggingFace PEFT; the cluster experiments run on 8 NVIDIA A800 80 GB GPUs.</p>
+<p>With 128 Llama-2-7B adapters, where everything fits in memory, dLoRA improves throughput by up to 10.6x over vLLM and 11.5x over PEFT because the baselines cannot batch across adapters; with 13B and 70B, where the baselines must swap adapters, the gap grows to <strong>57.9x over vLLM and 26.0x over PEFT</strong>. Against S-LoRA, a concurrent system with unmerged batching only, dLoRA achieves up to 1.8x lower average latency. Ablations show dynamic switching beats both merged-only and unmerged-only, and co-migration beats round-robin dispatch by 3.6x under the SLO.</p><div class="chart"><div class="cap">Throughput under SLO relative to vLLM (abstract)</div><svg viewBox="0 0 640 76" role="img" aria-label="Throughput under SLO relative to vLLM (abstract)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">vLLM (uniform allocation)</text><rect x="170" y="13" width="6.7" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="182.7" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">dLoRA (best case)</text><rect x="170" y="43" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="57" font-size="13" fill="currentColor">57.9x</text></svg><div class="note">Abstract: up to 57.9x over vLLM (uniform allocation) and 26.0x over HuggingFace PEFT on Llama-2 with 128 adapters; per-model results in Figure 9.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Merged and unmerged LoRA inference are both right some of the time; the serving system should switch between them as the request mix changes.</li>
+<li>Credits keep dynamic batching from starving rare adapters, which is the fairness cost of favoring the popular one.</li>
+<li>Autoregressive length variance makes any static dispatch imbalanced; moving requests with their KV cache fixes it after the fact.</li>
+<li>Multi-LoRA serving became a standard feature of vLLM and SGLang, following S-LoRA and dLoRA.</li>
+<li>Limitation: the huge headline speedups are against baselines that swap adapters; against S-LoRA the gain is 1.8x in latency.</li>
+</ul></div>
+<div class="pn"><a href="../nnscaler/">← nnScaler: Constraint-Guided Parallelization Plan G</a><a href="../parrot/">Parrot: Efficient Serving of LLM-based Application →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

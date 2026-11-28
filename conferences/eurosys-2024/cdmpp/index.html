@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CDMPP: A Device-Model Agnostic Framework for Latency Prediction of Tensor Programs · EuroSys 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← EuroSys 2024</a><div class="ttl">CDMPP: A Device-Model Agnostic Framework for Latency Prediction of Tensor Programs</div></div>
+<div class="meta"><span>EuroSys 2024</span><span>Hanpeng Hu et al. (University of Hong Kong, ByteDance)</span><span class="tags"><span class="tagc">ML compilers</span><span class="tagc">DNN training</span></span><span><a href="https://arxiv.org/abs/2311.09690" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://arxiv.org/pdf/2311.09690" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> 14.03% prediction error for cross-model and 10.85% for cross-device tensor-program latency prediction, beating state-of-the-art baselines with an order of magnitude higher training throughput (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>DL compilers such as TVM lower each subgraph of a model into tens of thousands of candidate tensor programs and need a cost model to pick among them; automatic model-parallel planners need per-operator latency on each device of a heterogeneous cluster; and users deciding between a desktop GPU, a V100 or A100 cluster, CPUs and an inference accelerator like Habana HL-100 want to know performance before paying. All of these are the same question: the absolute latency of a tensor program on a device, for programs and devices not profiled before.</p>
+<p>Prior predictors each cover part of it. AutoTVM and Ansor use XGBoost to rank candidates by relative throughput within one dataset; TLP predicts relative speedups from schedule primitives; such relative numbers cannot be summed into end-to-end time and must be recomputed when the dataset changes. NNLQP predicts whole-model latency with a GNN but not per-operator latency. Habitat scales operator time between GPUs with a roofline model and per-operator MLPs, which does not extend to new operator types or non-GPU devices.</p>
+<p>Two technical obstacles remain. ASTs of tensor programs are irregular (node counts vary widely), so AST-based models like Tiramisu must batch only identical shapes and train slowly. And the distributions of programs shift across models (CNNs are convolution heavy, RNNs recurrent) and across devices in ways that peak FLOPS and bandwidth do not explain, while profiling a new device fully takes days to weeks on the Tenset-scale dataset of over 50 million samples.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Compact AST features.</strong> From the Tiramisu-style AST of a TVM IR program, CDMPP keeps only leaf nodes, each as a fixed-length computation vector that includes the computation and memory-access type plus the loop information above it (nesting depth, loop extents, whether vectorized, unrolled or parallelized). A pre-order traversal with a marker after each leaf yields an ordering vector; because the number of leaves varies much less than the number of AST nodes, the result is a short, regular sequence that batches well without padding.</p>
+<p><strong>Positional encoding and predictor.</strong> The ordering vector drives a sinusoidal positional encoding so each leaf's location in the original tree is preserved. A Transformer encoder processes the sequence; a separate linear embedding layer per leaf count maps outputs to a fixed-length embedding without zero padding. Device-dependent features (clock, bandwidth, cores, peak FLOPS, cache sizes) go through an MLP and are concatenated before a regression decoder. Optuna tunes architecture and hyperparameters; the final model has 13.8M parameters.</p>
+<p><strong>Training objective.</strong> Latencies span hundreds of microseconds to tens of milliseconds with a long tail, so targets are Box-Cox transformed, and the loss is MSE plus a scaled MAPE term: MSE alone regresses to the mean, MAPE alone under-predicts large values. The ablation shows the hybrid wins on both metrics.</p>
+<p><strong>Cross-domain learning.</strong> Treating each model and device as a domain, fine-tuning adds a Central Moment Discrepancy penalty between latent representations of source and target domains, following a generalization bound that ties error gaps to representation distance. For a new device the target programs to profile are chosen by KMeans over device-independent features: one task per cluster, closest to the centroid, so around 50 tasks (about 100K programs) suffice, far fewer than the 500K TLP uses, and adaptation takes 10 to 20 minutes.</p>
+<p><strong>End-to-end replayer.</strong> A model is lowered to a TIR data-flow graph, each node's latency is predicted (once per shared kernel), and a topological-order simulator with per-device queues produces iteration time, including device specifics such as HL-100's three GEMM cores running convolutions in parallel.</p><div class="dg"><div class="cap">CDMPP pipeline</div><pre class="ascii">TVM model --&gt; TIR tensor programs --&gt; Feature Extractor
+                                      | compact AST: leaf computation vectors
+                                      | + pre-order ordering vector (PE)
+                                      | device features: clock, bw, cores
+                                      v
+  +--------------------------------------------------------------------+
+  | Transformer encoder -&gt; per-leaf-count linear -&gt; z_x  \              |
+  | device MLP ------------------------------------&gt; z_v -&gt; decoder -&gt; t|
+  | loss: MSE + lambda*MAPE on Box-Cox(latency) + alpha*CMD(z_src,z_tgt)|
+  +--------------------------------------------------------------------+
+  new device: KMeans over task features -&gt; ~50 tasks to profile -&gt; tune
+  replayer: TIR data-flow graph + predicted node times -&gt; end-to-end time</pre></div></div>
+<div class="sec"><h2>Results</h2><p>The dataset combines Tenset (120 models on T4, K80 and three CPUs) with the authors' own profiles on P100, V100, A100 and a Habana HL-100 inference accelerator, released as an expanded dataset. Cross-model tests hold out ResNet-50, MobileNet-V2 and BERT-tiny per device; cross-device tests pre-train on source devices and fine-tune with sampled programs from the target. Baselines are XGBoost and Tiramisu for cross-model, Habitat and TLP for cross-device; predictors train on V100s.</p>
+<p>Pre-trained CDMPP keeps TIR-level error under 16% on most devices and below all baselines; its headline errors are <strong>14.03%</strong> cross-model and <strong>10.85%</strong> cross-device. End-to-end cross-model prediction averages 12.4% error against 63.8% for XGBoost and 293.6% for Tiramisu, and the replayer tracks HL-100 accurately. Cross-device end-to-end error is 15.72% versus 28.01% for Habitat, including GPU-to-CPU and GPU-to-accelerator transfers that Habitat cannot do.</p>
+<p>Training throughput is 14241 samples per second versus 1870 for Tiramisu (XGBoost is faster still but far less accurate), so end-to-end training takes one to two hours on a V100 instead of nine. KMeans sampling beats random sampling at equal fine-tuning budget and plateaus at 50 tasks. Plugged into Ansor's auto-tuner for BERT-tiny on T4, CDMPP finds better schedules than the XGBoost cost model, with 2000 search rounds taking 1.5x to 2x as long because inference costs 8 ms versus 0.2 ms.</p><div class="chart"><div class="cap">End-to-end cross-model latency prediction error (lower is better)</div><svg viewBox="0 0 640 106" role="img" aria-label="End-to-end cross-model latency prediction error (lower is better)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">CDMPP</text><rect x="170" y="13" width="16.5" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="192.5" y="27" font-size="13" fill="currentColor">12.4% error</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">XGBoost</text><rect x="170" y="43" width="84.7" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="260.7" y="57" font-size="13" fill="currentColor">63.8% error</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">Tiramisu</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">293.6% error</text></svg><div class="note">Section 7.2, Figure 9: average end-to-end prediction error of 12.4% for CDMPP versus 63.8% for XGBoost and 293.6% for Tiramisu.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Absolute per-program latency across models and devices is learnable with one model if the features are regular (compact ASTs) and the loss respects the latency scale.</li>
+<li>Domain-invariant representations (CMD regularization) plus clustering-based sampling make adapting to a new device a matter of minutes and about 100K profiled programs.</li>
+<li>The bottom-up replayer turns per-program predictions into end-to-end numbers that relative-speedup models cannot give.</li>
+<li>Limitation: an 8 ms inference per query slows auto-tuning search relative to XGBoost, and some targets (MobileNet-V2) remain hard when the distribution shift is too large for adaptation.</li>
+<li>Later cross-hardware tuning work (TCL and others) builds on the expanded Tenset-style dataset released here.</li>
+</ul></div>
+<div class="pn"><a href="../gmorph/">← GMorph: Accelerating Multi-DNN Inference via Model</a><span></span></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blox: A Modular Toolkit for Deep Learning Schedulers · EuroSys 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← EuroSys 2024</a><div class="ttl">Blox: A Modular Toolkit for Deep Learning Schedulers</div></div>
+<div class="meta"><span>EuroSys 2024</span><span>Saurabh Agarwal et al. (University of Wisconsin-Madison, Microsoft Research)</span><span class="tags"><span class="tagc">GPU scheduling</span><span class="tagc">DNN training</span></span><span><a href="https://arxiv.org/abs/2312.12621" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://arxiv.org/pdf/2312.12621" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Seven existing schedulers were reimplemented and their published results reproduced (Pollux within 2.4%); the simulator matches a 32-GPU AWS cluster run within about 6.1% average JCT, and composing admission control with LAS cut average JCT by up to 27.3% under bursty load (no single headline number in the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>Deep learning jobs are long-running, iterate over data, need iteration-granularity preemption and expose application-level metrics (loss, throughput) that general cluster schedulers like YARN or Kubernetes do not use. A long line of research schedulers has added policies for job completion time, fairness, utilization and elasticity, each as a separate system: Gavel is its own stack, HiveD targets Microsoft's PAI, Pollux targets Petuum's AdaptDL.</p>
+<p>That fragmentation has consequences. Policies are evaluated on different traces at different loads, so nobody knows how Tiresias compares with Optimus at 8 jobs per hour on the Philly trace. Contributions that target different layers (admission, scheduling, placement) cannot be combined to see whether they add up. And heuristics tuned for one era, such as Tiresias's skew-based consolidation rule designed for P100 servers with 100 Gbps links, are not re-checked on V100 servers with 10 Gbps links or on Transformer models.</p>
+<p>Load patterns also shift within a day, with bursts of short jobs during working hours and long jobs at night, which argues for switching policies at run time, something monolithic schedulers make hard.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Seven abstractions.</strong> Analyzing prior systems, the authors find that round-based DL schedulers share a pipeline: a job admission policy gates new arrivals, a scheduling policy ranks runnable jobs each round, a placement policy maps them to specific GPUs and decides which running jobs to suspend, launch and preemption mechanisms act on those decisions, cluster management tracks node churn, and metric collection aggregates cluster- and job-level statistics. Each has a defined input and output (for example the scheduler emits a priority list and the placement module turns it into allocations and preemptions).</p>
+<p><strong>Shared state.</strong> All modules read and write two data structures: <code>ClusterState</code>, a data frame with one row per GPU (node, type, free memory, running jobs) plus per-node info, and <code>JobState</code>, a dictionary-like record of every active and finished job with its metrics. A scheduler is a short Python loop that calls the modules in order; a command-line flag switches the same loop between simulation and a real cluster, with only cluster management and launch replaced by skeletons in simulation.</p>
+<p><strong>Runtime.</strong> The deployment stack is a <code>CentralScheduler</code>, a <code>WorkerManager</code> per node (launch, preemption, local metric store) and a <code>BloxClientLibrary</code> linked into training jobs, with gRPC between them. The client library wraps the data loader to check a lease every iteration and take a consistent checkpoint when preempted, and lets jobs push arbitrary metrics such as loss. Leases are renewed optimistically (revocation is pushed only when a job must be preempted), which the paper shows is over 50% faster than centralized lease checks and stays flat as GPUs scale; a two-phase exit protocol makes distributed jobs stop at the same iteration to avoid deadlock and inconsistent checkpoints.</p>
+<p><strong>Composition and synthesis.</strong> New policies are new module instances: FIFO admission with a resource threshold in front of LAS scheduling, a loss-based termination rule (4 lines), a bandwidth-aware intra-node placement (14 lines). An automatic scheduler synthesizer runs simulations of all admission-times-scheduling combinations every ten rounds on the current cluster state and switches to whichever optimizes the operator's metric.</p><div class="dg"><div class="cap">Blox scheduling round</div><pre class="ascii">new jobs -&gt; [Job Admission] -&gt; [Job Scheduling] -&gt; [Job Placement] --+
+               policy            policy: priority    policy: GPUs,       |
+                                 list                preemptions         v
+   ClusterState (per GPU) &lt;-- Cluster Mgmt  [Launch / Preempt] -&gt; Worker
+   JobState (per job) &lt;-- Metric Collect &lt;-- BloxClientLibrary   Manager
+                                            (lease check per     per node
+                                             iteration, push loss)
+same loop runs in simulation (skeleton launch/cluster modules) or on GPUs</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Blox is about 8000 lines of Python. The authors implement FIFO, LAS, Tiresias, Optimus, Gavel, Pollux, Themis and Synergy; most need two or three modules and a few hundred lines (Tiresias 295, Optimus 246, Gavel 539, Themis 745), with Pollux and Synergy above 1100 because of custom trace parsing and an optimization-based placement. Fidelity is checked by reproducing published experiments: Pollux's scheduling-interval study matches the authors' code within 2.4%, Tiresias's JCT CDF matches its open-source simulator, and Synergy's Figure 9(b) is reproduced exactly. On a 32-GPU AWS cluster (8 p3.8xlarge), simulated and real JCT distributions differ by 1.7%, 5.8% and 2.2% at the 25th, 50th and 75th percentiles, about 6.1% per job on average.</p>
+<p>The case studies on the Philly trace use a simulated 128-GPU cluster of 4-V100 servers. At loads above 7 jobs per hour Tiresias has worse average JCT than FIFO because frequent preemptions hurt long jobs, while Optimus trades responsiveness for JCT; Pollux's advantage disappears above about 20 jobs per hour as it shrinks jobs to single GPUs. Revisiting Tiresias's placement rule on V100 servers with 10 Gbps links, consolidating every job beats the skew heuristic above 4 jobs per hour, and a profile-driven placement (Tiresias+) widens its lead as more workloads become placement sensitive.</p>
+<p>Composition experiments: FIFO admission with a 1.2x resource threshold in front of LAS improves average JCT by 15% at 8 jobs per hour and by 27.3% under injected bursts, at the cost of responsiveness; loss-based termination cuts average JCT about 44% in simulation; bandwidth-aware intra-node placement raises observed bandwidth 1.47x (58.7 to 86.5 Gbps). The automatic synthesizer tracks the best static policy on both normal and bursty traces.</p><div class="chart"><div class="cap">Lines of code to realize an existing scheduler in Blox</div><svg viewBox="0 0 640 196" role="img" aria-label="Lines of code to realize an existing scheduler in Blox"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">LAS</text><rect x="170" y="13" width="4.0" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="180.0" y="27" font-size="13" fill="currentColor">12lines</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">Optimus</text><rect x="170" y="43" width="82.9" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="258.9" y="57" font-size="13" fill="currentColor">246lines</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">Tiresias</text><rect x="170" y="73" width="99.4" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="275.4" y="87" font-size="13" fill="currentColor">295lines</text><text x="162" y="117" text-anchor="end" font-size="13" fill="currentColor">Gavel</text><rect x="170" y="103" width="181.7" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="357.7" y="117" font-size="13" fill="currentColor">539lines</text><text x="162" y="147" text-anchor="end" font-size="13" fill="currentColor">Themis</text><rect x="170" y="133" width="251.1" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="427.1" y="147" font-size="13" fill="currentColor">745lines</text><text x="162" y="177" text-anchor="end" font-size="13" fill="currentColor">Pollux</text><rect x="170" y="163" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="177" font-size="13" fill="currentColor">1157lines</text></svg><div class="note">Table 3 of the paper: LAS 12, Optimus 246, Tiresias 295, Gavel 539, Themis 745, Pollux 1157 (Synergy, 1137, omitted to keep six bars).</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>DL schedulers differ in policy, not structure; fixing the module interfaces turns each research scheduler into a few hundred lines and makes fair comparison possible.</li>
+<li>Re-evaluation changes conclusions: at high load FIFO can beat Tiresias on JCT, and a placement heuristic tuned for one hardware generation flips on the next.</li>
+<li>Running the same code in simulation and on the cluster (about 6% JCT gap) is what makes the toolkit trustworthy for research.</li>
+<li>Limitation: Blox covers centralized round-based schedulers only; churn-based or decentralized designs and inference schedulers are future work, and several case studies are simulation-only.</li>
+<li>The toolkit is open source (msr-fiddle/blox) and later scheduling papers such as PAL used it as their evaluation harness.</li>
+</ul></div>
+<div class="pn"><a href="../schemoe/">← ScheMoE: An Extensible Mixture-of-Experts Distribu</a><a href="../gmorph/">GMorph: Accelerating Multi-DNN Inference via Model →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

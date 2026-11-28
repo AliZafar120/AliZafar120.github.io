@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ServerlessLLM: Low-Latency Serverless Inference for Large Language Models · OSDI 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← OSDI 2024</a><div class="ttl">ServerlessLLM: Low-Latency Serverless Inference for Large Language Models</div></div>
+<div class="meta"><span>OSDI 2024</span><span>Yao Fu et al. (University of Edinburgh, NTU Singapore)</span><span class="tags"><span class="tagc">LLM serving</span><span class="tagc">model loading</span></span><span><a href="https://www.usenix.org/conference/osdi24/presentation/fu" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://www.usenix.org/system/files/osdi24-fu.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Latency reduced by 10x to 200x across LLM inference workloads compared with state-of-the-art serverless systems; OPT-30B starts in 7.5 s versus 213 s for Ray Serve (from the abstract and Section 7.4).</p></div>
+<div class="sec"><h2>Problem</h2><p>In a serverless GPU cluster a controller routes requests to nodes already running the model or asks a model-loading scheduler to start a new instance on a free GPU. Starting an instance means downloading the checkpoint from remote storage, deserializing it through SSD and DRAM, allocating GPU memory and copying tensors. Even from a local NVMe SSD this takes <strong>tens of seconds</strong> for LLMs, and remote downloads over a 100 Gbps link can add more than 20 seconds.</p>
+<p>The standard fixes do not transfer to LLMs. Over-subscribing warm GPUs is too expensive for models that need several GPUs each. Caching checkpoints in host DRAM works for models of a few GB but LLM checkpoints easily exceed hundreds of GB. And placing requests only where a checkpoint is already local causes queuing behind long, unpredictable inferences, while preempting the running inference throws away its progress.</p>
+<p>The authors observe that an 8-GPU server has 1 to 4 TB of DRAM and tens of TB of SSD, with PCIe 5.0 bandwidth of hundreds of GB/s to GPUs and about 60 GB/s from NVMe RAID, far more than the network. The problem is that no loader exploits that hierarchy, and no scheduler reasons about where checkpoints live.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Loading-optimized checkpoints.</strong> Checkpoints are converted into a format with sequential chunk-based layout and direct tensor addressing (an index of offsets per tensor and the GPU it belongs to), so the loader can read large contiguous ranges and place tensors without Python-side parsing. The multi-tier loader reads SSD chunks with direct I/O on many threads into pinned host memory and streams them to GPUs with DMA, pipelining the tiers. Each step is measured in the breakdown: bulk reading 1.2x, direct I/O 2.1x, multi-threading 2.3x, pinned memory 1.4x, plus pipelining.</p>
+<p><strong>Live migration of inference.</strong> When a request for model B should start on a server whose GPU is running model A, but B's checkpoint is local there, ServerlessLLM migrates A instead of waiting or killing it. Migration sends only the <strong>tokens</strong> generated so far to a destination server, which recomputes A's KV cache from them (a prefill), while the source keeps generating; a final short round sends the remaining tokens so the user sees a minimal pause. Token transfer is tiny compared with moving the KV cache.</p>
+<p><strong>Startup-time-optimized scheduling.</strong> The cluster scheduler keeps the locality status of every checkpoint on every server (GPU, DRAM, SSD, remote) and cost models estimating load time from each tier and migration time. For a new request it picks the server minimizing estimated time to first inference, choosing among loading locally, loading remotely, migrating a running model, or preempting, instead of purely availability-driven or purely locality-driven placement.</p><div class="dg"><div class="cap">Checkpoint loading pipeline on a GPU server</div><pre class="ascii">remote store --(only on first use)--&gt; local SSD cache
+                                        |  chunked, sequential layout
+                                        |  direct I/O, many threads
+                                        v
+                                   pinned DRAM ---DMA, per-GPU PCIe---&gt; GPU 0
+                                   (pipelined)  ---DMA---------------&gt; GPU 1
+loader: tensor index gives offset + size + target GPU, no deserialization</pre></div><div class="dg"><div class="cap">Live migration frees a GPU that holds the wanted checkpoint</div><pre class="ascii">server 1: GPU runs model A (long chat), SSD/DRAM holds checkpoint B
+server 2: GPU idle, has checkpoint A locally
+request for B arrives
+  1. scheduler: start B on server 1 (fast local load), move A to server 2
+  2. server 1 sends A&#x27;s tokens so far ----&gt; server 2 recomputes KV (prefill)
+  3. short final round: remaining tokens  -&gt; server 2 continues decoding
+  4. server 1 loads B from local DRAM/SSD -&gt; first token for B</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Two testbeds: a server with 8 NVIDIA A5000 GPUs, 1 TB DRAM, NVMe and SATA RAID-0 arrays for the loader microbenchmarks, and a cluster of servers with 4 A40 GPUs each for scheduling and end-to-end runs. Models are OPT-6.7B, 13B and 30B replicated as 32, 16 and 8 instances, with request traces built from GSM8K and ShareGPT. Baselines are the PyTorch and Safetensors loaders, the Shepherd and Serverless schedulers, and Ray Serve, Ray Serve with a local SSD cache, and KServe for the full system.</p>
+<p>The loader reaches throughput close to the storage limits, and the locality-aware scheduler avoids the queuing latency that a locality-blind scheduler suffers (up to 1.86x higher P99 for GSM8K at medium load). End to end, <strong>OPT-30B starts in 7.5 seconds</strong> with ServerlessLLM against 213 seconds for Ray Serve and 199.2 seconds for Ray Serve with cache, a 28x gap; even with a 100 Gbps network Ray Serve would remain 4.7x slower. Across workloads the abstract reports <strong>10x to 200x</strong> lower latency than state-of-the-art serverless systems.</p><div class="chart"><div class="cap">OPT-30B model startup latency (Section 7.4)</div><svg viewBox="0 0 640 106" role="img" aria-label="OPT-30B model startup latency (Section 7.4)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Ray Serve</text><rect x="170" y="13" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="566.0" y="27" font-size="13" fill="currentColor">213s</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">Ray Serve + cache</text><rect x="170" y="43" width="364.7" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="540.7" y="57" font-size="13" fill="currentColor">199.2s</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">ServerlessLLM</text><rect x="170" y="73" width="13.7" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="189.7" y="87" font-size="13" fill="currentColor">7.5s</text></svg><div class="note">Section 7.4: ServerlessLLM 7.5 s, Ray Serve 213 s, Ray Serve with local cache 199.2 s on the A40 cluster testbed.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>For LLMs the serverless cold start is a storage-hierarchy problem: the bytes are usually nearby, the loader and scheduler just did not use the fast tiers.</li>
+<li>Migrating an inference by resending its tokens and recomputing the KV cache is cheap and makes checkpoint locality a schedulable resource.</li>
+<li>The loader and format became the open-source ServerlessLLM project and influenced later autoscaling work such as BlitzScale (OSDI 2025), which loads parameters over the GPU network instead.</li>
+<li>Limitation: gains depend on checkpoints being cached on local SSDs; a first-time model still pays the remote download.</li>
+</ul></div>
+<div class="pn"><a href="../sarathi-serve/">← Taming Throughput-Latency Tradeoff in LLM Inferenc</a><a href="../infinigen/">InfiniGen: Efficient Generative Inference of Large →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

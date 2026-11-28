@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention · NeurIPS 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← NeurIPS 2024</a><div class="ttl">MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention</div></div>
+<div class="meta"><span>NeurIPS 2024</span><span>Huiqiang Jiang et al. (Microsoft Research, University of Surrey)</span><span class="tags"><span class="tagc">long-context serving</span><span class="tagc">attention kernels</span></span><span><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/5dfbe6f5671e82c76841ba687a8a9ecb-Abstract-Conference.html" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/5dfbe6f5671e82c76841ba687a8a9ecb-Paper-Conference.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Prefill latency reduced by up to 10x on an A100 for 1M-token prompts (30 minutes to 3 minutes for LLaMA-3-8B) while maintaining accuracy on InfiniteBench, RULER, PG-19 and Needle in a Haystack (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>Long-context models (128K to 1M tokens) make the prefill stage the bottleneck for time to first token. The authors show LLaMA-3-8B on one A100 needs 3 minutes to prefill a 300K prompt and 30 minutes for 1M, with attention responsible for more than 90% of the time because its cost is quadratic in length while the FFN cost is linear.</p>
+<p>Attention is known to be sparse: in their measurements the top 4096 of a million keys capture over 96% of the attention mass for a head. But the positions of those keys depend on the prompt, so static masks fail, and earlier dynamic-sparse methods estimate the pattern using low-rank projections whose overhead is itself large at these lengths. The engineering question is how to find the right sparse index cheaply enough that the saved attention FLOPs are not spent on prediction.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Three head patterns.</strong> Studying attention matrices of long-context LLMs, the authors find each head consistently exhibits one of three spatial shapes: <em>A-shape</em> (attention to the first tokens plus a local window, the StreamingLLM pattern), <em>vertical-slash</em> (a few key columns that every query attends to, plus diagonals at fixed relative offsets), and <em>block-sparse</em> (dense attention concentrated in a small number of blocks whose positions vary).</p>
+<p><strong>Offline kernel-aware search.</strong> For each head, a calibration pass picks the pattern and its budget (number of vertical lines, slashes or blocks) that best recovers the full attention output for a fixed FLOP target, using the real kernel cost rather than a count of nonzeros. This runs once per model.</p>
+<p><strong>Online index estimation.</strong> At inference the pattern is fixed but the indices are computed per prompt. For vertical-slash heads, attention between the last 64 queries and all keys is computed and used to pick the strongest vertical columns and diagonal offsets for the whole matrix. For block-sparse heads, queries and keys are mean-pooled in blocks of 64, a block-level attention map is computed, and the top blocks are selected. A-shape needs no estimation.</p>
+<p><strong>Sparse kernels.</strong> Three kernels, built on FlashAttention, Triton and the PIT dynamic sparse compiler, consume these indices: vertical-slash attention gathers the selected columns and diagonals, block-sparse attention loops only over selected 64x64 blocks. The approach removes about 95% of attention FLOPs in prefill; decoding stays dense.</p><div class="dg"><div class="cap">The three sparse attention shapes (keys along x, queries down y)</div><pre class="ascii">A-shape            vertical-slash         block-sparse
+##                 #  |    /               ##
+##.                #  |   /                ##   ##
+## .               #  |  /                      ##
+##  .              #  | /   ...          ##
+##   ...           #  |/                 ##        ##
+first tokens +     few global columns     a few dense blocks,
+local window       + fixed diagonals      positions vary by prompt</pre></div><div class="dg"><div class="cap">Per-head pipeline at prefill time</div><pre class="ascii">offline:  calibrate head h  -&gt;  pattern(h), budget(h)      (once per model)
+online:   Q,K of prompt --&gt; cheap estimate (last 64 queries, or 64x64 pooling)
+                        --&gt; sparse index for head h
+                        --&gt; pattern-specific kernel (PIT / Triton / FlashAttn)
+                        --&gt; attention output, ~5% of dense FLOPs</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Evaluated on LLaMA-3-8B-Instruct-1M (Gradient), GLM-4-9B-1M and Yi-9B-200K, with Needle in a Haystack also on Phi-3-Mini-128K and Qwen2-7B-128K, using greedy decoding and bfloat16 on a single A100. Benchmarks: InfiniteBench (average context 214K tokens), RULER (4K to 128K), Needle in a Haystack up to 1M, and PG-19 language modeling up to 100K. Baselines: StreamingLLM and its dilated and strided variants, InfLLM, and a static-index version of the method.</p>
+<p>MInference matches or slightly exceeds full attention on InfiniteBench and keeps RULER effective context windows of 32K and 64K for LLaMA-3-8B-262K and GLM-4-9B-1M, while StreamingLLM-style baselines fail retrieval tasks. On latency, prefill for a 1M-token prompt drops from 30 minutes to 3 minutes on one A100, up to 10x, with the online index estimation adding only a small overhead.</p><div class="chart"><div class="cap">Prefill latency for a 1M-token prompt, LLaMA-3-8B on one A100</div><svg viewBox="0 0 640 76" role="img" aria-label="Prefill latency for a 1M-token prompt, LLaMA-3-8B on one A100"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Full attention (FlashAttention)</text><rect x="170" y="13" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="566.0" y="27" font-size="13" fill="currentColor">30minutes</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">MInference</text><rect x="170" y="43" width="39.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="215.0" y="57" font-size="13" fill="currentColor">3minutes</text></svg><div class="note">Abstract and Section 1: full attention about 30 minutes, MInference about 3 minutes (up to 10x).</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Attention sparsity in long-context LLMs is dynamic in position but static in shape per head; fixing the shape offline and estimating positions online is the cheap middle ground.</li>
+<li>Pattern search should account for kernel cost, not nonzero count, or the chosen sparsity will not translate into speed.</li>
+<li>Training-free: the method applies to released checkpoints, which made it immediately usable.</li>
+<li>Follow-ups (MMInference for multimodal, SeerAttention, FlashPrefill, XAttention) refined pattern prediction; chunked-prefill serving later exposed new overheads that CompactAttention (NeurIPS 2026) addresses.</li>
+<li>Limitation: prefill only; the decode phase and KV memory are untouched.</li>
+</ul></div>
+<div class="pn"><a href="../sequoia/">← Sequoia: Scalable and Robust Speculative Decoding</a><a href="../kvquant/">KVQuant: Towards 10 Million Context Length LLM Inf →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

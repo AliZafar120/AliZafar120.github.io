@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIGCOMM 2024 · ML systems papers</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← All conferences</a><div class="ttl">SIGCOMM 2024 <span class="badge Medium">held</span></div></div>
+<div class="meta"><span>ACM SIGCOMM 2024 Conference (38th edition)</span><span>August 4 to 8, 2024, Sydney, Australia</span><span class="tags"><span class="tagc">LLM training networks</span><span class="tagc">collective communication</span><span class="tagc">RDMA</span><span class="tagc">KV cache</span><span class="tagc">GPU scheduling</span></span><a href="https://conferences.sigcomm.org/sigcomm/2024/program/" target="_blank" rel="noopener">Official program ↗</a></div>
+<div class="statement"><p>SIGCOMM 2024 was the first edition with ML training as a first-class networking topic: the program had two sessions literally titled "Moving bits for AI". The dominant theme was that LLM training traffic looks nothing like cloud traffic. A host emits a handful of synchronized, bursty flows that fill a 400 Gbps NIC, so ECMP hashing polarizes, a single ToR failure stalls thousands of GPUs, and the collective library rather than the transport ends up deciding how much data is in flight.</p>
+<p>Two hyperscaler experience papers set the tone. <strong>Alibaba HPN</strong> replaced the three-tier Clos with a two-tier dual-plane, dual-ToR fabric that fits 15K GPUs in one pod, and <strong>RDMA over Ethernet at Meta</strong> described how Meta's RoCE backend evolved its routing and dropped DCQCN in favor of receiver-driven admission inside NCCL. <strong>Crux</strong> (best paper honorable mention) scheduled inter-job communication by "GPU intensity" so that contention costs the least GPU time.</p>
+<p>The collective-communication thread started here too: <strong>TE-CCL</strong> recast collective scheduling as a multi-commodity flow problem and <strong>MCCS</strong> moved the collective library into a provider-run service. On the serving side, <strong>CacheGen</strong> treated the KV cache as a bitstream to be compressed and streamed, and <strong>StellaTrain</strong> showed how to train across clusters of consumer GPUs over WAN links. We cover these seven; the remaining AI-adjacent papers (R-Pingmesh for RoCE monitoring, a rate limiter for RDMA NICs, NetLLM) are about operations or applying LLMs to networking rather than ML systems.</p></div>
+<div class="sec"><h2>Papers (7)</h2><div class="paper"><h3><a href="./alibaba-hpn/">Alibaba HPN: A Data Center Network for Large Language Model Training</a></h3><div class="auth">Kun Qian et al. (Alibaba Cloud) · <span class="tags"><span class="tagc">LLM training networks</span><span class="tagc">RDMA</span></span></div>
+<div class="ps"><div><b>Problem</b>Traditional three-tier Clos data center networks assume millions of low-utilization flows, which is what makes ECMP hashing spread load evenly. LLM training produces a few periodic bursts per host that instantly fill a 400 Gbps NIC, so hashes polarize onto a subset of links and queues build up, and because every GPU waits for the slowest collective, a single ToR failure stalls the whole job.</div><div><b>Solution</b>HPN is a purpose-built backend network: each host has eight 2x200 Gbps NICs whose two ports go to two independent ToRs (non-stacked dual-ToR), 51.2 Tbps switching chips let a rail-optimized tier 1 hold 1,024 GPUs in a single segment, and tier 2 is split into two physically separate planes so a flow&#x27;s path is fixed once it leaves the ToR. The result fits 15K GPUs in two tiers instead of three.</div></div>
+<div class="kr">After eight months in production, a 2,300+ GPU LLM training job ran 14.9% faster on HPN than on the previous three-tier network, with 37% less cross-segment traffic (from the abstract and Section 9).</div>
+<div class="links"><a href="./alibaba-hpn/">Full walkthrough: problem, method, results →</a><a href="https://ennanzhai.github.io/pub/sigcomm24-hpn.pdf" target="_blank" rel="noopener">Paper ↗</a></div></div><div class="paper"><h3><a href="./crux/">Crux: GPU-Efficient Communication Scheduling for Deep Learning Training</a></h3><div class="auth">Jiamin Cao et al. (Alibaba Cloud) · <span class="tags"><span class="tagc">GPU scheduling</span><span class="tagc">collective communication</span></span></div>
+<div class="ps"><div><b>Problem</b>In a multi-tenant training cluster, jobs that share network links, PCIe switches or NVLinks slow each other down: Alibaba measured that 36.3% of jobs may contend for communication and that co-running a GPT and a BERT job drops GPU utilization by 9.5%. Existing coflow schedulers do not know about iterations and compute-communication overlap, and single-job collective schedulers do not see other jobs.</div><div><b>Solution</b>Crux defines a job&#x27;s GPU intensity as the computation it unblocks per unit of time its traffic occupies the bottleneck link, proves that maximizing cluster GPU utilization over a long horizon is equivalent to maximizing the total GPU intensity carried by contended links, and then schedules flows accordingly: least-congested paths for high-intensity jobs, a priority per job corrected for iteration structure, and compression of those priorities into the few DSCP levels NICs and switches support.</div></div>
+<div class="kr">On a 96-GPU A100 testbed Crux raised GPU computation utilization by 8.3% to 14.8%, and trace-driven simulation of a 2,000+ GPU production cluster showed up to 23% higher utilization than Sincronia, TACCL and CASSINI (from the abstract).</div>
+<div class="links"><a href="./crux/">Full walkthrough: problem, method, results →</a><a href="https://ennanzhai.github.io/pub/sigcomm24-crux.pdf" target="_blank" rel="noopener">Paper ↗</a></div></div><div class="paper"><h3><a href="./meta-roce-training/">RDMA over Ethernet for Distributed Training at Meta Scale</a></h3><div class="auth">Adithya Gangidi et al. (Meta) · <span class="tags"><span class="tagc">RDMA</span><span class="tagc">LLM training networks</span></span></div>
+<div class="ps"><div><b>Problem</b>Distributed training needs thousands of GPUs to exchange gigabytes within milliseconds, repeatedly, for weeks. Standard data center designs break down: ECMP spreads a few large collective flows unevenly, DCQCN is hard to tune for collectives and its benefits are marginal, and training jobs amplify any link or NIC problem into a stalled cluster.</div><div><b>Solution</b>Meta built a dedicated RoCEv2 backend network with a two-stage Clos per AI Zone and an aggregation layer across a building, evolved routing from ECMP through path pinning to Enhanced ECMP with queue-pair scaling and centralized traffic engineering, and replaced DCQCN with PFC plus receiver-driven traffic admission implemented inside the collective library.</div></div>
+<div class="kr">Enhanced ECMP with QP scaling improved AllReduce performance by up to 40% over plain ECMP, and the receiver-driven admission scheme eliminated PFC back-pressure in a 16:1 incast test where a streaming traffic generator triggered it (Sections 4 and 5; no single headline number in the abstract).</div>
+<div class="links"><a href="./meta-roce-training/">Full walkthrough: problem, method, results →</a><a href="https://engineering.fb.com/2024/08/05/data-center-engineering/roce-network-distributed-ai-training-at-scale/" target="_blank" rel="noopener">Paper ↗</a></div></div><div class="paper"><h3><a href="./teccl/">Rethinking Machine Learning Collective Communication as a Multi-Commodity Flow Problem</a></h3><div class="auth">Xuting Liu et al. (University of Pennsylvania, Microsoft Research, University of Washington, Microsoft, OpenAI) · <span class="tags"><span class="tagc">collective communication</span></span></div>
+<div class="ps"><div><b>Problem</b>Synthesizing collective schedules that are optimal for a given GPU topology either does not scale (SCCL uses SMT solvers and handles one chassis) or sacrifices quality (TACCL&#x27;s heuristics are unreliable, produce different answers per run and often fail to find a feasible schedule); cloud operators need schedules for 30 to 60 chassis and more.</div><div><b>Solution</b>TE-CCL models the collective as a multi-commodity flow problem over a time-expanded network, as traffic engineering does, but adds the three things collectives need: finite transfers with per-link latency, store-and-forward through GPU memory, and in-network copying of chunks. The result is a mixed-integer program with an optimality gap bound, an LP relaxation for AllToAll-like demands, and an A*-inspired time partitioning to scale further.</div></div>
+<div class="kr">TE-CCL produces schedules at least 2x faster than TACCL&#x27;s on the two-chassis NDv2 topology and scales to internal topologies with up to 128 nodes where TACCL runs out of memory or times out after 8 hours (from the introduction and Section 6).</div>
+<div class="links"><a href="./teccl/">Full walkthrough: problem, method, results →</a><a href="https://arxiv.org/abs/2305.13479" target="_blank" rel="noopener">Paper ↗</a></div></div><div class="paper"><h3><a href="./cachegen/">CacheGen: KV Cache Compression and Streaming for Fast Large Language Model Serving</a></h3><div class="auth">Yuhan Liu et al. (University of Chicago, Stanford University, CUHK Shenzhen, Microsoft Research, Meta) · <span class="tags"><span class="tagc">KV cache</span><span class="tagc">LLM serving</span></span></div>
+<div class="ps"><div><b>Problem</b>Long contexts dominate time-to-first-token because nothing can be generated until the context is prefilled. Reusing a precomputed KV cache avoids the prefill but the cache is huge (tens of GB for a 34B model at long context), so fetching it over a network of a few Gbps can take longer than recomputing it.</div><div><b>Solution</b>Treat the KV cache as a signal to be encoded rather than tensors to be shipped. CacheGen exploits token-wise locality (deltas between adjacent tokens are small), layer-wise loss sensitivity (early layers need more precision) and per-channel value distributions to quantize deltas and arithmetic-code them into a compact bitstream, then streams the context in chunks whose encoding level adapts to measured bandwidth to stay within a TTFT target.</div></div>
+<div class="kr">CacheGen shrinks the KV cache 3.5 to 4.3x and cuts total context fetching plus processing delay 3.2 to 3.7x compared with quantization-based KV reuse, with negligible loss in response quality (from the abstract).</div>
+<div class="links"><a href="./cachegen/">Full walkthrough: problem, method, results →</a><a href="https://arxiv.org/abs/2310.07240" target="_blank" rel="noopener">Paper ↗</a></div></div><div class="paper"><h3><a href="./mccs/">MCCS: A Service-based Approach to Collective Communication for Multi-Tenant Cloud</a></h3><div class="auth">Yongji Wu et al. (Duke University, Meta) · <span class="tags"><span class="tagc">collective communication</span><span class="tagc">GPU scheduling</span></span></div>
+<div class="ps"><div><b>Problem</b>Collective libraries such as NCCL are linked into the tenant&#x27;s application, but the information needed to choose a good algorithm (physical topology, link utilization, what other tenants are doing) is hidden from tenants in a public cloud. NCCL fixes its strategy at communicator initialization and never adapts, and the provider has no way to enforce QoS or route the collective&#x27;s flows.</div><div><b>Solution</b>Run collective communication as a provider-managed service: a trusted MCCS process on each host owns the GPUs and NICs, applications link a thin shim that submits collective operations through shared host and GPU memory, and the service picks algorithms, ring orderings and network paths, reconfigures them between collective operations with a consistent protocol, and applies QoS policies across tenants.</div></div>
+<div class="kr">MCCS improves tenant collective bandwidth by up to 2.4x over NCCL on an 8-GPU testbed setup (1.6x on 4 GPUs) and speeds up a prioritized tenant&#x27;s training by 34% versus ECMP routing, while adding dynamic algorithm adjustment, QoS and traffic engineering (from the abstract and Section 6).</div>
+<div class="links"><a href="./mccs/">Full walkthrough: problem, method, results →</a><a href="https://users.cs.duke.edu/~mlentz/papers/mccs_sigcomm2024.pdf" target="_blank" rel="noopener">Paper ↗</a></div></div><div class="paper"><h3><a href="./stellatrain/">Accelerating Model Training in Multi-cluster Environments with Consumer-grade GPUs</a></h3><div class="auth">Hwijoon Lim et al. (KAIST, UC Irvine, VMware Research) · <span class="tags"><span class="tagc">training over WAN</span><span class="tagc">gradient compression</span></span></div>
+<div class="ps"><div><b>Problem</b>Academic groups train on consumer GPUs (an RTX 4090 gives 73% of an A100&#x27;s training speed at a fifth of the price) spread across a lab cluster and a few rented cloud GPUs, connected by 1 to 10 Gbps LANs and a WAN of 100 Mbps to 1 Gbps. Consumer GPUs lack GPUDirect, so the CPU is on every transfer path, and at these bandwidths gradient exchange stalls the GPUs even with compression; asynchronous schemes converge slowly because of staleness.</div><div><b>Solution</b>StellaTrain rebuilds the training pipeline around the CPU: a cache-aware threshold sparsifier picks top gradient blocks aligned to 64-byte cache lines, a CPU sparse optimizer applies only those updates, layers are transferred in the order the next iteration needs them with bounded partial staleness, and a controller using Bayesian optimization and Nelder-Mead picks batch size and compression rate for the currently measured bandwidth to minimize time-to-accuracy.</div></div>
+<div class="kr">Up to 104x faster than PyTorch DDP under fluctuating inter-cluster bandwidth, 257.3x and 78.1x faster at 100 Mbps and 500 Mbps, and 64.5% lower cloud cost with 28.9% shorter training time when co-training on-premises and cloud GPUs (from the abstract).</div>
+<div class="links"><a href="./stellatrain/">Full walkthrough: problem, method, results →</a><a href="https://ina.kaist.ac.kr/projects/stellatrain/" target="_blank" rel="noopener">Paper ↗</a></div></div></div>
+<div class="pn"><a href="../eurosys-2026/">← EuroSys 2026</a><a href="../sigcomm-2025/">SIGCOMM 2025 →</a></div>
+<div class="foot">Selection: papers about inference, training, MoE, KV cache, scheduling, communication and compilers for ML. Not the full program.</div>
+</div></body></html>

@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taming Latency-Memory Trade-Off in MoE-Based LLM Serving via Fine-Grained Expert Offloading · EuroSys 2026</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← EuroSys 2026</a><div class="ttl">Taming Latency-Memory Trade-Off in MoE-Based LLM Serving via Fine-Grained Expert Offloading</div></div>
+<div class="meta"><span>EuroSys 2026</span><span>Hanfei Yu et al. (Stevens Institute of Technology, Rice University, University of Waterloo, Rutgers University)</span><span class="tags"><span class="tagc">LLM serving</span><span class="tagc">MoE inference</span><span class="tagc">GPU memory</span></span><span><a href="https://arxiv.org/abs/2502.05370" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://arxiv.org/pdf/2502.05370" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Inference latency reduced by 47% and expert hit rate improved by 39% over state-of-the-art offloading systems on a six-GPU testbed (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>Mixture-of-experts inference touches only the top-k experts per token per layer, but the experts dominate the parameter count. Keeping them all on the GPU wastes most of the memory most of the time; offloading them to CPU memory and loading on demand puts a PCIe transfer on the critical path of every layer. Systems such as MoE-Infinity, ProMoE, Mixtral-Offloading and DeepSpeed-Inference each sit at a different point on this latency-memory frontier, and the paper shows none is good on both axes.</p>
+<p>Prefetching is the standard way to hide the transfer, and it needs a prediction of which experts the next layers will use. Existing systems aggregate activations per request or per sequence into coarse counts. Modern decoder-only MoEs are trained with load-balancing losses that push the gate to spread tokens evenly, so those aggregate counts look almost uniform. The paper measures the entropy of coarse patterns against fine-grained per-iteration patterns and finds the coarse ones far less predictable.</p>
+<p>A prefetcher that cannot tell which experts matter either fetches too many (using the memory it was meant to save) or misses, paying the on-demand load anyway.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Expert maps.</strong> FineMoE (the system name in the arXiv version) records, for each decoding iteration of each request, the gate's probability vector over all experts at every layer. This <em>expert map</em> keeps the confidence the router assigned, not just which expert won, and at iteration granularity rather than request granularity. An <strong>expert map store</strong> keeps up to 1K unique maps, deduplicated with a minimum-sphere-covering heuristic, in under 200 MB.</p>
+<p><strong>Semantic and trajectory matching.</strong> At the start of a request nothing has been routed yet, so for the first d layers (d is the prefetch distance) the <strong>expert map searcher</strong> embeds the prompt and finds the stored map whose prompt embedding is closest by cosine similarity, on the premise that similar prompts route similarly. From layer d+1 on, the gate outputs already observed in earlier layers form a trajectory that is matched against stored maps, and the matched map's later layers predict what comes next. Search runs asynchronously through a publish-subscribe path so it stays off the critical path; synchronous work adds under 50 ms per iteration.</p>
+<p><strong>Similarity-aware prefetching and caching.</strong> The match score controls aggressiveness. A threshold on expert probability is set as 1 minus the score (clipped), so a confident match prefetches only the top experts and saves memory, while a weak match prefetches conservatively to protect latency. The <strong>expert cache</strong> on the GPU uses LFU eviction with similarity-aware thresholds, and the <strong>prefetcher</strong> issues loads d layers ahead of execution.</p><div class="dg"><div class="cap">FineMoE prefetch path</div><pre class="ascii">request -&gt; prompt embedding --+    expert map store (&lt;=1K maps, &lt;200MB)
+                              |    map = {P_layer1 .. P_layerL} per iteration
+layers 1..d: semantic search -+--&gt; best map by cosine(prompt)   --+
+layers d+1..L: trajectory     |                                   | predicted
+  of observed gate outputs ---+--&gt; best map by trajectory match --+ experts
+                                                                  v
+  CPU memory [all experts] --PCIe prefetch, d layers ahead--&gt; GPU expert cache
+                                                        (LFU, threshold =
+                                                         1 - match score)</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Built on HuggingFace Transformers and evaluated on six NVIDIA GeForce RTX 3090 GPUs (24 GB each) with Mixtral-8x7B, Qwen1.5-MoE and Phi-3.5-MoE, on LMSYS-Chat-1M (70/30 split for building and testing the map store) and ShareGPT, against MoE-Infinity, ProMoE, Mixtral-Offloading and DeepSpeed-Inference.</p>
+<p>Averaged across models and datasets, FineMoE cuts inference latency by <strong>47%</strong> and raises expert hit rate by <strong>39%</strong>. Against individual baselines the time-per-output-token gains are 53% over MoE-Infinity, 56% over ProMoE and 67% over Mixtral-Offloading, with hit-rate gains of 68%, 37% and 14%. With the GPU expert cache restricted to 6 GB, TPOT drops by 36%, 25%, 16% and 29% against DeepSpeed-Inference, Mixtral-Offloading, ProMoE and MoE-Infinity respectively, showing the system holds up when memory is tight.</p><div class="chart"><div class="cap">TPOT reduction versus each baseline (average across models)</div><svg viewBox="0 0 640 106" role="img" aria-label="TPOT reduction versus each baseline (average across models)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">vs MoE-Infinity</text><rect x="170" y="13" width="308.5" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="484.5" y="27" font-size="13" fill="currentColor">53% lower TPOT</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">vs ProMoE</text><rect x="170" y="43" width="326.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="502.0" y="57" font-size="13" fill="currentColor">56% lower TPOT</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">vs Mixtral-Offloading</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">67% lower TPOT</text></svg><div class="note">Evaluation, offline serving: FineMoE lowers time-per-output-token by 53% vs MoE-Infinity, 56% vs ProMoE and 67% vs Mixtral-Offloading; the abstract&#x27;s 47% is the overall average latency reduction.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Router probabilities per iteration carry far more information than per-request activation counts, especially for load-balanced MoEs where the counts look uniform.</li>
+<li>Prompt semantics predict early-layer routing; observed routing predicts later layers. Using both lets prefetching start before any token is produced.</li>
+<li>Match confidence should set prefetch volume: it is how the system moves along the latency-memory frontier instead of picking one point.</li>
+<li>Limitation: the evaluation is on consumer GPUs with HuggingFace Transformers at small batch sizes; at large batches most experts are active anyway and offloading has less to hide.</li>
+</ul></div>
+<div class="pn"><a href="../kunserve/">← KUNSERVE: Parameter-centric Memory Management for </a><a href="../laminar/">Laminar: A Scalable Asynchronous RL Post-Training  →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

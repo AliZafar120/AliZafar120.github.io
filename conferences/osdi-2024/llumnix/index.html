@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Llumnix: Dynamic Scheduling for Large Language Model Serving · OSDI 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← OSDI 2024</a><div class="ttl">Llumnix: Dynamic Scheduling for Large Language Model Serving</div></div>
+<div class="meta"><span>OSDI 2024</span><span>Biao Sun et al. (Alibaba Group)</span><span class="tags"><span class="tagc">LLM serving</span><span class="tagc">GPU scheduling</span></span><span><a href="https://www.usenix.org/conference/osdi24/presentation/sun-biao" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://www.usenix.org/system/files/osdi24-sun-biao.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> P99 first-token latency improved by up to 15x and P99 per-token latency by up to 2x versus INFaaS on 16 LLaMA-7B instances, high-priority requests 1.5x faster, and up to 36% cost saving at similar tail latency (abstract and Section 6).</p></div>
+<div class="sec"><h2>Problem</h2><p>Production LLM services run a fleet of instances, each with an engine like vLLM doing continuous batching and paged KV allocation. The cross-instance layer is still a generic dispatcher: pick an instance when the request arrives and never revisit. But the resource a request needs is its KV cache, which grows token by token to a size nobody knows in advance (several GB for a long LLaMA-2-13B sequence).</p>
+<p>Three failure modes follow. <strong>Preemption</strong>: when an instance's memory fills, vLLM evicts a request and later recomputes its cache; serving LLaMA-7B on an A10 at 62% average memory load still preempted 8% of requests, and a P99 request lost 50 seconds to two preemptions. <strong>Fragmentation</strong>: with four instances the cluster often had enough total free memory for the queued requests, but no single instance did, so they waited. <strong>No differentiation</strong>: an interactive request and a batch job share the same queue and the same contention.</p>
+<p>Fixing any of these needs the ability to move a running request, which existing systems lack because moving its KV cache naively pauses generation for a time proportional to sequence length.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Live migration of requests.</strong> Llumnix copies a request's KV blocks from the source to the destination instance in stages while the source keeps decoding. Each stage copies the blocks produced since the previous stage; because a decode step adds only one token's worth of blocks, the final stage, during which the request is actually paused, is tiny and constant regardless of sequence length. If the destination runs out of memory or the request finishes mid-migration, the migration is simply aborted. Transfers use Gloo between engine processes.</p>
+<p><strong>Distributed scheduling architecture.</strong> A global scheduler decides dispatching, migration and scaling using coarse per-instance load reports, while a per-instance <strong>llumlet</strong> wraps the engine, computes the instance's load, executes migrations and enforces local priority. This keeps the global decision cheap and lets migrations run continuously without a central bottleneck.</p>
+<p><strong>Virtual usage.</strong> Every scenario is reduced to a load-balancing rule by letting the scheduler define a request's virtual memory usage: a request queued at the head of line counts its demand as if allocated (so the instance looks overloaded and others attract new work: de-fragmentation); a high-priority request is given an inflated usage so the instance appears full and gets headroom (isolation); an instance being drained for scale-down shows infinite usage. The scheduler then migrates requests from the most loaded to the least loaded instances. Load is measured as <strong>freeness</strong>, roughly how many more decode steps the instance can run with its current batch.</p>
+<p><strong>Auto-scaling.</strong> The same freeness metric triggers adding instances when it falls below a threshold and draining instances (migrating their requests away) when it rises above another, so capacity follows load without killing requests.</p><div class="dg"><div class="cap">Llumnix architecture</div><pre class="ascii">                 +------------------+
+ requests -----&gt; | global scheduler |  dispatch / migrate / scale decisions
+                 +--------+---------+  from per-instance load (freeness)
+                          | load reports, commands
+        +-----------------+------------------+
+        v                                    v
+ +-------------+   KV blocks (staged)   +-------------+
+ | llumlet     | ---------------------&gt; | llumlet     |
+ | vLLM engine |   request R migrates   | vLLM engine |
+ | GPU inst 0  |                        | GPU inst 1  |
+ +-------------+                        +-------------+</pre></div><div class="dg"><div class="cap">Staged KV migration keeps downtime constant</div><pre class="ascii">source keeps decoding R:  t0 ........ t1 ...... t2 .. t3
+stage 1: copy blocks[0:t0]        (large, overlapped with decoding)
+stage 2: copy blocks[t0:t1]       (smaller)
+stage 3: copy blocks[t1:t2]       (a few blocks)
+final:   pause R, copy blocks[t2:t3] (one or two blocks), resume on dest
+downtime ~ final stage only, independent of sequence length</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Testbed: a 16-GPU cluster of four Alibaba Cloud VMs, each with four NVIDIA A10 (24 GB) GPUs, serving 16 LLaMA-7B instances on a vLLM-based engine. Traces use ShareGPT and BurstGPT length distributions mixed into short, medium and long variants with Poisson and Gamma arrivals. The main baseline is INFaaS++, an enhanced version of the INFaaS scheduler with load-aware dispatch; round-robin dispatch is also shown.</p>
+<p>Migration itself causes near-zero downtime for the moved request and near-zero slowdown for others. Against INFaaS++, Llumnix cuts <strong>P99 prefill (first-token) latency by up to 15x</strong> and mean prefill latency by 7.7x through de-fragmentation, and <strong>P99 decode latency by up to 2x</strong> by avoiding preemptions, reducing preemption loss by 70.4% on average. High-priority requests see up to 1.5x lower latency while normal requests slow by at most 4.5%. With auto-scaling, Llumnix reaches similar P99 latency to INFaaS++ with <strong>36% fewer instance-hours</strong>.</p><div class="chart"><div class="cap">Improvement over INFaaS++ (Section 6 key findings)</div><svg viewBox="0 0 640 136" role="img" aria-label="Improvement over INFaaS++ (Section 6 key findings)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">P99 prefill latency</text><rect x="170" y="13" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="566.0" y="27" font-size="13" fill="currentColor">15x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">Mean prefill latency</text><rect x="170" y="43" width="200.2" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="376.2" y="57" font-size="13" fill="currentColor">7.7x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">P99 decode latency</text><rect x="170" y="73" width="52.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="228.0" y="87" font-size="13" fill="currentColor">2x</text><text x="162" y="117" text-anchor="end" font-size="13" fill="currentColor">High-priority latency</text><rect x="170" y="103" width="39.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="215.0" y="117" font-size="13" fill="currentColor">1.5x</text></svg><div class="note">Section 6 summary: up to 15x P99 and 7.7x mean prefill latency, up to 2x P99 decode latency, up to 1.5x for high-priority requests, on 16 LLaMA-7B instances.</div></div><div class="dg"><div class="cap">Sketch of the result</div><pre class="ascii">free KV memory per instance (4 instances, same total)
+ before:  [####    ] [#####   ] [###     ] [##      ]  queued request needs
+          each has too little                           [######] -&gt; waits
+ after:   [########] [##      ] [#       ] [        ]  migrations consolidate
+          fits here ^                                   -&gt; starts immediately</pre></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Request placement for LLMs cannot be decided once; the resource a request needs is only revealed as it runs, so rescheduling must be a first-class mechanism.</li>
+<li>Staged KV migration makes moving a live request cheap enough to use continuously, not just for failures.</li>
+<li>One abstraction (virtual usage plus load balancing) covers de-fragmentation, isolation, priority and scaling; policies become a few rules.</li>
+<li>Llumnix is open source and the migration idea reappears in later work on disaggregated and multi-instance serving.</li>
+<li>Limitation: evaluated with a single 7B model on 24 GB GPUs; migration over PCIe and Ethernet with much larger KV caches is costlier.</li>
+</ul></div>
+<div class="pn"><a href="../infinigen/">← InfiniGen: Efficient Generative Inference of Large</a><a href="../nnscaler/">nnScaler: Constraint-Guided Parallelization Plan G →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

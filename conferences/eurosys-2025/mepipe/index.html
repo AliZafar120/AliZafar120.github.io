@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEPipe: Democratizing LLM Training with Memory-Efficient Slice-Level Pipeline Scheduling on Cost-Effective Accelerators · EuroSys 2025</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← EuroSys 2025</a><div class="ttl">MEPipe: Democratizing LLM Training with Memory-Efficient Slice-Level Pipeline Scheduling on Cost-Effective Accelerators</div></div>
+<div class="meta"><span>EuroSys 2025</span><span>Zhenbo Sun et al. (Tsinghua University, Zhipu AI)</span><span class="tags"><span class="tagc">LLM training</span><span class="tagc">GPU scheduling</span></span><span><a href="https://pacman.cs.tsinghua.edu.cn/~cwg/publication/10-1145-3689031-3717469/10-1145-3689031-3717469.pdf" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://pacman.cs.tsinghua.edu.cn/~cwg/publication/10-1145-3689031-3717469/10-1145-3689031-3717469.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Up to 1.68x speedup (1.35x on average) over existing pipeline schedules when training Llama models on 64 RTX 4090 GPUs, reaching 35% MFU on Llama 13B and being 2.5x more cost-effective than an A100 cluster (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>Training LLMs is normally done on A100 or H100 servers because they combine high FLOPS, 80 GB of HBM and NVLink. An RTX 4090 delivers comparable FP16 throughput (330 versus 312 TFLOPS in the paper's table) and an 8-GPU server costs roughly a fifth as much, but it has 24 GB and 64 GB/s of interconnect bandwidth. The question is whether a parallel strategy can hide those two weaknesses.</p>
+<p>Activations are the dominant memory term. <strong>Tensor parallelism</strong> and <strong>context parallelism</strong> shrink them by splitting each layer or each sample across GPUs, but both exchange intermediate tensors in every layer of every pass, which is exactly what the slow interconnect cannot carry. <strong>Pipeline parallelism</strong> communicates only at stage boundaries, but 1F1B schedules (DAPPLE) make the first stage hold activations for as many microbatches as there are stages, and interleaved variants (VPP, Hanayo) reduce bubbles rather than memory. <strong>Sequence pipeline parallelism</strong> (TeraPipe) slices samples along the sequence to reduce bubbles, but issues every forward before the first backward, so all slices' activations are live at once. Figure 1 of the paper shows that none of these fits Llama 13B comfortably into 24 GB without recomputation.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Sequence Virtual Pipeline Parallelism (SVPP).</strong> Each sample is cut into slices along the sequence dimension; causal attention lets slice j's forward depend only on slices up to j. MEPipe schedules the pipeline at slice granularity and interleaves forward and backward passes, advancing the first backward of each iteration as early as the dependencies allow. The number of slices whose activations a worker must hold becomes comparable to the number of microbatches held by 1F1B, but a slice is much smaller than a microbatch, so peak activation memory falls by more than 70% with 4 slices and more than 80% with 8 (Figure 1). Several SVPP variants trade memory against bubble ratio.</p>
+<p><strong>No extra communication.</strong> Slicing happens within a pipeline stage, so unlike tensor or context parallelism it adds no per-layer exchanges; only the usual activations and gradients cross stage boundaries. This is what makes it suitable for PCIe-class interconnects.</p>
+<p><strong>Fine-grained weight gradient computation.</strong> Extending zero-bubble pipeline ideas, MEPipe separates the computation of weight gradients from activation gradients and further splits the weight gradients into individual GEMMs with no dependencies among them. These GEMMs are scheduled whenever a worker would otherwise idle waiting on a neighbor, which evens out imbalance between slices (later slices attend to more context) and shrinks the bubbles at the end of each iteration. The paper measures a 9.4% gain from this alone.</p>
+<p><strong>Implementation.</strong> MEPipe is built on Megatron-LM and the best parallel configuration (PP, SPP size, variant) is chosen by grid search under the memory limit.</p><div class="dg"><div class="cap">Microbatch pipeline versus slice-level SVPP</div><pre class="ascii">1F1B (DAPPLE), 4 stages:  stage0 holds F of mb1..mb4 before first B
+  s0: F1 F2 F3 F4 B1 F5 B2 ...        live activations = 4 microbatches
+
+SVPP: sample -&gt; slices a,b,c,d (sequence order; causal attention)
+  s0: Fa Fb Ba Fc Bb Fd Bc Bd ...     live activations = a few slices
+  slice &lt;&lt; microbatch  -&gt;  peak activation memory down &gt;70% (4 slices)
+  no per-layer communication added (unlike TP / CP)</pre></div><div class="dg"><div class="cap">Filling bubbles with weight-gradient GEMMs</div><pre class="ascii">without: stage k  [B act-grad][W-grad][wait neighbor ....][B act-grad]...
+with:    stage k  [B act-grad][wait-&gt;  W-grad GEMM_1 GEMM_2 ][B act-grad]...
+         last stages defer W-grad GEMMs to the iteration tail -&gt; fewer bubbles</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Evaluated on a cluster of 64 NVIDIA RTX 4090 GPUs training Llama 7B, 13B and 34B with 4096-token context, against DAPPLE (1F1B), VPP (interleaved), ZB and ZBV (zero-bubble schedules), all on Megatron-LM, each with its own best configuration found by grid search.</p>
+<p>On Llama 13B the speedup over the best competing schedule was <strong>1.36x</strong> at global batch 128, 1.49x at 64 and 1.86x at 32, the smaller batches standing in for larger clusters where fewer microbatches per GPU make bubbles dominant. Across sizes the abstract reports up to 1.68x and 1.35x on average. MEPipe reached 116 TFLOPS peak and <strong>35% MFU</strong> on Llama 13B; its iteration time on 64 RTX 4090s (5852 ms) was comparable to Megatron-LM on 32 A100s (6131 ms), and with the server prices in Table 9 ($30,000 versus $150,000 per 8-GPU node) that is about 2.5x more cost-effective. Llama 34B ran only with DAPPLE plus recomputation or with MEPipe at 16 slices; the other schedules ran out of memory.</p><div class="chart"><div class="cap">Llama 13B iteration speedup over the best other schedule, by global batch size</div><svg viewBox="0 0 640 136" role="img" aria-label="Llama 13B iteration speedup over the best other schedule, by global batch size"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Best other schedule</text><rect x="170" y="13" width="209.7" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="385.7" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">MEPipe, batch 128</text><rect x="170" y="43" width="285.2" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="461.2" y="57" font-size="13" fill="currentColor">1.36x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">MEPipe, batch 64</text><rect x="170" y="73" width="312.4" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="488.4" y="87" font-size="13" fill="currentColor">1.49x</text><text x="162" y="117" text-anchor="end" font-size="13" fill="currentColor">MEPipe, batch 32</text><rect x="170" y="103" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="117" font-size="13" fill="currentColor">1.86x</text></svg><div class="note">Section 7.2 and Figure 8: 1.36x at global batch 128, 1.49x at 64, 1.86x at 32 on 64 RTX 4090s.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>On memory-poor, interconnect-poor GPUs the right axis to split is the sequence inside a pipeline stage: it saves memory without adding communication.</li>
+<li>Starting the first backward early at slice granularity is what bounds live activations; slicing alone (TeraPipe) does not.</li>
+<li>Weight-gradient GEMMs are free-floating work that can be used to fill any bubble, not just the end-of-iteration ones.</li>
+<li>Consumer GPUs become a credible training substrate once memory is handled: the paper reports a 64-GPU RTX 4090 cluster as 2.5x more cost-effective than an A100 cluster for the same training.</li>
+<li>Limitation: slicing reduces GEMM and FlashAttention efficiency (about 12.6% per layer at 8 slices), and the configuration is found by grid search rather than a cost model.</li>
+</ul></div>
+<div class="pn"><a href="../mist-training/">← Mist: Efficient Distributed Training of Large Lang</a><a href="../flowcheck/">FlowCheck: Decoupling Checkpointing and Training o →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

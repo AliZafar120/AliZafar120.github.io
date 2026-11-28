@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QServe: W4A8KV4 Quantization and System Co-design for Efficient LLM Serving · MLSys 2025</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← MLSys 2025</a><div class="ttl">QServe: W4A8KV4 Quantization and System Co-design for Efficient LLM Serving</div></div>
+<div class="meta"><span>MLSys 2025</span><span>Yujun Lin et al. (MIT, UMass Amherst, MIT-IBM Watson AI Lab, NVIDIA)</span><span class="tags"><span class="tagc">quantization</span><span class="tagc">LLM serving</span></span><span><a href="https://proceedings.mlsys.org/paper_files/paper/2025/hash/fbe2b2f74a2ece8070d8fb073717bda6-Abstract-Conference.html" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://proceedings.mlsys.org/paper_files/paper/2025/file/fbe2b2f74a2ece8070d8fb073717bda6-Paper-Conference.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Maximum serving throughput over TensorRT-LLM improves 1.2x (A100) and 1.4x (L40S) for Llama-3-8B, and 2.4x (A100) and 3.5x (L40S) for Qwen1.5-72B; QServe on L40S even beats TensorRT-LLM on A100 (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>On A100 and similar GPUs, tensor cores are fast but the CUDA cores used for scalar work (dequantization, scaling, type conversion) are an order of magnitude slower. A W4A16 kernel must convert every weight to FP16 on CUDA cores before the multiply; a W4A4 kernel like Atom's must dequantize partial sums with per-group scales inside the main loop. The paper measures 20 to 90% runtime overhead from this, which is why INT4 helped batch-1 edge inference but not large-batch serving.</p>
+<p>The KV cache matters too: at large batch sizes attention is memory bound and the KV cache limits batch size, but 4-bit keys lose accuracy because key activations have outlier channels.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Progressive group quantization.</strong> Weights are first quantized per output channel to INT8 with FP16 scales, using a protective range of [-119, 119], and the INT8 values are then quantized per group (size 128) to INT4 with integer scales. At runtime the INT4 weights are dequantized to INT8 (not FP16), so the main GEMM runs on INT8 tensor cores and the only floating-point scaling happens once in the epilogue.</p>
+<p><strong>Cheap INT4-to-INT8 dequantization.</strong> The protective range guarantees the dequantized intermediate never overflows INT8, which allows a multiply-then-subtract computation order that operates on several packed values per 32-bit register at once (register-level parallelism) instead of unpacking each value.</p>
+<p><strong>Compute-aware weight reordering.</strong> Weights are laid out offline in the order each thread consumes them in the W4A8 GEMM, which minimizes pointer arithmetic and other CUDA-core overhead in the main loop.</p>
+<p><strong>SmoothAttention for KV4.</strong> Key outliers are smoothed by dividing key channels by a per-channel factor and multiplying the matching query channels by the same factor; queries are not quantized, so attention scores are unchanged while keys become easy to quantize to 4 bits. The factor is folded into the projection weights, so it adds no runtime cost.</p>
+<p><strong>KV4 attention kernel.</strong> Dequantization in attention is kept cheap enough that the reduced memory traffic of 4-bit KV turns into real speedup at large batch sizes.</p><div class="dg"><div class="cap">Where dequantization happens</div><pre class="ascii">W4A16 (AWQ-style):   INT4 W --CUDA cores--&gt; FP16 W --FP16 TC--&gt; out
+W4A4 (Atom-style):   INT4 GEMM tiles --&gt; per-group partial sums dequant
+                     on CUDA cores inside main loop (expensive)
+QServe W4A8:         INT4 W --(mul, sub; 4 per reg)--&gt; INT8 W
+                     INT8 A x INT8 W on INT8 tensor cores
+                     one FP16 per-channel scale in epilogue (cheap)
+KV cache: K&#x27; = K / s, Q&#x27; = Q * s  (SmoothAttention)  -&gt; K&#x27; stored in INT4</pre></div></div>
+<div class="sec"><h2>Results</h2><p>QServe is evaluated on A100 and L40S GPUs with Llama, Llama-2, Llama-3, Mistral, Yi-34B and Qwen1.5-72B models, against TensorRT-LLM in its best precision per model (FP16, W8A8, W4A16). On accuracy, QoQ is compared with other W4A4 and W8A8 schemes and stays close to them while using a 4-bit KV cache.</p>
+<p>Maximum achievable throughput under the same memory constraint improves over TensorRT-LLM by <strong>1.2x</strong> (A100) and <strong>1.4x</strong> (L40S) on Llama-3-8B and by <strong>2.4x</strong> (A100) and <strong>3.5x</strong> (L40S) on Qwen1.5-72B. Throughput of QServe on the cheaper L40S exceeds TensorRT-LLM on A100, which the paper equates to about a 3x lower dollar cost of serving.</p><div class="chart"><div class="cap">Qwen1.5-72B max throughput vs TensorRT-LLM (abstract)</div><svg viewBox="0 0 640 106" role="img" aria-label="Qwen1.5-72B max throughput vs TensorRT-LLM (abstract)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">TensorRT-LLM</text><rect x="170" y="13" width="111.4" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="287.4" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">QServe A100</text><rect x="170" y="43" width="267.4" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="443.4" y="57" font-size="13" fill="currentColor">2.4x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">QServe L40S</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">3.5x</text></svg><div class="note">Abstract: 2.4x on A100 and 3.5x on L40S for Qwen1.5-72B; TensorRT-LLM normalized to 1.0 on each GPU.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>On GPUs, the bottleneck of low-bit inference is the CUDA-core work around the tensor cores, not the tensor cores themselves.</li>
+<li>W4A8KV4 is a sweet spot: INT4 weights for memory, INT8 compute for cheap dequantization, INT4 KV for batch size.</li>
+<li>Algorithm and kernel must be designed together; the protective range exists only to make the kernel fast.</li>
+<li>Limitation: gains are largest on memory-limited GPUs and big models; the INT8 path assumes INT8 tensor cores, which FP8-first hardware de-emphasizes.</li>
+</ul></div>
+<div class="pn"><a href="../xgrammar/">← XGrammar: Flexible and Efficient Structured Genera</a><a href="../lserve/">LServe: Efficient Long-sequence LLM Serving with U →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving · MLSys 2025</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← MLSys 2025</a><div class="ttl">FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving</div></div>
+<div class="meta"><span>MLSys 2025</span><span>Zihao Ye et al. (University of Washington, NVIDIA, Perplexity AI, Carnegie Mellon University)</span><span class="tags"><span class="tagc">attention kernels</span><span class="tagc">LLM serving</span><span class="tagc">KV cache</span></span><span><a href="https://proceedings.mlsys.org/paper_files/paper/2025/hash/dbf02b21d77409a2db30e56866a8ab3a-Abstract-Conference.html" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://proceedings.mlsys.org/paper_files/paper/2025/file/dbf02b21d77409a2db30e56866a8ab3a-Paper-Conference.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> 29 to 69% lower inter-token latency than compiler backends on an LLM serving benchmark, 28 to 30% lower latency for long-context inference, and 13 to 17% speedup for parallel generation (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>Attention is the operator whose shape changes most during serving: each request in a batch has its own KV length, requests may share prefixes, and the cache may be paged, quantized or sparse. Libraries tuned for training assume dense, uniform sequences.</p>
+<p>Two challenges follow. <strong>Storage heterogeneity</strong>: PagedAttention, RadixAttention, prefix sharing and token-level sparsity each imply a different memory layout, and every new layout has traditionally needed a new kernel. <strong>Workload dynamism</strong>: the right split of work across thread blocks depends on the current batch, but CUDA Graphs, which serving engines use to remove CPU launch overhead, freeze grid sizes and arguments at capture time.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Block-sparse KV cache.</strong> FlashInfer treats the KV cache as a block-sparse row (BSR) matrix: rows are query positions, columns are KV entries, and nonzero blocks mark which KV pages a query attends to. Page tables, radix-tree layouts, and sparse attention masks all map onto this format with different block sizes, down to a block column width of 1 for vector-sparse layouts. Kernels gather sparse blocks into shared memory and compute on dense tiles with tensor cores.</p>
+<p><strong>Composable formats.</strong> When many requests share a prefix, the shared part is stored once with a large block size and each request's unique suffix with a small one. Attention over the two parts is computed separately and merged with the softmax-state merge operator, which keeps the result exact while reading shared KV only once.</p>
+<p><strong>Customizable template with JIT.</strong> Users specify variants (logits soft-capping, ALiBi, sliding window, custom masks, RoPE fusion) as functors plugged into a CUDA/CUTLASS template. FlashInfer JIT-compiles the specialized kernel, selecting tile sizes for prefill and decode and supporting FlashAttention-2 and FlashAttention-3 style pipelines.</p>
+<p><strong>Load-balanced, CUDA-Graph-compatible scheduling.</strong> A <code>plan</code> step on the CPU splits each request's KV into chunks and assigns chunks to a fixed number of persistent CTAs so that each does similar work; a <code>run</code> step launches the same grid every time, reading the plan from a buffer. Partial results are merged by a contraction kernel. Because the grid shape never changes, captured CUDA Graphs replay correctly.</p><div class="dg"><div class="cap">Layouts as block-sparse matrices</div><pre class="ascii">          KV pages -&gt;   p0 p1 p2 p3 p4 p5 p6
+query of req A      [  #  #  #  .  .  .  . ]   paged cache = BSR rows
+query of req B      [  #  #  .  #  #  .  . ]   shared prefix p0,p1
+query of req C      [  #  #  .  .  .  #  # ]
+composable: shared prefix (p0,p1) as one big block, suffixes as small ones
+  attn(prefix) and attn(suffix) computed separately -&gt; merge(softmax states)</pre></div><div class="dg"><div class="cap">Plan and run with a fixed grid</div><pre class="ascii">CPU  plan(batch):  split long KVs into chunks, balance across N CTAs
+                   write work list -&gt; device buffer
+GPU  run():        launch N persistent CTAs (same N every step)
+                   each CTA: read its chunks -&gt; partial attention
+                   merge kernel -&gt; final output
+same grid every step -&gt; CUDA Graph capture stays valid</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Kernel benchmarks cover prefill, decode and append attention with uniform and skewed sequence lengths on NVIDIA GPUs. End to end, FlashInfer v0.2 is integrated into SGLang v0.3.4 and compared against SGLang with Triton attention kernels and against TensorRT-LLM on ShareGPT and a synthetic variable-length workload, with request rates set so P99 time-to-first-token stays below 200 ms.</p>
+<p>The abstract summarizes: <strong>29 to 69%</strong> inter-token latency reduction compared with compiler backends on the serving benchmark, <strong>28 to 30%</strong> latency reduction for long-context inference (StreamingLLM with a FlashInfer kernel that fuses RoPE into attention, versus FlashAttention's unfused path), and <strong>13 to 17%</strong> speedup for parallel generation with shared prefixes using composable formats.</p></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>One sparse abstraction can cover paged, radix-tree, prefix-shared and sparse KV caches, so new layouts do not need new kernels.</li>
+<li>Separating planning (CPU, dynamic) from execution (GPU, static grid) reconciles load balancing with CUDA Graphs.</li>
+<li>FlashInfer became the attention backend of SGLang, vLLM and MLC-Engine, which makes it one of the most widely deployed results of the year.</li>
+<li>Limitation: plan overhead is paid on the CPU every step, and JIT compilation adds warm-up time for new variants.</li>
+</ul></div>
+<div class="pn"><span></span><a href="../flexattention/">FlexAttention: A Programming Model for Generating  →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

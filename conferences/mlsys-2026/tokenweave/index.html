@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TokenWeave: Efficient Compute-Communication Overlap for Distributed LLM Inference · MLSys 2026</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← MLSys 2026</a><div class="ttl">TokenWeave: Efficient Compute-Communication Overlap for Distributed LLM Inference</div></div>
+<div class="meta"><span>MLSys 2026</span><span>Raja Gond et al. (Microsoft Research India)</span><span class="tags"><span class="tagc">collective communication</span><span class="tagc">LLM serving</span><span class="tagc">GPU kernels</span></span><span><a href="https://proceedings.mlsys.org/paper_files/paper/2026/hash/73ba81c7b25134a559c8a9c39ec1a4c3-Abstract-Conference.html" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://proceedings.mlsys.org/paper_files/paper/2026/file/73ba81c7b25134a559c8a9c39ec1a4c3-Paper-Conference.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Up to 1.28x lower latency and up to 1.19x higher throughput across models and workloads, and in several settings faster than the same model with all communication removed (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>Each transformer layer under tensor parallelism performs two all-reduces, each followed by an RMSNorm and a residual add. On an 8x H100 DGX running vLLM, communication is 9 to 23% of end-to-end time depending on model and sequence length.</p>
+<p>Prior work overlaps communication by decomposing computation, either at tile level (fused GEMM plus collective kernels) or at token level (splitting the batch). These help with large batches but hurt latency-oriented serving, where each iteration handles at most a few thousand tokens: splits create partial GPU waves and extra kernel launches. NCCL-style collectives also use 16 to 20 or more SMs, taking compute away from the overlapped work. RMSNorm, which the paper identifies as overlooked, is replicated on every GPU after the all-reduce even though each GPU could normalize only its shard.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Fused AllReduce-RMSNorm.</strong> An all-reduce can be written as reduce-scatter followed by all-gather. TokenWeave performs the reduce-scatter, applies the residual add and RMSNorm on the local shard only (1/TP of the work), then all-gathers the normalized result, all inside one kernel that minimizes HBM round trips. Using the Multimem / NVSHARP feature on Hopper and Blackwell, reductions happen in the NVLink switch, so the kernel needs only 2 to 8 SMs.</p>
+<p><strong>Wave-aware two-way token split.</strong> Each batch, whether prefill, decode or mixed chunked-prefill, is split into two parts chosen so that the total number of GPU waves of the two parts does not exceed that of the unsplit kernel. While split 1 computes its attention and MLP, split 2 runs its fused all-reduce and norm, and vice versa.</p>
+<p><strong>Selective enabling.</strong> Below a token threshold, splitting overheads remain, so TokenWeave only uses the fused kernel; above it, full split and overlap is enabled. The method is integrated into vLLM's V1 engine.</p><div class="dg"><div class="cap">One layer, baseline versus TokenWeave</div><pre class="ascii">baseline (vLLM, TP=8)
+  [attn][AllReduce][RMSNorm all tokens][MLP][AllReduce][RMSNorm] ...
+TokenWeave: fused kernel = ReduceScatter -&gt; add+RMSNorm on 1/8 -&gt; AllGather
+            (Multimem in-switch reduction, 2-8 SMs)
+  split 1:  [attn 1][MLP 1 ]       [attn 1&#x27;] ...
+  split 2:     [fused AR+Norm 2][attn 2][fused AR+Norm 2] ...
+  splits sized so total GPU waves &lt;= unsplit kernel</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Experiments run on an 8x H100 DGX with vLLM (0.8.5, V1 engine) serving Llama-3.3-70B, Qwen2.5-72B and Mixtral-8x22B under prefill-only, decode and mixed chunked-prefill workloads. Baselines are vLLM with a Multimem-optimized all-reduce and a counterfactual vLLM with all communication removed.</p>
+<p>TokenWeave improves latency by up to <strong>1.28x</strong> and throughput by up to <strong>1.19x</strong>. On Llama-3.3-70B it gives about 1.2x even at 1K tokens, and at 4K tokens and above it beats the no-communication counterfactual because the fused kernel also makes RMSNorm cheaper.</p><div class="chart"><div class="cap">Best-case gains over optimized vLLM (abstract)</div><svg viewBox="0 0 640 106" role="img" aria-label="Best-case gains over optimized vLLM (abstract)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">vLLM-Multimem</text><rect x="170" y="13" width="304.7" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="480.7" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">TokenWeave throughput</text><rect x="170" y="43" width="362.6" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="538.6" y="57" font-size="13" fill="currentColor">1.19x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">TokenWeave latency</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">1.28x</text></svg><div class="note">Abstract: up to 1.28x latency speedup (baseline/ours) and 1.19x throughput (ours/baseline).</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>The cheap-looking operations around communication (residual add, RMSNorm) are worth fusing into it.</li>
+<li>In-switch reduction frees SMs, which is what makes overlap affordable for small batches.</li>
+<li>Token splits must respect GPU waves, or splitting costs more than it hides.</li>
+<li>Limitation: depends on Multimem/NVSHARP-capable NVLink systems; PCIe or inter-node tensor parallelism does not get the SM savings.</li>
+</ul></div>
+<div class="pn"><a href="../distca/">← Efficient Long-Context Language Model Training by </a><a href="../hipkittens/">HipKittens: Fast and Furious AMD Kernels →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

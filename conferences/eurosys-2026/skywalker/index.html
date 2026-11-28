@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyWalker: A Locality-Aware Cross-Region Load Balancer for LLM Inference · EuroSys 2026</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← EuroSys 2026</a><div class="ttl">SkyWalker: A Locality-Aware Cross-Region Load Balancer for LLM Inference</div></div>
+<div class="meta"><span>EuroSys 2026</span><span>Tian Xia et al. (UC Berkeley, Renmin University of China, Rice University, ICSI)</span><span class="tags"><span class="tagc">LLM serving</span><span class="tagc">KV cache</span><span class="tagc">load balancing</span></span><span><a href="https://arxiv.org/abs/2505.24095" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://arxiv.org/pdf/2505.24095" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> 1.12x to 2.06x higher throughput and 1.74x to 6.30x lower latency than existing load balancers on real workloads, with a 25% reduction in total serving cost (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>Providers deploy LLM serving replicas in several regions on reserved instances, which are far cheaper than on-demand. Demand in each region follows the local day, so peaks in the US, Europe and Asia are hours apart. Provisioning each region for its own peak leaves most of the fleet idle most of the time; the paper computes that provisioning for the aggregate global peak instead would cut cost by <strong>40.5%</strong>, and that aggregating across time zones shrinks load variance from 2.88x to 32.64x per region down to 1.29x.</p>
+<p>Sending overflow to another region is complicated by latency and state. A single global balancer puts a cross-region round trip, up to 200 ms, in front of every request, against a prefill of a few hundred milliseconds, and it is a bottleneck and single point of failure. Serving engines also cache the KV state of common prefixes (system prompts, earlier turns of a conversation); a request that lands on a replica without its prefix recomputes it. The paper measures that prefix similarity within a user's requests is 2.47x to 7.60x higher than across users, so locality is worth preserving.</p>
+<p>Finally, classic balancers push requests blindly by round robin or least load. A replica's true capacity depends on output lengths it cannot know in advance; the maximum number of outstanding requests an engine could hold varied from 20 to 50 on the same dataset, so load counts do not tell the balancer whether a replica is actually full.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Two-layer cross-region traffic handler.</strong> SkyWalker runs a load balancer in each region. A request enters its local balancer, which either places it on a local replica or forwards it to a remote region's balancer; that balancer makes the final placement among its replicas. Routing decisions stay local and cross-region hops happen only for requests that actually leave the region, so there is no global coordinator in the path.</p>
+<p><strong>Prefix-aware routing.</strong> Two variants exist. <em>SkyWalker-CH</em> uses a ring hash on a user-provided key such as user or session id; since a user's requests share prefixes, hashing by user is implicit prefix affinity, and virtual nodes whose replica is unavailable are skipped. <em>SkyWalker</em> proper keeps a prefix tree per region as an approximate view of which prefixes live where; when a request is forwarded to a remote region, the local snapshot of that region is updated with the request's prompt. The snapshot is probabilistic rather than exact, but it is enough to steer later requests with the same prefix to the region that already has it.</p>
+<p><strong>Selective pushing.</strong> Instead of pushing to the least-loaded replica, balancers push only to replicas with capacity, defined by the <em>pending queue</em>: requests an engine has accepted but not yet admitted to its continuous batch. A non-empty pending queue means the batch is full. Heartbeat probes every 100 ms report pending sizes; if every replica is full the balancer queues the request itself, and among replicas with room, ties are broken by the hash key or by estimated prefix hit rate.</p>
+<p><strong>Reservation sizing.</strong> With cross-region handling in place, operators size reservations for expected global demand rather than per-region peaks, which is where the cost saving comes from.</p><div class="dg"><div class="cap">Two-layer routing with prefix snapshots and pending-queue probes</div><pre class="ascii">region US                           region EU                   region Asia
+users -&gt; [LB-US] ----forward----&gt; [LB-EU] -&gt; replica picks     [LB-Asia]
+          | prefix tree (local)     | prefix tree + snapshot        |
+          | snapshot of EU/Asia     | of what US sent here          |
+          v                         v                               v
+   replicas r1 r2 r3          replicas r4 r5 r6              replicas r7 r8 r9
+   pending queue: 0 2 0       pending: 0 0 1                 pending: 3 0 0
+   (heartbeat every 100ms; push only where pending == 0)
+tie-break: hash(user/session) for -CH, prefix hit rate for SkyWalker</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Evaluated with Llama-3.1-8B-Instruct on replicas of one L4 GPU each, across three regions (US, Europe, Asia) with up to 12 replicas, against GKE Gateway's multi-cluster routing, round robin, least load, consistent hashing, and the prefix-aware SGLang router. Traces are Chatbot Arena multi-turn conversations with anonymized user ids, WildChat with geographic metadata, a Tree-of-Thoughts workload on grade-school math with high prefix reuse, and a mixed-tree workload.</p>
+<p>SkyWalker delivers <strong>1.12x to 2.06x</strong> higher throughput and <strong>1.74x to 6.30x</strong> lower latency than the baselines; on Chatbot Arena it is 1.43x to 1.62x better than GKE Gateway, and its TTFT lands at 15.87% to 57.63% of baseline values. Prefix hit rate reaches 36.96% to 46.55% against 10.78% to 16.57% for round robin. Cost falls <strong>25%</strong>: nine replicas under SkyWalker match the throughput of twelve region-local replicas. An ablation shows selective pushing by pending queue alone gives 1.27x throughput and 18.47x lower P90 TTFT than blind pushing.</p><div class="chart"><div class="cap">Throughput and latency gains over existing load balancers (ranges)</div><svg viewBox="0 0 640 166" role="img" aria-label="Throughput and latency gains over existing load balancers (ranges)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Baselines</text><rect x="170" y="13" width="61.9" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="237.9" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">Throughput (min)</text><rect x="170" y="43" width="69.3" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="245.3" y="57" font-size="13" fill="currentColor">1.12x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">Throughput (max)</text><rect x="170" y="73" width="127.5" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="303.5" y="87" font-size="13" fill="currentColor">2.06x</text><text x="162" y="117" text-anchor="end" font-size="13" fill="currentColor">Latency reduction (min)</text><rect x="170" y="103" width="107.7" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="283.7" y="117" font-size="13" fill="currentColor">1.74x</text><text x="162" y="147" text-anchor="end" font-size="13" fill="currentColor">Latency reduction (max)</text><rect x="170" y="133" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="147" font-size="13" fill="currentColor">6.3x</text></svg><div class="note">Abstract: 1.12x to 2.06x higher throughput and 1.74x to 6.30x lower latency; bars show the endpoints of each range.</div></div><div class="dg"><div class="cap">Sketch of the result</div><pre class="ascii">per-region peaks:  US  __/\____   EU  ____/\__   Asia  /\______
+reserve for each:  3 x peak capacity, mostly idle
+aggregate load:    ~~~~~~~~ flat (variance 1.29x) -&gt; 9 replicas do what 12 did</pre></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Time-zone diversity is spare capacity: aggregate demand is far flatter than any region's, so cross-region routing is a cost lever, not just a failover.</li>
+<li>Keep the balancer hierarchy regional; forward requests, not routing decisions, across the WAN.</li>
+<li>For LLM engines, the pending queue is a better capacity signal than request counts, because output lengths make load unpredictable.</li>
+<li>Prefix locality survives cross-region routing if the balancer tracks, even approximately, where each prefix was sent.</li>
+<li>Limitation: the evaluation uses an 8B model on single L4 GPUs and three regions; large multi-GPU replicas and more regions would change the ratio of transfer latency to prefill time.</li>
+</ul></div>
+<div class="pn"><a href="../lorafusion/">← LoRAFusion: Efficient LoRA Fine-Tuning for LLMs</a><span></span></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

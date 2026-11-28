@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crux: GPU-Efficient Communication Scheduling for Deep Learning Training · SIGCOMM 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← SIGCOMM 2024</a><div class="ttl">Crux: GPU-Efficient Communication Scheduling for Deep Learning Training</div></div>
+<div class="meta"><span>SIGCOMM 2024</span><span>Jiamin Cao et al. (Alibaba Cloud)</span><span class="tags"><span class="tagc">GPU scheduling</span><span class="tagc">collective communication</span></span><span><a href="https://ennanzhai.github.io/pub/sigcomm24-crux.pdf" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://ennanzhai.github.io/pub/sigcomm24-crux.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> On a 96-GPU A100 testbed Crux raised GPU computation utilization by 8.3% to 14.8%, and trace-driven simulation of a 2,000+ GPU production cluster showed up to 23% higher utilization than Sincronia, TACCL and CASSINI (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>Cloud training clusters run many deep learning training (DLT) jobs at once, allocated by a job scheduler that treats the network as a black box. The paper studied two weeks of a production cluster with more than 2,000 GPUs and 5,000 jobs: over 10% of jobs use at least 128 GPUs, the largest 512, and because jobs arrive and leave unpredictably, resources fragment across pods so that jobs end up sharing inter-pod links, intra-host PCIe switches and NVLinks.</p>
+<p>When two jobs' bursts coincide on a shared link, both iterations stretch. The authors reproduce a representative contending pair and measure the GPU utilization loss directly; co-executing a GPT and a BERT job lost 9.5% utilization, which in a 1,000-GPU cluster is 95 idle GPUs. Across the trace, 36.3% of jobs may experience such contention.</p>
+<p>Prior work is split in a way that misses this. Job schedulers place GPUs but cannot avoid all contention once placed. General coflow schedulers (Sincronia, Varys) minimize coflow completion time without knowing that a DLT job's communication is iterative and overlapped with compute, so finishing a flow sooner does not always free a GPU sooner. Intra-job schedulers (TACCL, BytePS, NCCL) optimize one job. CASSINI shifts jobs in time based on predicted traffic patterns, but patterns in a shared cluster depend on the other jobs, so prediction alone cannot remove contention.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>GPU intensity.</strong> For job j, let W_j be the computation it performs per iteration and t_j the maximum time its per-iteration traffic needs on any link it uses. Crux defines GPU intensity I_j = W_j / t_j: no matter how communication and computation overlap, job j can always do W_j work after t_j of communication. The paper first considers a single bottleneck link and proves (Theorem 1) that, as the time horizon grows, GPU utilization converges to the integral of the intensity of whichever job occupies the link, so maximizing utilization equals maximizing the total intensity transmitted. Intensities are measured during a job's first few iterations.</p>
+<p><strong>Path selection.</strong> Because high-intensity jobs dominate the objective, Crux picks paths so that high-intensity jobs avoid one another: it processes jobs in decreasing intensity and routes each over the least-congested path given the jobs already placed, tolerating overlap between low-intensity jobs. Paths are refreshed as jobs arrive and finish. In practice this uses the limited path control available, such as selecting among ECMP paths by 5-tuple.</p>
+<p><strong>Priority assignment.</strong> When contention is unavoidable, the higher-intensity job's flows get strict priority. Raw intensity is not quite the right priority because DLT jobs iterate and overlap communication with compute; the paper introduces a correction factor k_j per job derived from a model of how iteration time and overlap change the utilization lost when a job waits, and ranks jobs by the corrected value so that every job in the cluster gets a unique priority.</p>
+<p><strong>Priority compression.</strong> NICs and switches expose only a few priority levels (DSCP classes, typically no more than eight). Crux compresses the total order into that many levels by choosing which adjacent priority differences matter least, so that jobs mapped to the same level are the ones whose relative order has the smallest effect on utilization.</p><div class="dg"><div class="cap">Where Crux sits and what it controls</div><pre class="ascii"> job scheduler (places GPUs)  -- orthogonal --  Crux (schedules traffic)
+                                                   |
+   per job j: measure W_j, t_j  -&gt;  I_j = W_j / t_j (GPU intensity)
+                                                   |
+        +------------------+--------------------+--+---------------+
+        | path selection   | priority assignment| priority compress|
+        | high-I jobs on   | unique rank, with  | map ranks to the |
+        | disjoint paths   | correction k_j     | few DSCP levels  |
+        +--------+---------+---------+----------+--------+---------+
+                 v                   v                   v
+          ECMP path choice     NIC/switch priority queues (per job)</pre></div><div class="dg"><div class="cap">Why prioritize the high-intensity job (Figure 8 of the paper)</div><pre class="ascii">shared link, job1 = 1 GPU, job2 = 10 GPUs, same traffic volume
+ job1 first:  link |==j1==|=====j2=====|   10 GPUs idle while j1 sends
+ job2 first:  link |=====j2=====|==j1==|    1 GPU  idle while j2 sends
+ -&gt; serve the job that unblocks more compute per link-second first</pre></div></div>
+<div class="sec"><h2>Results</h2><p>The testbed has 96 NVIDIA A100 GPUs (hosts with 8 GPUs and 4x200 Gbps RDMA NICs) behind a Clos of ToR and aggregation switches. Workloads are GPT, BERT and ResNet variants run concurrently; the baselines are no scheduling, Sincronia, CASSINI and TACCL-style single-job schedules.</p>
+<p>On the testbed Crux improves GPU computation utilization by <strong>8.3% to 14.8%</strong> and end-to-end job performance by up to 33%. The trace-driven simulation replays the two-week production trace (2,000+ GPUs, 5,000+ jobs) under several cluster network architectures; Crux improves utilization by 5% to 23% over the alternatives, with the largest gains when fragmentation forces many jobs onto shared inter-pod links.</p>
+<p>The paper also releases the production trace (the Alibaba Lingjun 2023 dataset). It received a best paper honorable mention.</p><div class="chart"><div class="cap">GPU computation utilization gain from Crux</div><svg viewBox="0 0 640 106" role="img" aria-label="GPU computation utilization gain from Crux"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Testbed, low end</text><rect x="170" y="13" width="140.7" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="316.7" y="27" font-size="13" fill="currentColor">8.3%</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">Testbed, high end</text><rect x="170" y="43" width="251.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="427.0" y="57" font-size="13" fill="currentColor">14.8%</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">Trace simulation vs alternatives, max</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">23%</text></svg><div class="note">Abstract and Section 6: 8.3% to 14.8% on the 96-A100 testbed; up to 23% over Sincronia, TACCL and CASSINI in production-trace simulation.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>The right objective for a training cluster's network is GPU time unblocked, not flow or coflow completion time; GPU intensity turns that into a per-job scalar.</li>
+<li>Inter-job communication scheduling is a separate layer from job placement and from intra-job collective scheduling, and it is needed because fragmentation makes contention unavoidable.</li>
+<li>Deployability constraints (few DSCP levels, ECMP-only path control) are handled explicitly rather than assumed away.</li>
+<li>Limitation: intensities are measured per job and assume stable iteration behavior; MoE-style dynamic traffic and jobs that change parallelism mid-run are not modeled.</li>
+<li>MonkeyTree (SIGCOMM 2026) later argued that migration-based defragmentation beats network-layer scheduling such as Crux when traffic exceeds capacity.</li>
+</ul></div>
+<div class="pn"><a href="../alibaba-hpn/">← Alibaba HPN: A Data Center Network for Large Langu</a><a href="../meta-roce-training/">RDMA over Ethernet for Distributed Training at Met →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

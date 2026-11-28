@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nnScaler: Constraint-Guided Parallelization Plan Generation for Deep Learning Training · OSDI 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← OSDI 2024</a><div class="ttl">nnScaler: Constraint-Guided Parallelization Plan Generation for Deep Learning Training</div></div>
+<div class="meta"><span>OSDI 2024</span><span>Zhiqi Lin et al. (University of Science and Technology of China, Microsoft Research, xAI, BaseBit Technologies)</span><span class="tags"><span class="tagc">training parallelism</span><span class="tagc">LLM training</span></span><span><a href="https://www.usenix.org/conference/osdi24/presentation/lin-zhiqi" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://www.usenix.org/system/files/osdi24-lin-zhiqi.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Plans found in new search spaces are up to 3.5x faster than DeepSpeed, Megatron-LM and Alpa on Swin Transformer, T5 and AlphaFold2 (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>Training a large model means choosing a <strong>parallelization plan</strong>: how to split every operator across GPUs and in what order to run the pieces. Megatron-LM hard-codes 3D parallelism; Alpa generalizes it to a two-level search of intra- and inter-operator parallelism. Both are search spaces designed by hand, and automatic systems can only find plans inside them.</p>
+<p>The authors show the spaces are too small. Swin Transformer's first layers have activation tensors of about 21 GB for a 5B model, so Megatron-LM and Alpa must use 8-way tensor parallelism just to fit, paying heavy communication. T5 has large embedding tables that are badly served by uniform layer-wise splitting. AlphaFold2 runs three forward passes before one backward pass, so a standard pipeline schedule does not apply. In each case a better plan exists but no existing system can express it, let alone find it.</p>
+<p>Fully general search (every operator partitioned any way, placed anywhere, in any order) is unbounded. The missing piece is a way for an expert to say which part of that space is worth searching.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Three primitives.</strong> nnScaler describes any plan with <code>op-trans(op, algo, n)</code>, which transforms an operator into n partitioned sub-operators using a partition algorithm (split a dimension, replicate, recompute); <code>op-assign</code>, which maps each sub-operator to a device; and <code>op-order</code>, which fixes the execution order of sub-operators sharing a device. Data, tensor and pipeline parallelism, ZeRO-style sharding and recomputation are all expressible as patterns over these primitives, so nnScaler can reproduce Megatron-LM's and Alpa's spaces as policies.</p>
+<p><strong>Constraints.</strong> To avoid combinatorial explosion, experts attach constraints to primitives, for instance "only split evenly into 2, 4, 8 or 16 pieces", "partition all transformer layers the same way", or "these operators must stay on one device". Constraints define a search space; a search policy (which may reuse Alpa's algorithm) explores it. The paper's point is that writing a new space is a small amount of code rather than a new system.</p>
+<p><strong>New plans discovered.</strong> <strong>Coshard</strong> partitions an operator into pieces that run <em>sequentially on the same device</em> with recomputation, halving the peak activation memory of Swin Transformer's early layers; this lets tensor parallelism drop from 8-way to 4-way and cuts communication. Two further spaces give a plan for T5's embedding tables and one for AlphaFold2's multi-forward structure, each outside the 3D or Alpa spaces.</p>
+<p><strong>Compilation and runtime.</strong> nnScaler is built on PyTorch: it traces the model into a graph, applies the chosen plan (transformations, placement, ordering), inserts the needed communication, and generates per-device programs. Recompute is expressed as a transformation whose materialization is deferred to compile time. The system has been used to develop and train models inside Microsoft.</p><div class="dg"><div class="cap">From a plan description to per-device programs</div><pre class="ascii">model graph  --op-trans--&gt;  partitioned sub-ops  --op-assign--&gt;  device map
+   (A, B, C)      split/replicate     A1 A2 B1 B2 C         A1,B1-&gt;GPU0 ...
+                  /recompute                                A2,B2-&gt;GPU1
+                                        --op-order--&gt;  per-device sequences
+constraints: &quot;even splits of 2/4/8&quot;, &quot;layers identical&quot;, &quot;keep C on GPU0&quot;
+search policy explores only the constrained space -&gt; plan -&gt; codegen</pre></div><div class="dg"><div class="cap">Coshard: partition within one device to cut peak activation memory</div><pre class="ascii">tensor parallel (TP=8):          Coshard + TP=4:
+ GPU0..7 each hold 1/8 of A        GPU0..3 each hold 1/4 of A, but run it
+ all-reduce across 8 GPUs          as two halves A1 then A2 sequentially,
+                                   recomputing A1 in backward
+ peak act = act/8 per GPU          peak act = act/8 per GPU, half the GPUs
+ heavy communication               less communication, same memory</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Evaluated on DGX-2 clusters of 32 NVIDIA V100 32 GB GPUs (16 per server over NVLink, 8 x 100 Gbps InfiniBand between servers), with an additional study on commodity DGX-1 servers with a single 100 Gbps adapter. Models are Swin Transformer, T5 and AlphaFold2 at several sizes. Baselines are Megatron-LM, DeepSpeed (with ZeRO stage 3 and ZeRO-Offload) and Alpa, whose search algorithm was reimplemented as an nnScaler policy for a side-by-side comparison.</p>
+<p>On Swin Transformer the baselines are forced into pure tensor parallelism or offloading because the activations do not fit, while nnScaler's Coshard plan on the first four layers lowers the parallel degree and wins; across the three models the new plans reach <strong>up to 3.5x higher training throughput</strong> than the best baseline. The paper also shows that constrained spaces keep search time practical and that the same framework reproduces the baselines' own plans when restricted to their spaces.</p><div class="chart"><div class="cap">Training throughput speedup over existing systems (abstract)</div><svg viewBox="0 0 640 76" role="img" aria-label="Training throughput speedup over existing systems (abstract)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Best of Megatron-LM / DeepSpeed / Alpa</text><rect x="170" y="13" width="111.4" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="287.4" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">nnScaler (best case)</text><rect x="170" y="43" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="57" font-size="13" fill="currentColor">3.5x</text></svg><div class="note">Abstract: up to 3.5x over DeepSpeed, Megatron-LM and Alpa on Swin Transformer, T5 and AlphaFold2; per-model numbers in Figures 7 to 9.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Parallelization search spaces are design decisions, not laws; the best plan for a non-standard model is often outside 3D parallelism.</li>
+<li>Three primitives (transform, assign, order) plus expert constraints are enough to express existing systems and new plans alike.</li>
+<li>Coshard shows that trading recompute for lower parallel degree can beat adding GPUs to a tensor-parallel group.</li>
+<li>nnScaler is open source from Microsoft and the primitive-based view influenced later planners for heterogeneous MoE pipelines.</li>
+<li>Limitation: someone still has to write good constraints; the system makes expert knowledge cheap to encode, not unnecessary.</li>
+</ul></div>
+<div class="pn"><a href="../llumnix/">← Llumnix: Dynamic Scheduling for Large Language Mod</a><a href="../dlora/">dLoRA: Dynamically Orchestrating Requests and Adap →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

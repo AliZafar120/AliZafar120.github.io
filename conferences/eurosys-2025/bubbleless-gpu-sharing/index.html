@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Improving GPU Sharing Performance through Adaptive Bubbleless Spatial-Temporal Sharing · EuroSys 2025</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← EuroSys 2025</a><div class="ttl">Improving GPU Sharing Performance through Adaptive Bubbleless Spatial-Temporal Sharing</div></div>
+<div class="meta"><span>EuroSys 2025</span><span>Shulai Zhang et al. (Shanghai Jiao Tong University, Microsoft, Alibaba Group)</span><span class="tags"><span class="tagc">GPU scheduling</span></span><span><a href="https://jamesthez.github.io/files/bless-eurosys25.pdf" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://jamesthez.github.io/files/bless-eurosys25.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> 21.1% to 37.3% lower average latency than state-of-the-art GPU sharing systems while meeting every application&#x27;s quota (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>A single inference service or small training job rarely saturates an A100, so providers co-locate several of them with GPU quotas such as one third and two thirds. <strong>Temporal sharing</strong> hands out time slices by throttling kernel launches, but GPU kernels vary from microseconds to milliseconds and cannot be preempted, so the achieved share drifts from the quota and requests wait behind each other's kernels. <strong>Spatial sharing</strong> with MPS or MIG partitions SMs statically; an application that is between requests leaves its SMs idle and nobody else may use them, and MPS tenants still contend for memory bandwidth.</p>
+<p>The paper's opening example runs VGG11 and ResNet50 on an A100 with a real trace: a marked request takes 17.1 ms under temporal sharing and 11.5 ms under spatial sharing, but 10.1 ms if the idle bubbles are squeezed, with no slowdown for the other tenant. The hardware scheduler can run kernels concurrently, but it knows nothing about kernel properties or quotas, so letting it fill bubbles freely produces interference and unfair slowdowns. Vendor primitives (CUDA streams, MPS active-thread percentages) are static and coarse, so there is no cheap way to re-partition resources inside a request.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Offline profiling and deployment.</strong> When an application registers, Bless runs it under MPS at N SM fractions (N = 18 on a 108-SM A100, so 6%, 12%, ..., 100%) and records each kernel's duration and the time from request start to the end of each kernel, in about 1.9 seconds per application. It uses the profile to avoid co-locating applications with very short kernels next to ones with very long kernels, and checks memory capacity before placement.</p>
+<p><strong>Multi-task scheduler and kernel squads.</strong> Each application has a FIFO request queue and one active request at a time. In every scheduling round the scheduler compares each active request's real progress with the progress it would have under isolated execution at its quota, and picks the next kernels from the requests that are furthest behind, forming a <strong>kernel squad</strong>, a group of kernels from different applications that will run concurrently. Squads are far shorter than requests, so resource allocation is re-decided many times within a request, which is how quotas are enforced precisely and lagging tenants are compensated.</p>
+<p><strong>Execution configuration determiner.</strong> For each squad Bless evaluates candidate spatial-temporal configurations (which kernels run together, with how many SMs, which run alone) using two low-cost latency estimators built from the profiles, and selects the shortest predicted squad duration. Figure 7 of the paper shows that restricting SMs for most of a squad and lifting the restriction for the tail beats both unbounded and purely spatial execution.</p>
+<p><strong>Concurrent kernel manager.</strong> Bless pre-creates heterogeneous MPS GPU contexts with different SM limits and launches each kernel into the context matching its chosen share, so re-configuration costs a launch, not a context creation. Applications are built with TVM or PyTorch and issue work at kernel granularity.</p><div class="dg"><div class="cap">Bless runtime</div><pre class="ascii">App1 queue --&gt; req R1: kernels k1 k2 k3 ...   progress vs isolated target T1
+App2 queue --&gt; req R2: kernels j1 j2 ...      progress vs isolated target T2
+        |                       |
+        v  multi-task scheduler: pick kernels of the most-lagging requests
+     kernel squad {k2, j1}
+        v  configuration determiner: estimate squad time for
+           {k2:66 SMs, j1:42 SMs} vs {k2 alone then j1} vs {unbounded} ...
+        v  concurrent kernel manager: launch into pre-made MPS contexts
+     GPU [ k2 on ctx(66 SM) | j1 on ctx(42 SM) ] -&gt; no idle SMs, quota kept</pre></div><div class="dg"><div class="cap">Where the bubbles are</div><pre class="ascii">temporal: |A A A|  . . |B B| . . |A A|   gaps = quota rounding + waiting
+spatial : SMs 0-35 : A A . . . . A A      idle SMs stay reserved for A
+          SMs 36-107: B B B . . . B B
+Bless   : A grows to all SMs when B idle, shrinks to quota when B arrives</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Evaluated on one A100 (108 SMs, 40 GB) with CUDA 11.8, co-locating inference and training of VGG-11, ResNet50, ResNet101, NasNet and BERT, whose kernels range from 3 us to 3 ms, under high, medium and low closed-loop loads, a Twitter trace and an Azure function trace, and a biased load. Baselines were temporal round-robin sharing, MIG, GSlice (adaptive MPS partitioning), unbounded MPS/stream sharing, a Reef variant with even spatial partitioning for inference, and Zico for training; the isolated run of each application on exactly its quota serves as the reference latency.</p>
+<p>For inference, Bless reduced average latency by <strong>37.3%, 34.2%, 21.1%, 16.5% and 13.5%</strong> against Temporal, MIG, GSlice, Unbound and Reef+, and by 26.5%, 7.5%, 12.5% and 9.9% per training epoch against Temporal, MIG, Unbound and Zico. Every application pair finished faster than its isolated reference under all quota splits, with an average latency deviation above the reference of 0.6 ms versus 14.3 ms for Temporal and 2.1 ms for GSlice. On the Azure trace, which is sparse and therefore full of bubbles, reductions were 49.3%, 41.2% and 32.1% against Temporal, MIG and GSlice; with the GPU fully saturated Bless matched GSlice within 3%. Co-locating four BERT instances cut latency 41.2%.</p><div class="chart"><div class="cap">Average inference latency reduction of Bless versus each sharing scheme</div><svg viewBox="0 0 640 166" role="img" aria-label="Average inference latency reduction of Bless versus each sharing scheme"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">vs Temporal</text><rect x="170" y="13" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="566.0" y="27" font-size="13" fill="currentColor">37.3%</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">vs MIG</text><rect x="170" y="43" width="357.6" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="533.6" y="57" font-size="13" fill="currentColor">34.2%</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">vs GSlice</text><rect x="170" y="73" width="220.6" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="396.6" y="87" font-size="13" fill="currentColor">21.1%</text><text x="162" y="117" text-anchor="end" font-size="13" fill="currentColor">vs Unbound</text><rect x="170" y="103" width="172.5" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="348.5" y="117" font-size="13" fill="currentColor">16.5%</text><text x="162" y="147" text-anchor="end" font-size="13" fill="currentColor">vs Reef+</text><rect x="170" y="133" width="141.2" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="317.2" y="147" font-size="13" fill="currentColor">13.5%</text></svg><div class="note">Section 6.3, Figure 13: 37.3% vs Temporal, 34.2% vs MIG, 21.1% vs GSlice, 16.5% vs Unbound, 13.5% vs Reef+ on an A100.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Quotas should bound a tenant's share only when others need the GPU; idle capacity is a bubble that someone can use without hurting anyone.</li>
+<li>The unit of scheduling must be shorter than a request: squads of kernels let the system re-partition SMs many times per request.</li>
+<li>Pre-created MPS contexts of different sizes turn resource re-configuration into a launch decision.</li>
+<li>Limitation: it requires deterministic, profiled applications issuing kernels (not graphs) and a single GPU; dense loads leave few bubbles and the gain disappears.</li>
+</ul></div>
+<div class="pn"><a href="../samoyeds/">← Samoyeds: Accelerating MoE Models with Structured </a><span></span></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

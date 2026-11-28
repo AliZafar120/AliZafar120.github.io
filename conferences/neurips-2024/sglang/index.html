@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SGLang: Efficient Execution of Structured Language Model Programs · NeurIPS 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← NeurIPS 2024</a><div class="ttl">SGLang: Efficient Execution of Structured Language Model Programs</div></div>
+<div class="meta"><span>NeurIPS 2024</span><span>Lianmin Zheng et al. (UC Berkeley, Stanford University, Shanghai Jiao Tong University)</span><span class="tags"><span class="tagc">LLM serving</span><span class="tagc">KV cache</span></span><span><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/724be4472168f31ba1c9ac630f15dec8-Abstract-Conference.html" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/724be4472168f31ba1c9ac630f15dec8-Paper-Conference.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Up to 6.4x higher throughput than state-of-the-art inference systems across agent, reasoning, few-shot, JSON decoding, RAG and multi-turn chat workloads (from the abstract); latency drops by up to 3.7x in the paper.</p></div>
+<div class="sec"><h2>Problem</h2><p>By 2024 most LLM usage was no longer a single prompt and a single answer. A ReAct agent issues a chain of calls that share a long system template; a tree-of-thought solver forks many branches from one prefix; a multi-turn chat resends the whole history every turn; a few-shot benchmark prepends the same examples to thousands of questions. The paper calls these <em>LM programs</em>: multiple generation calls with control flow and structured inputs and outputs.</p>
+<p>Serving engines optimized throughput and latency without knowing this structure. The KV cache of a request, which holds the attention state for its prompt, was freed when the request finished. The next request with a 90% identical prefix recomputed everything, wasting both prefill compute and memory that could have held more concurrent requests. Prefix sharing existed only as a manual, static feature for a single system prompt.</p>
+<p>Structured output had a similar inefficiency. Constrained decoding enforces a regular expression or JSON schema by masking disallowed tokens at each step, so even when the grammar allows exactly one continuation (for example the literal string <code>{"summary": "</code>) the engine spends one full forward pass per token.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Frontend language.</strong> SGLang programs are Python functions using primitives <code>gen</code>, <code>select</code>, <code>extend</code>, <code>fork</code> and <code>join</code>. An interpreter treats the prompt as a stream, submits primitives asynchronously and manages intra-program parallelism; programs can also be traced and compiled.</p>
+<p><strong>RadixAttention.</strong> The runtime keeps KV caches of all recent requests in a radix tree keyed by token sequences. A new request walks the tree to find its longest cached prefix and only prefills the remainder; its own KV blocks are inserted as a new branch. Leaves are evicted LRU when GPU memory is needed, and a reference count protects prefixes still in use. Because the tree stores token-prefix paths rather than whole prompts, it captures few-shot sharing, multi-turn history, fork/join branches and agent templates with the same mechanism.</p>
+<p><strong>Cache-aware scheduling.</strong> When many requests are waiting, the scheduler sorts them by matched prefix length so requests sharing a prefix are prefilled together and the shared blocks are not evicted between them. The paper shows this reaches 96% of the optimal hit rate on average.</p>
+<p><strong>Compressed finite-state machine.</strong> A regular-expression constraint is compiled to an FSM over tokens; chains of states with a single outgoing transition are collapsed so that the engine appends all of those tokens in one decoding step instead of one per step.</p>
+<p><strong>API speculative execution.</strong> For closed API models, the interpreter can speculatively ask for a longer generation and reuse it for subsequent <code>gen</code> calls in the same program, cutting round trips.</p><div class="dg"><div class="cap">RadixAttention: KV cache shared along a radix tree</div><pre class="ascii">root
+ |-- &quot;You are a helpful assistant...&quot; (system prompt, KV blocks 0-3)
+      |-- &quot;Q: 2+2?&quot;  -&gt; [KV 4]  -&gt; &quot;A: 4&quot;  (turn 1)
+      |     |-- &quot;Q: and 3+3?&quot; -&gt; [KV 5,6]   (turn 2 reuses 0-4)
+      |-- &quot;Q: capital of France?&quot; -&gt; [KV 7]  (another user, reuses 0-3)
+new request: walk tree, longest match = blocks 0-3, prefill only the rest
+eviction: LRU on leaves; nodes with running requests are pinned</pre></div><div class="dg"><div class="cap">Compressed FSM for a JSON schema</div><pre class="ascii">regex FSM:   {  &quot;  n  a  m  e  &quot;  :  &quot;  [free text]  &quot;  }
+                ^-------- single-path chain --------^
+compressed:  [{&quot;name&quot;:&quot;] ---(1 step)---&gt; [free text, 1 token/step] --&gt; [&quot;}]
+normal engine: one forward pass per token on the fixed part</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Implemented in PyTorch with FlashInfer and Triton kernels, evaluated mostly on AWS G5 instances with NVIDIA A10G 24GB GPUs (7B on one GPU, larger models with tensor parallelism) plus some A100 80GB runs. Models: Llama-2 7B to 70B, Mixtral 8x7B, LLaVA image and video models, and GPT-3.5 through the API. Baselines: Guidance with llama.cpp, vLLM v0.2.5, and LMQL with Transformers.</p>
+<p>Across MMLU, HellaSwag, ReAct and generative agents, tree-of-thought, skeleton-of-thought, LLM-as-judge, JSON decoding, multi-turn chat and a DSPy RAG pipeline, SGLang raises throughput by up to 6.4x and reduces latency by up to 3.7x. Cache hit rates range from 50% to 99%. The gain is smallest for long-output multi-turn chat where decoding dominates and little is shared.</p><div class="chart"><div class="cap">Throughput relative to vLLM (best case)</div><svg viewBox="0 0 640 76" role="img" aria-label="Throughput relative to vLLM (best case)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">vLLM</text><rect x="170" y="13" width="60.9" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="236.9" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">SGLang (best case)</text><rect x="170" y="43" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="57" font-size="13" fill="currentColor">6.4x</text></svg><div class="note">Abstract and Section 6.2: up to 6.4x higher throughput; per-benchmark values in Figures 5 to 7.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Treat the KV cache as a cache: a radix tree with LRU eviction turns every kind of prefix sharing into one mechanism, with no manual configuration.</li>
+<li>Knowing the program structure (fork/join, repeated templates) lets the scheduler order work for cache locality, which a request-at-a-time engine cannot do.</li>
+<li>Constrained decoding does not have to be one token per step; the compressed FSM is now standard in structured-output libraries.</li>
+<li>SGLang grew into one of the two dominant open-source serving engines; prefix caching became a default feature in vLLM as well.</li>
+<li>Limitation: gains depend on prefix sharing in the workload; long independent generations see little benefit.</li>
+</ul></div>
+<div class="pn"><a href="../flashattention-3/">← FlashAttention-3: Fast and Accurate Attention with</a><a href="../sequoia/">Sequoia: Scalable and Robust Speculative Decoding →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safeguarding LLM Training at Scale: Online SDC Detection and Insights from 35 Million GPU Hours · OSDI 2026</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← OSDI 2026</a><div class="ttl">Safeguarding LLM Training at Scale: Online SDC Detection and Insights from 35 Million GPU Hours</div></div>
+<div class="meta"><span>OSDI 2026</span><span>Kinman Lei et al. (Tsinghua University, ByteDance)</span><span class="tags"><span class="tagc">training reliability</span><span class="tagc">LLM training</span></span><span><a href="https://www.usenix.org/conference/osdi26/presentation/lei" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://www.usenix.org/system/files/osdi26-lei.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Over 3.5 x 10^7 GPU-hours of production deployment AEGIS found 18 real SDC incidents and 13 faulty GPUs with 0.86% performance overhead, and caught all 8 known-faulty machines where vendor offline tests caught 2 (abstract and Section 7).</p></div>
+<div class="sec"><h2>Problem</h2><p>Large training runs execute on tens of thousands of GPUs for months, so even rare hardware faults are encountered. SDCs are the worst kind: an execution unit or memory returns a wrong value, nothing crashes, and the corruption propagates into weights. In AEGIS's deployment only 3 of 18 incidents manifested as visible failures such as NaN loss; the rest were silent.</p>
+<p>Existing defenses trade overhead for accuracy. <strong>Offline tests</strong> take machines out of service and take hours; on eight machines that had previously shown SDCs, thorough vendor diagnostics detected only 2. <strong>Online algorithm-based detection</strong> checks identities such as (AB)1 = A(B1) for a matrix product, which is cheap, but in BF16 or FP8 training the two sides differ by normal rounding error, so either thresholds are loose and miss real faults or tight and flood the system with false alarms and costly re-verification.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>cSensor-cVerifier abstraction.</strong> Detection must be immediate (before the framework frees or overwrites the tensors involved) but confirmation should not slow training. cSensor runs inline on the critical path, performs detector-specific lightweight sensing, records the minimal verification context and emits compact verification tasks (vTasks). cVerifier consumes vTasks off the critical path and performs definitive confirmation. The abstraction turns heterogeneous detectors into one system interface.</p>
+<p><strong>Matrix multiplication detector.</strong> AEGIS uses a mixed-precision checksum that distinguishes SDCs from numerical error significantly better than single-precision checks. During cSensor it records checksums and a small slice of inputs and outputs; during cVerifier it lazily replays the highly suspicious computation and compares the two outputs <strong>bitwise</strong>, which gives deterministic detection. Row checksums alone leave weight-gradient matmuls partly uncovered, so a row-and-column configuration covers all matmul categories.</p>
+<p><strong>Self-equivalence detector.</strong> For computations that are repeated identically (self-equivalent segments in training), cSensor records compact fingerprints of outputs and cVerifier cross-checks the fingerprints of the two executions, flagging mismatches as SDCs. This extends detection beyond matrix multiplications, consistent with the FlashAttention and RMSNorm faults found in deployment.</p>
+<p><strong>Dynamic sampling.</strong> Not every step needs to be checked; a dynamic sampling rate keeps overhead low in production while maintaining coverage over time.</p><div class="dg"><div class="cap">Two-stage online SDC detection</div><pre class="ascii">training step (critical path)
+ [matmul]--cSensor: mixed-precision checksum + small input/output slice
+ [attn  ]--cSensor: fingerprint of self-equivalent segment
+     |  compact vTasks (before tensors are freed)
+     v
+ cVerifier (off critical path)
+   matmul: lazy replay of suspicious op -&gt; bitwise compare
+   segment: cross-check fingerprints of the two executions
+     |
+     v  confirmed SDC -&gt; isolate faulty GPU</pre></div><div class="dg"><div class="cap">Why plain checksums fail in low precision</div><pre class="ascii">identity: C = A B  -&gt;  C 1  ==  A (B 1)
+FP32:  difference ~ 0 unless corrupted        -&gt; easy threshold
+BF16:  difference ~ rounding noise, overlaps small corruptions
+       -&gt; false positives or missed faults
+AEGIS: mixed-precision checksum to sense, then bitwise replay to confirm</pre></div></div>
+<div class="sec"><h2>Results</h2><p>AEGIS was deployed on ByteDance's in-house LLM training jobs of around 10,000 GPUs. Over <strong>3.5 x 10^7 GPU-hours</strong> it identified <strong>18 SDC incidents involving 13 faulty GPUs</strong> with only <strong>0.86% performance overhead</strong>, using dynamic sampling; faults included RMSNorm, matmul, WMMA and FlashAttention execution faults on specific execution units and single-bit HBM errors. In a capability study on eight machines that had previously shown SDCs, each running training ten times, AEGIS flagged all 8 while vendor diagnostics, taking hours, found 2 of 8.</p>
+<p>Overhead experiments on 70B and 268B models scaled to 1,024 GPUs (sequence length 8,192, global batch 768) compare row-only and row-and-column checksum configurations with deterministic detection enabled against training without detection, and show low overhead for both, with the sampling rate trading overhead for coverage. The deployment also yields an empirical characterization of SDCs in LLM training.</p><div class="chart"><div class="cap">Known-faulty machines detected out of 8 (Table 2)</div><svg viewBox="0 0 640 76" role="img" aria-label="Known-faulty machines detected out of 8 (Table 2)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Vendor offline diagnostics</text><rect x="170" y="13" width="97.5" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="273.5" y="27" font-size="13" fill="currentColor">2machines</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">AEGIS</text><rect x="170" y="43" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="57" font-size="13" fill="currentColor">8machines</text></svg><div class="note">Section 7 / Table 2: AEGIS detected 8 of 8 faulty machines; vendor-provided offline diagnostics detected 2 of 8.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Separating cheap inline sensing from definitive off-path verification resolves the overhead-versus-accuracy dilemma of online SDC detection.</li>
+<li>In low-precision training, checksums are good sensors but bad judges; bitwise replay makes the verdict deterministic.</li>
+<li>Most SDCs in production were silent, and offline diagnostics missed most faulty machines.</li>
+<li>Part of OSDI 2026's training-reliability session, following TrainCheck and the straggler study at OSDI 2025.</li>
+<li>Limitation: coverage depends on the detectors implemented (matmul and self-equivalent segments), and results come from one operator's fleet.</li>
+</ul></div>
+<div class="pn"><a href="../rlinf/">← RLinf: Flexible and Efficient Large-Scale Reinforc</a><span></span></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

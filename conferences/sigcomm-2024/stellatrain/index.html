@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accelerating Model Training in Multi-cluster Environments with Consumer-grade GPUs · SIGCOMM 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← SIGCOMM 2024</a><div class="ttl">Accelerating Model Training in Multi-cluster Environments with Consumer-grade GPUs</div></div>
+<div class="meta"><span>SIGCOMM 2024</span><span>Hwijoon Lim et al. (KAIST, UC Irvine, VMware Research)</span><span class="tags"><span class="tagc">training over WAN</span><span class="tagc">gradient compression</span></span><span><a href="https://ina.kaist.ac.kr/projects/stellatrain/" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://ina.kaist.ac.kr/assets/bibliography/Stellatrain.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Up to 104x faster than PyTorch DDP under fluctuating inter-cluster bandwidth, 257.3x and 78.1x faster at 100 Mbps and 500 Mbps, and 64.5% lower cloud cost with 28.9% shorter training time when co-training on-premises and cloud GPUs (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>Datacenter training assumes NVLink inside the node and 100+ Gbps between nodes; compression and pipelining schemes from that world need at least 25 Gbps to be efficient. The setting here is different: a lab with RTX 3090, 3060 and 2080 servers on a 1 to 10 Gbps LAN, plus a handful of V100 cloud instances reachable over a WAN whose bandwidth, measured between CloudLab sites in Utah and Wisconsin, fluctuates between 50 Mbps and about 1 Gbps. Figure 2 of the paper shows that the model-size-over-batch-time ratio of common models lies far outside that bandwidth range.</p>
+<p>Consumer GPUs do not support direct GPU-to-GPU transfers, so gradients must pass through the CPU anyway, and on consumer GPUs with small memory the optimizer and compression steps already take more than 43% of iteration time. Running them on the CPU naively is an order of magnitude slower; optimizing a ViT-B on a CPU took 17.2x longer than on an RTX 2080 Ti. Synchronous updates leave GPUs idle while gradients cross the WAN; asynchronous updates accumulate staleness that slows convergence.</p>
+<p>There is also no single right configuration. Lower bandwidth calls for higher compression or larger batches, but both slow convergence per sample, so time-to-accuracy (TTA), the product of iteration speed and convergence speed, must be optimized directly and re-optimized as bandwidth changes.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>CPU-offloaded pipeline with partial staleness.</strong> The GPU runs forward and backward passes; gradients are copied to the CPU, which compresses, exchanges and applies them. To keep the GPU busy, StellaTrain lets the next iteration start before all updates arrive: layers that the next forward pass touches first are transferred and applied first, and later layers may use parameters that are one step stale. This overlaps GPU compute with CPU work and with both LAN and WAN transfers, and frees GPU memory and cycles for the passes themselves.</p>
+<p><strong>Cache-aware sparsification.</strong> Threshold-v sparsification selects gradient elements above a magnitude threshold without sorting. StellaTrain changes the unit of selection to 16-element blocks matching a 64-byte cache line: it picks the top k/16 blocks by cumulative magnitude and sends all 16 elements of each. An AIMD controller adjusts the threshold so the selected block count tracks the target. This raises CPU cache hit rates in the optimizer, giving up to 7.6x faster sparse optimization and 3.3x faster compression than the vanilla scheme, with marginal effect on convergence. Compressed gradients are stored in COO format.</p>
+<p><strong>CPU sparse optimizer.</strong> Because only the selected blocks change, the optimizer touches only those parameters and their momentum terms. Together with the cache-aware layout this yields a 128x speedup in optimization at 99% compression, which is what makes CPU offload viable.</p>
+<p><strong>Configuration controller.</strong> StellaTrain measures bandwidth continuously and chooses batch size and compression rate to minimize TTA, using Bayesian optimization over a convergence model and Nelder-Mead search over iteration speed. When WAN bandwidth drops, it moves to higher compression or larger batches; when it recovers, it moves back.</p><div class="dg"><div class="cap">StellaTrain pipeline on a consumer GPU node</div><pre class="ascii">GPU :  [fwd n][bwd n ]            [fwd n+1][bwd n+1]   &lt;- never waits
+         grads -&gt;|                    ^ early layers updated first,
+CPU :            [cache-aware sparsify][sparse optimizer]  late layers
+                   top k/16 64B blocks   only touched params   1 step stale
+LAN/WAN:           [send COO blocks ===== WAN 100 Mbps..1 Gbps =====&gt;]
+controller: bandwidth -&gt; (batch size, compression rate) to minimize TTA
+            Bayesian opt (convergence) + Nelder-Mead (iteration speed)</pre></div><div class="dg"><div class="cap">Hybrid cluster the system targets</div><pre class="ascii">on-prem cluster A (RTX 3090/3060/2080)   cloud (V100 x4)
+   1-10 Gbps LAN, CPU on every path         10-40 Gbps
+          \___________ WAN 100 Mbps - 1 Gbps, fluctuating ______/</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Experiments use mixed consumer GPUs (RTX 4090, 3090, 2080 Ti) with V100 cloud instances, models ResNet152, ViT-Base-16 and Swin-B, and baselines PyTorch DDP, BytePS with compression and Espresso, all with heterogeneity-aware settings. Bandwidth between clusters is throttled to 100 Mbps, 500 Mbps and 1 Gbps, or replayed from measured WAN traces.</p>
+<p>Under fluctuating WAN bandwidth StellaTrain reduces TTA by up to <strong>104x</strong> compared with PyTorch DDP. At fixed 100 Mbps and 500 Mbps the speedups are 257.3x and 78.1x. The gains come from the pipeline keeping GPUs busy and from the controller moving to aggressive compression and larger batches when bandwidth is scarce, while convergence per sample is only mildly affected.</p>
+<p>For cost, the paper compares three configurations: six on-premises RTX GPUs alone, eight cloud V100s alone, and six RTX plus four V100 co-trained with StellaTrain. Co-training reduces cloud cost by 64.5% (FP32) and 45.1% (FP16) while also shortening training time by 28.9%. The paper notes that for FP32 a V100 is slower than an RTX 2080 Ti; datacenter GPUs win only in FP16.</p><div class="chart"><div class="cap">Time-to-accuracy speedup over PyTorch DDP in inter-cluster settings</div><svg viewBox="0 0 640 106" role="img" aria-label="Time-to-accuracy speedup over PyTorch DDP in inter-cluster settings"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">100 Mbps</text><rect x="170" y="13" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="566.0" y="27" font-size="13" fill="currentColor">257.3x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">500 Mbps</text><rect x="170" y="43" width="118.4" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="294.4" y="57" font-size="13" fill="currentColor">78.1x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">Fluctuating WAN trace</text><rect x="170" y="73" width="157.6" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="333.6" y="87" font-size="13" fill="currentColor">104x</text></svg><div class="note">Abstract: 257.3x at 100 Mbps, 78.1x at 500 Mbps, and up to 104x under fluctuating WAN bandwidth traces.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>When the CPU is unavoidably on the data path, make it the place where compression and optimization happen, and design those steps for cache lines rather than for GPUs.</li>
+<li>Time-to-accuracy, not iteration time or GPU utilization, is the objective; batch size and compression rate must be re-tuned to the current bandwidth.</li>
+<li>Bounded, layer-ordered staleness buys overlap without the convergence penalty of fully asynchronous training.</li>
+<li>Limitation: results are for vision models at lab scale; LLM-scale models with optimizer states that do not fit in CPU memory are not addressed.</li>
+<li>It is the one SIGCOMM 2024 ML paper aimed at small players rather than hyperscalers, and it anticipates geo-distributed training work such as GeoOrchestra (SIGCOMM 2026).</li>
+</ul></div>
+<div class="pn"><a href="../mccs/">← MCCS: A Service-based Approach to Collective Commu</a><span></span></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

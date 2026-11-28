@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Understanding Stragglers in Large Model Training Using What-if Analysis · OSDI 2025</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← OSDI 2025</a><div class="ttl">Understanding Stragglers in Large Model Training Using What-if Analysis</div></div>
+<div class="meta"><span>OSDI 2025</span><span>Jinkun Lin et al. (New York University, ByteDance Seed, Zhejiang University, ByteDance)</span><span class="tags"><span class="tagc">training reliability</span><span class="tagc">LLM training</span></span><span><a href="https://www.usenix.org/conference/osdi25/presentation/lin-jinkun" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://www.usenix.org/system/files/osdi25-lin-jinkun.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> 42.5% of jobs are at least 10% slower because of stragglers and at the tail jobs waste 45% of their allocated resources; most stragglers come from computation imbalance (pipeline stage partitioning, sequence-length variance) and garbage-collection pauses rather than faulty hardware (Section 1).</p></div>
+<div class="sec"><h2>Problem</h2><p>Hybrid-parallel training with data, tensor, pipeline and context parallelism makes every step a chain of collective operations. If one worker is slow, all its peers wait at the next collective. The usual mental model is that stragglers are a hardware problem: a degraded GPU, a slow NIC, a bad link, to be found and drained.</p>
+<p>The authors argue that this is untested. Stragglers can also come from unpredictable stalls affecting workers at different times (such as garbage collection), from data skew, or from poor partitioning of work across pipeline stages. Distinguishing these requires knowing what a job <em>would</em> have taken without the slow operations, which raw step times cannot tell. The cluster studied has DGX-like servers with eight GPUs, several high-bandwidth NICs, overprovisioned networking, and jobs running customized Megatron-LM with exclusive GPUs.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Traces.</strong> For five months, training jobs in the cluster recorded operation-level traces (compute kernels and communication operations with timing per worker). The study covers jobs using data, tensor and pipeline parallelism; expert parallelism was not used in the analyzed jobs.</p>
+<p><strong>What-if analysis.</strong> From each job's trace the authors build its dependency model: which operations wait on which, within a worker and across collectives. A simulator then re-executes the job with chosen operations set to their non-straggling durations, giving an ideal completion time T_ideal. Slowdown is T / T_ideal. By fixing only subsets (operations on one worker, only the last pipeline stage, only compute or only communication) they attribute the slowdown: for example the share recovered by fixing the slowest 3% of workers indicates whether a few bad machines are to blame.</p>
+<p><strong>Root-cause analysis.</strong> Combining simulation with manual inspection they identify recurring causes. <strong>Last-stage imbalance</strong>: the final pipeline stage also computes the loss and logits, so its forward and backward compute were 2.07x and 1.41x an average stage in one job. <strong>Sequence-length imbalance</strong>: long-context datasets have long-tailed lengths and microbatch time tracks the sum of squared sequence lengths, so random data-parallel ranks straggle each step. <strong>Garbage-collection pauses</strong> in the Python process stall individual workers.</p>
+<p><strong>SMon.</strong> Parts of the pipeline were turned into a monitoring system, SMon, deployed at ByteDance and used by on-call engineers to detect stragglers in important jobs.</p><div class="dg"><div class="cap">What-if analysis on a job trace</div><pre class="ascii">job trace: ops per worker with timings + dependencies (collectives)
+        |
+        v
+dependency graph  ----simulate with selected ops &#x27;fixed&#x27;----&gt;  T_ideal(S)
+                  (fixed op time = typical peer duration)
+slowdown = T_actual / T_ideal(all)
+attribution: fix only {slowest 3% workers} / {last PP stage} /
+             {compute ops} / {comm ops} -&gt; share of slowdown recovered</pre></div><div class="dg"><div class="cap">Why a slow rank stalls everyone</div><pre class="ascii">DP rank 0: [F&amp;B microbatch, short seqs   ]....wait....[allreduce]
+DP rank 1: [F&amp;B microbatch, one 32K seq ...................][allreduce]
+DP rank 2: [F&amp;B, short seqs ]..........wait.............[allreduce]
+step time = slowest rank; the slow rank changes every step
+(sequence-length variance, not a faulty GPU)</pre></div></div>
+<div class="sec"><h2>Results</h2><p>The study uses a five-month trace from ByteDance's LLM training cluster. Key findings: stragglers are widespread, with <strong>42.5% of jobs at least 10% slower</strong> because of them; at the tail, stragglers make jobs waste <strong>45% of their allocated resources</strong>. Within a straggling job most steps are slowed similarly, so the problems are persistent rather than transient. Stragglers are more often caused by slow <strong>computation</strong> than slow communication, and job size does not correlate positively with straggler slowdown.</p>
+<p>Slow workers due to hardware explain only a minority of cases. Pipeline-stage imbalance, especially the last stage (still 1.55x the other stages in forward compute even after manual tuning in one job), sequence-length imbalance in long-context jobs, and garbage-collection pauses account for many of the observed stragglers. These point to software fixes (balanced partitioning, length-aware packing, controlled GC) rather than hardware replacement.</p><div class="dg"><div class="cap">Sketch of the result</div><pre class="ascii">share of jobs by straggler slowdown (Section 4.1)
+ &gt;= 10% slower :  ##########################  42.5% of jobs
+ tail jobs     :  up to 45% of allocated GPU resources wasted</pre></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>In production LLM training, stragglers are mostly a software and workload-balance problem, not a hardware one.</li>
+<li>What-if simulation on dependency-aware traces turns "the job is slow" into attributable causes.</li>
+<li>Three practical culprits: loss computation on the last pipeline stage, long-tailed sequence lengths, and garbage collection.</li>
+<li>Complements WLB-LLM in the same program, which fixes the sequence-length imbalance this study measures.</li>
+<li>Limitation: one company's cluster and Megatron-based stack, without expert parallelism; causes may differ elsewhere.</li>
+</ul></div>
+<div class="pn"><a href="../traincheck/">← Training with Confidence: Catching Silent Errors i</a><a href="../fuselink/">Enabling Efficient GPU Communication over Multiple →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

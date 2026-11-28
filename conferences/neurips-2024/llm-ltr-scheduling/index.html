@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Efficient LLM Scheduling by Learning to Rank · NeurIPS 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← NeurIPS 2024</a><div class="ttl">Efficient LLM Scheduling by Learning to Rank</div></div>
+<div class="meta"><span>NeurIPS 2024</span><span>Yichao Fu et al. (UC San Diego, Tsinghua University, Snowflake, UC Berkeley)</span><span class="tags"><span class="tagc">LLM serving</span><span class="tagc">GPU scheduling</span></span><span><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/6c8985579293e0209bdaa4f21bb1d237-Abstract-Conference.html" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/6c8985579293e0209bdaa4f21bb1d237-Paper-Conference.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> 2.8x lower latency in chatbot serving and 6.5x higher throughput in synthetic data generation compared with the state-of-the-art serving system (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>A serving engine such as vLLM admits requests in arrival order. The paper's toy example makes the cost concrete: with throughput of one token per second, a 10-token request arriving before a 2-token and a 1-token request gives per-token latencies of 1, 6 and 13 seconds (average 6.67), while serving the short ones first gives 1.3, 1.5 and 1 (average 1.27), a 5.3x difference. In real traces the generated lengths vary by two orders of magnitude, so head-of-line blocking is severe under load.</p>
+<p>Shortest-job-first and shortest-remaining-time-first fix this but need the job lengths. Prior attempts predicted the exact output length with a regression or classification model, or made the LLM itself guess (Perception Only), and the predictions were noisy enough that the resulting schedules did not approach SJF. Multi-level feedback queues (FastServe) approximate SRTF without prediction but add preemption and KV-cache swapping overhead.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Rank, not length.</strong> The authors argue that SJF only needs a correct ordering. They propose Kendall's Tau between a predicted ordering and the oracle (true lengths) as the schedule quality metric and show empirically that higher Tau translates to lower latency and higher throughput, which turns scheduler design into a ranking problem.</p>
+<p><strong>Learning-to-rank predictor.</strong> A small OPT-125M (OPT-350M for the 70B target) reads each prompt and emits a score. It is trained on 10k prompts with the ListMLE listwise loss so that scores reproduce the ordering of true generation lengths within a batch, rather than the lengths themselves. Inference on a batch of new prompts costs a negligible fraction of an LLM step.</p>
+<p><strong>Ranking scheduler.</strong> At every iteration, new arrivals are scored in a batch and appended to the queue, the queue is sorted by (priority, score), and the running batch is filled from the front. To avoid starving long requests, a request that waits beyond a threshold is promoted to high priority for a quantum of iterations and then demoted. The scheduler is about 500 lines on top of vLLM and works for both online chat (minimize latency) and offline batch generation (maximize throughput).</p><div class="dg"><div class="cap">Per-iteration ranking scheduler</div><pre class="ascii">new requests --&gt; [OPT-125M ranker] --&gt; score per prompt (lower = shorter)
+                                          |
+waiting queue:  sort by (priority, score) ---&gt; fill running batch
+                                          |
+starvation guard: waited &gt; threshold ? promote for Q iterations, then demote
+FCFS:  R0(10 tok) R1(2) R2(1)      -&gt;  avg 6.67 s/token
+rank:  R2(1) R1(2) R0(10)          -&gt;  avg 1.27 s/token</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Testbed: a DGX server with 8 A100 40GB GPUs; Llama-3 8B on one GPU and Llama-3 70B with 8-way tensor parallelism, FP16/BF16; workloads sampled from ShareGPT and LMSYS-Chat-1M (10k prompts for serving, 10k for training the ranker), sampling at temperature 1.0. Baselines on vLLM v0.4.1: FCFS, a multi-level feedback queue with chunked prefill, Perception Only, and a length classifier with the same OPT backbone.</p>
+<p>The ranking scheduler attains the highest Kendall's Tau and the best end-to-end numbers: up to 2.8x lower p90 per-token latency for chatbot serving and 6.5x higher request throughput for offline synthetic data generation, with predictor overhead that is negligible relative to an LLM iteration.</p><div class="chart"><div class="cap">Improvement over FCFS in vLLM</div><svg viewBox="0 0 640 76" role="img" aria-label="Improvement over FCFS in vLLM"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">FCFS (vLLM default)</text><rect x="170" y="13" width="139.3" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="315.3" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">Learning-to-rank scheduler (latency gain)</text><rect x="170" y="43" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="57" font-size="13" fill="currentColor">2.8x</text></svg><div class="note">Abstract and Section 5: 2.8x lower p90 latency in chatbot serving (Llama-3 on ShareGPT and LMSYS-Chat-1M); throughput for synthetic data generation improves 6.5x.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Scheduling needs the order of job lengths, not the lengths; ranking is an easier and more robust prediction target.</li>
+<li>Kendall's Tau against the oracle is a useful offline proxy for how good a length predictor will be for scheduling.</li>
+<li>A 125M-parameter ranker amortizes to nothing against a 70B forward pass, so prediction-based scheduling is practical in production engines.</li>
+<li>Length-aware scheduling has since appeared in vLLM and SGLang variants and in later work on preemption and on data-parallel routing (for example BalanceRoute at NeurIPS 2026).</li>
+<li>Limitation: the ranker is trained per model and dataset; distribution shift in prompts degrades the ordering.</li>
+</ul></div>
+<div class="pn"><a href="../snapkv/">← SnapKV: LLM Knows What You are Looking for Before </a><a href="../moe-dynamic-gating/">Toward Efficient Inference for Mixture of Experts →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

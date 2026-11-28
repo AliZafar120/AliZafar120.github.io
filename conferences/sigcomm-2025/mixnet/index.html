@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MixNet: A Runtime Reconfigurable Optical-Electrical Fabric for Distributed Mixture-of-Experts Training · SIGCOMM 2025</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← SIGCOMM 2025</a><div class="ttl">MixNet: A Runtime Reconfigurable Optical-Electrical Fabric for Distributed Mixture-of-Experts Training</div></div>
+<div class="meta"><span>SIGCOMM 2025</span><span>Xudong Liao et al. (HKUST, USTC, MIT, Peking University, Meta, EmbedWay, Xiamen University)</span><span class="tags"><span class="tagc">optical interconnects</span><span class="tagc">MoE</span></span><span><a href="https://arxiv.org/abs/2501.03905" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://arxiv.org/pdf/2501.03905" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> On a 32-A100 prototype and in packet-level simulation MixNet trains as fast as a non-blocking fat-tree while improving networking cost-efficiency by 1.2x to 1.5x at 100 Gbps and 1.9x to 2.3x at 400 Gbps (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>In expert parallelism each GPU holds some experts, and in every MoE layer tokens are dispatched to their chosen experts and combined back with two all-to-alls. The traffic matrix is set by the gate, so it is not known before training and shifts across layers and iterations. Dense parallelisms (TP, DP, PP) have fixed patterns and need at most a one-shot topology choice; EP does not.</p>
+<p>Electrical fabrics handle this by brute force: a non-blocking fat-tree or rail-optimized network supports any traffic matrix, at high switch and transceiver cost that grows with link speed. Earlier optical proposals (TopoOpt-style) configure the OCS topology once for a job's stable spatial pattern. Commodity OCS technologies trade reconfiguration speed against port count (Table 2 of the paper): microsecond-scale silicon photonics and PLZT have few ports, while large MEMS switches take tens of milliseconds, so a single global OCS can neither scale to tens of thousands of GPUs nor reconfigure in time.</p>
+<p>The measurement study supplies the way out: in production MoE training the all-to-all traffic is highly local, concentrated among GPUs of a few servers, because only expert layers communicate across servers and experts within a group exchange most tokens. Global reconfiguration is therefore unnecessary.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Regionally reconfigurable high-bandwidth domain.</strong> Servers are grouped into regions. Each server keeps some NICs on the existing electrical packet-switched (EPS) fabric and connects the others (two to six of its eight) to a regional OCS. Since millisecond OCSes support up to about 500 ports, a region spans roughly 80 to 250 servers. The OCS is sliced so each slice forms the regional topology among its servers.</p>
+<p><strong>When to reconfigure.</strong> An OCS carries no packets while reconfiguring, so the change must finish before the all-to-all starts. MixNet triggers reconfiguration at the start of the attention computation of each layer; the attention time is larger than the millisecond reconfiguration latency, so the cost is hidden.</p>
+<p><strong>How to reconfigure.</strong> A runtime monitor tracks regional expert-traffic demand; a topology algorithm turns the predicted demand matrix into circuit assignments for each regional OCS; and the controller programs the switch. Dense-parallel traffic stays on the EPS fabric, which also carries whatever expert traffic the circuits cannot.</p>
+<p><strong>Collective runtime.</strong> A customized communication library splits each EP all-to-all between circuits and the packet fabric according to the installed topology, so the application keeps a normal all-to-all interface.</p><div class="dg"><div class="cap">MixNet fabric: EPS for everything, regional OCS for expert traffic</div><pre class="ascii">            electrical packet fabric (fat-tree / rail, all traffic)
+         +-------------------------------------------------------+
+           |      |      |      |               |      |      |
+       +-[NIC]--[NIC]--[NIC]-+          +-[NIC]--[NIC]--[NIC]-+
+       | server 1..k (8 NICs)|   ...    | server ...          |
+       +-[NIC]--[NIC]--[NIC]-+          +-[NIC]--[NIC]--[NIC]-+
+           |      |      |                  |      |      |
+        +--------------------+           +--------------------+
+        | regional OCS (ms)  |           | regional OCS (ms)  |
+        | ~500 ports, region |           | 80-250 servers     |
+        +--------------------+           +--------------------+
+ controller: predict EP demand -&gt; circuits -&gt; program OCS per region</pre></div><div class="dg"><div class="cap">Hiding reconfiguration inside each MoE layer</div><pre class="ascii">layer l:  [attention ............][A2A dispatch][experts][A2A combine]
+OCS:      [reconfigure (ms)]-ready-&gt;| circuits match this layer&#x27;s demand
+dense TP/DP/PP traffic stays on EPS; leftover EP traffic falls back to EPS</pre></div></div>
+<div class="sec"><h2>Results</h2><p>The prototype has 32 NVIDIA A100 GPUs, 16 Mellanox NICs, a Polatis millisecond OCS and an Ethernet switch, and trains state-of-the-art MoE models with in-training reconfiguration. Large-scale results come from an htsim packet-level simulator calibrated against the testbed, comparing MixNet with a 1:1 fat-tree, a 3:1 oversubscribed fat-tree and NVIDIA's rail-optimized fabric on four representative MoE models.</p>
+<p>MixNet matches the iteration time of the non-blocking fat-tree and rail-optimized fabrics and beats the oversubscribed fat-tree, at much lower network cost. Cost-efficiency (performance per dollar) improves by 1.2x to 1.5x over fat-tree at 100 Gbps and 1.9x to 2.3x at 400 Gbps, and by 1.4x to 1.5x (2.3x to 2.4x) over rail-optimized; on average the fabric costs 2.3x less than a fat-tree at 400 Gbps. The advantage grows with link speed because optical ports avoid the cost of high-speed electrical switching.</p><div class="chart"><div class="cap">Networking cost-efficiency of MixNet relative to fat-tree (upper end of range)</div><svg viewBox="0 0 640 106" role="img" aria-label="Networking cost-efficiency of MixNet relative to fat-tree (upper end of range)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Fat-tree</text><rect x="170" y="13" width="169.6" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="345.6" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">MixNet, 100 Gbps</text><rect x="170" y="43" width="254.3" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="430.3" y="57" font-size="13" fill="currentColor">1.5x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">MixNet, 400 Gbps</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">2.3x</text></svg><div class="note">Abstract and Section 1: 1.2x to 1.5x at 100 Gbps and 1.9x to 2.3x at 400 Gbps versus non-blocking fat-tree; bars show the upper end of each range.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>MoE traffic is dynamic but local; regional reconfiguration sidesteps the OCS port-count versus speed trade-off.</li>
+<li>The attention phase is a natural window to hide millisecond reconfiguration before each all-to-all.</li>
+<li>Keeping an electrical fabric for dense parallelism and fallback makes the optical part an accelerator rather than a single point of failure.</li>
+<li>Limitation: large-scale results are simulated; reconfiguration depends on predicting expert demand a layer ahead.</li>
+</ul></div>
+<div class="pn"><span></span><a href="../infinitehbd/">InfiniteHBD: Building Datacenter-Scale High-Bandwi →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Punica: Multi-Tenant LoRA Serving · MLSys 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← MLSys 2024</a><div class="ttl">Punica: Multi-Tenant LoRA Serving</div></div>
+<div class="meta"><span>MLSys 2024</span><span>Lequn Chen et al. (University of Washington, Duke University, OctoAI)</span><span class="tags"><span class="tagc">multi-LoRA serving</span><span class="tagc">GPU kernels</span><span class="tagc">LLM serving</span></span><span><a href="https://proceedings.mlsys.org/paper_files/paper/2024/hash/054de805fcceb78a201f5e9d53c85908-Abstract-Conference.html" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://proceedings.mlsys.org/paper_files/paper/2024/file/054de805fcceb78a201f5e9d53c85908-Paper-Conference.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> 12x higher throughput than state-of-the-art LLM serving systems on a fixed GPU cluster when serving multiple LoRA models, adding only 2 ms latency per token (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>LoRA fine-tuning adds two small matrices A and B per layer (rank around 16) and leaves the base weights W unchanged, so each adapter is only 0.1% to 1% of the model. A natural serving approach is to merge W + AB and treat each fine-tune as its own model, which forfeits the sharing: n models need n times the GPU memory, and requests for different adapters cannot share a batch.</p>
+<p>Batching matters most in the decode stage. On an A100, raising the decode batch from 1 to 32 increases step latency only from 11 ms to 13 ms for short sequences. Without cross-adapter batching, a multi-tenant workload where each request targets a different adapter gets batch size 1 and wastes the GPU.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Split the computation.</strong> For a batch of requests, the backbone projection x W is computed once for everyone with a normal GEMM. The LoRA addon x A_i B_i differs per request; Punica computes it with SGMV.</p>
+<p><strong>SGMV kernel.</strong> Requests are ordered so those using the same adapter are contiguous, forming segments. The kernel gathers each segment's adapter matrices and computes Y[s_i:s_(i+1)] += X[s_i:s_(i+1)] @ W_i for all segments in one launch, using tensor cores. Grouping by adapter raises arithmetic intensity when several requests share an adapter, and the paper finds batching different adapters costs almost the same as batching the same one.</p>
+<p><strong>Scheduling.</strong> A new request goes to the GPU with the largest current batch that still has room (max batch 32) and enough KV cache memory; this keeps busy GPUs busy and lets idle ones be released. Missing adapters are loaded asynchronously from host memory (about 2 ms for a whole adapter over PCIe Gen4) while the GPU keeps running other requests. When a GPU runs out of KV cache space, the newest request is migrated by cancelling it and re-running prefill on another GPU.</p>
+<p><strong>Runtime details.</strong> A paged, batch-outermost KV cache layout enables continuous batching, FlashInfer handles batched prefill and decode attention, and prefill and decode requests share one batch for the dense projections.</p><div class="dg"><div class="cap">One batch, many adapters</div><pre class="ascii">batch rows (sorted by adapter):  r1 r2 | r3 | r4 r5 r6
+                                   LoRA1   LoRA2  LoRA3
+           +------------------------------+
+x  -------&gt;|  x @ W   (one GEMM, shared)  |--------+
+           +------------------------------+        |
+           +------------------------------+        v
+x  -------&gt;| SGMV: segment i uses A_i,B_i |----&gt; y = xW + x A_i B_i
+           +------------------------------+
+GPU memory: 1 base model + many small A,B + paged KV cache</pre></div><div class="dg"><div class="cap">Cluster scheduling</div><pre class="ascii">new request (adapter k)
+      |
+scheduler --&gt; pick GPU with LARGEST batch that has room + KV memory
+      |            (adapter k missing? async H2D copy, ~2 ms)
+      v
+ GPU1 [32/32]  GPU2 [27/32] &lt;-- goes here   GPU3 [0/32] -&gt; can be released
+KV memory full -&gt; evict newest request -&gt; re-prefill on another GPU</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Testbeds are a single A100 80GB server and two HGX A100 40GB servers (16 GPUs), with LoRA rank 16 on Llama-2 7B, 13B and 70B, and ShareGPT prompt and response lengths. Workloads vary adapter popularity from Distinct (every request a different adapter) to Identical. Baselines are Hugging Face Transformers with PEFT, DeepSpeed, FasterTransformer and vLLM; the latter two run backbone-only because they lacked LoRA support, and switching costs are ignored for all baselines.</p>
+<p>The abstract's headline: on a fixed-size cluster Punica achieves <strong>12x higher throughput</strong> than state-of-the-art serving systems for multi-LoRA workloads, at a cost of about <strong>2 ms</strong> extra latency per token. Its throughput stays nearly flat across the Distinct, Uniform, Skewed and Identical distributions, while baselines collapse when requests target many different adapters.</p><div class="chart"><div class="cap">Multi-LoRA serving throughput (headline, abstract)</div><svg viewBox="0 0 640 76" role="img" aria-label="Multi-LoRA serving throughput (headline, abstract)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Best baseline</text><rect x="170" y="13" width="32.5" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="208.5" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">Punica</text><rect x="170" y="43" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="57" font-size="13" fill="currentColor">12x</text></svg><div class="note">Abstract: 12x higher throughput than state-of-the-art serving systems on the same GPUs.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Fine-tuned variants of one base model should be served as one model plus per-request deltas.</li>
+<li>A segmented gather kernel makes heterogeneous LoRA batches nearly as cheap as homogeneous ones.</li>
+<li>Cheap adapter loading lets the scheduler ignore which adapters are resident and simply consolidate load.</li>
+<li>SGMV-style kernels were adopted widely; multi-LoRA support in vLLM and SGLang builds on Punica and S-LoRA kernels.</li>
+<li>Limitation: migration recomputes prefill rather than moving KV cache, and evaluation uses random adapter weights (fine for latency, silent on quality).</li>
+</ul></div>
+<div class="pn"><a href="../atom/">← Atom: Low-Bit Quantization for Efficient and Accur</a><a href="../s-lora/">SLoRA: Scalable Serving of Thousands of LoRA Adapt →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

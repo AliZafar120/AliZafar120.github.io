@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KUNSERVE: Parameter-centric Memory Management for Efficient Memory Overloading Handling in LLM Serving · EuroSys 2026</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← EuroSys 2026</a><div class="ttl">KUNSERVE: Parameter-centric Memory Management for Efficient Memory Overloading Handling in LLM Serving</div></div>
+<div class="meta"><span>EuroSys 2026</span><span>Rongxin Cheng et al. (Shanghai Jiao Tong University)</span><span class="tags"><span class="tagc">LLM serving</span><span class="tagc">KV cache</span><span class="tagc">GPU memory</span></span><span><a href="https://arxiv.org/abs/2412.18169" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://arxiv.org/pdf/2412.18169" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Tail TTFT under memory throttling reduced by up to 72.2x compared with Llumnix, vLLM and InferCept (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>Each in-flight request holds a KV cache that grows with every generated token, and a GPU that is already serving a full batch cannot admit anything else. Workloads such as BurstGPT have bursts where many long requests arrive together; the paper measures serving latency spikes of up to 239x during such bursts because new requests sit in a queue until memory frees up.</p>
+<p>Existing remedies all move KV cache rather than create room for it. vLLM preempts a request by swapping its cache to host memory or dropping it for later recomputation, which still shows up to 100x tail-latency increases. InferCept optimizes the swap path but queued requests still wait for running requests to complete (a 92x TTFT spike in the paper's measurements). Llumnix migrates requests to a less loaded instance, but during a burst every instance is loaded, and migrating requests themselves occupy memory, giving 148x P99 TTFT. In each case one set of queued requests simply replaces another.</p>
+<p>Meanwhile every instance holds a full copy of the model. For the models studied, parameters occupy 34% to 74% of GPU memory, and that copy is identical across all the replicas serving the same model.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Parameter-centric memory management.</strong> KunServe treats replicated parameters, not KV cache, as the thing to evict. When an instance detects KV-cache throttling, a <strong>drop plan</strong> is generated by a greedy O(N log N) algorithm that groups instances and chooses which layers each GPU in the group drops, under the constraint that at least one complete copy of every layer remains within the group. Dropping is instant and frees tens of gigabytes per GPU.</p>
+<p><strong>On-the-fly pipeline parallelism.</strong> A GPU that dropped layers 16 to 31 can no longer run a request alone. Requests on such GPUs switch to pipelined execution: the GPU computes its remaining layers and ships activations to a peer that holds the dropped ones. This reuses standard pipeline-parallel inference, but assembled dynamically among instances that were independent replicas a moment earlier.</p>
+<p><strong>Coordinated KV-cache exchange.</strong> KV cache is tied to the layers that produced it, so in-flight requests whose layers moved must have their cache moved too. KunServe transfers the cache in fine-grained chunks and prioritizes the activation traffic of the pipeline, pausing cache transfers during critical pipeline stages so the live requests are not delayed.</p>
+<p><strong>Memory remapping and restoration.</strong> Freed parameter memory is remapped into KV-cache regions through CUDA virtual memory APIs (cuMemCreate and cuMemMap), so attention kernels see contiguous cache space without modification. When KV-cache usage falls below half the GPU, parameters are pulled back from peers over the inter-instance network and the GPU returns to independent serving.</p><div class="dg"><div class="cap">Throttling: drop replicated layers, pipeline across peers</div><pre class="ascii">normal                              under KV-cache pressure
+GPU0: [L0..L31 params][KV cache]    GPU0: [L0..L15 ][   KV cache (bigger)   ]
+GPU1: [L0..L31 params][KV cache]    GPU1: [L16..L31][   KV cache (bigger)   ]
+two full replicas, both full        req on GPU0: L0-15 --act--&gt; GPU1 L16-31
+                                    req on GPU1: L16-31 &lt;--act-- GPU0 L0-15
+                                    KV chunks exchanged behind activations
+                                    usage &lt; 50% -&gt; pull params back, split</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Evaluated with Qwen-2.5-14B and Qwen-2.5-72B on two clusters: A800 80GB servers with one GPU each, and H800 80GB nodes with 2x8 NVLink GPUs. Baselines are vLLM (default and with pipeline parallelism), InferCept and Llumnix. Workloads are BurstGPT (average 642 input / 262 output tokens), ShareGPT (1,660 / 373) and LongBench (5.9K / 499).</p>
+<p>KunServe achieves <strong>12.7x to 72.2x lower P99 TTFT</strong> than the baselines under throttling and 7.2% to 12.8% fewer SLO violations. The cost is in decoding speed during the pipelined phase: P50 TPOT is 15.8% to 22.7% higher in some workloads because of the inter-GPU activation hops. In an extreme burst, KunServe takes 152 s to hit the memory limit, 1.5x longer than vLLM, since the dropped parameters buy that much extra cache.</p><div class="chart"><div class="cap">P99 TTFT reduction under throttling (headline)</div><svg viewBox="0 0 640 106" role="img" aria-label="P99 TTFT reduction under throttling (headline)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Baselines (vLLM, InferCept, Llumnix)</text><rect x="170" y="13" width="5.4" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="181.4" y="27" font-size="13" fill="currentColor">1x lower than baseline</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">KunServe (smallest gain)</text><rect x="170" y="43" width="68.6" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="244.6" y="57" font-size="13" fill="currentColor">12.7x lower than baseline</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">KunServe (largest gain)</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">72.2x lower than baseline</text></svg><div class="note">Abstract and evaluation: 12.7x to 72.2x faster P99 TTFT than Llumnix, vLLM and InferCept; shown as the range endpoints.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Replicated model weights are the largest reclaimable resource on a serving GPU; evicting requests instead only reshuffles the problem.</li>
+<li>Pipeline parallelism can be assembled dynamically among replicas, not just configured statically at deployment time.</li>
+<li>The trade is TTFT for TPOT: tail first-token latency improves by orders of magnitude while decoding slows by tens of percent during the degraded phase.</li>
+<li>Limitation: it needs a fast network between instances for activations and KV chunks, and benefits shrink for models whose parameters are a small share of GPU memory.</li>
+</ul></div>
+<div class="pn"><a href="../adaserve/">← AdaServe: Accelerating Multi-SLO LLM Serving with </a><a href="../fmoe-expert-offloading/">Taming Latency-Memory Trade-Off in MoE-Based LLM S →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

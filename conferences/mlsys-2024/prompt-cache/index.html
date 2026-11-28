@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt Cache: Modular Attention Reuse for Low-Latency Inference · MLSys 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← MLSys 2024</a><div class="ttl">Prompt Cache: Modular Attention Reuse for Low-Latency Inference</div></div>
+<div class="meta"><span>MLSys 2024</span><span>In Gim et al. (Yale University, Google)</span><span class="tags"><span class="tagc">KV cache</span><span class="tagc">LLM serving</span></span><span><a href="https://proceedings.mlsys.org/paper_files/paper/2024/hash/a66caa1703fe34705a4368c3014c1966-Abstract-Conference.html" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://proceedings.mlsys.org/paper_files/paper/2024/file/a66caa1703fe34705a4368c3014c1966-Paper-Conference.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Time-to-first-token reductions of 8x for GPU inference and 60x for CPU inference on long-context benchmarks, without changing model parameters and while maintaining output accuracy (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>Prefill cost grows with prompt length, and in long-context applications (legal analysis, document QA, recommendations, robotics prompts built from templates) much of the prompt is text the server has seen before. The KV cache, as used by every serving system at the time, only saves recomputation across decoding steps of the same request.</p>
+<p>Reusing attention states across requests has two problems. First, attention states depend on position: the same document at a different offset gets different positional encodings. Second, the system must recognize which segments in an incoming prompt have cached states, which is hard for arbitrary text.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Prompt Markup Language (PML).</strong> Developers write a <em>schema</em> that declares reusable prompt modules (a system message, a document, a few-shot block) and optional parameters inside them. A prompt is derived from a schema by selecting modules and filling parameters. This makes reusable segments explicit instead of discovered.</p>
+<p><strong>Fixed position IDs per module.</strong> Each module in a schema is assigned its own range of position IDs. When a prompt uses modules 1 and 3 but not 2, the cached states are concatenated with a gap in the position IDs. The paper's empirical finding is that LLMs operate correctly on such discontinuous positions as long as the relative positions within each module are preserved.</p>
+<p><strong>Encoding and reuse.</strong> When a schema is loaded, the attention states (keys and values) of every module are computed once and stored in GPU or CPU memory. For a new prompt the server copies the states of the selected modules, computes attention states only for uncached text such as the user's question and parameter values, and starts decoding. Parameters inside modules are handled by leaving placeholder slots whose states are computed at request time.</p><div class="dg"><div class="cap">Splicing cached modules into a prompt</div><pre class="ascii">schema (PML):   [system msg pos 0-99][doc A pos 100-899][doc B pos 900-1699]
+                       |  precompute K,V once, store in GPU/CPU memory
+                       v
+cache:          KV(system)          KV(doc A)          KV(doc B)
+
+prompt = system + doc B + &quot;question?&quot;
+  prefill input = KV(system) ++ KV(doc B) ++ compute(&quot;question?&quot;)
+  position IDs:   0..99        900..1699      1700..
+                    (gap 100..899 is fine: relative order kept)</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Evaluation uses Llama2, CodeLlama, MPT and Falcon models that fit on one 40 GB GPU, on Intel i9-13900K and AMD Ryzen 9 7950X CPUs with 128 GB RAM, and on RTX 4090, A40 and A100 GPUs. LongBench datasets with 4K to 10K token contexts supply the workloads; documents are defined as modules and task directives stay as uncached text. The baseline is the same pipeline with a regular KV cache.</p>
+<p>Time to first token drops by up to <strong>8x</strong> on GPUs and <strong>60x</strong> on CPUs, with larger gains for longer cached segments since prefill attention is quadratic while copying cached states is linear. Output quality on LongBench stays close to the baseline. The paper also measures the memory cost of storing module states and discusses applications such as code generation and personalization that fit the module structure.</p><div class="chart"><div class="cap">Time-to-first-token speedup over KV-cache baseline</div><svg viewBox="0 0 640 106" role="img" aria-label="Time-to-first-token speedup over KV-cache baseline"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Baseline</text><rect x="170" y="13" width="6.5" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="182.5" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">Prompt Cache (GPU)</text><rect x="170" y="43" width="52.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="228.0" y="57" font-size="13" fill="currentColor">8x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">Prompt Cache (CPU)</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">60x</text></svg><div class="note">Abstract: improvements range from 8x on GPU to 60x on CPU.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Attention states can be reused across requests, not only across decoding steps; this is the core idea behind modern prefix caching.</li>
+<li>Explicit structure (a schema) sidesteps the problem of discovering reusable text automatically.</li>
+<li>Models tolerate gaps in position IDs, which allows non-prefix reuse; later work such as CacheBlend revisited the accuracy side of non-prefix reuse.</li>
+<li>Limitation: developers must write schemas, and storing states for many large modules costs substantial memory.</li>
+</ul></div>
+<div class="pn"><a href="../s-lora/">← SLoRA: Scalable Serving of Thousands of LoRA Adapt</a><a href="../keyformer/">Keyformer: KV Cache reduction through key tokens s →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

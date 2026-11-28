@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Samoyeds: Accelerating MoE Models with Structured Sparsity Leveraging Sparse Tensor Cores · EuroSys 2025</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← EuroSys 2025</a><div class="ttl">Samoyeds: Accelerating MoE Models with Structured Sparsity Leveraging Sparse Tensor Cores</div></div>
+<div class="meta"><span>EuroSys 2025</span><span>Chenpeng Wu et al. (Shanghai Jiao Tong University, Shanghai Enflame Technology)</span><span class="tags"><span class="tagc">MoE</span><span class="tagc">LLM serving</span></span><span><a href="https://arxiv.org/abs/2503.10725" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://arxiv.org/pdf/2503.10725" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Up to 1.99x kernel-level and 1.58x model-level speedup over state-of-the-art, with 4.41x larger maximum batch sizes on average (from the abstract and Section 5).</p></div>
+<div class="sec"><h2>Problem</h2><p>In a Mixture-of-Experts layer every token is routed to a few experts, so for each expert the input matrix is a sparse selection of the token rows, and expert weights dominate the parameter count. Hardware help exists: since Ampere, Sparse Tensor Cores (SpTC) run a matmul at double rate if one operand has 2:4 structured sparsity. Prior work such as cuSPARSELt applies this to weights only, and the activation sparsity from routing is handled by gathering and permuting tokens into dense per-expert matrices, which costs extra memory traffic.</p>
+<p>Making both operands sparse is harder than it looks. VENOM, the previous SpTC approach with a richer N:M format, suffers when the input is also sparse: skipped rows and sparse columns break the data into small tiles, memory accesses stop being coalesced and I/O is amplified, so the gain in arithmetic is paid back in bandwidth. The paper frames the two inefficiencies as redundancy in data flow (expert permutation) and redundancy in model parameters (dense expert weights).</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Dual-side sparse format.</strong> Weights combine element-wise 2:4 sparsity (what SpTC consumes) with vector-wise N:M sparsity, stored as data, index and 2-bit metadata matrices. Inputs use a <em>selection array</em> that lists which token columns are present for an expert; this is exactly the routing decision, so the per-expert input is read directly from the shared token buffer without a permutation copy.</p>
+<p><strong>Sparse-sparse kernel.</strong> The CUDA kernel stages the weight metadata and the selection array in shared memory, then runs fetch and compute stages in a software pipeline over <code>mma.sp</code> instructions. A three-level tiling (thread block, warp, SpTC fragment) is tuned to balance locality against parallelism for the thin, irregular shapes that experts produce.</p>
+<p><strong>Keeping access coalesced.</strong> Outputs accumulate in registers and are shuffled according to the index matrix every few iterations so partial sums never spill; metadata is packed into 32-bit words; the weight matrix is transposed once offline and the input transposition is folded into the global-to-shared copy; the output keeps a compressed layout matching the input sparsity so the next layer needs no re-gather.</p>
+<p><strong>Integration.</strong> The kernel replaces the expert GEMMs in Transformers and vLLM-style MoE execution, and the paper shows the format ports across NVIDIA generations (3090, 4090, A100) with much of its advantage intact.</p><div class="dg"><div class="cap">MoE expert matmul, dense pipeline versus Samoyeds</div><pre class="ascii">dense path:  tokens --router--&gt; permute/gather per expert --&gt; dense GEMM
+             (copy traffic)      X_e dense  x  W_e dense (or W 2:4 only)
+
+Samoyeds:    tokens --router--&gt; selection array per expert (no copy)
+             X_e = columns picked by selection array   (input side sparse)
+             W_e = 2:4 + vector N:M, metadata 2-bit     (weight side sparse)
+             mma.sp sparse-sparse kernel: smem{meta, sel} -&gt; fetch/compute
+             pipeline -&gt; compressed output layout for the next layer</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Kernel benchmarks ran 238 synthetic shapes plus shapes extracted from Qwen2-MoE, DeepSeek-MoE, MiniCPM-MoE, OpenMoE-34B, Mixtral 8x7B and Mixtral 8x22B, primarily on an RTX 4070 Super with portability checks on RTX 3090, RTX 4090 and A100. Kernel baselines were cuBLAS, cuSPARSELt, Sputnik and VENOM; model-level baselines were Transformers v4.40, MegaBlocks and the fused MoE kernel in vLLM.</p>
+<p>At kernel level Samoyeds reached up to <strong>1.99x</strong> over VENOM, 5.44x over cuBLAS and 3.18x over cuSPARSELt; at model level up to <strong>1.58x</strong> over the vLLM fused kernel and 1.42x on average over Transformers, with up to 1.73x in the MoE layer itself. Because sparse weights and inputs shrink memory, the maximum batch size grew 4.41x on average and up to 18.67x for OpenMoE-34B. Accuracy held within small margins (perplexity increases of 0.05 to 0.06 on GSM8K for the small models tested), and the kernel kept 65.2% of its relative speedup when ported across GPU generations where VENOM lost most of its advantage on A100.</p><div class="chart"><div class="cap">Samoyeds headline speedups over the best prior system</div><svg viewBox="0 0 640 106" role="img" aria-label="Samoyeds headline speedups over the best prior system"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Best prior (per level)</text><rect x="170" y="13" width="196.0" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="372.0" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">Samoyeds, kernel level</text><rect x="170" y="43" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="57" font-size="13" fill="currentColor">1.99x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">Samoyeds, model level</text><rect x="170" y="73" width="309.6" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="485.6" y="87" font-size="13" fill="currentColor">1.58x</text></svg><div class="note">Abstract: up to 1.99x at the kernel level (vs VENOM) and 1.58x at the model level (vs vLLM fused MoE); Section 5.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>MoE routing is a form of activation sparsity; encoding it in the operand format removes the token permutation instead of optimizing it.</li>
+<li>Sparse hardware pays off only if memory access stays coalesced; the format and tiling exist to protect that, not just to skip zeros.</li>
+<li>Memory savings translate into larger serving batches, which matters as much as the raw kernel speedup.</li>
+<li>Limitation: the weights must be pruned to the structured pattern, which is a model change with some accuracy cost, and the kernel targets NVIDIA SpTC semantics.</li>
+</ul></div>
+<div class="pn"><a href="../deltazip/">← DeltaZip: Efficient Serving of Multiple Full-Model</a><a href="../bubbleless-gpu-sharing/">Improving GPU Sharing Performance through Adaptive →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

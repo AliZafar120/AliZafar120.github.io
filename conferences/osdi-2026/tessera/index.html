@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tessera: A Holistic Pipeline Parallelism Framework for Trillion-Parameter Heterogeneous MoE Training · OSDI 2026</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← OSDI 2026</a><div class="ttl">Tessera: A Holistic Pipeline Parallelism Framework for Trillion-Parameter Heterogeneous MoE Training</div></div>
+<div class="meta"><span>OSDI 2026</span><span>Weifang Hu et al. (Huazhong University of Science and Technology, Alibaba Cloud)</span><span class="tags"><span class="tagc">MoE training</span><span class="tagc">training parallelism</span></span><span><a href="https://www.usenix.org/conference/osdi26/presentation/hu-weifang" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://www.usenix.org/system/files/osdi26-hu-weifang.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> 20% to 33% higher throughput than Alibaba&#x27;s production baseline across five workloads at 4,096 to 12,288 GPUs, 39% MFU on a trillion-parameter model, and up to 1.24x higher MFU than Megatron-Core MoE with public recipes (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>Trillion-parameter models are trained with pipeline parallelism across thousands of accelerators, splitting the layers into stages and streaming microbatches through them, usually with interleaved virtual stages to shrink bubbles. Expert parallelism inside each stage adds all-to-all dispatch and combine for every MoE layer, and production systems hide that communication by interleaving it with the computation of another microbatch.</p>
+<p>Existing planners choose stage boundaries from the serial cost of each layer. With homogeneous layers that is fine, but the Qwen family now combines MoE with different attention variants, and how much communication a pair of overlapped chunks can hide depends on the hardware resources each uses. The paper calls this a cyclic dependency: the right partition depends on post-overlap cost, but post-overlap cost depends on which layers end up together in a stage. Plans based on serial cost become imbalanced once overlap is applied.</p>
+<p>At runtime, the number of tokens routed to each expert fluctuates across iterations, so all-to-all and expert compute durations vary, producing short idle slots that differ every step.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Overlap scheduler.</strong> For each combination of layer types that can co-occur in an overlapped pair (for example a backward chunk of one microbatch with a forward chunk of another), Tessera decomposes operations and synthesizes an interleaving that hides as much expert-parallel communication as possible, replacing one fixed overlap strategy with a specialized one per combination. Each synthesized schedule is profiled on the target hardware.</p>
+<p><strong>Overlap-aware partitioner.</strong> Using the profiled post-overlap costs, Tessera chooses stage boundaries that balance measured cost rather than serial arithmetic, breaking the cyclic dependency with a profile-then-partition sequence. One plan is generated for a model-parallel device mesh and replicated across data-parallel ranks, so planning cost does not grow with cluster size.</p>
+<p><strong>Dynamic bubble optimizer.</strong> At runtime the optimizer monitors MoE routing metadata within each expert-parallel group to predict where idle slots will occur in the current step and fills them with deferred work that can be moved without breaking dependencies. It operates within an EP group without cross-replica coordination.</p><div class="dg"><div class="cap">Serial-cost versus overlap-aware partitioning</div><pre class="ascii">layers: [MoE+attnA][MoE+attnB][MoE+attnA][dense+attnB] ...
+serial-cost plan:   stage0 = 10 units  stage1 = 10 units   (looks balanced)
+after overlap:      stage0 hides 4 -&gt; 6 units, stage1 hides 1 -&gt; 9 units
+                    -&gt; stage0 idles every microbatch
+Tessera: profile post-overlap cost per layer combination, then partition
+                    stage0 = 8 units  stage1 = 8 units (balanced)</pre></div><div class="dg"><div class="cap">Filling routing-induced bubbles at runtime</div><pre class="ascii">EP rank timeline, step k (token counts per expert vary every step)
+  [fwd chunk][A2A dispatch ....][expert][A2A combine][bwd chunk]
+                    ^ idle slot predicted from routing metadata
+Dynamic Bubble Optimizer inserts a movable deferred task:
+  [fwd chunk][A2A dispatch ....][expert][A2A combine][bwd chunk]
+             [deferred task ]</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Deployed on Alibaba's production clusters for Qwen3 and Qwen3-Next pre-training and compared with an internal production baseline, a Megatron-LM tuned by domain experts. Across five workloads spanning model scales, MoE sparsities and 4,096 to 12,288 GPUs, Tessera raises MFU by <strong>20% to 33%</strong>. A two-week trace of the 8,192-GPU Qwen3-XL job shows the phases: the static planner gave about a 13% immediate throughput gain (about 9% from load balancing, the rest from latency hiding), and enabling the dynamic bubble optimizer lifted MFU to <strong>39%</strong> and reduced throughput variability.</p>
+<p>The paper is candid about limits: on Qwen3-Next-L at 8,192 GPUs, 73% of EP communication is hidden and exposed EP is 8.3% of iteration time, but on a 5,120-GPU Qwen3-Next-M run with fewer parameters per expert only 26% is hidden and exposed EP reaches 38.9%, because short GEMMs cannot cover the all-to-all. In controlled runs on 256 GPUs with public models (including Qwen3-235B) against Megatron-Core MoE with public recipes, Tessera reaches up to <strong>1.24x higher MFU</strong>.</p><div class="chart"><div class="cap">MFU gains reported for Tessera (abstract and Section 6)</div><svg viewBox="0 0 640 106" role="img" aria-label="MFU gains reported for Tessera (abstract and Section 6)"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">Baseline</text><rect x="170" y="13" width="293.2" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="469.2" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">vs Megatron-Core MoE (256 GPUs)</text><rect x="170" y="43" width="363.6" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="539.6" y="57" font-size="13" fill="currentColor">1.24x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">vs production baseline (best)</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">1.33x</text></svg><div class="note">Abstract: 20% to 33% over the internal production baseline (upper value shown as 1.33x) and up to 1.24x over Megatron-Core MoE on 256 GPUs.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Once communication is overlapped, serial per-layer cost is the wrong input to a pipeline partitioner; balance post-overlap cost instead.</li>
+<li>Heterogeneous models need an overlap schedule per layer combination, not one global strategy.</li>
+<li>MoE routing variance leaves bubbles that only a runtime mechanism can fill.</li>
+<li>An operational-systems paper with production evidence at 12K GPUs, extending the planner line of nnScaler (OSDI 2024) and WLB-LLM (OSDI 2025).</li>
+<li>Limitation: when experts are small relative to all-to-all volume, much communication stays exposed regardless of scheduling.</li>
+</ul></div>
+<div class="pn"><a href="../uep/">← UEP: Portable Expert-Parallel Communication</a><a href="../syncopate/">Syncopate: Efficient Multi-GPU AI Kernels via Auto →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DynaPipe: Optimizing Multi-task Training through Dynamic Pipelines · EuroSys 2024</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← EuroSys 2024</a><div class="ttl">DynaPipe: Optimizing Multi-task Training through Dynamic Pipelines</div></div>
+<div class="meta"><span>EuroSys 2024</span><span>Chenyu Jiang et al. (University of Hong Kong, Amazon Web Services, Boson AI)</span><span class="tags"><span class="tagc">DNN training</span><span class="tagc">LLM training</span></span><span><a href="https://arxiv.org/abs/2311.10418" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://arxiv.org/pdf/2311.10418" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Up to 4.39x higher training throughput for T5 and 3.25x for GPT on FLANv2 compared with packing-based Megatron-LM plus DeepSpeed (from the abstract).</p></div>
+<div class="sec"><h2>Problem</h2><p>A single LLM is now routinely fine-tuned on a mixture of tasks. In FLANv2 the average input is about 978 tokens for CNN/Daily Mail summarization but about 52 tokens for MNLI entailment, and the length distribution spans orders of magnitude. GPUs want uniform tensors, so the usual answer is to pad to the longest sequence in each mini-batch, which on FLANv2 makes more than 80% of processed tokens padding, or to pack many short samples into one sequence of a fixed maximum length.</p>
+<p>Packing has its own cost. Attention within a packed sequence is computed across unrelated samples, so compute grows super-linearly with the packed length (a T5-11B layer on an A100 shows this clearly), and masks or positional tweaks are needed to avoid cross-contamination. The paper measures more than 50% throughput loss when the maximum packed length grows from 512 to 8192 while the real token count grows only 13.2%.</p>
+<p>Making micro-batches variable raises three systems problems. There is no principled way to split a mini-batch into micro-batches of different shapes; fixed micro-batch sizes run out of memory on long sequences and equal-token micro-batches still hit OOM. The 1F1B pipeline schedule keeps zero safety stock in steady state, so any variation in micro-batch time idles devices, and the loss grows with the number of stages. And an irregular schedule breaks the implicit alignment of sends and receives between stages, which can deadlock NCCL since only one transfer can be in flight per device pair.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Planners and executors.</strong> DynaPipe splits work between CPU planners, which produce an execution plan for every training iteration ahead of time, and GPU executors, which fetch plans from a distributed instruction store (Redis) and run pipeline instructions (ForwardPass, BackwardPass, SendAct, RecvGrad and so on, each communication split into a Start and a Wait op). Planning for future iterations overlaps with the current iteration's computation and is parallelized over the many CPU cores of training nodes.</p>
+<p><strong>Cost models.</strong> Forward and backward time and activation memory of one layer are profiled for micro-batch sizes and sequence lengths at power-of-two steps and interpolated. The models reach 4.28% (T5) and 11.23% (GPT) mean error for iteration time and under 6% for peak memory, enough to drive the planners.</p>
+<p><strong>Micro-batch construction.</strong> Pipeline time is approximated as (c minus 1) times the longest micro-batch plus the sum of all micro-batches, for c stages. Samples are sorted by length (for T5, by input then target length, or by a TSP tour over the length pairs), and dynamic programming finds the partition into consecutive groups that minimizes the objective, considering only groups that fit the per-micro-batch memory limit. With data parallelism the resulting micro-batches are divided across replicas with Karmarkar-Karp partitioning to balance total time.</p>
+<p><strong>Memory-aware adaptive schedule.</strong> Instead of 1F1B's fixed order, DynaPipe uses a cyclic schedule in which each device executes one ready forward and one ready backward per cycle, and the planner controls when micro-batches are injected at the first stage. Injecting more at the start raises the safety stock on every device, so later variation does not cause idling; delaying injection when a device's activation memory would exceed its limit bounds peak memory. Micro-batches are clustered by predicted time and the cluster order is permuted to find the best injection order.</p>
+<p><strong>Communication planning.</strong> The planner simulates the schedule's timeline and, when a tensor is produced, pushes the matching send Start and receive Start into both stages' queues in the same order, placing Wait ops as late as possible. Consistent ordering on both sides makes the plan deadlock-free while maximizing the window for communication to overlap compute. Tensor shapes are precomputed so stages never exchange metadata at runtime.</p><div class="dg"><div class="cap">DynaPipe pipeline: planners feed executors</div><pre class="ascii"> CPU planners (per iteration, ahead of time)          GPU executors (stages)
+ +-----------------------------------------+     +------------------------+
+ | mini-batch -&gt; sort by length            |     | fetch plan from Redis  |
+ |  -&gt; DP split into variable micro-batches|     | run instructions:      |
+ |  -&gt; adaptive schedule (inject/delay)    | --&gt; |  Fwd(mb), Bwd(mb),     |
+ |  -&gt; send/recv order from simulated      |     |  SendAct/RecvGrad Start|
+ |     timeline + tensor shapes            |     |  ... Wait as late as   |
+ +-----------------------------------------+     |  possible              |
+   cost models: time(mb size, seq len),           +------------------------+
+                memory(mb size, seq len)
+ 1F1B:     stage2 |F0|B0|F1|B1|...   zero safety stock -&gt; idles on variation
+ adaptive: stage2 |F0|F1|B0|F2|B1|.. one ready op in stock, memory-capped</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Experiments use 4 Amazon EC2 p4d.24xlarge nodes, 32 A100-40GB GPUs with NVSwitch inside a node and 400 Gbps EFA between nodes. Models are GPT (3.35B to 29B parameters) and T5 (5.5B to 44B) on 4 to 32 GPUs, trained on a 100K-sample down-sample of the zero-shot FLANv2 mixture. The baseline is Megatron-LM with DeepSpeed (MLM+DS) using packing, with its own grid-searched 3D parallelism, micro-batch size and recomputation; DynaPipe reuses Megatron's data and tensor parallelism and replaces the pipeline modules. Throughput counts real tokens only.</p>
+<p>As maximum sequence length grows from 512 to 8192 at a fixed 65536-token global batch, the packing baseline's throughput falls steeply while DynaPipe's degrades gently because it is governed by average rather than maximum length. The headline is <strong>up to 4.39x</strong> for T5 and <strong>3.25x</strong> for GPT. On T5 at 16 and 32 GPUs DynaPipe scales to longer sequences than the baselines at all, thanks to the memory-capped schedule.</p>
+<p>Ablations show token-based micro-batching already beats packing and the DP split improves on it further; the adaptive schedule adds 10.1% and 7.4% over 1F1B at global batches of 16384 and 65536 tokens. Planning takes under 20 seconds per iteration for small batches, and the worst planning-to-iteration ratio of 12.9x means 13 CPU cores suffice to hide it completely; the authors used 64 cores per machine and saw no slowdown.</p><div class="chart"><div class="cap">Training throughput relative to packing (Megatron-LM + DeepSpeed), best case</div><svg viewBox="0 0 640 106" role="img" aria-label="Training throughput relative to packing (Megatron-LM + DeepSpeed), best case"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">MLM+DS packing</text><rect x="170" y="13" width="88.8" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="264.8" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">DynaPipe, GPT (best)</text><rect x="170" y="43" width="288.7" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="464.7" y="57" font-size="13" fill="currentColor">3.25x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">DynaPipe, T5 (best)</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">4.39x</text></svg><div class="note">Abstract and Section 8.1 (Figure 13): up to 4.39x for T5 and 3.25x for GPT on FLANv2 across sequence-length settings.</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>Sequence-length variance is a scheduling problem, not just a padding problem: group similar lengths within a micro-batch and let micro-batches differ.</li>
+<li>1F1B's zero safety stock makes it fragile under non-uniform micro-batches; a cyclic, injection-controlled schedule trades a little memory for robustness.</li>
+<li>Any dynamic pipeline needs planned communication ordering; naive send-on-produce can deadlock NCCL.</li>
+<li>Planning per iteration is affordable when it runs on CPUs ahead of time and overlaps with GPU work.</li>
+<li>Limitation: the cost model ignores data-parallel all-reduce, gains shrink when micro-batches are already uniform, and padding-free attention kernels (FlashAttention varlen) were not benchmarked against; later multimodal pipelines (DIP) extended the idea.</li>
+</ul></div>
+<div class="pn"><a href="../hap-spmd/">← HAP: SPMD DNN Training on Heterogeneous GPU Cluste</a><a href="../jit-checkpointing/">Just-In-Time Checkpointing: Low Cost Error Recover →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

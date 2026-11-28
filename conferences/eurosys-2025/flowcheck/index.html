@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowCheck: Decoupling Checkpointing and Training of Large-Scale Models · EuroSys 2025</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← EuroSys 2025</a><div class="ttl">FlowCheck: Decoupling Checkpointing and Training of Large-Scale Models</div></div>
+<div class="meta"><span>EuroSys 2025</span><span>Zimeng Huang et al. (Shanghai Jiao Tong University, Alibaba Cloud, Peking University, Zhejiang University)</span><span class="tags"><span class="tagc">checkpointing</span><span class="tagc">LLM training</span><span class="tagc">collective communication</span></span><span><a href="https://jhc.sjtu.edu.cn/~bjiang/papers/Huang_EuroSys2025_FlowCheck.pdf" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://jhc.sjtu.edu.cn/~bjiang/papers/Huang_EuroSys2025_FlowCheck.pdf" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Checkpointing every iteration with zero measured impact on iteration time, and over 98% effective training time under production fault rates, versus falling efficiency for PyTorch and CheckFreq checkpoints (from the abstract and Section 8).</p></div>
+<div class="sec"><h2>Problem</h2><p>Large training runs fail often: the OPT-175B logbook records about two failures and rollbacks per day on 992 GPUs, and each rollback discards all work since the last checkpoint. Checkpoints are expensive because the workers do them: PyTorch's checkpoint API blocks training while GPU state is copied to SSDs writing under 10 GB/s, and CheckFreq stages the copy in host memory and overlaps it, but the GPU-to-host copy itself still blocks. At thousand-GPU scale a checkpoint takes ten to fifteen minutes, so operators checkpoint hourly and the paper estimates roughly 178,000 GPU-hours lost on OPT-175B to checkpoint stalls and recomputation.</p>
+<p>Gemini hides checkpoint traffic in idle windows of the training network to checkpoint every iteration, but scheduling around traffic gaps risks collisions that slow training communication. In every existing design the training nodes remain in the loop: they issue the copies and their links carry the bytes.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Mirroring the all-reduce.</strong> In data-parallel training the gradient all-reduce for each DP ring passes through the datacenter's leaf switches. FlowCheck configures the switch mirror function to copy that traffic to CPU-based <strong>checkpoint nodes</strong> inside the cluster network. These nodes hold their own copy of the model parameters and optimizer state, initialized identically to the workers; each iteration they reconstruct the full gradient from the mirrored packets and apply the same optimizer update, so their state is a checkpoint that is always one iteration behind at most. Periodically (hourly in the evaluation) they push the state to remote storage for versioning.</p>
+<p><strong>Finding gradient packets.</strong> Switch mirroring cannot filter by stream, so the mirror carries model-parallel activation traffic as well. Because each collective sends a fixed number of packets for a given workload, FlowCheck identifies streams by counting packets and follows a state machine over the ring all-reduce phases (reduce-scatter then all-gather) to know which chunk of which tensor a packet belongs to.</p>
+<p><strong>Tolerating loss on the mirror link.</strong> The mirror path has no retransmission. In a ring all-reduce the all-gather phase sends each fully reduced chunk from several nodes, so monitoring more than one GPU per ring yields overlapping copies. With three monitored GPUs in a ring of eight the probability of losing a gradient in an iteration drops to about 6 x 10<sup>-12</sup>, roughly one failure per 10<sup>12</sup> iterations rather than one per 1000 with two. If recovery still fails, the checkpoint node asks the framework for one conventional checkpoint at the next iteration.</p>
+<p><strong>Keeping up with 100 Gbps.</strong> A DPDK application uses the CPU's I/OAT DMA engines to dump packets into hugepage queues, and a pipeline of Packet Parser, Data Concatenator (AVX512 copies into the gradient tensor) and Model Updater (PyTorch optimizer step per layer as its gradients complete) communicates through shared memory so the whole update finishes within one iteration.</p><div class="dg"><div class="cap">FlowCheck data path</div><pre class="ascii">GPU0 &lt;-&gt; GPU1 &lt;-&gt; GPU2 &lt;-&gt; GPU3   (DP ring all-reduce via the leaf switch)
+  \        |        |        /
+   +------ leaf switch ------+   mirror port ==&gt; checkpoint node (CPU)
+                                 NIC0/NIC1 100G: DPDK + I/OAT DMA dump
+                                   -&gt; Packet Parser (packet-count stream id,
+                                      ring all-reduce state machine)
+                                   -&gt; Data Concatenator (AVX512 copies)
+                                   -&gt; Model Updater (optimizer step per layer)
+training nodes send nothing extra; checkpoint = updated state every iteration</pre></div><div class="dg"><div class="cap">Redundancy from ring all-reduce</div><pre class="ascii">ring of N GPUs, chunks a,b,c ... ; all-gather forwards each reduced chunk
+monitor 1 GPU : every chunk seen once      -&gt; a lost packet loses a gradient
+monitor 2 GPUs: (N-2)/N of chunks seen twice
+monitor 3 GPUs: (N-3)/N seen 3x, rest 2x   -&gt; loss ~6e-12 per iteration (N=8)</pre></div></div>
+<div class="sec"><h2>Results</h2><p>The testbed had an H3C S9850-32H switch, two training servers each with four A100-40GB GPUs and four 100 Gbps ConnectX-6 NICs, and checkpoint servers with two Xeon 8369B CPUs and two 100 Gbps NICs. Docker isolation with NVLink disabled emulated eight single-GPU nodes. Workloads were BERT 110M, RoBERTa 330M, GPT-3 1.3B and Llama2-7B with NCCL 2.19.4; baselines were the PyTorch checkpoint API and CheckFreq, checkpointing every iteration (Gemini is not open source).</p>
+<p>With FlowCheck the iteration time with per-iteration checkpointing equaled the no-checkpoint iteration time for every model, in both DP-only and DP plus model-parallel runs, because the checkpoint node finishes its update inside the gap between consecutive all-reduces. Translating measured overheads into a 24-hour run with OPT-style failure rates, FlowCheck kept <strong>over 98%</strong> effective training time while the baselines lost efficiency to blocking checkpoints. Estimates using Megatron-LM configurations up to a 1T model on 3072 GPUs show the checkpoint work still fits in an iteration, and at eight failures per day FlowCheck would still exceed 96%. A CPU checkpoint server rents for about $1.37 per hour against $30 for an 8xA100 server.</p><div class="dg"><div class="cap">Sketch of the result</div><pre class="ascii">worker-side ckpt: [fwd][bwd][allreduce][copy GPU-&gt;host-&gt;SSD: stall][fwd]...
+FlowCheck:        [fwd][bwd][allreduce][fwd][bwd][allreduce]...   (no stall)
+checkpoint node:            [dump][parse][concat][optimizer step]  per iter</pre></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>The gradients already leave the GPUs once per iteration; a passive observer on the network can maintain a checkpoint without touching the training nodes.</li>
+<li>Per-iteration checkpoints change the failure economics: rollback loss becomes one iteration regardless of cluster size.</li>
+<li>Ring all-reduce has natural redundancy that can cover an unreliable mirror link if enough ranks are monitored.</li>
+<li>Limitation: it depends on data parallelism whose traffic crosses a switch, unencrypted traffic, and a fixed static workload; FSDP/ZeRO-3 and tree all-reduce are discussed but not evaluated.</li>
+</ul></div>
+<div class="pn"><a href="../mepipe/">← MEPipe: Democratizing LLM Training with Memory-Eff</a><a href="../deltazip/">DeltaZip: Efficient Serving of Multiple Full-Model →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>

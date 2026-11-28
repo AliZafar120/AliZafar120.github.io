@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HetCCL: Efficient LLM Training on Heterogeneous Vendor GPUs · NeurIPS 2026</title><meta name="robots" content="noindex,nofollow"><style>
+:root{--easy:#2e8b57;--medium:#c7820a;--hard:#d64545;--todo:#9aa0a6;--solving:#c7820a;--solved:#2e8b57;
+ --bg:#fff;--fg:#1f2328;--muted:#5c636b;--border:#e3e6ea;--panel:#f7f8fa;--code:#0b0f14;--accent:#2e8b57;--sel:#fde68a;--seldark:#4d3b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--panel:#161b22;--accent:#58d6a0;--sel:#273449}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.badge.Easy{background:var(--easy)}.badge.Medium{background:var(--medium)}.badge.Hard{background:var(--hard)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* index */
+.hdr h1{margin:0 0 2px;font-size:28px}.hdr p{color:var(--muted);margin:0 0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg)}
+.fbtn{border:1px solid var(--border);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.fbtn.on{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:4px 0 2px}.bar>span{display:block;height:100%;background:var(--solved);width:0}
+.tier h2{margin:26px 0 8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--todo);flex:0 0 auto}
+.row .dot.solving{background:var(--solving)}.row .dot.solved{background:var(--solved)}
+.row .num{color:var(--muted);font-size:13px;min-width:34px}
+.row a.t{font-weight:600;flex:1}
+.row .tag{font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 7px}
+/* problem page */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
+.top .ttl{font-size:22px;font-weight:700;flex:1}.top .num{color:var(--muted);font-weight:400;font-size:16px}
+.langs{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.langs button{border:0;background:var(--bg);color:var(--fg);padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.langs button+button{border-left:1px solid var(--border)}
+.langs button.on{background:var(--accent);color:#06240f}
+.statement{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 18px;margin:14px 0}
+.statement h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.statement pre{background:var(--code);color:#d7e3ef;padding:12px;border-radius:8px;overflow:auto}
+.intro{margin:14px 0}
+.note{background:rgba(199,130,10,.12);border:1px solid var(--medium);border-radius:10px;padding:10px 14px;margin:14px 0;color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.codecol{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--code)}
+.blk{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#d7e3ef;
+  padding:3px 14px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
+.blk:hover{background:#17202b}
+.blk.on{background:#1b2b24;border-left-color:var(--accent)}
+.blk.static{cursor:default}.blk.static:hover{background:transparent}
+.panel{position:sticky;top:14px;border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--panel);min-height:160px}
+.panel .step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.panel .exp :first-child{margin-top:0}
+.panel pre.ascii{background:var(--code);color:#cfe3d6;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45;margin-top:12px}
+.panel .hint{color:var(--muted);font-size:14px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px}
+
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:6px}.tagc{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 8px}
+.sec{margin-top:26px}.sec h2{margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sec p{margin:0 0 12px}
+.dg{margin:14px 0}.dg .cap{font-size:13px;color:var(--muted);margin-bottom:4px}
+pre.ascii{margin-top:0}
+.chart{margin:14px 0;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.chart .cap{font-size:14px;margin-bottom:8px}.chart .note{font-size:12px;color:var(--muted);margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.paper{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--panel)}
+.paper h3{margin:0 0 4px;font-size:17px}.paper .auth{font-size:13px;color:var(--muted);margin-bottom:8px}
+.paper .ps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14px}.paper .ps b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.paper .kr{margin-top:10px;font-size:14px;padding:8px 10px;background:var(--code);color:#cfe3d6;border-radius:8px}
+.paper .links{margin-top:10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:700px){.paper .ps{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+.conf{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0}
+.conf h2{margin:0 0 4px}.conf .desc{font-size:14px;color:var(--muted);margin:0 0 10px}
+.yr{border-top:1px solid var(--border);padding:10px 0}
+.yr .head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;cursor:pointer}
+.yr .head .y{font-weight:600;font-size:16px;min-width:100px}.yr .head .sub{font-size:13px;color:var(--muted)}
+.yr .head .st{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.yr .head .n{font-size:12px;color:var(--muted);margin-left:auto}
+.yr .body{display:none;margin-top:10px;font-size:14px}.yr.open .body{display:block}
+.yr .body .more{display:inline-block;margin-top:6px;font-weight:600}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../" class="back">← NeurIPS 2026</a><div class="ttl">HetCCL: Efficient LLM Training on Heterogeneous Vendor GPUs</div></div>
+<div class="meta"><span>NeurIPS 2026</span><span>Heehoon Kim et al. (Moreh, Seoul National University, Samsung Electronics)</span><span class="tags"><span class="tagc">collective communication</span><span class="tagc">distributed training</span></span><span><a href="https://openreview.net/forum?id=atJocPineV" target="_blank" rel="noopener">Paper page ↗</a> <a href="https://arxiv.org/pdf/2601.22585" target="_blank" rel="noopener">PDF ↗</a></span></div>
+<div class="statement"><p><strong>In one line:</strong> Matches NCCL and RCCL in homogeneous setups and scales in heterogeneous ones (abstract); on a 16-GPU mixed cluster, jointly using both vendors averages 1.38x over NVIDIA-only and 2.69x over AMD-only training, with up to 97% efficiency (paper).</p></div>
+<div class="sec"><h2>Problem</h2><p>Data, tensor, pipeline and expert parallelism all depend on collectives (all-reduce, all-gather, reduce-scatter). Each vendor ships its own optimized library, NCCL for NVIDIA and RCCL for AMD, and frameworks such as PyTorch bind to one of them. PyTorch can target either vendor, but not both in one process group, because the two libraries cannot talk to each other.</p>
+<p>Academic and research clusters are often bought incrementally, so mixed-vendor clusters are common. Without cross-vendor collectives the only options are MPI (far slower) or leaving part of the cluster idle. Even with communication solved, the slower GPUs become stragglers at every synchronization.</p></div>
+<div class="sec"><h2>Method</h2><p><strong>Cross-vendor RDMA.</strong> HetCCL shows that NICs can read and write both NVIDIA and AMD device memory directly (GPUDirect RDMA and its AMD equivalent) in one job without modifying drivers or runtimes, so inter-node transfers between vendors avoid host staging.</p>
+<p><strong>Hybrid collectives.</strong> Collectives are decomposed so that intra-vendor parts use NCCL or RCCL (keeping vendor-optimized algorithms) and cross-vendor parts use HetCCL's own RDMA transport. The paper introduces two mechanisms for this cross-vendor composition.</p>
+<p><strong>Runtime abstraction.</strong> A unified API wraps CUDA and HIP runtime calls and integrates vendor-specific code into one library that replaces the NCCL or RCCL backend, so DeepSpeed and PyTorch programs run with no source changes.</p>
+<p><strong>Workload balancing.</strong> GPU-aware micro-batch size adjustment gives faster GPUs more work per step, reducing waiting at collectives.</p><div class="dg"><div class="cap">HetCCL in a mixed cluster</div><pre class="ascii"> PyTorch / DeepSpeed (unchanged) --&gt; process group backend = HetCCL
+       |                                            |
+ NVIDIA node: 4 GPUs                         AMD node: 4 GPUs
+ intra-node: NCCL                            intra-node: RCCL
+       \                                          /
+        +--- cross-vendor RDMA (NIC &lt;-&gt; GPU mem, no driver mods) ---+
+ micro-batch per GPU sized to its speed -&gt; fewer stragglers</pre></div></div>
+<div class="sec"><h2>Results</h2><p>Cluster: four nodes, two with four NVIDIA GPUs (PCIe Gen3) and two with four AMD GPUs (PCIe Gen4), 16 GPUs in total. Baselines: NCCL and RCCL in homogeneous settings, and GPU-aware MPI (in the appendix). Workloads: GPT and LLaMA models of several sizes trained with PyTorch and DeepSpeed ZeRO.</p>
+<p>Point-to-point and collective bandwidth of HetCCL matches NCCL on NVIDIA-only runs and slightly exceeds default RCCL on AMD-only runs; cross-vendor bandwidth approaches that of the slower endpoint. In training, combining both vendors gives average speedups of 1.38x over NVIDIA-only and 2.69x over AMD-only runs, with up to 97% of the sum of homogeneous throughputs, and near-linear scaling from 8 to 16 GPUs; micro-batch balancing lifts LLaMA-1B ZeRO-3 efficiency from 89% to 97%. HetCCL is 11.4x faster than GPU-aware MPI.</p><div class="chart"><div class="cap">Training throughput of mixed NVIDIA+AMD run relative to single-vendor runs</div><svg viewBox="0 0 640 106" role="img" aria-label="Training throughput of mixed NVIDIA+AMD run relative to single-vendor runs"><text x="162" y="27" text-anchor="end" font-size="13" fill="currentColor">AMD-only (RCCL)</text><rect x="170" y="13" width="145.0" height="18" rx="4" fill="var(--accent)" opacity="0.55"/><text x="321.0" y="27" font-size="13" fill="currentColor">1x</text><text x="162" y="57" text-anchor="end" font-size="13" fill="currentColor">NVIDIA-only (NCCL)</text><rect x="170" y="43" width="282.7" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="458.7" y="57" font-size="13" fill="currentColor">1.95x</text><text x="162" y="87" text-anchor="end" font-size="13" fill="currentColor">NVIDIA+AMD (HetCCL)</text><rect x="170" y="73" width="390.0" height="18" rx="4" fill="var(--accent)" opacity="0.9"/><text x="566.0" y="87" font-size="13" fill="currentColor">2.69x</text></svg><div class="note">Section 5.3: average speedups of 1.38x over NVIDIA-only (NCCL) and 2.69x over AMD-only (RCCL).</div></div></div>
+<div class="sec"><h2>Takeaways</h2><ul>
+<li>The barrier to mixed-vendor training is the communication library, not the frameworks; a drop-in backend removes it.</li>
+<li>Reusing vendor libraries inside each vendor's island keeps homogeneous performance intact.</li>
+<li>Heterogeneity needs load balancing at the micro-batch level or the slow vendor sets the pace.</li>
+<li>Limitation: evaluated on 16 PCIe GPUs; NVLink-class scale-up fabrics and larger clusters are untested. The NVIDIA-only bar is derived from the two stated ratios.</li>
+</ul></div>
+<div class="pn"><a href="../p-eagle/">← P-EAGLE: Parallel-Drafting EAGLE with Scalable Tra</a><a href="../asyncmesh/">AsyncMesh: Fully Asynchronous Optimization for Dat →</a></div>
+<div class="foot">Summaries are written from the paper and its abstract; numbers are the authors' own claims. Read the paper for the full evaluation.</div>
+</div></body></html>
