@@ -1,0 +1,43 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "fringe/battlefield", "time": "night", "weather": "clear", "caption": "The Highline Aqueduct · the high gates",
+     "cast": [{"id": "ren-lantern", "at": [6, 5], "face": "right"}, {"id": "isla", "at": [8, 5], "face": "right"}, {"id": "brann", "kind": "worker", "at": [12, 4], "face": "up"},
+              {"id": "gerd", "kind": "worker", "at": [4, 7], "face": "right"}, {"id": "kade", "at": [3, 5], "face": "right"}, {"id": "pell", "at": [5, 6], "face": "right"},
+              {"id": "vosk", "kind": "rebel", "at": [2, 6], "face": "right"}]},
+    {"from_p": 3, "location": "fringe/battlefield", "time": "night", "weather": "clear", "caption": "Battle of the Arches",
+     "cast": [{"id": "ren-lantern", "at": [5, 3], "face": "down"}, {"id": "pell", "at": [6, 3], "face": "down"}, {"id": "isla", "at": [8, 3], "face": "down"},
+              {"id": "kade", "at": [3, 3], "face": "down"}, {"id": "vosk", "kind": "rebel", "at": [4, 3], "face": "down"}, {"id": "brann", "kind": "worker", "at": [12, 2], "face": "up"},
+              {"id": "gerd", "kind": "worker", "at": [3, 10], "face": "right"}, {"id": "fm1", "kind": "worker", "at": [5, 10], "face": "right"},
+              {"id": "w1", "kind": "warden", "at": [14, 9], "face": "left"}, {"id": "w2", "kind": "warden", "at": [16, 8], "face": "left"},
+              {"id": "e1", "kind": "enforcer", "at": [13, 7], "face": "left"}, {"id": "cmech", "kind": "concord-mech", "at": [15, 10], "face": "left"},
+              {"id": "d1", "kind": "war-drone", "at": [11, 7], "face": "left"}, {"id": "d2", "kind": "war-drone", "at": [9, 8], "face": "left"}]},
+    {"from_p": 9, "location": "fringe/battlefield", "time": "dawn", "weather": "clear", "caption": "The wreck in the riverbed",
+     "cast": [{"id": "ren-lantern", "at": [4, 6], "face": "right"}, {"id": "wreck", "kind": "concord-mech", "at": [10, 7], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "brann", "to": [14, 4]}, {"cmd": "move", "who": "isla", "to": [12, 5]}, {"cmd": "move", "who": "isla", "to": [8, 5]},
+          {"cmd": "say", "who": "isla", "text": "Forty turns each. Maybe fifteen minutes."}, {"cmd": "say", "who": "ren-lantern", "text": "Then we need fifteen minutes of their attention elsewhere."}, {"cmd": "face", "who": "ren-lantern", "dir": "left"}],
+    "2": [{"cmd": "say", "who": "gerd", "text": "Anything standing in it goes over the side."}, {"cmd": "say", "who": "kade", "text": "And if your mech doesn't oblige you?"},
+          {"cmd": "say", "who": "ren-lantern", "text": "It will. I wrote half of that doctrine."}, {"cmd": "say", "who": "kade", "text": "Then I hope you wrote it badly."}, {"cmd": "emote", "who": "vosk", "icon": "music"}],
+    "3": [{"cmd": "fx", "type": "gunfire", "at": [5, 10], "to": [14, 9]}, {"cmd": "fx", "type": "sparks", "at": [14, 9]}, {"cmd": "fx", "type": "gunfire", "at": [14, 9], "to": [4, 10], "async": true},
+          {"cmd": "move", "who": "e1", "to": [10, 8]}, {"cmd": "fx", "type": "laser", "at": [9, 8], "to": [5, 10]}, {"cmd": "despawn", "who": "fm1"}, {"cmd": "emote", "who": "brann", "icon": "sweat"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
+    "4": [{"cmd": "move", "who": "cmech", "to": [15, 5]}, {"cmd": "shake", "power": 2}, {"cmd": "move", "who": "cmech", "to": [15, 3]}, {"cmd": "face", "who": "cmech", "dir": "left"},
+          {"cmd": "say", "who": "isla", "text": "Now would be good!"}, {"cmd": "fx", "type": "smoke", "at": [13, 2]}, {"cmd": "emote", "who": "cmech", "icon": "!"}],
+    "5": [{"cmd": "fx", "type": "gunfire", "at": [15, 3], "to": [12, 2]}, {"cmd": "fx", "type": "explosion", "at": [12, 2]}, {"cmd": "move", "who": "d1", "to": [7, 4]},
+          {"cmd": "fx", "type": "laser", "at": [7, 4], "to": [5, 3]}, {"cmd": "fx", "type": "gunfire", "at": [3, 3], "to": [9, 4]}, {"cmd": "despawn", "who": "d2", "fx": "explode"},
+          {"cmd": "fx", "type": "emp", "at": [6, 3]}, {"cmd": "fx", "type": "gunfire", "at": [4, 3], "to": [7, 4]}, {"cmd": "despawn", "who": "d1", "fx": "explode"},
+          {"cmd": "say", "who": "vosk", "text": "Your toy's useful."}, {"cmd": "say", "who": "ren-lantern", "text": "Don't tell it. It gets proud."}],
+    "6": [{"cmd": "emote", "who": "brann", "icon": "sweat"}, {"cmd": "move", "who": "cmech", "to": [16, 3]}, {"cmd": "move", "who": "isla", "to": [11, 3]},
+          {"cmd": "say", "who": "ren-lantern", "text": "Isla, no!"}, {"cmd": "move", "who": "ren-lantern", "to": [12, 3]}, {"cmd": "fx", "type": "sparks", "at": [13, 2]}, {"cmd": "shake", "power": 3}],
+    "7": [{"cmd": "fx", "type": "smoke", "at": [14, 3], "count": 6}, {"cmd": "move", "who": "cmech", "to": [17, 3]}, {"cmd": "emote", "who": "cmech", "icon": "!"},
+          {"cmd": "move", "who": "cmech", "to": [17, 9]}, {"cmd": "despawn", "who": "cmech", "fx": "explode"}, {"cmd": "fx", "type": "explosion", "at": [17, 9], "big": true},
+          {"cmd": "shake", "power": 5}, {"cmd": "fx", "type": "fire", "at": [17, 9], "persist": true}, {"cmd": "move", "who": "w1", "to": [19, 10]}, {"cmd": "move", "who": "w2", "to": [19, 7]}],
+    "8": [{"cmd": "face", "who": "ren-lantern", "dir": "up"}, {"cmd": "emote", "who": "brann", "icon": "..."}, {"cmd": "move", "who": "isla", "to": [12, 3]},
+          {"cmd": "say", "who": "isla", "text": "Hold on, you great ox. We won. Hold on."}, {"cmd": "say", "who": "brann", "text": "There it goes."}, {"cmd": "despawn", "who": "brann"}, {"cmd": "emote", "who": "isla", "icon": "..."}],
+    "9": [{"cmd": "fx", "type": "smoke", "at": [10, 7], "count": 4}, {"cmd": "move", "who": "ren-lantern", "to": [9, 7]}, {"cmd": "fx", "type": "sparks", "at": [10, 7]},
+          {"cmd": "say", "who": "ren-lantern", "text": "Four dots. Ren, Dax, Sefa, Tomas."}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "move", "who": "ren-lantern", "to": [0, 7]}, {"cmd": "despawn", "who": "ren-lantern"}],
+    "10": [{"cmd": "time", "time": "night"}, {"cmd": "spawn", "id": "sefa-warden", "at": [19, 6], "face": "left"}, {"cmd": "move", "who": "sefa-warden", "to": [11, 6]},
+           {"cmd": "fx", "type": "flash", "at": [10, 7]}, {"cmd": "emote", "who": "sefa-warden", "icon": "..."}, {"cmd": "spawn", "id": "corin", "kind": "warden", "at": [15, 6], "face": "left"},
+           {"cmd": "say", "who": "sefa-warden", "text": "Tell the Warden-General I've found his trail."}, {"cmd": "say", "who": "sefa-warden", "text": "And tell her he's still counting us."}]
+  }
+}

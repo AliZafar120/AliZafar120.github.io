@@ -1,0 +1,39 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/wall", "time": "day", "weather": "clear", "caption": "The eastern gate",
+     "cast": [{"id": "ren", "at": [9, 11], "face": "up"}, {"id": "gate-warden", "kind": "warden", "at": [8, 5], "face": "down"}]},
+    {"from_p": 2, "location": "fringe/market", "time": "day", "weather": "clear", "caption": "Hollow Street",
+     "cast": [{"id": "ren", "at": [0, 7], "face": "right"}, {"id": "lantern-seller", "kind": "elder", "at": [8, 5], "face": "down"},
+              {"id": "stall1", "kind": "worker", "at": [5, 4], "face": "down"}, {"id": "stall2", "kind": "citizen", "at": [12, 5], "face": "down"}, {"id": "kid1", "kind": "child", "at": [10, 9], "face": "up"}]},
+    {"from_p": 3, "location": "fringe/camp", "time": "dusk", "weather": "clear", "caption": "The Carcass · a feast nobody planned",
+     "cast": [{"id": "ren", "at": [6, 7], "face": "right"}, {"id": "pell", "at": [7, 8], "face": "right"}, {"id": "hesk", "kind": "worker", "at": [10, 5], "face": "down"},
+              {"id": "dellie", "kind": "citizen", "at": [13, 7], "face": "left"}, {"id": "fitch", "kind": "child", "at": [12, 9], "face": "left"},
+              {"id": "old-crane", "at": [9, 9], "face": "up"}, {"id": "neighbour1", "kind": "worker", "at": [15, 6], "face": "left"}, {"id": "neighbour2", "kind": "elder", "at": [16, 8], "face": "left"}]},
+    {"from_p": 7, "location": "fringe/rooftop", "time": "night", "weather": "clear", "caption": "The walker's shoulder",
+     "cast": [{"id": "ren", "at": [9, 7], "face": "up"}, {"id": "isla", "at": [10, 7], "face": "up"}, {"id": "carcass-drone", "kind": "drone", "at": [14, 3], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "ren", "to": [9, 7]}, {"cmd": "fx", "type": "hologram", "at": [9, 6], "ms": 1000}, {"cmd": "face", "who": "gate-warden", "dir": "right"},
+          {"cmd": "say", "who": "gate-warden", "text": "Cadet Halden."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "move", "who": "ren", "to": [9, 4]}, {"cmd": "despawn", "who": "ren"}],
+    "2": [{"cmd": "move", "who": "ren", "to": [6, 7]}, {"cmd": "fx", "type": "hologram", "at": [5, 5], "ms": 2000}, {"cmd": "emote", "who": "stall1", "icon": "music"},
+          {"cmd": "emote", "who": "kid1", "icon": "music"}, {"cmd": "move", "who": "lantern-seller", "to": [8, 6]}, {"cmd": "move", "who": "lantern-seller", "to": [7, 6]},
+          {"cmd": "say", "who": "lantern-seller", "text": "You told them it was not us. Out loud. In their square."}, {"cmd": "emote", "who": "ren", "icon": "heart"}],
+    "3": [{"cmd": "fx", "type": "fire", "at": [10, 6], "persist": true}, {"cmd": "move", "who": "neighbour1", "to": [12, 6]}, {"cmd": "move", "who": "neighbour2", "to": [14, 8]},
+          {"cmd": "say", "who": "fitch", "text": "I've known Ren Halden since before he was famous!"}, {"cmd": "move", "who": "pell", "to": [11, 8]}, {"cmd": "emote", "who": "pell", "icon": "heart"}, {"cmd": "move", "who": "pell", "to": [7, 8]}],
+    "4": [{"cmd": "move", "who": "hesk", "to": [7, 5]}, {"cmd": "move", "who": "hesk", "to": [7, 6], "face": "down"}, {"cmd": "say", "who": "hesk", "text": "The night the drone saw me. I was carrying Dellie's boxes."},
+          {"cmd": "say", "who": "hesk", "text": "That culvert is one of our doors."}, {"cmd": "say", "who": "hesk", "text": "They were going to look. You stopped them looking."}, {"cmd": "emote", "who": "ren", "icon": "!"},
+          {"cmd": "move", "who": "hesk", "to": [10, 5]}],
+    "5": [{"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "wait", "ms": 900}, {"cmd": "face", "who": "ren", "dir": "right"}],
+    "6": [{"cmd": "move", "who": "old-crane", "to": [9, 7], "face": "left"}, {"cmd": "say", "who": "old-crane", "text": "I knew a girl who could make a dead machine sing."},
+          {"cmd": "say", "who": "old-crane", "text": "Her son came back with the truth in his hands."}, {"cmd": "say", "who": "old-crane", "text": "To Mara Ashe's boy."},
+          {"cmd": "say", "who": "dellie", "text": "To Mara's boy!"}, {"cmd": "emote", "who": "neighbour1", "icon": "music"}, {"cmd": "emote", "who": "ren", "icon": "music"}],
+    "7": [{"cmd": "fx", "type": "fire", "at": [9, 10], "ms": 3000}, {"cmd": "say", "who": "isla", "text": "You looked happy. On the screen."},
+          {"cmd": "say", "who": "isla", "text": "I've never seen you look like that. Not even here."}, {"cmd": "face", "who": "ren", "dir": "right"}],
+    "8": [{"cmd": "say", "who": "ren", "text": "I was. It was the best thing that's ever happened to me."}, {"cmd": "say", "who": "isla", "text": "That's the trouble, Ren. It's so easy to love."},
+          {"cmd": "say", "who": "isla", "text": "It says sorry so beautifully."}, {"cmd": "say", "who": "isla", "text": "He waited nine years to say it, then said it to a drone."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "9": [{"cmd": "face", "who": "isla", "dir": "left"}, {"cmd": "say", "who": "isla", "text": "They'll give you rooms and titles. It will feel like belonging."},
+          {"cmd": "say", "who": "isla", "text": "Don't let them make you theirs. Be yours. Be ours a little."}, {"cmd": "emote", "who": "isla", "icon": "heart"}],
+    "10": [{"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "wait", "ms": 900}, {"cmd": "face", "who": "isla", "dir": "up"},
+           {"cmd": "move", "who": "carcass-drone", "to": [19, 3]}, {"cmd": "despawn", "who": "carcass-drone"}, {"cmd": "say", "who": "isla", "text": "See. They got bored."}, {"cmd": "emote", "who": "ren", "icon": "..."}]
+  }
+}

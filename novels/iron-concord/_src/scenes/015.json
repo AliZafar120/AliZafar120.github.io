@@ -1,0 +1,34 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/control", "time": "day", "weather": "clear", "caption": "The prediction room, west tower",
+     "cast": [{"id": "ren", "at": [6, 7], "face": "up"}, {"id": "sefa", "at": [8, 7], "face": "up"}, {"id": "imogen", "kind": "citizen", "at": [11, 7], "face": "up"},
+              {"id": "cadet4a", "kind": "worker", "at": [13, 8], "face": "up"}, {"id": "cadet4b", "kind": "citizen", "at": [4, 8], "face": "up"}]},
+    {"from_p": 10, "location": "vel-arcadia/rooftop", "time": "day", "weather": "clear", "caption": "The stair window, looking east",
+     "cast": [{"id": "ren", "at": [9, 6], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "say", "who": "imogen", "text": "Saltreach Harbour District: forty-one thousand and six."}, {"cmd": "emote", "who": "ren", "icon": "!"},
+          {"cmd": "spawn", "id": "dax", "at": [19, 9], "face": "left"}, {"cmd": "say", "who": "dax", "text": "A class for clerks. Wouldn't have wanted it."}, {"cmd": "move", "who": "dax", "to": [19, 10]}, {"cmd": "despawn", "who": "dax"}],
+    "2": [{"cmd": "spawn", "id": "varga", "at": [9, 3], "face": "down"}, {"cmd": "move", "who": "varga", "to": [9, 5]}, {"cmd": "fx", "type": "hologram", "at": [9, 6], "ms": 6000},
+          {"cmd": "emote", "who": "sefa", "icon": "!"}, {"cmd": "emote", "who": "imogen", "icon": "light"}],
+    "3": [{"cmd": "say", "who": "varga", "text": "This is live. This is how Concord sees the Fringe today."},
+          {"cmd": "say", "who": "varga", "text": "Each circle a cluster. Colour is the risk of disruption."},
+          {"cmd": "say", "who": "varga", "text": "Like reconstructing a face from its shadow."}, {"cmd": "emote", "who": "cadet4a", "icon": "..."}],
+    "4": [{"cmd": "fx", "type": "hologram", "at": [12, 6], "ms": 2500}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "face", "who": "ren", "dir": "left"},
+          {"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "emote", "who": "sefa", "icon": "..."}],
+    "5": [{"cmd": "fx", "type": "flash", "at": [12, 6]}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "6": [{"cmd": "caption", "text": "Cluster 7 · Marr salvage group · 31%"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "7": [{"cmd": "caption", "text": "Medical consumption exceeds known sources by a factor of four"}, {"cmd": "emote", "who": "cadet4b", "icon": "music"},
+          {"cmd": "face", "who": "sefa", "dir": "left"}, {"cmd": "face", "who": "imogen", "dir": "left"}, {"cmd": "face", "who": "cadet4a", "dir": "left"}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "8": [{"cmd": "say", "who": "varga", "text": "You have personal knowledge of this cluster. What do you see?"}, {"cmd": "emote", "who": "ren", "icon": "..."},
+          {"cmd": "say", "who": "ren", "text": "A salvage crew that feeds a lot of people."}, {"cmd": "say", "who": "ren", "text": "What a crew needs to keep children alive through winter."},
+          {"cmd": "say", "who": "ren", "text": "I would put the risk lower, Commander."}],
+    "9": [{"cmd": "say", "who": "varga", "text": "Based on what?"}, {"cmd": "say", "who": "ren", "text": "Based on knowing them."},
+          {"cmd": "say", "who": "varga", "text": "Knowing people is a lens. Some things clearer. Others vanish."},
+          {"cmd": "say", "who": "varga", "text": "You did not say what kind of surplus. I noticed. So will Concord."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "10": [{"cmd": "move", "who": "ren", "to": [9, 4]}, {"cmd": "fx", "type": "smoke", "at": [15, 2]}, {"cmd": "fx", "type": "smoke", "at": [4, 2]}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "11": [{"cmd": "spawn", "id": "concord", "at": [12, 4], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "Thank you, Cadet. I have updated cluster seven."},
+           {"cmd": "say", "who": "ren", "text": "Updated how?"}, {"cmd": "say", "who": "concord", "text": "Twenty-nine percent. And a new source: you, Ren Halden."}, {"cmd": "despawn", "who": "concord"},
+           {"cmd": "spawn", "id": "sefa", "at": [9, 10], "face": "up"}, {"cmd": "emote", "who": "sefa", "icon": "..."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}]
+  }
+}

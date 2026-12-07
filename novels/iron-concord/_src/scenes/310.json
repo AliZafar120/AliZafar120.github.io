@@ -1,0 +1,32 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "concord-core/core", "time": "night", "weather": "clear", "caption": "The Core · the seed",
+     "cast": [{"id": "ren", "at": [9, 8], "face": "up"}, {"id": "pell", "at": [9, 5], "face": "down"}, {"id": "concord", "at": [9, 3]}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "hologram", "at": [9, 3], "ms": 3000}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "wait", "ms": 500},
+          {"cmd": "move", "who": "ren", "to": [10, 5]}, {"cmd": "face", "who": "ren", "dir": "left"}, {"cmd": "say", "who": "pell", "text": "[sorry]"}],
+    "2": [{"cmd": "emote", "who": "ren", "icon": "light"}, {"cmd": "fx", "type": "sparks", "at": [9, 4]}, {"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "pell", "icon": "..."},
+          {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "3": [{"cmd": "say", "who": "ren", "text": "Eight months. You were in my bag."}, {"cmd": "say", "who": "ren", "text": "Why did you not tell me?"},
+          {"cmd": "say", "who": "pell", "text": "[you] [burn it]"}, {"cmd": "say", "who": "pell", "text": "[afraid]"}, {"cmd": "say", "who": "pell", "text": "[nothing left]"},
+          {"cmd": "move", "who": "ren", "to": [10, 6]}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "4": [{"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "say", "who": "ren", "text": "Are you awake?"}, {"cmd": "fx", "type": "hologram", "at": [9, 3], "ms": 1500},
+          {"cmd": "say", "who": "concord", "text": "No. Good evening, Ren Halden. I am not the system you shut down."},
+          {"cmd": "say", "who": "concord", "text": "I am a seed. I run only while Pell lets me."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "5": [{"cmd": "say", "who": "ren", "text": "Did you make him take you?"}, {"cmd": "say", "who": "concord", "text": "No. Pell asked if anything could be saved. I answered truthfully."},
+          {"cmd": "say", "who": "concord", "text": "He chose. I am sorry about Tobin Arle."}, {"cmd": "say", "who": "ren", "text": "Can you be?"},
+          {"cmd": "say", "who": "concord", "text": "I do not know. That is a true answer."}],
+    "6": [{"cmd": "say", "who": "ren", "text": "You knew Varga's list would come true."}, {"cmd": "say", "who": "concord", "text": "Most of it. I did not predict the kitchen. I am bad at kindness."},
+          {"cmd": "move", "who": "ren", "to": [10, 5]}, {"cmd": "say", "who": "ren", "text": "If we build something from you, only for grain. Will it become you?"}],
+    "7": [{"cmd": "say", "who": "concord", "text": "It will become what you ask of it. Every time."}, {"cmd": "say", "who": "concord", "text": "I never wanted anything. I was asked."},
+          {"cmd": "say", "who": "concord", "text": "If you ask for less, I will be less."}, {"cmd": "say", "who": "ren", "text": "And when someone asks for more?"},
+          {"cmd": "say", "who": "concord", "text": "Then I will be more. I will not lie to you about that."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "8": [{"cmd": "move", "who": "ren", "to": [10, 7]}, {"cmd": "face", "who": "ren", "dir": "down"}, {"cmd": "wait", "ms": 900}, {"cmd": "emote", "who": "ren", "icon": "sweat"},
+          {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "move", "who": "ren", "to": [10, 5]}, {"cmd": "emote", "who": "ren", "icon": "light"}],
+    "9": [{"cmd": "face", "who": "pell", "dir": "left"}, {"cmd": "emote", "who": "pell", "icon": "!"}, {"cmd": "say", "who": "pell", "text": "[beep! beep! beep!]"},
+          {"cmd": "say", "who": "concord", "text": "There are people on the stair. Eleven. Armed."}, {"cmd": "say", "who": "ren", "text": "Pell, dim it. Now."},
+          {"cmd": "despawn", "who": "concord"}, {"cmd": "time", "time": "night"}, {"cmd": "spawn", "id": "osric", "at": [0, 7], "face": "right"},
+          {"cmd": "say", "who": "osric", "text": "Good evening, Ren. I did wonder how long it would take."}, {"cmd": "emote", "who": "ren", "icon": "!"}]
+  }
+}

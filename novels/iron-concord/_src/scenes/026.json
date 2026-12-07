@@ -1,0 +1,37 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/academy", "time": "night", "weather": "clear", "caption": "The library stacks, after lamps",
+     "cast": [{"id": "pell", "at": [3, 7], "face": "right"}, {"id": "ren", "at": [1, 8], "face": "right"}]},
+    {"from_p": 3, "location": "vel-arcadia/tunnel", "time": "night", "weather": "clear", "caption": "Beneath the Academy · Archive sublevel one",
+     "cast": [{"id": "pell", "at": [2, 5], "face": "right"}, {"id": "ren", "at": [1, 4], "face": "right"}, {"id": "sefa", "at": [0, 5], "face": "right"}]},
+    {"from_p": 9, "location": "vel-arcadia/tunnel", "time": "night", "weather": "clear", "caption": "Sublevel one · the holiday round",
+     "cast": [{"id": "ren", "at": [4, 4], "face": "right"}, {"id": "sefa", "at": [3, 4], "face": "right"}, {"id": "pell", "at": [4, 5], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "pell", "to": [14, 7]}, {"cmd": "fx", "type": "sparks", "at": [15, 7]}, {"cmd": "say", "who": "pell", "text": "[ding-dong. ding-dong.]"},
+          {"cmd": "move", "who": "ren", "to": [13, 8]}, {"cmd": "face", "who": "pell", "dir": "left"}, {"cmd": "say", "who": "pell", "text": "[ding-dong.]"}, {"cmd": "emote", "who": "ren", "icon": "?"}],
+    "2": [{"cmd": "spawn", "id": "sefa", "at": [19, 8], "face": "left"}, {"cmd": "move", "who": "sefa", "to": [15, 8]}, {"cmd": "say", "who": "sefa", "text": "It's trying to finish something."},
+          {"cmd": "say", "who": "sefa", "text": "Forty years in the dark with an unfinished job in its head."}, {"cmd": "say", "who": "ren", "text": "The Archive is sealed."},
+          {"cmd": "say", "who": "sefa", "text": "So is a jar of pickles."}, {"cmd": "emote", "who": "pell", "icon": "music"}],
+    "3": [{"cmd": "move", "who": "pell", "to": [8, 5], "async": true}, {"cmd": "move", "who": "ren", "to": [7, 4], "async": true}, {"cmd": "move", "who": "sefa", "to": [6, 5]},
+          {"cmd": "fx", "type": "hologram", "at": [9, 3], "ms": 2500}, {"cmd": "caption", "text": "Archive · Sublevel 1 · Founders' Houses only"}],
+    "4": [{"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "move", "who": "pell", "to": [13, 5]}, {"cmd": "move", "who": "pell", "to": [13, 8]}, {"cmd": "emote", "who": "sefa", "icon": "?"}],
+    "5": [{"cmd": "say", "who": "sefa", "text": "There is no sublevel two. It's on no plan I've ever seen."}, {"cmd": "say", "who": "sefa", "text": "I've read the structural drawings. For fun."},
+          {"cmd": "move", "who": "ren", "to": [13, 4]}, {"cmd": "move", "who": "ren", "to": [13, 7]}, {"cmd": "move", "who": "sefa", "to": [12, 5]}, {"cmd": "move", "who": "sefa", "to": [12, 7]},
+          {"cmd": "move", "who": "pell", "to": [17, 8]}, {"cmd": "move", "who": "ren", "to": [16, 7]}],
+    "6": [{"cmd": "fx", "type": "flash", "at": [18, 5]}, {"cmd": "caption", "text": "A round vault door · the crest of House Halden"}, {"cmd": "emote", "who": "ren", "icon": "!"},
+          {"cmd": "move", "who": "sefa", "to": [15, 7]}, {"cmd": "say", "who": "sefa", "text": "That is your family's crest."}, {"cmd": "say", "who": "ren", "text": "I know."},
+          {"cmd": "fx", "type": "sparks", "at": [18, 8]}, {"cmd": "fx", "type": "hologram", "at": [18, 6], "ms": 4000}],
+    "7": [{"cmd": "caption", "text": "Seal intact · authority: E. Halden, First Engineer"}, {"cmd": "emote", "who": "sefa", "icon": "!"}],
+    "8": [{"cmd": "say", "who": "sefa", "text": "Edric Halden. Your grandfather."}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "say", "who": "pell", "text": "[ding-dong.]"},
+          {"cmd": "fx", "type": "flash", "at": [18, 6]}, {"cmd": "shake", "power": 1}, {"cmd": "say", "who": "sefa", "text": "Boots. On the stair."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "9": [{"cmd": "spawn", "id": "patrol1", "kind": "warden", "at": [19, 5], "face": "left"}, {"cmd": "spawn", "id": "patrol2", "kind": "warden", "at": [19, 6], "face": "left"},
+          {"cmd": "spawn", "id": "patrol-enf", "kind": "enforcer", "at": [18, 4], "face": "left"}, {"cmd": "say", "who": "patrol1", "text": "There is a light down there."},
+          {"cmd": "move", "who": "patrol1", "to": [9, 5], "async": true}, {"cmd": "move", "who": "patrol2", "to": [10, 6]}, {"cmd": "emote", "who": "ren", "icon": "sweat"},
+          {"cmd": "say", "who": "patrol2", "text": "Rats."}, {"cmd": "move", "who": "patrol1", "to": [0, 5], "async": true}, {"cmd": "move", "who": "patrol2", "to": [0, 6]}],
+    "10": [{"cmd": "despawn", "who": "patrol1"}, {"cmd": "despawn", "who": "patrol2"}, {"cmd": "despawn", "who": "patrol-enf"},
+           {"cmd": "say", "who": "sefa", "text": "We're not going back. Not until we know what that is. Promise me."}, {"cmd": "say", "who": "ren", "text": "I promise."},
+           {"cmd": "fx", "type": "sparks", "at": [4, 5]}, {"cmd": "say", "who": "pell", "text": "...not to rule them. To spare them."},
+           {"cmd": "say", "who": "pell", "text": "So that no one will ever have to choose again."}, {"cmd": "emote", "who": "sefa", "icon": "!"}, {"cmd": "emote", "who": "ren", "icon": "!"}]
+  }
+}

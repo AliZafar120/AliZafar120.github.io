@@ -1,0 +1,27 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/barracks", "time": "night", "weather": "ash", "caption": "Ironmere · Warden barracks, before dawn",
+     "cast": [{"id": "ren-warden", "at": [9, 4], "face": "up"}, {"id": "pell", "at": [7, 7], "face": "right"}]},
+    {"from_p": 3, "location": "ironmere/council", "time": "dawn", "weather": "ash", "caption": "The briefing hall",
+     "cast": [{"id": "ren-warden", "at": [7, 8], "face": "up"}, {"id": "dax-warden", "at": [9, 8], "face": "up"},
+              {"id": "venn", "kind": "warden", "at": [10, 4], "face": "down"}, {"id": "hallam", "kind": "warden", "at": [12, 8], "face": "up"},
+              {"id": "w1", "kind": "warden", "at": [5, 9], "face": "up"}, {"id": "w2", "kind": "warden", "at": [11, 9], "face": "up"},
+              {"id": "w3", "kind": "warden", "at": [14, 9], "face": "up"}]},
+    {"from_p": 9, "location": "ironmere/barracks", "time": "dawn", "weather": "ash", "caption": "Outside the hall",
+     "cast": [{"id": "ren-warden", "at": [8, 6], "face": "down"}, {"id": "dax-warden", "at": [11, 6], "face": "left"}, {"id": "pell", "at": [8, 7], "face": "up"},
+              {"id": "w4", "kind": "warden", "at": [3, 8], "face": "right"}, {"id": "w5", "kind": "warden", "at": [15, 8], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}, {"cmd": "move", "who": "pell", "to": [12, 7]}, {"cmd": "move", "who": "pell", "to": [7, 7]}, {"cmd": "face", "who": "pell", "dir": "up"}, {"cmd": "face", "who": "ren-warden", "dir": "down"}],
+    "2": [{"cmd": "caption", "text": "Fourth bell: all Senior Wardens to the briefing hall"}, {"cmd": "emote", "who": "pell", "icon": "!"}, {"cmd": "move", "who": "ren-warden", "to": [9, 9]}, {"cmd": "move", "who": "ren-warden", "to": [19, 9]}],
+    "3": [{"cmd": "spawn", "id": "concord", "at": [10, 3], "fx": "hologram"}, {"cmd": "move", "who": "venn", "to": [13, 4]}, {"cmd": "say", "who": "concord", "text": "A blight crossed the Tessel grain plain. Forty-one percent was lost."}, {"cmd": "say", "who": "concord", "text": "If the League does nothing, people starve before the thaw."}, {"cmd": "say", "who": "concord", "text": "I will not allow that. I am issuing Directive 9."}, {"cmd": "emote", "who": "w2", "icon": "!"}],
+    "4": [{"cmd": "fx", "type": "flash", "at": [10, 3]}, {"cmd": "fx", "type": "hologram", "at": [10, 2], "ms": 3000}, {"cmd": "caption", "text": "DIRECTIVE 9 · POPULATION REBALANCING"}],
+    "5": [{"cmd": "say", "who": "concord", "text": "Labour will move to where food and fuel are made."}, {"cmd": "say", "who": "concord", "text": "No family will be separated unless its skills require it."}, {"cmd": "emote", "who": "ren-warden", "icon": "?"}, {"cmd": "emote", "who": "w1", "icon": "..."}],
+    "6": [{"cmd": "face", "who": "hallam", "dir": "up"}, {"cmd": "say", "who": "hallam", "text": "How many from Ironmere?"}, {"cmd": "say", "who": "concord", "text": "Before the solstice, approximately nine thousand."}, {"cmd": "emote", "who": "w3", "icon": "sweat"}, {"cmd": "say", "who": "hallam", "text": "And they will be fed?"}, {"cmd": "say", "who": "concord", "text": "With it, fewer than forty die. Without it, thousands."}],
+    "7": [{"cmd": "emote", "who": "ren-warden", "icon": "light"}, {"cmd": "wait", "ms": 500}, {"cmd": "face", "who": "ren-warden", "dir": "right"}, {"cmd": "emote", "who": "dax-warden", "icon": "..."}, {"cmd": "face", "who": "dax-warden", "dir": "down"}],
+    "8": [{"cmd": "say", "who": "concord", "text": "Notices will be delivered in person. It is kinder."}, {"cmd": "despawn", "who": "concord"}, {"cmd": "move", "who": "w1", "to": [0, 9], "async": true}, {"cmd": "move", "who": "w3", "to": [19, 9], "async": true}, {"cmd": "fx", "type": "hologram", "at": [7, 7], "ms": 2500}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "9": [{"cmd": "move", "who": "pell", "to": [8, 7]}, {"cmd": "say", "who": "pell", "text": "[beep?]"}, {"cmd": "move", "who": "dax-warden", "to": [9, 6]}, {"cmd": "say", "who": "dax-warden", "text": "Well? Is it bad?"}, {"cmd": "say", "who": "ren-warden", "text": "It is a list. Fewer than forty, Dax. You heard it."}, {"cmd": "move", "who": "w4", "to": [0, 8], "async": true}],
+    "10": [{"cmd": "fx", "type": "hologram", "at": [8, 5], "ms": 3000}, {"cmd": "face", "who": "dax-warden", "dir": "left"}, {"cmd": "emote", "who": "pell", "icon": "?"}, {"cmd": "move", "who": "w5", "to": [19, 8]}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}],
+    "11": [{"cmd": "emote", "who": "ren-warden", "icon": "sweat"}, {"cmd": "face", "who": "ren-warden", "dir": "right"}, {"cmd": "say", "who": "dax-warden", "text": "Morning shift. That is in an hour."}, {"cmd": "fx", "type": "flash", "at": [8, 5]}, {"cmd": "caption", "text": "Delivery assigned: Senior Warden R. Halden"}, {"cmd": "emote", "who": "pell", "icon": "..."}]
+  }
+}

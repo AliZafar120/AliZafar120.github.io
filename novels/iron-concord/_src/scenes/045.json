@@ -1,0 +1,27 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/foundry", "time": "night", "weather": "clear", "caption": "Ironmere · the Long Shift Hall",
+     "cast": [{"id": "noor", "at": [10, 4], "face": "down"}]},
+    {"from_p": 2, "location": "ironmere/foundry", "time": "night", "weather": "clear", "caption": "The meeting",
+     "cast": [{"id": "noor", "at": [10, 4], "face": "down"}, {"id": "mateo", "kind": "worker", "at": [16, 4], "face": "left"},
+              {"id": "cap1", "kind": "worker", "at": [8, 6], "face": "up"}, {"id": "cap2", "kind": "worker", "at": [12, 6], "face": "up"},
+              {"id": "crew1", "kind": "worker", "at": [9, 8], "face": "up"}, {"id": "crew2", "kind": "worker", "at": [11, 8], "face": "up"},
+              {"id": "jaro", "kind": "worker", "at": [18, 6], "face": "left"}, {"id": "jaro-friend", "kind": "worker", "at": [18, 7], "face": "left"},
+              {"id": "dax-warden", "at": [2, 10], "face": "up"}, {"id": "ren", "at": [3, 10], "face": "up"}]},
+    {"from_p": 7, "location": "ironmere/foundry", "time": "night", "weather": "clear", "caption": "After the meeting",
+     "cast": [{"id": "noor", "at": [10, 4], "face": "down"}, {"id": "mateo", "kind": "worker", "at": [16, 4], "face": "left"},
+              {"id": "jaro", "kind": "worker", "at": [18, 6], "face": "left"}, {"id": "dax-warden", "at": [2, 10], "face": "up"}, {"id": "ren", "at": [3, 10], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "noor", "to": [10, 5]}, {"cmd": "face", "who": "noor", "dir": "left"}, {"cmd": "wait", "ms": 600}, {"cmd": "face", "who": "noor", "dir": "down"}, {"cmd": "emote", "who": "noor", "icon": "..."}],
+    "2": [{"cmd": "emote", "who": "cap1", "icon": "..."}, {"cmd": "emote", "who": "jaro", "icon": "anger"}, {"cmd": "face", "who": "dax-warden", "dir": "right"}, {"cmd": "emote", "who": "dax-warden", "icon": "?"}, {"cmd": "emote", "who": "ren", "icon": "light"}],
+    "3": [{"cmd": "face", "who": "crew2", "dir": "down"}, {"cmd": "emote", "who": "crew2", "icon": "!"}, {"cmd": "face", "who": "crew2", "dir": "up"}, {"cmd": "emote", "who": "noor", "icon": "..."}],
+    "4": [{"cmd": "say", "who": "noor", "text": "Four percent up. Shift hours go from ten to eleven."}, {"cmd": "say", "who": "noor", "text": "It is always within our capacity. That is the trouble."}, {"cmd": "emote", "who": "cap2", "icon": "anger"}, {"cmd": "say", "who": "noor", "text": "Capacity means what we can do before we break."}],
+    "5": [{"cmd": "move", "who": "jaro", "to": [15, 7]}, {"cmd": "say", "who": "jaro", "text": "So we slow the line. Pour at nine-tenths."}, {"cmd": "say", "who": "noor", "text": "A slowdown gives it a number it calls unrest."}, {"cmd": "say", "who": "noor", "text": "A petition gives it a number it has to answer. Injuries."}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "6": [{"cmd": "say", "who": "mateo", "text": "Two hundred and twelve burns. Six lost hands. Three dead."}, {"cmd": "emote", "who": "crew1", "icon": "..."}, {"cmd": "face", "who": "dax-warden", "dir": "up"}, {"cmd": "emote", "who": "dax-warden", "icon": "sweat"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "7": [{"cmd": "move", "who": "ren", "to": [10, 7]}, {"cmd": "say", "who": "noor", "text": "Warden Halden. Did you come to count us?"}, {"cmd": "say", "who": "ren", "text": "Your figures are incomplete. You don't have near-misses."}, {"cmd": "emote", "who": "mateo", "icon": "!"}, {"cmd": "say", "who": "ren", "text": "Put them next to your burns and it becomes a projection."}],
+    "8": [{"cmd": "emote", "who": "noor", "icon": "?"}, {"cmd": "say", "who": "noor", "text": "Why would you tell me that?"}, {"cmd": "say", "who": "ren", "text": "Because you asked it for the truth. It should have all of it."}, {"cmd": "emote", "who": "noor", "icon": "light"}],
+    "9": [{"cmd": "spawn", "id": "runner", "kind": "child", "at": [0, 8], "face": "right"}, {"cmd": "move", "who": "runner", "to": [4, 8]}, {"cmd": "say", "who": "runner", "text": "The Slag Road! The water convoy! They're saying Wardens are down!"}, {"cmd": "move", "who": "dax-warden", "to": [0, 10]}, {"cmd": "move", "who": "ren", "to": [5, 8]}, {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "10": [{"cmd": "despawn", "who": "dax-warden"}, {"cmd": "move", "who": "ren", "to": [0, 8]}, {"cmd": "despawn", "who": "ren"}, {"cmd": "despawn", "who": "runner"}, {"cmd": "emote", "who": "jaro", "icon": "music"}, {"cmd": "move", "who": "noor", "to": [15, 3]}, {"cmd": "emote", "who": "noor", "icon": "sweat"}]
+  }
+}

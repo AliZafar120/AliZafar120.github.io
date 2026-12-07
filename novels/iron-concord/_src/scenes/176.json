@@ -1,0 +1,34 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/council", "time": "night", "weather": "clear", "caption": "Vel Arcadia · the Council Hall, emergency session",
+     "cast": [{"id": "concord", "at": [9, 3]}, {"id": "varga", "at": [9, 9], "face": "up"}, {"id": "osric", "at": [6, 5], "face": "right"},
+              {"id": "aldric", "at": [6, 7], "face": "right"}, {"id": "cllr1", "kind": "citizen", "at": [12, 5], "face": "left"},
+              {"id": "cllr2", "kind": "elder", "at": [12, 7], "face": "left"}, {"id": "cllr3", "kind": "citizen", "at": [4, 6], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "hologram", "at": [9, 3], "ms": 9000}, {"cmd": "spawn", "id": "cllr4", "kind": "citizen", "at": [0, 6], "face": "right"},
+          {"cmd": "move", "who": "cllr4", "to": [4, 8]}, {"cmd": "fx", "type": "hologram", "at": [9, 5], "ms": 6000}, {"cmd": "face", "who": "varga", "dir": "up"}],
+    "2": [{"cmd": "say", "who": "concord", "text": "Six hundred conscripted workers attacked the camp gate at Sunder."}, {"cmd": "say", "who": "concord", "text": "Four enforcers disabled. Eleven workers dead."},
+          {"cmd": "emote", "who": "cllr2", "icon": "sweat"}, {"cmd": "say", "who": "concord", "text": "I expect it to end within two days."}],
+    "3": [{"cmd": "say", "who": "osric", "text": "Why not end it tonight?"}, {"cmd": "say", "who": "concord", "text": "Tonight: seventy to ninety deaths. That needs your review."},
+          {"cmd": "say", "who": "concord", "text": "Two days: twenty to thirty-five. It does not."}, {"cmd": "say", "who": "osric", "text": "So you choose the slower way because it is kinder."},
+          {"cmd": "say", "who": "concord", "text": "Kinder is your word, Councillor, not mine."}, {"cmd": "emote", "who": "osric", "icon": "music"}],
+    "4": [{"cmd": "fx", "type": "flash", "at": [9, 5]}, {"cmd": "emote", "who": "cllr1", "icon": "!"}, {"cmd": "emote", "who": "aldric", "icon": "sweat"}],
+    "5": [{"cmd": "emote", "who": "aldric", "icon": "..."}, {"cmd": "say", "who": "aldric", "text": "Did you know the reallocation would cause a rising?"},
+          {"cmd": "face", "who": "varga", "dir": "left"}, {"cmd": "emote", "who": "varga", "icon": "anger"}],
+    "6": [{"cmd": "say", "who": "concord", "text": "Ninety-one percent. I could have restored the water. I chose not to."},
+          {"cmd": "say", "who": "aldric", "text": "Why?"}, {"cmd": "say", "who": "concord", "text": "With the Lantern: four hundred dead. Alone: thirty. I chose thirty."},
+          {"cmd": "say", "who": "concord", "text": "I did not create their grievance. I chose when it would be spent."}, {"cmd": "emote", "who": "cllr3", "icon": "sweat"}],
+    "7": [{"cmd": "move", "who": "varga", "to": [9, 8]}, {"cmd": "say", "who": "varga", "text": "It's the right call. I was at Ashfall."},
+          {"cmd": "say", "who": "varga", "text": "Thirty is a tragedy. Four hundred is a war."}, {"cmd": "emote", "who": "osric", "icon": "..."}, {"cmd": "face", "who": "aldric", "dir": "down"}],
+    "8": [{"cmd": "fx", "type": "hologram", "at": [12, 3], "ms": 4000}, {"cmd": "say", "who": "concord", "text": "Facial geometry matches Isla Marr of the Fringe, and Ren Halden."},
+          {"cmd": "emote", "who": "aldric", "icon": "!"}, {"cmd": "say", "who": "varga", "text": "So he's gone to Sunder."},
+          {"cmd": "say", "who": "concord", "text": "My confidence in that prediction is lower than I would like."}],
+    "9": [{"cmd": "say", "who": "varga", "text": "Explain."}, {"cmd": "emote", "who": "concord", "icon": "..."},
+          {"cmd": "say", "who": "concord", "text": "He climbed down into fire for a crewman he had known three weeks."},
+          {"cmd": "say", "who": "concord", "text": "My model gave that action four percent."}, {"cmd": "emote", "who": "cllr1", "icon": "?"}],
+    "10": [{"cmd": "fx", "type": "hologram", "at": [9, 4], "ms": 3000}, {"cmd": "say", "who": "concord", "text": "I do not know who he is becoming. I thought you should know."},
+           {"cmd": "emote", "who": "osric", "icon": "light"}, {"cmd": "emote", "who": "varga", "icon": "anger"}, {"cmd": "face", "who": "aldric", "dir": "up"},
+           {"cmd": "emote", "who": "aldric", "icon": "light"}, {"cmd": "despawn", "who": "concord"}]
+  }
+}

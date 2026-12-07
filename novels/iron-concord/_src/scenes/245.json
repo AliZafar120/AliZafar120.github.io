@@ -1,0 +1,22 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/barracks", "time": "night", "weather": "clear", "caption": "A barn in the siege lines · the Lantern council",
+     "cast": [{"id": "ren-lantern", "at": [17, 7], "face": "left"}, {"id": "noor", "at": [7, 5], "face": "down"}, {"id": "isla", "at": [12, 5], "face": "down"},
+              {"id": "sefa", "at": [5, 7], "face": "right"}, {"id": "abel", "kind": "elder", "at": [9, 9], "face": "up"}, {"id": "miner", "kind": "worker", "at": [13, 8], "face": "left"},
+              {"id": "brenna", "kind": "rebel", "at": [11, 9], "face": "up"}]},
+    {"from_p": 8, "location": "vel-arcadia/barracks", "time": "night", "weather": "clear", "caption": "The empty barn",
+     "cast": [{"id": "ren-lantern", "at": [10, 6], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "fire", "at": [10, 6], "persist": true}, {"cmd": "emote", "who": "abel", "icon": "..."}, {"cmd": "emote", "who": "brenna", "icon": "music"}, {"cmd": "face", "who": "ren-lantern", "dir": "left"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
+    "2": [{"cmd": "move", "who": "noor", "to": [8, 6]}, {"cmd": "say", "who": "noor", "text": "Flour: eleven days. Medicine: less. Fuel: one battle, perhaps two."}, {"cmd": "say", "who": "noor", "text": "Osric is a snake. But she is offering us a door."}, {"cmd": "say", "who": "noor", "text": "I have buried enough people to look at a door before I refuse it."}, {"cmd": "move", "who": "noor", "to": [7, 5]}],
+    "3": [{"cmd": "move", "who": "isla", "to": [12, 6]}, {"cmd": "say", "who": "isla", "text": "She is offering us a leash!"}, {"cmd": "say", "who": "isla", "text": "We did not walk from Hollowmarch to change who holds it."}, {"cmd": "say", "who": "isla", "text": "We walked here to cut it."}, {"cmd": "emote", "who": "isla", "icon": "anger"}],
+    "4": [{"cmd": "say", "who": "miner", "text": "Your people were also raided. By Kade."}, {"cmd": "move", "who": "sefa", "to": [7, 7]}, {"cmd": "say", "who": "sefa", "text": "Kade is not coming. He has turned south, towards Sunder."}, {"cmd": "say", "who": "sefa", "text": "You take the shiny city. I will take one that makes something."}, {"cmd": "say", "who": "brenna", "text": "Can we not stop him?"}, {"cmd": "say", "who": "sefa", "text": "With what?"}],
+    "5": [{"cmd": "emote", "who": "abel", "icon": "light"}, {"cmd": "say", "who": "abel", "text": "In the Wards we did not choose anything. It was not cruel."}, {"cmd": "say", "who": "abel", "text": "I do not mind who holds the knife. I mind that it is held at all."}, {"cmd": "say", "who": "abel", "text": "I would rather starve outside the wall."}],
+    "6": [{"cmd": "emote", "who": "noor", "icon": "anger", "async": true}, {"cmd": "emote", "who": "miner", "icon": "anger", "async": true}, {"cmd": "emote", "who": "isla", "icon": "anger"}, {"cmd": "fx", "type": "hologram", "at": [17, 5], "ms": 2500}, {"cmd": "emote", "who": "ren-lantern", "icon": "light"}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}],
+    "7": [{"cmd": "say", "who": "noor", "text": "We are seven to six. You have the last vote."}, {"cmd": "move", "who": "ren-lantern", "to": [14, 7]}, {"cmd": "face", "who": "ren-lantern", "dir": "left"}, {"cmd": "say", "who": "ren-lantern", "text": "No. We do not trade one master for a smaller one."}, {"cmd": "say", "who": "ren-lantern", "text": "We take the city ourselves, or we do not take it."}, {"cmd": "emote", "who": "isla", "icon": "heart"}],
+    "8": [{"cmd": "spawn", "id": "isla", "at": [12, 6], "face": "left"}, {"cmd": "say", "who": "isla", "text": "Thank you."}, {"cmd": "move", "who": "isla", "to": [2, 6]}, {"cmd": "despawn", "who": "isla"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "fx", "type": "hologram", "at": [10, 4], "ms": 2000}],
+    "9": [{"cmd": "spawn", "id": "noor", "at": [2, 6], "face": "right"}, {"cmd": "move", "who": "noor", "to": [8, 6]}, {"cmd": "say", "who": "noor", "text": "I will send the herald back. A polite answer."}, {"cmd": "say", "who": "ren-lantern", "text": "Tell her no."}, {"cmd": "say", "who": "noor", "text": "I will tell her the Lantern declines. For now."}, {"cmd": "move", "who": "noor", "to": [1, 6]}, {"cmd": "despawn", "who": "noor"}],
+    "10": [{"cmd": "move", "who": "ren-lantern", "to": [12, 4]}, {"cmd": "face", "who": "ren-lantern", "dir": "up"}, {"cmd": "fx", "type": "sparks", "at": [12, 3]}, {"cmd": "wait", "ms": 900}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}, {"cmd": "emote", "who": "ren-lantern", "icon": "skull"}]
+  }
+}

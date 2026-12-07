@@ -1,0 +1,43 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/foundry", "time": "dusk", "weather": "snow", "caption": "Ironmere · the casting hall, Number Four Foundry",
+     "cast": [{"id": "noor", "at": [3, 5], "face": "right"}]},
+    {"from_p": 2, "location": "ironmere/foundry", "time": "night", "weather": "snow", "caption": "The Ironmere assembly",
+     "cast": [{"id": "noor", "at": [10, 3], "face": "down"},
+              {"id": "crowd1", "kind": "worker", "at": [5, 7], "face": "up"}, {"id": "crowd2", "kind": "worker", "at": [8, 8], "face": "up"},
+              {"id": "crowd3", "kind": "citizen", "at": [12, 7], "face": "up"}, {"id": "crowd4", "kind": "elder", "at": [15, 8], "face": "up"},
+              {"id": "kettering", "kind": "worker", "at": [7, 6], "face": "up"}, {"id": "mother", "kind": "citizen", "at": [13, 6], "face": "up"},
+              {"id": "welder", "kind": "worker", "at": [16, 9], "face": "up"}, {"id": "lucia", "kind": "rebel", "at": [10, 8], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "noor", "to": [16, 5]}, {"cmd": "face", "who": "noor", "dir": "up"}, {"cmd": "fx", "type": "hologram", "at": [16, 3], "ms": 1500},
+          {"cmd": "emote", "who": "noor", "icon": "..."}, {"cmd": "move", "who": "noor", "to": [10, 5], "face": "down"}],
+    "2": [{"cmd": "move", "who": "crowd1", "to": [5, 6], "async": true}, {"cmd": "move", "who": "crowd4", "to": [15, 7]},
+          {"cmd": "say", "who": "crowd2", "text": "Six Wardens shot on a quay in Greywater."}, {"cmd": "say", "who": "crowd3", "text": "And Kade gone south with two of our mechs."},
+          {"cmd": "emote", "who": "noor", "icon": "sweat"}],
+    "3": [{"cmd": "spawn", "id": "ren-lantern", "at": [19, 10], "face": "left"}, {"cmd": "spawn", "id": "isla", "at": [19, 9], "face": "left"},
+          {"cmd": "spawn", "id": "pell", "at": [18, 10], "face": "left"}, {"cmd": "face", "who": "crowd4", "dir": "right", "async": true},
+          {"cmd": "face", "who": "welder", "dir": "right"}, {"cmd": "emote", "who": "crowd3", "icon": "..."}, {"cmd": "face", "who": "crowd4", "dir": "up"}],
+    "4": [{"cmd": "emote", "who": "noor", "icon": "music"}, {"cmd": "say", "who": "kettering", "text": "They dropped a bridge on children. And we feed them soup?"},
+          {"cmd": "emote", "who": "crowd1", "icon": "anger", "async": true}, {"cmd": "emote", "who": "crowd2", "icon": "anger"},
+          {"cmd": "say", "who": "mother", "text": "My daughter wears white. She could have been one of those six."}, {"cmd": "emote", "who": "kettering", "icon": "anger"}],
+    "5": [{"cmd": "say", "who": "welder", "text": "He is Concord's son. Of course he protects them."}, {"cmd": "face", "who": "welder", "dir": "right"},
+          {"cmd": "say", "who": "welder", "text": "He planned the strike volley. He arrested his own brother."}, {"cmd": "emote", "who": "isla", "icon": "anger"},
+          {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
+    "6": [{"cmd": "move", "who": "lucia", "to": [10, 7]}, {"cmd": "say", "who": "lucia", "text": "My brother died in the strike volley. He came to our door and told us so."},
+          {"cmd": "say", "who": "lucia", "text": "I told him to make the next plan cost them, not us."},
+          {"cmd": "say", "who": "lucia", "text": "Do not become the thing that shot my brother."}, {"cmd": "emote", "who": "welder", "icon": "sweat"}],
+    "7": [{"cmd": "move", "who": "noor", "to": [10, 4]}, {"cmd": "say", "who": "noor", "text": "We are three cities held together with wire and promises."},
+          {"cmd": "say", "who": "noor", "text": "We have to ask. That is the only thing we have that it does not."}, {"cmd": "emote", "who": "crowd1", "icon": "?"}],
+    "8": [{"cmd": "say", "who": "noor", "text": "No prisoner shall be killed after surrender."}, {"cmd": "say", "who": "noor", "text": "No punishment shall be given in secret."},
+          {"cmd": "say", "who": "noor", "text": "Anyone may refuse an order that breaks this Code."}, {"cmd": "emote", "who": "lucia", "icon": "light"}],
+    "9": [{"cmd": "fx", "type": "hologram", "at": [10, 2], "ms": 2500}, {"cmd": "emote", "who": "crowd2", "icon": "!", "async": true}, {"cmd": "emote", "who": "kettering", "icon": "anger"}],
+    "10": [{"cmd": "emote", "who": "crowd3", "icon": "music", "async": true}, {"cmd": "emote", "who": "crowd4", "icon": "music"},
+           {"cmd": "emote", "who": "kettering", "icon": "...", "async": true}, {"cmd": "emote", "who": "welder", "icon": "anger"},
+           {"cmd": "move", "who": "welder", "to": [19, 9]}, {"cmd": "despawn", "who": "welder"}, {"cmd": "emote", "who": "noor", "icon": "sweat"}],
+    "11": [{"cmd": "despawn", "who": "crowd1"}, {"cmd": "despawn", "who": "crowd2"}, {"cmd": "move", "who": "ren-lantern", "to": [12, 5]}, {"cmd": "face", "who": "noor", "dir": "right"},
+           {"cmd": "say", "who": "noor", "text": "Concord would say I won a mandate too narrow to hold."},
+           {"cmd": "say", "who": "ren-lantern", "text": "It would be right. And it would never have held the vote at all."},
+           {"cmd": "spawn", "id": "sky-drone", "kind": "drone", "at": [2, 1], "face": "right"}, {"cmd": "move", "who": "sky-drone", "to": [17, 1]}, {"cmd": "emote", "who": "pell", "icon": "!"}]
+  }
+}

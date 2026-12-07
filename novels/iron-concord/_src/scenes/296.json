@@ -1,0 +1,31 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/garden", "time": "dawn", "weather": "snow", "caption": "Vel Arcadia · the first snow",
+     "cast": [{"id": "ren", "at": [2, 6], "face": "right"}]},
+    {"from_p": 2, "location": "vel-arcadia/plaza", "time": "dawn", "weather": "snow", "caption": "The bench at the edge of the plaza",
+     "cast": [{"id": "ren", "at": [1, 7], "face": "right"}, {"id": "tobin", "kind": "elder", "at": [14, 6], "face": "down"},
+              {"id": "kid1", "kind": "child", "at": [19, 9], "face": "left"}, {"id": "kid2", "kind": "child", "at": [19, 10], "face": "left"}]},
+    {"from_p": 6, "location": "vel-arcadia/garden", "time": "day", "weather": "snow", "caption": "The cemetery behind the Founders' chapel",
+     "cast": [{"id": "ren", "at": [9, 5], "face": "down"}, {"id": "brand", "kind": "rebel", "at": [11, 5], "face": "down"},
+              {"id": "baker", "kind": "worker", "at": [6, 8], "face": "up"}, {"id": "clerk", "kind": "elder", "at": [8, 8], "face": "up"},
+              {"id": "kid1", "kind": "child", "at": [12, 8], "face": "up"}, {"id": "kid2", "kind": "child", "at": [13, 8], "face": "up"},
+              {"id": "noor", "at": [10, 9], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "fx", "type": "smoke", "at": [8, 6]}, {"cmd": "move", "who": "ren", "to": [9, 6]}, {"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "move", "who": "ren", "to": [19, 6]}],
+    "2": [{"cmd": "move", "who": "ren", "to": [9, 7]}, {"cmd": "emote", "who": "ren", "icon": "?"}, {"cmd": "wait", "ms": 600}, {"cmd": "move", "who": "ren", "to": [13, 7]}, {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "emote", "who": "tobin", "icon": "zzz"}],
+    "3": [{"cmd": "move", "who": "ren", "to": [14, 7]}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "say", "who": "ren", "text": "Tobin."}, {"cmd": "wait", "ms": 800}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "4": [{"cmd": "fx", "type": "flash", "at": [14, 7]}, {"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "wait", "ms": 500}],
+    "5": [{"cmd": "move", "who": "kid1", "to": [17, 8]}, {"cmd": "move", "who": "kid2", "to": [18, 9]}, {"cmd": "face", "who": "ren", "dir": "right"},
+          {"cmd": "say", "who": "kid1", "text": "He gave us his bread tickets. He said he wasn't hungry."}, {"cmd": "say", "who": "kid2", "text": "He said he had a whole pantry at home."}, {"cmd": "emote", "who": "kid2", "icon": "sweat"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "6": [{"cmd": "fx", "type": "sparks", "at": [10, 4]}, {"cmd": "emote", "who": "brand", "icon": "sweat"}, {"cmd": "spawn", "id": "juno", "at": [0, 7], "face": "right"}, {"cmd": "move", "who": "juno", "to": [5, 7]},
+          {"cmd": "emote", "who": "juno", "icon": "heart"}, {"cmd": "emote", "who": "clerk", "icon": "..."}],
+    "7": [{"cmd": "emote", "who": "ren", "icon": "?"}, {"cmd": "say", "who": "noor", "text": "(sings) A lantern in the window, for one who may not come..."}, {"cmd": "emote", "who": "noor", "icon": "music"},
+          {"cmd": "emote", "who": "baker", "icon": "music", "async": true}, {"cmd": "emote", "who": "kid1", "icon": "music", "async": true}, {"cmd": "emote", "who": "clerk", "icon": "music"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "8": [{"cmd": "move", "who": "juno", "to": [0, 7], "async": true}, {"cmd": "move", "who": "baker", "to": [0, 8], "async": true}, {"cmd": "move", "who": "clerk", "to": [0, 9], "async": true}, {"cmd": "move", "who": "brand", "to": [19, 5]},
+          {"cmd": "move", "who": "noor", "to": [10, 6]}, {"cmd": "say", "who": "noor", "text": "The fourth this week up here. Eleven in the lower city."}, {"cmd": "say", "who": "ren", "text": "He had tickets. The system worked."}, {"cmd": "say", "who": "noor", "text": "He just did something no system would have let him do."}],
+    "9": [{"cmd": "despawn", "who": "juno"}, {"cmd": "despawn", "who": "baker"}, {"cmd": "despawn", "who": "clerk"}, {"cmd": "despawn", "who": "brand"}, {"cmd": "face", "who": "ren", "dir": "down"}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "10": [{"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "say", "who": "noor", "text": "Dr. Senn has filed a motion. Six days."}, {"cmd": "say", "who": "ren", "text": "A motion for what?"},
+           {"cmd": "say", "who": "noor", "text": "For a machine. A helper. Only for logistics."}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "emote", "who": "kid1", "icon": "..."}]
+  }
+}

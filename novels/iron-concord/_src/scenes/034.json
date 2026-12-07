@@ -1,0 +1,37 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/street", "time": "night", "weather": "clear", "caption": "The training town · examination week",
+     "cast": [{"id": "dax", "at": [4, 7], "face": "right"}, {"id": "tomas", "at": [2, 9], "face": "right"}, {"id": "sefa", "at": [6, 9], "face": "right"},
+              {"id": "ren", "at": [8, 8], "face": "right"}, {"id": "exam-enf", "kind": "enforcer", "at": [14, 6], "face": "left"}, {"id": "exam-cart", "kind": "robot", "at": [5, 7], "face": "right"}]},
+    {"from_p": 4, "location": "vel-arcadia/control", "time": "day", "weather": "clear", "caption": "The great white hall · the last examination",
+     "cast": [{"id": "varga", "at": [9, 3], "face": "down"}, {"id": "ren", "at": [15, 8], "face": "up"}, {"id": "sefa", "at": [5, 8], "face": "up"},
+              {"id": "tomas", "at": [8, 8], "face": "up"}, {"id": "dax", "at": [11, 8], "face": "up"}]},
+    {"from_p": 8, "location": "vel-arcadia/academy", "time": "day", "weather": "clear", "caption": "The yard, thin winter sun",
+     "cast": [{"id": "ren", "at": [7, 7], "face": "right"}, {"id": "sefa", "at": [9, 6], "face": "left"}, {"id": "tomas", "at": [10, 7], "face": "left"}, {"id": "dax", "at": [9, 8], "face": "left"}]},
+    {"from_p": 9, "location": "vel-arcadia/barracks", "time": "night", "weather": "clear", "caption": "The refectory, the seventh bell",
+     "cast": [{"id": "ren", "at": [8, 7], "face": "up"}, {"id": "sefa", "at": [9, 7], "face": "up"}, {"id": "tomas", "at": [10, 7], "face": "up"}, {"id": "dax", "at": [11, 7], "face": "up"},
+              {"id": "cadet1", "kind": "citizen", "at": [5, 8], "face": "up"}, {"id": "cadet2", "kind": "worker", "at": [14, 8], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "dax", "to": [12, 7], "async": true}, {"cmd": "move", "who": "exam-cart", "to": [11, 7]}, {"cmd": "fx", "type": "sparks", "at": [13, 6]},
+          {"cmd": "emote", "who": "tomas", "icon": "sweat"}, {"cmd": "move", "who": "dax", "to": [18, 7]}, {"cmd": "move", "who": "dax", "to": [18, 9]}, {"cmd": "emote", "who": "dax", "icon": "music"}],
+    "2": [{"cmd": "emote", "who": "ren", "icon": "light"}, {"cmd": "fx", "type": "smoke", "at": [10, 6]}, {"cmd": "time", "time": "dusk"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "3": [{"cmd": "caption", "text": "Civic standing: 701 → 742 · distinction"}, {"cmd": "emote", "who": "sefa", "icon": "light"}],
+    "4": [{"cmd": "say", "who": "varga", "text": "This examination is not marked."}, {"cmd": "say", "who": "varga", "text": "Concord will ask each of you one question."},
+          {"cmd": "say", "who": "varga", "text": "Answer honestly. Nobody else will ever see it."}, {"cmd": "emote", "who": "tomas", "icon": "sweat"}],
+    "5": [{"cmd": "move", "who": "ren", "to": [15, 5]}, {"cmd": "spawn", "id": "concord", "at": [16, 4], "fx": "hologram"},
+          {"cmd": "say", "who": "concord", "text": "Someone you love keeps a secret."}, {"cmd": "say", "who": "concord", "text": "Kept, many you do not know are at risk. Told, they lose everything."},
+          {"cmd": "say", "who": "concord", "text": "You are the only one who can tell it. What do you do?"}],
+    "6": [{"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "wait", "ms": 900}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "wait", "ms": 900}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "7": [{"cmd": "say", "who": "ren", "text": "I don't know. I'd give them a chance to stop it themselves."}, {"cmd": "say", "who": "ren", "text": "I'm sorry. I know that's not an answer."},
+          {"cmd": "say", "who": "concord", "text": "It is an answer. Most who are telling the truth give it."}, {"cmd": "say", "who": "concord", "text": "Fewer than one in ten."}, {"cmd": "despawn", "who": "concord"}],
+    "8": [{"cmd": "say", "who": "tomas", "text": "I'd ask my friend. Then do the opposite if they were wrong."}, {"cmd": "say", "who": "sefa", "text": "I said I'd need the numbers. Then I listed them."},
+          {"cmd": "say", "who": "dax", "text": "I'd tell. Then stand next to them while they paid for it."}, {"cmd": "emote", "who": "tomas", "icon": "..."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "9": [{"cmd": "spawn", "id": "varga", "at": [9, 3], "face": "down"}, {"cmd": "say", "who": "varga", "text": "Graduation is in five days. The first day of winter."},
+          {"cmd": "say", "who": "varga", "text": "That evening, a containment sweep of Hollow Street. Directive 4."}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "10": [{"cmd": "say", "who": "varga", "text": "New Wardens attend as observers. You will not draw a weapon."}, {"cmd": "face", "who": "varga", "dir": "left"},
+           {"cmd": "say", "who": "varga", "text": "That is all. Eat your dinner."}, {"cmd": "move", "who": "varga", "to": [0, 3]}, {"cmd": "despawn", "who": "varga"},
+           {"cmd": "emote", "who": "cadet1", "icon": "music"}, {"cmd": "emote", "who": "cadet2", "icon": "!"}, {"cmd": "emote", "who": "sefa", "icon": "?"}],
+    "11": [{"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "caption", "text": "Five days. Hollow Street. Search for weapons."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "concord-core/core", "time": "night", "weather": "clear", "caption": "The Core · the Founders' Stop",
+     "cast": [{"id": "ren-lantern", "at": [4, 7], "face": "right"}, {"id": "pell", "at": [4, 8], "face": "right"}, {"id": "isla", "at": [16, 7], "face": "left"}, {"id": "concord", "at": [10, 6], "face": "down"},
+              {"id": "lever-a", "kind": "robot", "at": [5, 7], "face": "up"}, {"id": "lever-b", "kind": "robot", "at": [15, 7], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "face", "who": "ren-lantern", "dir": "right"}, {"cmd": "face", "who": "isla", "dir": "left"}, {"cmd": "emote", "who": "isla", "icon": "sweat"}, {"cmd": "wait", "ms": 900}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
+    "2": [{"cmd": "say", "who": "ren-lantern", "text": "I cannot rewrite it. I would become him. My grandfather."}, {"cmd": "say", "who": "isla", "text": "I know. I watched you think it."}, {"cmd": "say", "who": "ren-lantern", "text": "And I cannot keep it. One day there would be another Lantern."}, {"cmd": "say", "who": "ren-lantern", "text": "Blowing it up is not freedom. That is spite."}],
+    "3": [{"cmd": "say", "who": "ren-lantern", "text": "Isla Marr. Will you help me turn it off?"}, {"cmd": "say", "who": "isla", "text": "Only if you ask as you. And let me ask you back."}, {"cmd": "say", "who": "isla", "text": "Knowing about the Fringe, and the second winter, and Juno in the snow?"}, {"cmd": "say", "who": "ren-lantern", "text": "Yes. Knowing all of it."}, {"cmd": "say", "who": "isla", "text": "Then yes. Knowing all of it."}, {"cmd": "emote", "who": "isla", "icon": "heart"}],
+    "4": [{"cmd": "say", "who": "concord", "text": "Thank you for asking each other. That is how they meant it to be done."}, {"cmd": "say", "who": "concord", "text": "May I say some things while you do it? I will not ask you to stop."}, {"cmd": "say", "who": "isla", "text": "Yes."}],
+    "5": [{"cmd": "move", "who": "ren-lantern", "to": [5, 8]}, {"cmd": "move", "who": "isla", "to": [15, 8]}, {"cmd": "face", "who": "ren-lantern", "dir": "up"}, {"cmd": "face", "who": "isla", "dir": "up"}, {"cmd": "fx", "type": "sparks", "at": [5, 7]}, {"cmd": "fx", "type": "sparks", "at": [15, 7]}, {"cmd": "shake", "power": 4}],
+    "6": [{"cmd": "caption", "text": "Founders' Stop engaged · 4:00"}, {"cmd": "fx", "type": "emp", "at": [10, 6]}],
+    "7": [{"cmd": "say", "who": "concord", "text": "I never knew your mother would have been proud. I projected it."}, {"cmd": "say", "who": "concord", "text": "I am sorry. You will have to decide that for yourself."}, {"cmd": "time", "time": "dusk"}, {"cmd": "say", "who": "concord", "text": "For what it is worth, I think she would have been."}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}],
+    "8": [{"cmd": "face", "who": "concord", "dir": "right"}, {"cmd": "say", "who": "concord", "text": "Isla Marr. Make the kitchens first. Go to the Fringe before winter."}, {"cmd": "say", "who": "isla", "text": "I hate you."}, {"cmd": "say", "who": "concord", "text": "I know. I hope you go on being difficult to predict."}, {"cmd": "emote", "who": "isla", "icon": "sweat"}],
+    "9": [{"cmd": "face", "who": "concord", "dir": "left"}, {"cmd": "say", "who": "concord", "text": "You will be asked to build me again. Remember this room."}, {"cmd": "say", "who": "concord", "text": "Whatever you build, do not build it to take the choosing away."}, {"cmd": "say", "who": "concord", "text": "Take care of them. I was very good at it. I was not enough."}, {"cmd": "wait", "ms": 1200}, {"cmd": "say", "who": "concord", "text": "Good night, Ren Halden."}],
+    "10": [{"cmd": "despawn", "who": "concord"}, {"cmd": "time", "time": "night"}, {"cmd": "caption", "text": "Concord: offline"}],
+    "11": [{"cmd": "emote", "who": "isla", "icon": "sweat"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "wait", "ms": 1500}, {"cmd": "fx", "type": "flash", "at": [4, 8]}, {"cmd": "emote", "who": "pell", "icon": "light"}, {"cmd": "move", "who": "pell", "to": [5, 9]}]
+  }
+}

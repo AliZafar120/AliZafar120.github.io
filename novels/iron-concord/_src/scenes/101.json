@@ -1,0 +1,24 @@
+{"scenes":[
+{"from_p":1,"location":"saltreach/control","time":"day","weather":"clear","caption":"Saltreach · the watch room",
+ "cast":[{"id":"ren-warden","at":[6,5],"face":"up"},{"id":"clerk","kind":"drone","at":[7,4],"face":"left"},{"id":"sefa-warden","at":[15,5],"face":"up"}]},
+{"from_p":2,"location":"saltreach/street","time":"day","weather":"clear","caption":"The street below the customs house",
+ "cast":[{"id":"oyster-man","kind":"worker","at":[10,7],"face":"up"},{"id":"passer","kind":"citizen","at":[5,8],"face":"up"}]},
+{"from_p":5,"location":"saltreach/harbor","time":"day","weather":"clear","caption":"The boom breaks",
+ "cast":[{"id":"silas","kind":"worker","at":[10,7],"face":"up"},{"id":"boat-a","kind":"worker","at":[5,7],"face":"up"},{"id":"boat-b","kind":"citizen","at":[15,7],"face":"up"},{"id":"sefa-warden","at":[3,4],"face":"right"},{"id":"cat-woman","kind":"citizen","at":[6,5],"face":"right"}]},
+{"from_p":7,"location":"saltreach/harbor","time":"day","weather":"clear","caption":"The fleet sails north",
+ "cast":[{"id":"ren-warden","at":[16,4],"face":"down"},{"id":"pell","at":[17,4],"face":"down"},{"id":"ship-1","kind":"worker","at":[0,8],"face":"right"},{"id":"ship-2","kind":"citizen","at":[0,7],"face":"right"}]},
+{"from_p":9,"location":"saltreach/control","time":"dusk","weather":"clear","caption":"The watch room, dusk",
+ "cast":[{"id":"ren-warden","at":[2,6],"face":"right"},{"id":"sefa-warden","at":[15,5],"face":"down"}]}
+],
+"beats":{
+"1":[{"cmd":"say","who":"clerk","text":"Condition of the subject at handover?"},{"cmd":"say","who":"ren-warden","text":"Calm. Uninjured. Cooperative."},{"cmd":"say","who":"ren-warden","text":"Badge retained by arresting officer, at the subject's request."},{"cmd":"emote","who":"clerk","icon":"..."},{"cmd":"emote","who":"sefa-warden","icon":"..."}],
+"2":[{"cmd":"spawn","id":"concord","at":[10,4],"fx":"hologram"},{"cmd":"face","who":"oyster-man","dir":"up"},{"cmd":"say","who":"concord","text":"Senior Warden Ren Halden took his brother into custody without harm."},{"cmd":"say","who":"concord","text":"Both of them were brave. Four thousand in the north will live."},{"cmd":"despawn","who":"concord"}],
+"3":[{"cmd":"fx","type":"flash","at":[10,3]},{"cmd":"caption","text":"R. HALDEN · COMMENDATION · 880 → 905"}],
+"4":[{"cmd":"emote","who":"oyster-man","icon":"anger"},{"cmd":"face","who":"oyster-man","dir":"down"},{"cmd":"emote","who":"passer","icon":"..."},{"cmd":"move","who":"oyster-man","to":[14,7]}],
+"5":[{"cmd":"emote","who":"boat-a","icon":"..."},{"cmd":"fx","type":"sparks","at":[11,7]},{"cmd":"emote","who":"silas","icon":"..."},{"cmd":"move","who":"silas","to":[10,8]},{"cmd":"emote","who":"boat-b","icon":"..."}],
+"6":[{"cmd":"spawn","id":"transport","kind":"robot","at":[19,5],"face":"left"},{"cmd":"move","who":"cat-woman","to":[8,5]},{"cmd":"emote","who":"cat-woman","icon":"anger"},{"cmd":"move","who":"sefa-warden","to":[7,4]},{"cmd":"emote","who":"sefa-warden","icon":"light"}],
+"7":[{"cmd":"move","who":"ship-1","to":[19,8],"async":true},{"cmd":"move","who":"ship-2","to":[19,7]},{"cmd":"spawn","id":"kittiwake","kind":"worker","at":[0,8],"face":"right"},{"cmd":"move","who":"kittiwake","to":[19,8]},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"8":[{"cmd":"fx","type":"hologram","at":[16,3],"ms":2500},{"cmd":"caption","text":"Hollowmarch, projected winter deaths: thirty-nine"},{"cmd":"emote","who":"ren-warden","icon":"..."},{"cmd":"emote","who":"pell","icon":"?"}],
+"9":[{"cmd":"move","who":"ren-warden","to":[5,6]},{"cmd":"fx","type":"hologram","at":[5,5],"ms":2500},{"cmd":"caption","text":"Placement: Hollowmarch, care"},{"cmd":"emote","who":"ren-warden","icon":"!"}],
+"10":[{"cmd":"say","who":"ren-warden","text":"Sefa. What does care mean?"},{"cmd":"say","who":"sefa-warden","text":"I asked once. Supervised residence. Light labour."},{"cmd":"say","who":"sefa-warden","text":"I did not ask again, Ren. It was not my department."},{"cmd":"move","who":"sefa-warden","to":[19,5]},{"cmd":"despawn","who":"sefa-warden"},{"cmd":"emote","who":"ren-warden","icon":"..."}]
+}}

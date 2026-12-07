@@ -1,0 +1,36 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/street", "time": "dawn", "weather": "clear", "caption": "Ironmere · the first frost",
+     "cast": [{"id": "ren", "at": [2, 7], "face": "right"}, {"id": "w1", "kind": "worker", "at": [10, 5], "face": "up"}, {"id": "w2", "kind": "worker", "at": [13, 5], "face": "up"},
+              {"id": "beard", "kind": "worker", "at": [15, 8], "face": "left"}, {"id": "yard-mech", "kind": "rebel-mech", "at": [17, 4], "face": "down"}]},
+    {"from_p": 4, "location": "ironmere/home", "time": "day", "weather": "clear", "caption": "Inés Reyes's kitchen · the union hall",
+     "cast": [{"id": "ines", "kind": "worker", "at": [9, 4], "face": "down"}, {"id": "ren", "at": [1, 8], "face": "right"},
+              {"id": "isla", "at": [14, 9], "face": "up"}, {"id": "tansy", "kind": "child", "at": [15, 9], "face": "left"},
+              {"id": "eater1", "kind": "worker", "at": [6, 6], "face": "up"}, {"id": "eater2", "kind": "elder", "at": [12, 6], "face": "up"}]},
+    {"from_p": 9, "location": "ironmere/street", "time": "night", "weather": "clear", "caption": "Furnace Row · before dawn",
+     "cast": [{"id": "ren", "at": [3, 8], "face": "right"}, {"id": "isla", "at": [2, 9], "face": "right"}, {"id": "tansy", "kind": "child", "at": [1, 9], "face": "right"},
+              {"id": "cheer1", "kind": "citizen", "at": [6, 4], "face": "down"}, {"id": "cheer2", "kind": "child", "at": [12, 4], "face": "down"}, {"id": "cheer3", "kind": "elder", "at": [16, 4], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "wait", "ms": 500}, {"cmd": "fx", "type": "smoke", "at": [3, 6]}, {"cmd": "move", "who": "ren", "to": [6, 7]}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "2": [{"cmd": "caption", "text": "IRONMERE · FURNACES LIT: 0 OF 41"}, {"cmd": "emote", "who": "w1", "icon": "sweat"}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "3": [{"cmd": "fx", "type": "sparks", "at": [11, 4]}, {"cmd": "move", "who": "w1", "to": [10, 7], "async": true}, {"cmd": "move", "who": "w2", "to": [13, 7]}, {"cmd": "fx", "type": "fire", "at": [12, 8], "persist": true},
+          {"cmd": "move", "who": "ren", "to": [13, 8]}, {"cmd": "say", "who": "beard", "text": "We burned the cradle to warm the baby."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "4": [{"cmd": "move", "who": "ren", "to": [5, 8]}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "move", "who": "ines", "to": [8, 5]},
+          {"cmd": "say", "who": "ines", "text": "Eat. He would want you fed."}, {"cmd": "say", "who": "ines", "text": "He always said you forgot to eat when you were thinking."}, {"cmd": "move", "who": "ren", "to": [8, 6]}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "5": [{"cmd": "fx", "type": "sparks", "at": [14, 10]}, {"cmd": "move", "who": "isla", "to": [11, 7]}, {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "emote", "who": "isla", "icon": "?"},
+          {"cmd": "move", "who": "tansy", "to": [9, 7]}, {"cmd": "say", "who": "tansy", "text": "Too hard. You have it."}, {"cmd": "emote", "who": "isla", "icon": "music"}],
+    "6": [{"cmd": "say", "who": "ren", "text": "It failed. Twenty-two to nineteen, after six hours."}, {"cmd": "say", "who": "isla", "text": "He's in the yards every night, shouting from a mech's foot."},
+          {"cmd": "say", "who": "isla", "text": "It's a good speech. I've heard worse from you."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "7": [{"cmd": "spawn", "id": "brand", "kind": "rebel", "at": [0, 7], "face": "right"}, {"cmd": "move", "who": "brand", "to": [7, 7]}, {"cmd": "say", "who": "brand", "text": "My people are freezing. Concord would have moved by now."},
+          {"cmd": "say", "who": "ren", "text": "That's exactly why we can't."}, {"cmd": "face", "who": "brand", "dir": "up"}, {"cmd": "say", "who": "brand", "text": "Your plan put that boy on that wall."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "8": [{"cmd": "despawn", "who": "brand"}, {"cmd": "time", "time": "night"}, {"cmd": "emote", "who": "ren", "icon": "zzz"}, {"cmd": "emote", "who": "tansy", "icon": "zzz"},
+          {"cmd": "shake", "power": 1}, {"cmd": "wait", "ms": 500}, {"cmd": "shake", "power": 2}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "emote", "who": "isla", "icon": "!"}],
+    "9": [{"cmd": "spawn", "id": "walker1", "kind": "rebel-mech", "at": [19, 6], "face": "left"}, {"cmd": "move", "who": "walker1", "to": [10, 6]}, {"cmd": "shake", "power": 2},
+          {"cmd": "spawn", "id": "walker2", "kind": "rebel-mech", "at": [19, 7], "face": "left"}, {"cmd": "move", "who": "walker2", "to": [15, 7]},
+          {"cmd": "emote", "who": "cheer1", "icon": "music", "async": true}, {"cmd": "emote", "who": "cheer2", "icon": "heart", "async": true}, {"cmd": "emote", "who": "cheer3", "icon": "music"}],
+    "10": [{"cmd": "move", "who": "ren", "to": [9, 7]}, {"cmd": "say", "who": "ren", "text": "Brand! Brand!"}, {"cmd": "say", "who": "walker1", "text": "Tell your Assembly it can vote when we're back with coal."},
+           {"cmd": "move", "who": "walker1", "to": [0, 6], "async": true}, {"cmd": "move", "who": "walker2", "to": [0, 7]}, {"cmd": "despawn", "who": "walker1"}, {"cmd": "despawn", "who": "walker2"},
+           {"cmd": "move", "who": "isla", "to": [8, 8]}, {"cmd": "say", "who": "isla", "text": "He's going to lose."}, {"cmd": "say", "who": "ren", "text": "So we had better be there when he does."}]
+  }
+}

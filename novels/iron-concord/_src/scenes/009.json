@@ -1,0 +1,35 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/barracks", "time": "dusk", "weather": "clear", "caption": "The long room, the eve of rest day",
+     "cast": [{"id": "tomas", "at": [15, 5], "face": "down"}, {"id": "ren", "at": [11, 7], "face": "right"}, {"id": "sefa", "at": [9, 8], "face": "right"},
+              {"id": "dax", "at": [17, 5], "face": "down"}, {"id": "pell", "at": [8, 9], "face": "right"}, {"id": "hollis", "kind": "citizen", "at": [5, 5], "face": "down"}]},
+    {"from_p": 9, "location": "vel-arcadia/barracks", "time": "night", "weather": "clear", "caption": "Rest day evening",
+     "cast": [{"id": "ren", "at": [11, 5], "face": "down"}, {"id": "pell", "at": [12, 6], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "spawn", "id": "post-drone", "kind": "drone", "at": [19, 4], "face": "left"}, {"cmd": "move", "who": "post-drone", "to": [15, 4]}, {"cmd": "emote", "who": "tomas", "icon": "heart"},
+          {"cmd": "despawn", "who": "post-drone"}, {"cmd": "move", "who": "ren", "to": [13, 6]}, {"cmd": "move", "who": "sefa", "to": [12, 7]}],
+    "2": [{"cmd": "say", "who": "tomas", "text": "Nan says not to let city boys mock my accent."}, {"cmd": "face", "who": "tomas", "dir": "right"}, {"cmd": "emote", "who": "dax", "icon": "..."},
+          {"cmd": "say", "who": "tomas", "text": "Dad says a woman called Noor Sayed talks in the canteen."}, {"cmd": "say", "who": "tomas", "text": "And I'm not to mention it to anyone. Oops."}, {"cmd": "emote", "who": "tomas", "icon": "sweat"}],
+    "3": [{"cmd": "emote", "who": "dax", "icon": "music"}, {"cmd": "emote", "who": "sefa", "icon": "music"}, {"cmd": "face", "who": "tomas", "dir": "up"},
+          {"cmd": "say", "who": "tomas", "text": "My cousin thinks I'll come home and save everybody."}, {"cmd": "say", "who": "tomas", "text": "Nothing ever happens in Ironmere except the furnaces."}, {"cmd": "emote", "who": "tomas", "icon": "heart"}],
+    "4": [{"cmd": "move", "who": "sefa", "to": [9, 8]}, {"cmd": "move", "who": "pell", "to": [10, 8]}, {"cmd": "fx", "type": "sparks", "at": [10, 8]},
+          {"cmd": "emote", "who": "pell", "icon": "?"}, {"cmd": "emote", "who": "sefa", "icon": "..."}],
+    "5": [{"cmd": "say", "who": "sefa", "text": "Your problem is the drive sprocket. I need a finer punch."}, {"cmd": "say", "who": "sefa", "text": "So Pell limps one more night."},
+          {"cmd": "move", "who": "dax", "to": [17, 8]}, {"cmd": "move", "who": "dax", "to": [11, 8], "face": "left"}, {"cmd": "emote", "who": "sefa", "icon": "!"}, {"cmd": "move", "who": "dax", "to": [17, 5]}],
+    "6": [{"cmd": "say", "who": "sefa", "text": "Osterman tools. My grandmother had one punch. One."}, {"cmd": "say", "who": "dax", "text": "Father thinks I'll be an engineer. I won't. Use what you like."},
+          {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "say", "who": "dax", "text": "What?"}, {"cmd": "say", "who": "ren", "text": "Nothing."}, {"cmd": "emote", "who": "dax", "icon": "..."}],
+    "7": [{"cmd": "fx", "type": "sparks", "at": [10, 8]}, {"cmd": "move", "who": "pell", "to": [10, 9]}, {"cmd": "move", "who": "pell", "to": [1, 9]}, {"cmd": "fx", "type": "flash", "at": [0, 9]},
+          {"cmd": "emote", "who": "tomas", "icon": "music"}, {"cmd": "emote", "who": "hollis", "icon": "music"}, {"cmd": "say", "who": "hollis", "text": "Ta-ta-taaa!"}, {"cmd": "spawn", "id": "duty-warden", "kind": "warden", "at": [0, 5], "face": "right"}, {"cmd": "emote", "who": "duty-warden", "icon": "anger"}, {"cmd": "despawn", "who": "duty-warden"}],
+    "8": [{"cmd": "time", "time": "night"}, {"cmd": "move", "who": "hollis", "to": [10, 5]}, {"cmd": "face", "who": "ren", "dir": "up"},
+          {"cmd": "say", "who": "hollis", "text": "Mum says children need to walk to school."}, {"cmd": "say", "who": "hollis", "text": "Small things are what a city is made of."},
+          {"cmd": "say", "who": "hollis", "text": "Home tomorrow. Honey cake. Don't tell Tomas."}, {"cmd": "emote", "who": "ren", "icon": "music"}, {"cmd": "move", "who": "hollis", "to": [5, 5]}, {"cmd": "emote", "who": "hollis", "icon": "zzz"}],
+    "9": [{"cmd": "time", "time": "dusk"}, {"cmd": "spawn", "id": "tomas", "at": [0, 7], "face": "right"}, {"cmd": "move", "who": "tomas", "to": [15, 7]},
+          {"cmd": "spawn", "id": "sefa", "at": [0, 8], "face": "right"}, {"cmd": "move", "who": "sefa", "to": [8, 8]}, {"cmd": "spawn", "id": "dax", "at": [0, 6], "face": "right"},
+          {"cmd": "move", "who": "dax", "to": [17, 6]}, {"cmd": "emote", "who": "dax", "icon": "anger"}, {"cmd": "time", "time": "night"}],
+    "10": [{"cmd": "face", "who": "ren", "dir": "left"}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "say", "who": "ren", "text": "Concord. Where is Hollis Fenn?"},
+           {"cmd": "spawn", "id": "concord", "at": [9, 4], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "Cadet Hollis Fenn will not be returning, Ren Halden."},
+           {"cmd": "say", "who": "concord", "text": "His family's circumstances have changed. I am sorry."}, {"cmd": "despawn", "who": "concord"},
+           {"cmd": "say", "who": "ren", "text": "Changed how?"}, {"cmd": "wait", "ms": 1200}, {"cmd": "emote", "who": "ren", "icon": "?"}]
+  }
+}

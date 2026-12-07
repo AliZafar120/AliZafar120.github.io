@@ -1,0 +1,30 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/prison", "time": "dawn", "weather": "clear", "caption": "The Academy barracks · a punishment room",
+     "cast": [{"id": "varga", "at": [9, 4], "face": "down"}]},
+    {"from_p": 2, "location": "vel-arcadia/prison", "time": "day", "weather": "clear", "caption": "The forty-third day",
+     "cast": [{"id": "varga", "at": [9, 4], "face": "down"}, {"id": "della", "kind": "rebel", "at": [15, 8], "face": "left"}, {"id": "tad", "kind": "child", "at": [9, 7], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "wait", "ms": 600}, {"cmd": "move", "who": "varga", "to": [9, 6]}, {"cmd": "face", "who": "varga", "dir": "left"}, {"cmd": "wait", "ms": 400},
+          {"cmd": "face", "who": "varga", "dir": "right"}, {"cmd": "wait", "ms": 400}, {"cmd": "face", "who": "varga", "dir": "down"}, {"cmd": "emote", "who": "varga", "icon": "..."}],
+    "2": [{"cmd": "emote", "who": "della", "icon": "zzz"}, {"cmd": "say", "who": "tad", "text": "How do the big walkers climb a hill?"},
+          {"cmd": "say", "who": "varga", "text": "They shift their weight forward, like this. Slowly."}, {"cmd": "emote", "who": "tad", "icon": "!"}, {"cmd": "say", "who": "tad", "text": "Why did the drones come from the east?"}, {"cmd": "emote", "who": "varga", "icon": "..."}],
+    "3": [{"cmd": "face", "who": "varga", "dir": "up"}, {"cmd": "wait", "ms": 700}, {"cmd": "emote", "who": "varga", "icon": "?"}, {"cmd": "wait", "ms": 500}, {"cmd": "emote", "who": "della", "icon": "sweat"}, {"cmd": "emote", "who": "varga", "icon": "..."}],
+    "4": [{"cmd": "time", "time": "dusk"}, {"cmd": "spawn", "id": "ren", "at": [19, 9], "face": "left"}, {"cmd": "move", "who": "ren", "to": [11, 9]}, {"cmd": "face", "who": "ren", "dir": "up"},
+          {"cmd": "face", "who": "varga", "dir": "down"}, {"cmd": "say", "who": "ren", "text": "From my sister's kitchen. She makes a stew too."}],
+    "5": [{"cmd": "move", "who": "varga", "to": [9, 6]}, {"cmd": "emote", "who": "tad", "icon": "heart"}, {"cmd": "say", "who": "varga", "text": "Children first. That was in the Pacification orders too."},
+          {"cmd": "say", "who": "varga", "text": "People forget we wrote that. They remember the rest."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "6": [{"cmd": "say", "who": "ren", "text": "Hookmen. Gold with a heron on it. Grain for old Wardens."}, {"cmd": "emote", "who": "varga", "icon": "light"},
+          {"cmd": "say", "who": "varga", "text": "Osric never buys anything at full price. Loyalty is cheap now."}, {"cmd": "say", "who": "varga", "text": "She is not hiding, Halden. She is counting."}],
+    "7": [{"cmd": "say", "who": "ren", "text": "Counting what?"}, {"cmd": "say", "who": "varga", "text": "Days. Concord gave me the number. Thirty-one, that winter."},
+          {"cmd": "say", "who": "varga", "text": "On the thirty-second, they opened their gates. I carried the bread."}, {"cmd": "emote", "who": "tad", "icon": "!"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "8": [{"cmd": "say", "who": "varga", "text": "In the Core. It showed you something."}, {"cmd": "emote", "who": "ren", "icon": "..."},
+          {"cmd": "say", "who": "varga", "text": "It showed me one too. Famine. Warlords. War in ten years."}, {"cmd": "say", "who": "varga", "text": "Have you told them?"}],
+    "9": [{"cmd": "say", "who": "ren", "text": "No. If they're afraid, they'll want it back."}, {"cmd": "emote", "who": "varga", "icon": "..."},
+          {"cmd": "say", "who": "varga", "text": "Then you are already deciding for them."}, {"cmd": "say", "who": "varga", "text": "Welcome to the white."}, {"cmd": "emote", "who": "ren", "icon": "anger"}],
+    "10": [{"cmd": "move", "who": "ren", "to": [19, 9]}, {"cmd": "despawn", "who": "ren"}, {"cmd": "say", "who": "varga", "text": "How many days of grain does the city have?"},
+           {"cmd": "say", "who": "della", "text": "I don't know. Nobody's said."}, {"cmd": "fx", "type": "sparks", "at": [12, 3]}, {"cmd": "say", "who": "tad", "text": "What are you counting?"},
+           {"cmd": "say", "who": "varga", "text": "The same thing Osric is. I'd like to finish first."}]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/plaza", "time": "night", "weather": "clear", "caption": "The Council Hall square · the waiting city",
+     "cast": [{"id": "juno", "at": [8, 4], "face": "down"}, {"id": "hale", "kind": "warden", "at": [7, 4], "face": "down"},
+              {"id": "crowd1", "kind": "citizen", "at": [5, 8], "face": "up"}, {"id": "crowd2", "kind": "rebel", "at": [8, 8], "face": "up"}, {"id": "crowd3", "kind": "elder", "at": [11, 8], "face": "up"},
+              {"id": "crowd4", "kind": "child", "at": [13, 9], "face": "up"}, {"id": "piet", "kind": "elder", "at": [10, 7], "face": "up"}, {"id": "anxious", "kind": "citizen", "at": [14, 8], "face": "up"}]},
+    {"from_p": 4, "location": "vel-arcadia/council", "time": "night", "weather": "clear", "caption": "The robing room",
+     "cast": [{"id": "sefa", "at": [6, 7], "face": "right"}, {"id": "varga", "at": [13, 5], "face": "down"}]},
+    {"from_p": 6, "location": "vel-arcadia/rooftop", "time": "night", "weather": "clear", "caption": "The dome gallery",
+     "cast": [{"id": "juno", "at": [9, 6], "face": "up"}, {"id": "hale", "kind": "warden", "at": [7, 7], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "fire", "at": [4, 9], "persist": true}, {"cmd": "fx", "type": "fire", "at": [15, 9], "persist": true}, {"cmd": "emote", "who": "crowd1", "icon": "..."}, {"cmd": "emote", "who": "crowd4", "icon": "sweat"}, {"cmd": "emote", "who": "juno", "icon": "..."}],
+    "2": [{"cmd": "spawn", "id": "noor", "at": [10, 4], "face": "down"}, {"cmd": "say", "who": "noor", "text": "I do not know what is happening down there. I will not pretend I do."}, {"cmd": "emote", "who": "crowd2", "icon": "sweat"}, {"cmd": "say", "who": "noor", "text": "Five days ago I trusted the wrong person. Six hundred died."}, {"cmd": "say", "who": "noor", "text": "People like me will make the choices now. People who get it wrong."}],
+    "3": [{"cmd": "say", "who": "anxious", "text": "Will the bread come tomorrow?"}, {"cmd": "say", "who": "noor", "text": "Yes. Flatbread. You will not like it at first. You will eat it anyway."}, {"cmd": "emote", "who": "crowd3", "icon": "music"}, {"cmd": "emote", "who": "crowd1", "icon": "music"}, {"cmd": "emote", "who": "piet", "icon": "heart"}],
+    "4": [{"cmd": "spawn", "id": "juno", "at": [1, 7], "face": "right"}, {"cmd": "move", "who": "juno", "to": [5, 7]}, {"cmd": "say", "who": "juno", "text": "For her."}, {"cmd": "emote", "who": "sefa", "icon": "..."}, {"cmd": "fx", "type": "sparks", "at": [7, 6]}],
+    "5": [{"cmd": "move", "who": "juno", "to": [12, 6]}, {"cmd": "say", "who": "juno", "text": "You gave me this. In the vault."}, {"cmd": "say", "who": "varga", "text": "Your brother is down there. And you are up here. Good."}, {"cmd": "say", "who": "varga", "text": "The room where it is not decided. It is a much better room."}, {"cmd": "say", "who": "varga", "text": "Thank you, Juno Halden."}, {"cmd": "emote", "who": "varga", "icon": "heart"}],
+    "6": [{"cmd": "move", "who": "juno", "to": [9, 4]}, {"cmd": "move", "who": "hale", "to": [8, 4]}, {"cmd": "face", "who": "juno", "dir": "up"}, {"cmd": "emote", "who": "juno", "icon": "..."}],
+    "7": [{"cmd": "fx", "type": "flash", "at": [15, 1]}, {"cmd": "emote", "who": "juno", "icon": "?"}, {"cmd": "say", "who": "juno", "text": "Hale. The glass. Please."}, {"cmd": "spawn", "id": "osric", "at": [16, 1], "face": "down", "fx": "hologram"}, {"cmd": "emote", "who": "juno", "icon": "!"}],
+    "8": [{"cmd": "wait", "ms": 1000}, {"cmd": "say", "who": "juno", "text": "Hale! The river culvert! It is Osric, she is getting away!"}, {"cmd": "say", "who": "hale", "text": "North pickets! North pickets, respond!"}, {"cmd": "despawn", "who": "osric"}, {"cmd": "emote", "who": "hale", "icon": "anger"}],
+    "9": [{"cmd": "emote", "who": "juno", "icon": "sweat"}, {"cmd": "fx", "type": "hologram", "at": [9, 5], "ms": 2000}, {"cmd": "spawn", "id": "concord", "at": [10, 4], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "Good night, Juno Halden."}, {"cmd": "say", "who": "concord", "text": "Your brother is very brave. You are too. I am glad I knew you."}, {"cmd": "despawn", "who": "concord"}, {"cmd": "emote", "who": "juno", "icon": "!"}]
+  }
+}

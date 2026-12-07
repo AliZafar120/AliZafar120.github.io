@@ -1,0 +1,38 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "greywater/harbor", "time": "dawn", "weather": "fog", "caption": "Greywater · the canals",
+     "cast": [{"id": "ren", "at": [4, 7], "face": "right"}, {"id": "sefa", "at": [3, 7], "face": "right"}, {"id": "bargeman", "kind": "worker", "at": [2, 8], "face": "right"}]},
+    {"from_p": 2, "location": "greywater/street", "time": "day", "weather": "fog", "caption": "The Harrow Crossing",
+     "cast": [{"id": "ren", "at": [1, 7], "face": "right"}, {"id": "sefa", "at": [1, 8], "face": "right"},
+              {"id": "mason", "kind": "elder", "at": [9, 7], "face": "left"}, {"id": "s1", "kind": "citizen", "at": [12, 7], "face": "left"},
+              {"id": "s2", "kind": "worker", "at": [14, 7], "face": "left"}, {"id": "s3", "kind": "child", "at": [16, 7], "face": "left"}, {"id": "s4", "kind": "elder", "at": [18, 7], "face": "left"}]},
+    {"from_p": 4, "location": "greywater/control", "time": "day", "weather": "fog", "caption": "Greywater General · the diagnostic hall",
+     "cast": [{"id": "ren", "at": [2, 7], "face": "right"}, {"id": "sefa", "at": [2, 8], "face": "right"},
+              {"id": "nurse1", "kind": "citizen", "at": [8, 5], "face": "down"}, {"id": "nurse2", "kind": "citizen", "at": [13, 6], "face": "left"}, {"id": "senn", "kind": "citizen", "at": [16, 7], "face": "left"}]},
+    {"from_p": 9, "location": "greywater/home", "time": "night", "weather": "fog", "caption": "A small ward, the fourth bell",
+     "cast": [{"id": "ren", "at": [4, 8], "face": "up"}, {"id": "emil", "kind": "child", "at": [10, 4], "face": "down"}, {"id": "emil-mother", "kind": "citizen", "at": [11, 5], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "bargeman", "to": [6, 8]}, {"cmd": "say", "who": "bargeman", "text": "Another dead lock. My grandfather hauled around these."},
+          {"cmd": "move", "who": "ren", "to": [10, 7], "async": true}, {"cmd": "move", "who": "sefa", "to": [9, 7]}, {"cmd": "emote", "who": "bargeman", "icon": "music"}, {"cmd": "emote", "who": "ren", "icon": "?"}],
+    "2": [{"cmd": "move", "who": "ren", "to": [6, 7], "async": true}, {"cmd": "move", "who": "sefa", "to": [6, 8]}, {"cmd": "emote", "who": "s3", "icon": "music"},
+          {"cmd": "move", "who": "s1", "to": [11, 7]}, {"cmd": "move", "who": "s1", "to": [12, 7]}, {"cmd": "emote", "who": "sefa", "icon": "..."}],
+    "3": [{"cmd": "face", "who": "mason", "dir": "left"}, {"cmd": "say", "who": "mason", "text": "Every stone carries one name. Two hundred and six."}, {"cmd": "move", "who": "sefa", "to": [8, 8]},
+          {"cmd": "emote", "who": "sefa", "icon": "sweat"}, {"cmd": "move", "who": "ren", "to": [7, 8]}, {"cmd": "fx", "type": "smoke", "at": [10, 9]}, {"cmd": "emote", "who": "ren", "icon": "light"}],
+    "4": [{"cmd": "move", "who": "ren", "to": [7, 7], "async": true}, {"cmd": "move", "who": "sefa", "to": [7, 8]}, {"cmd": "emote", "who": "nurse1", "icon": "sweat"},
+          {"cmd": "move", "who": "nurse2", "to": [11, 6]}, {"cmd": "emote", "who": "nurse2", "icon": "sweat"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "5": [{"cmd": "caption", "text": "GREYWATER GENERAL · DIAGNOSTIC HALL OFFLINE · DAY 51"}, {"cmd": "fx", "type": "hologram", "at": [10, 3], "ms": 1200}, {"cmd": "emote", "who": "senn", "icon": "..."}],
+    "6": [{"cmd": "move", "who": "senn", "to": [10, 7]}, {"cmd": "face", "who": "senn", "dir": "up"}, {"cmd": "say", "who": "senn", "text": "In forty seconds I would know what was wrong."},
+          {"cmd": "say", "who": "senn", "text": "Now I guess. Every wrong guess has a name."}, {"cmd": "face", "who": "senn", "dir": "left"}],
+    "7": [{"cmd": "say", "who": "senn", "text": "I am not asking you to bring it back."}, {"cmd": "say", "who": "senn", "text": "Could you wake only this? Only the hospital part."},
+          {"cmd": "spawn", "id": "pell", "at": [3, 7], "face": "right"}, {"cmd": "emote", "who": "pell", "icon": "light"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "8": [{"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "say", "who": "ren", "text": "I don't know how to wake only a part of it."}, {"cmd": "say", "who": "ren", "text": "And I'm afraid of what it would do if I tried."},
+          {"cmd": "say", "who": "senn", "text": "Of course. Thank you for considering it."}, {"cmd": "emote", "who": "sefa", "icon": "..."}],
+    "9": [{"cmd": "emote", "who": "emil", "icon": "sweat"}, {"cmd": "spawn", "id": "senn", "kind": "citizen", "at": [0, 5], "face": "right"}, {"cmd": "move", "who": "senn", "to": [9, 5]},
+          {"cmd": "emote", "who": "senn", "icon": "?"}, {"cmd": "spawn", "id": "sefa", "at": [0, 8], "face": "right"}, {"cmd": "move", "who": "sefa", "to": [5, 8]}, {"cmd": "move", "who": "senn", "to": [0, 5]}, {"cmd": "despawn", "who": "senn"},
+          {"cmd": "wait", "ms": 900}, {"cmd": "emote", "who": "emil", "icon": "skull"}, {"cmd": "emote", "who": "emil-mother", "icon": "sweat"}],
+    "10": [{"cmd": "spawn", "id": "senn", "kind": "citizen", "at": [8, 6], "face": "down"}, {"cmd": "say", "who": "senn", "text": "A blood infection. The ring would have named it."},
+           {"cmd": "time", "time": "dawn"}, {"cmd": "move", "who": "senn", "to": [16, 8]}, {"cmd": "emote", "who": "senn", "icon": "..."}, {"cmd": "face", "who": "senn", "dir": "left"},
+           {"cmd": "say", "who": "senn", "text": "I won't ask you again. Next time, I will ask everyone."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "fringe/camp", "time": "night", "weather": "clear", "caption": "The camp beyond the eastern wall",
+     "cast": [{"id": "isla", "at": [9, 6], "face": "down"}, {"id": "tansy", "kind": "child", "at": [10, 6], "face": "left"},
+              {"id": "camper", "kind": "rebel", "at": [15, 8], "face": "left"}]},
+    {"from_p": 2, "location": "vel-arcadia/council", "time": "day", "weather": "clear", "caption": "The Assembly · the Accord debated",
+     "cast": [{"id": "noor", "at": [9, 3], "face": "down"}, {"id": "ren", "at": [18, 5], "face": "left"},
+              {"id": "juno", "at": [14, 9], "face": "up"}, {"id": "baker", "kind": "worker", "at": [15, 9], "face": "up"},
+              {"id": "g1", "kind": "citizen", "at": [11, 10], "face": "up"}, {"id": "g2", "kind": "elder", "at": [5, 9], "face": "up"},
+              {"id": "g3", "kind": "worker", "at": [3, 10], "face": "up"}]},
+    {"from_p": 9, "location": "vel-arcadia/plaza", "time": "day", "weather": "clear", "caption": "The Council Hall steps",
+     "cast": [{"id": "isla", "at": [9, 6], "face": "down"}, {"id": "tansy", "kind": "child", "at": [10, 6], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "fire", "at": [8, 5], "persist": true}, {"cmd": "emote", "who": "tansy", "icon": "zzz"}, {"cmd": "emote", "who": "isla", "icon": "..."},
+          {"cmd": "wait", "ms": 700}, {"cmd": "emote", "who": "camper", "icon": "music"}, {"cmd": "emote", "who": "isla", "icon": "sweat"}],
+    "2": [{"cmd": "spawn", "id": "isla", "at": [9, 10], "face": "up"}, {"cmd": "spawn", "id": "tansy", "kind": "child", "at": [10, 10], "face": "up"},
+          {"cmd": "move", "who": "isla", "to": [9, 7], "async": true}, {"cmd": "move", "who": "tansy", "to": [10, 7]}, {"cmd": "emote", "who": "g2", "icon": "!"},
+          {"cmd": "say", "who": "noor", "text": "Any citizen may speak once. Isla Marr has the floor."}],
+    "3": [{"cmd": "move", "who": "isla", "to": [9, 5]}, {"cmd": "emote", "who": "isla", "icon": "sweat"}, {"cmd": "say", "who": "isla", "text": "It shall not count anyone who has not chosen the band."},
+          {"cmd": "face", "who": "isla", "dir": "right"}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "say", "who": "isla", "text": "These are good limits. If I believed in signing, I'd sign."}],
+    "4": [{"cmd": "face", "who": "isla", "dir": "down"}, {"cmd": "say", "who": "isla", "text": "The first charter said Concord shall advise and never govern."},
+          {"cmd": "say", "who": "isla", "text": "Twelve limits. Every one voted away by hungry people who were right."},
+          {"cmd": "emote", "who": "g1", "icon": "?"}, {"cmd": "say", "who": "isla", "text": "Nobody broke the rules. They just kept being reasonable."}],
+    "5": [{"cmd": "say", "who": "isla", "text": "Who holds the switch? You do. People in a hungry year."}, {"cmd": "emote", "who": "g3", "icon": "anger"},
+          {"cmd": "say", "who": "g3", "text": "Easy for the Fringe to talk!"}, {"cmd": "fx", "type": "smoke", "at": [8, 7]}, {"cmd": "move", "who": "tansy", "to": [9, 6]},
+          {"cmd": "say", "who": "isla", "text": "I buried people this winter too. It won't be the last time."}],
+    "6": [{"cmd": "face", "who": "isla", "dir": "right"}, {"cmd": "emote", "who": "juno", "icon": "sweat"}, {"cmd": "wait", "ms": 700},
+          {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "face", "who": "isla", "dir": "down"}],
+    "7": [{"cmd": "say", "who": "isla", "text": "Make the tenth limit the one you can never vote away. Leave us a door."},
+          {"cmd": "face", "who": "isla", "dir": "up"}, {"cmd": "emote", "who": "noor", "icon": "..."},
+          {"cmd": "say", "who": "noor", "text": "No Assembly can bind the next one, Isla."}, {"cmd": "say", "who": "noor", "text": "If we could, we would be the Founders."}],
+    "8": [{"cmd": "say", "who": "isla", "text": "Then you have answered my question."}, {"cmd": "face", "who": "isla", "dir": "right"}, {"cmd": "emote", "who": "ren", "icon": "sweat"},
+          {"cmd": "wait", "ms": 800}, {"cmd": "move", "who": "isla", "to": [9, 10], "async": true}, {"cmd": "move", "who": "tansy", "to": [10, 10]}, {"cmd": "despawn", "who": "isla"}, {"cmd": "despawn", "who": "tansy"}],
+    "9": [{"cmd": "spawn", "id": "juno", "at": [2, 5], "face": "right"}, {"cmd": "move", "who": "juno", "to": [8, 6]}, {"cmd": "face", "who": "isla", "dir": "left"},
+          {"cmd": "say", "who": "juno", "text": "What would you do instead? Eleven in my line had nothing."}, {"cmd": "emote", "who": "isla", "icon": "..."},
+          {"cmd": "wait", "ms": 1200}, {"cmd": "emote", "who": "tansy", "icon": "?"}, {"cmd": "emote", "who": "juno", "icon": "..."}]
+  }
+}

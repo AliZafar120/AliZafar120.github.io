@@ -1,0 +1,24 @@
+{"scenes":[
+{"from_p":1,"location":"saltreach/barracks","time":"day","weather":"clear","caption":"Saltreach · the customs house yard",
+ "cast":[{"id":"sefa-warden","at":[9,5],"face":"down"},{"id":"voss","kind":"warden","at":[9,7],"face":"up"},{"id":"drummer","kind":"citizen","at":[3,4],"face":"right"},{"id":"gw-1","kind":"warden","at":[5,9],"face":"up"},{"id":"gw-2","kind":"warden","at":[8,9],"face":"up"},{"id":"gw-3","kind":"warden","at":[11,9],"face":"up"},{"id":"gw-4","kind":"warden","at":[14,9],"face":"up"}]},
+{"from_p":5,"location":"saltreach/harbor","time":"day","weather":"clear","caption":"The fleet comes home",
+ "cast":[{"id":"sefa-warden","at":[3,3],"face":"down"},{"id":"silas","kind":"worker","at":[19,8],"face":"left"},{"id":"boat-1","kind":"worker","at":[19,7],"face":"left"}]},
+{"from_p":7,"location":"saltreach/control","time":"day","weather":"clear","caption":"The watch room",
+ "cast":[{"id":"sefa-warden","at":[2,6],"face":"right"}]},
+{"from_p":8,"location":"saltreach/train","time":"day","weather":"clear","caption":"The noon coast train",
+ "cast":[{"id":"sefa-warden","at":[3,6],"face":"right"},{"id":"guard","kind":"worker","at":[12,6],"face":"left"}]},
+{"from_p":9,"location":"saltreach/control","time":"dusk","weather":"clear","caption":"The watch room, dusk",
+ "cast":[{"id":"sefa-warden","at":[9,4],"face":"up"}]}
+],
+"beats":{
+"1":[{"cmd":"emote","who":"drummer","icon":"music"},{"cmd":"spawn","id":"concord","at":[9,2],"fx":"hologram"},{"cmd":"caption","text":"Commander Varga sends her regards from Hollowmarch"},{"cmd":"emote","who":"sefa-warden","icon":"..."}],
+"2":[{"cmd":"say","who":"voss","text":"For exemplary execution of Directive 9 across the coastal commission."},{"cmd":"move","who":"voss","to":[9,6]},{"cmd":"fx","type":"sparks","at":[9,5]},{"cmd":"say","who":"voss","text":"Well deserved, Okoro, well deserved."},{"cmd":"emote","who":"voss","icon":"heart"},{"cmd":"emote","who":"gw-2","icon":"music"}],
+"3":[{"cmd":"fx","type":"flash","at":[9,4]},{"cmd":"caption","text":"S. OKORO · RANK: CAPTAIN · 820 → 846"}],
+"4":[{"cmd":"say","who":"concord","text":"Captain Sefa Okoro. Congratulations."},{"cmd":"say","who":"concord","text":"Eleven thousand moved through your tables, and the arithmetic held."},{"cmd":"say","who":"sefa-warden","text":"Thank you."},{"cmd":"despawn","who":"concord"},{"cmd":"emote","who":"sefa-warden","icon":"..."}],
+"5":[{"cmd":"caption","text":"The fleet bell, quick and bright"},{"cmd":"move","who":"boat-1","to":[10,7]},{"cmd":"emote","who":"sefa-warden","icon":"!"},{"cmd":"move","who":"boat-1","to":[6,7]}],
+"6":[{"cmd":"move","who":"silas","to":[12,8]},{"cmd":"move","who":"silas","to":[12,5]},{"cmd":"face","who":"silas","dir":"up"},{"cmd":"emote","who":"silas","icon":"..."},{"cmd":"emote","who":"sefa-warden","icon":"sweat"}],
+"7":[{"cmd":"move","who":"sefa-warden","to":[9,5]},{"cmd":"fx","type":"hologram","at":[9,4],"ms":2000},{"cmd":"caption","text":"To be given him when he comes back down the mountain."},{"cmd":"caption","text":"He has gone up. That is asking. O. T."},{"cmd":"emote","who":"sefa-warden","icon":"!"}],
+"8":[{"cmd":"move","who":"sefa-warden","to":[11,6]},{"cmd":"say","who":"sefa-warden","text":"Tarrow Junction. By hand, please. I will pay you myself."},{"cmd":"emote","who":"guard","icon":"!"},{"cmd":"move","who":"guard","to":[12,8]},{"cmd":"despawn","who":"guard"},{"cmd":"emote","who":"sefa-warden","icon":"light"}],
+"9":[{"cmd":"fx","type":"hologram","at":[9,2],"ms":3000},{"cmd":"caption","text":"I have seen it, Sefa. I have seen him."},{"cmd":"caption","text":"How many went to Hollowmarch, care? And what were their names?"},{"cmd":"emote","who":"sefa-warden","icon":"sweat"}],
+"10":[{"cmd":"fx","type":"hologram","at":[9,2],"ms":4000},{"cmd":"caption","text":"Ancillary routing, standing-exempt"},{"cmd":"emote","who":"sefa-warden","icon":"..."},{"cmd":"time","time":"night"},{"cmd":"emote","who":"sefa-warden","icon":"light"}]
+}}

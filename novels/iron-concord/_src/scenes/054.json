@@ -1,0 +1,444 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "ironmere/barracks",
+   "time": "night",
+   "weather": "snow",
+   "caption": "Gate Barracks \u00b7 the mess hall",
+   "cast": [
+    {
+     "id": "kask",
+     "kind": "warden",
+     "at": [
+      10,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "ren-warden",
+     "at": [
+      2,
+      7
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 4,
+   "location": "ironmere/slum",
+   "time": "dawn",
+   "weather": "snow",
+   "caption": "Ashline, twenty-three years ago",
+   "cast": [
+    {
+     "id": "young-kask",
+     "kind": "warden",
+     "at": [
+      3,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "w1",
+     "kind": "warden",
+     "at": [
+      2,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "w2",
+     "kind": "warden",
+     "at": [
+      2,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "w3",
+     "kind": "warden",
+     "at": [
+      1,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "lantern1",
+     "kind": "rebel",
+     "at": [
+      15,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "lantern2",
+     "kind": "rebel",
+     "at": [
+      16,
+      8
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 8,
+   "location": "ironmere/barracks",
+   "time": "night",
+   "weather": "snow",
+   "caption": "The mess hall",
+   "cast": [
+    {
+     "id": "kask",
+     "kind": "warden",
+     "at": [
+      10,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "ren-warden",
+     "at": [
+      8,
+      6
+     ],
+     "face": "right"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "ren-warden",
+    "to": [
+     8,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "kask",
+    "dir": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "kask",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "?"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "say",
+    "who": "kask",
+    "text": "You went to the Boneyard. Hessa told the whole Row."
+   },
+   {
+    "cmd": "say",
+    "who": "kask",
+    "text": "I didn't know Mara Ashe was your mother."
+   },
+   {
+    "cmd": "say",
+    "who": "kask",
+    "text": "You want to know what I did in Ashline. What it asked me for."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "Yes."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "say",
+    "who": "kask",
+    "text": "I was twenty-six. Furnace Row born. The Wardens fed you."
+   },
+   {
+    "cmd": "say",
+    "who": "kask",
+    "text": "What was left of the Free Lantern came here, to Ashline."
+   },
+   {
+    "cmd": "say",
+    "who": "kask",
+    "text": "Concord had fed this city thirty years. That's a long time to be fed."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "..."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "spawn",
+    "id": "concord",
+    "at": [
+     3,
+     4
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "move",
+    "who": "young-kask",
+    "to": [
+     7,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "w1",
+    "to": [
+     6,
+     5
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "w2",
+    "to": [
+     6,
+     9
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "concord"
+   },
+   {
+    "cmd": "caption",
+    "text": "A list of houses, and a number against each"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     15,
+     5
+    ],
+    "to": [
+     7,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     6,
+     5
+    ],
+    "to": [
+     15,
+     5
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     17,
+     4
+    ],
+    "persist": true
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     17,
+     8
+    ],
+    "persist": true
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     16,
+     6
+    ],
+    "ms": 4000
+   },
+   {
+    "cmd": "despawn",
+    "who": "lantern2"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "caption",
+    "text": "Some had guns. Some had children. Some had wrenches."
+   },
+   {
+    "cmd": "emote",
+    "who": "young-kask",
+    "icon": "..."
+   },
+   {
+    "cmd": "spawn",
+    "id": "crane-young",
+    "kind": "rebel",
+    "at": [
+     16,
+     6
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "crane-young",
+    "to": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "lantern1"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "face",
+    "who": "young-kask",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "crane-young",
+    "text": "They walk out free. No Lantern flag in Ironmere again."
+   },
+   {
+    "cmd": "say",
+    "who": "crane-young",
+    "text": "And every winter, Ashline is left alone."
+   },
+   {
+    "cmd": "emote",
+    "who": "young-kask",
+    "icon": "..."
+   },
+   {
+    "cmd": "spawn",
+    "id": "mara",
+    "at": [
+     16,
+     6
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "mara",
+    "to": [
+     11,
+     7
+    ]
+   }
+  ],
+  "8": [
+   {
+    "cmd": "say",
+    "who": "kask",
+    "text": "Forty-one walked out. One was a girl mechanic about twenty."
+   },
+   {
+    "cmd": "say",
+    "who": "kask",
+    "text": "She looked at my white like something she'd remember how to take apart."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "And the captain? What was his name?"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "say",
+    "who": "kask",
+    "text": "He said call him after the long-legged bird that waits in the marsh."
+   },
+   {
+    "cmd": "say",
+    "who": "kask",
+    "text": "Crane. He got hurt last autumn. Some market fire in the Fringe."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "sweat"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     5,
+     2
+    ],
+    "ms": 1500
+   },
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "I know him. I was there. At the fire. It was my sweep."
+   },
+   {
+    "cmd": "move",
+    "who": "kask",
+    "to": [
+     14,
+     3
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "kask",
+    "to": [
+     10,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "kask",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "..."
+   }
+  ]
+ }
+}

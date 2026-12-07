@@ -1,0 +1,522 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "greywater/control",
+   "time": "day",
+   "weather": "fog",
+   "caption": "Greywater General \u00b7 the basement workshop",
+   "cast": [
+    {
+     "id": "ren",
+     "at": [
+      6,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      9,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "pedal-boy",
+     "kind": "child",
+     "at": [
+      14,
+      7
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 4,
+   "location": "greywater/barracks",
+   "time": "night",
+   "weather": "fog",
+   "caption": "Ren's cot, a black hour",
+   "cast": [
+    {
+     "id": "ren",
+     "at": [
+      5,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "pell",
+     "at": [
+      6,
+      6
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 5,
+   "location": "greywater/street",
+   "time": "night",
+   "weather": "fog",
+   "caption": "The towpath",
+   "cast": [
+    {
+     "id": "pell",
+     "at": [
+      3,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "ren",
+     "at": [
+      0,
+      7
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 6,
+   "location": "greywater/plaza",
+   "time": "night",
+   "weather": "fog",
+   "caption": "The relay spire island",
+   "cast": [
+    {
+     "id": "pell",
+     "at": [
+      4,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "ren",
+     "at": [
+      1,
+      8
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 9,
+   "location": "greywater/control",
+   "time": "night",
+   "weather": "fog",
+   "caption": "The workshop, after midnight",
+   "cast": [
+    {
+     "id": "ren",
+     "at": [
+      1,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      2,
+      7
+     ],
+     "face": "right"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     9,
+     4
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     9,
+     3
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "The eyes are fine. It's the brain that's missing."
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "So we build a small, stupid brain and teach it to read."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "light"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "emote",
+    "who": "pedal-boy",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     9,
+     3
+    ],
+    "ms": 2500
+   },
+   {
+    "cmd": "emote",
+    "who": "sefa",
+    "icon": "music"
+   },
+   {
+    "cmd": "spawn",
+    "id": "senn",
+    "kind": "citizen",
+    "at": [
+     19,
+     8
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "senn",
+    "to": [
+     11,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "senn",
+    "text": "It's a language with no dictionary."
+   },
+   {
+    "cmd": "say",
+    "who": "senn",
+    "text": "It is a beginning. It is not a ring."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "move",
+    "who": "senn",
+    "to": [
+     19,
+     8
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "senn"
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     7,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "It said the working would take me eleven years. I thanked it."
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "So we stopped asking to see."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     12,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "!"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     6,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "Where have you been?"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "[beep?]"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "?"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     12,
+     7
+    ]
+   },
+   {
+    "cmd": "wait",
+    "ms": 600
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     6,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     19,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     15,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "spawn",
+    "id": "spire",
+    "kind": "concord",
+    "at": [
+     12,
+     3
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     12,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "pell",
+    "dir": "up"
+   },
+   {
+    "cmd": "wait",
+    "ms": 800
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "light"
+   },
+   {
+    "cmd": "wait",
+    "ms": 300
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "light"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "?"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "light"
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     4,
+     8
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     5,
+     9
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "pell",
+    "dir": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "!"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "[beep-beep!]"
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     11,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "What are you doing out here?"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "[watching]"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "[old friend]"
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "Yes. I know. Me too."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "heart"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     8,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     9,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     9,
+     3
+    ],
+    "ms": 1500
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "!"
+   },
+   {
+    "cmd": "wait",
+    "ms": 600
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     9,
+     3
+    ],
+    "ms": 900
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "sweat"
+   }
+  ]
+ }
+}

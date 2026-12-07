@@ -1,0 +1,747 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "sunder/battlefield",
+   "time": "day",
+   "weather": "clear",
+   "caption": "Sunder \u00b7 the rail flats",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      4,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      3,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "cinder",
+     "kind": "rebel-mech",
+     "at": [
+      6,
+      9
+     ],
+     "face": "right"
+    },
+    {
+     "id": "lw2",
+     "kind": "rebel-mech",
+     "at": [
+      8,
+      10
+     ],
+     "face": "right"
+    },
+    {
+     "id": "lw3",
+     "kind": "rebel-mech",
+     "at": [
+      3,
+      4
+     ],
+     "face": "right"
+    },
+    {
+     "id": "dita",
+     "kind": "worker",
+     "at": [
+      10,
+      9
+     ],
+     "face": "right"
+    },
+    {
+     "id": "miner",
+     "kind": "worker",
+     "at": [
+      7,
+      3
+     ],
+     "face": "right"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      1,
+      9
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 10,
+   "location": "sunder/battlefield",
+   "time": "dusk",
+   "weather": "clear",
+   "caption": "Sunder \u00b7 the wreck of the command walker",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      5,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      4,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "cmd-walker",
+     "kind": "concord-mech",
+     "at": [
+      11,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "captain",
+     "kind": "warden",
+     "at": [
+      14,
+      9
+     ],
+     "face": "left"
+    },
+    {
+     "id": "guard",
+     "kind": "rebel",
+     "at": [
+      15,
+      9
+     ],
+     "face": "left"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "[click.]"
+   },
+   {
+    "cmd": "spawn",
+    "id": "oldman",
+    "kind": "elder",
+    "at": [
+     16,
+     2
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     17,
+     2
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "oldman",
+    "to": [
+     18,
+     2
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     14,
+     2
+    ]
+   }
+  ],
+  "2": [
+   {
+    "cmd": "spawn",
+    "id": "ww1",
+    "kind": "concord-mech",
+    "at": [
+     19,
+     5
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "ww2",
+    "kind": "concord-mech",
+    "at": [
+     19,
+     7
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "enf1",
+    "kind": "enforcer",
+    "at": [
+     19,
+     9
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "warden1",
+    "kind": "warden",
+    "at": [
+     18,
+     10
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "dr1",
+    "kind": "war-drone",
+    "at": [
+     18,
+     3
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "dr1",
+    "to": [
+     17,
+     1
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "ww1",
+    "to": [
+     12,
+     5
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "ww2",
+    "to": [
+     13,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "enf1",
+    "to": [
+     14,
+     9
+    ]
+   },
+   {
+    "cmd": "shake",
+    "power": 1
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "caption",
+    "text": "SURFACE TEMPERATURE: 61\u00b0C"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "wait",
+    "ms": 500
+   }
+  ],
+  "4": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     4,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "NOW!"
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     6,
+     9
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     8,
+     10
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "cinder",
+    "to": [
+     7,
+     7
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "isla",
+    "at": [
+     7,
+     8
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "face",
+    "who": "cinder",
+    "dir": "right"
+   },
+   {
+    "cmd": "shake",
+    "power": 3
+   }
+  ],
+  "5": [
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     7,
+     7
+    ],
+    "to": [
+     12,
+     5
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     8,
+     10
+    ],
+    "to": [
+     13,
+     7
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "ww1",
+    "fx": "explode"
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     12,
+     5
+    ],
+    "big": true
+   },
+   {
+    "cmd": "shake",
+    "power": 7
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     13,
+     7
+    ],
+    "to": [
+     3,
+     4
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "lw3",
+    "fx": "explode"
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     3,
+     4
+    ],
+    "persist": true
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Keep moving! They hate the heat more than we do!"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "move",
+    "who": "dr1",
+    "to": [
+     10,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "dr1",
+    "icon": "?"
+   },
+   {
+    "cmd": "move",
+    "who": "dita",
+    "to": [
+     13,
+     9
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     14,
+     9
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "enf1",
+    "fx": "explode"
+   },
+   {
+    "cmd": "move",
+    "who": "dita",
+    "to": [
+     11,
+     10
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "dita",
+    "icon": "anger"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "move",
+    "who": "dr1",
+    "to": [
+     8,
+     8
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     8,
+     8
+    ],
+    "to": [
+     8,
+     10
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "lw2",
+    "fx": "explode"
+   },
+   {
+    "cmd": "move",
+    "who": "ww2",
+    "to": [
+     15,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     15,
+     6
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     12,
+     8
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "cinder",
+    "to": [
+     13,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     13,
+     7
+    ],
+    "to": [
+     15,
+     7
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "ww2",
+    "fx": "explode"
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     15,
+     7
+    ],
+    "big": true
+   },
+   {
+    "cmd": "shake",
+    "power": 6
+   }
+  ],
+  "8": [
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "They're making for the train."
+   },
+   {
+    "cmd": "spawn",
+    "id": "cmd",
+    "kind": "concord-mech",
+    "at": [
+     17,
+     6
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     13,
+     7
+    ],
+    "to": [
+     17,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     17,
+     6
+    ]
+   },
+   {
+    "cmd": "shake",
+    "power": 4
+   },
+   {
+    "cmd": "move",
+    "who": "warden1",
+    "to": [
+     17,
+     10
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "warden1",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "move",
+    "who": "dr1",
+    "to": [
+     19,
+     2
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "dr1"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "time",
+    "time": "dusk"
+   },
+   {
+    "cmd": "move",
+    "who": "dita",
+    "to": [
+     6,
+     8
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "dita",
+    "text": "Eleven. Here are their names."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     5,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "heart"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Your mad little robot's mad little dice worked."
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "[beep.]"
+   },
+   {
+    "cmd": "emote",
+    "who": "miner",
+    "icon": "music"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "caption",
+    "text": "CONCORD COLUMN WITHDRAWN \u00b7 LANTERN HOLDS"
+   },
+   {
+    "cmd": "emote",
+    "who": "guard",
+    "icon": "music"
+   },
+   {
+    "cmd": "wait",
+    "ms": 500
+   }
+  ],
+  "11": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     10,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "captain",
+    "icon": "..."
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     11,
+     4
+    ],
+    "ms": 5000
+   },
+   {
+    "cmd": "caption",
+    "text": "Hold for the Champion."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "?"
+   },
+   {
+    "cmd": "caption",
+    "text": "Registry origin: HOLLOWMARCH"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ]
+ }
+}

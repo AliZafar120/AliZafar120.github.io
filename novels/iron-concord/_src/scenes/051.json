@@ -1,0 +1,26 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/control", "time": "dusk", "weather": "clear", "caption": "The longest night",
+     "cast": [{"id": "ren-warden", "at": [9, 7], "face": "down"}]},
+    {"from_p": 2, "location": "ironmere/barracks", "time": "night", "weather": "clear", "caption": "Gate Barracks",
+     "cast": [{"id": "venn", "kind": "warden", "at": [10, 4], "face": "down"}, {"id": "ren-warden", "at": [10, 7], "face": "up"},
+              {"id": "dax-warden", "at": [14, 8], "face": "left"}, {"id": "kask", "kind": "warden", "at": [12, 8], "face": "right"}, {"id": "pell", "at": [5, 4], "face": "down"}]},
+    {"from_p": 4, "location": "ironmere/market", "time": "night", "weather": "clear", "caption": "The ration depot, second bell",
+     "cast": [{"id": "ren-warden", "at": [0, 7], "face": "right"}, {"id": "kask", "kind": "warden", "at": [0, 8], "face": "right"}, {"id": "dax-warden", "at": [1, 9], "face": "right"},
+              {"id": "enf1", "kind": "enforcer", "at": [0, 6], "face": "right"}, {"id": "enf2", "kind": "enforcer", "at": [1, 6], "face": "right"},
+              {"id": "hollis", "kind": "elder", "at": [12, 5], "face": "down"},
+              {"id": "raider1", "kind": "rebel", "at": [11, 1], "face": "down"}, {"id": "raider2", "kind": "rebel", "at": [13, 1], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "hologram", "at": [4, 9], "ms": 3000}, {"cmd": "fx", "type": "hologram", "at": [14, 9], "ms": 3000}, {"cmd": "move", "who": "ren-warden", "to": [14, 8]}, {"cmd": "face", "who": "ren-warden", "dir": "down"}, {"cmd": "emote", "who": "ren-warden", "icon": "?"}],
+    "2": [{"cmd": "say", "who": "venn", "text": "Sixty-two is more than forty. And the convoy is medicine."}, {"cmd": "say", "who": "venn", "text": "You may be right, Halden. But I do not command on shapes."}, {"cmd": "say", "who": "venn", "text": "Stay in barracks as reserve. If the depot rings, you answer it."}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}, {"cmd": "move", "who": "venn", "to": [19, 4]}],
+    "3": [{"cmd": "move", "who": "ren-warden", "to": [10, 8]}, {"cmd": "emote", "who": "dax-warden", "icon": "music"}, {"cmd": "emote", "who": "pell", "icon": "zzz"}, {"cmd": "fx", "type": "hologram", "at": [10, 7], "ms": 1500}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}],
+    "4": [{"cmd": "fx", "type": "flash", "at": [12, 3]}, {"cmd": "emote", "who": "hollis", "icon": "!"}, {"cmd": "say", "who": "kask", "text": "Reserve. Go."}, {"cmd": "move", "who": "ren-warden", "to": [6, 7], "async": true}, {"cmd": "move", "who": "kask", "to": [5, 8], "async": true}, {"cmd": "move", "who": "dax-warden", "to": [5, 9]}, {"cmd": "emote", "who": "hollis", "icon": "skull"}],
+    "5": [{"cmd": "move", "who": "ren-warden", "to": [11, 6]}, {"cmd": "fx", "type": "smoke", "at": [14, 9], "ms": 1500}, {"cmd": "emote", "who": "ren-warden", "icon": "light"}, {"cmd": "face", "who": "ren-warden", "dir": "right"}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "6": [{"cmd": "move", "who": "kask", "to": [10, 7]}, {"cmd": "say", "who": "kask", "text": "Hollis Bray. Forty years on the casting floor."}, {"cmd": "fx", "type": "gunfire", "at": [11, 1], "to": [11, 7]}, {"cmd": "fx", "type": "gunfire", "at": [0, 6], "to": [11, 1], "async": true}, {"cmd": "fx", "type": "gunfire", "at": [1, 6], "to": [13, 1]}, {"cmd": "move", "who": "raider2", "to": [17, 1]}],
+    "7": [{"cmd": "say", "who": "kask", "text": "Up!"}, {"cmd": "move", "who": "enf1", "to": [15, 4]}, {"cmd": "fx", "type": "explosion", "at": [15, 4]}, {"cmd": "despawn", "who": "enf1", "fx": "explode"}, {"cmd": "shake", "power": 4}, {"cmd": "move", "who": "dax-warden", "to": [8, 10]}, {"cmd": "move", "who": "raider1", "to": [19, 1]}],
+    "8": [{"cmd": "spawn", "id": "kade", "at": [17, 2], "face": "down"}, {"cmd": "fx", "type": "gunfire", "at": [1, 6], "to": [17, 2]}, {"cmd": "emote", "who": "kade", "icon": "music"}, {"cmd": "move", "who": "ren-warden", "to": [13, 6]}, {"cmd": "face", "who": "ren-warden", "dir": "right"}, {"cmd": "fx", "type": "hologram", "at": [13, 5], "ms": 800}],
+    "9": [{"cmd": "emote", "who": "kade", "icon": "heart"}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}, {"cmd": "despawn", "who": "kade"}, {"cmd": "fx", "type": "smoke", "at": [15, 4], "ms": 2500}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "10": [{"cmd": "move", "who": "ren-warden", "to": [15, 5]}, {"cmd": "face", "who": "ren-warden", "dir": "up"}, {"cmd": "caption", "text": "A red knot. And beside it, in chalk: 40"}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}, {"cmd": "fx", "type": "hologram", "at": [15, 6], "ms": 1500}, {"cmd": "emote", "who": "ren-warden", "icon": "?"}]
+  }
+}

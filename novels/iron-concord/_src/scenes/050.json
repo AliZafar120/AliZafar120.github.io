@@ -1,0 +1,24 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/foundry", "time": "day", "weather": "clear", "caption": "Ironmere · the Anvil",
+     "cast": [{"id": "dax-warden", "at": [3, 8], "face": "right"}, {"id": "ama", "kind": "worker", "at": [10, 4], "face": "down"}, {"id": "tibor", "kind": "elder", "at": [13, 4], "face": "down"},
+              {"id": "jaro", "kind": "worker", "at": [16, 7], "face": "left"}, {"id": "kel", "kind": "worker", "at": [8, 6], "face": "right"}]},
+    {"from_p": 5, "location": "ironmere/foundry", "time": "day", "weather": "clear", "caption": "Number Six, the thirty-sixth day",
+     "cast": [{"id": "dax-warden", "at": [3, 8], "face": "right"}, {"id": "ama", "kind": "worker", "at": [10, 4], "face": "down"}, {"id": "tibor", "kind": "elder", "at": [13, 4], "face": "down"},
+              {"id": "jaro", "kind": "worker", "at": [14, 7], "face": "up"}, {"id": "kel", "kind": "worker", "at": [8, 6], "face": "right"}, {"id": "lucia", "kind": "child", "at": [5, 10], "face": "right"}]},
+    {"from_p": 10, "location": "ironmere/street", "time": "dusk", "weather": "ash", "caption": "The square beneath the spire",
+     "cast": [{"id": "dax-warden", "at": [1, 8], "face": "right"}, {"id": "ren-warden", "at": [14, 4], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "fire", "at": [6, 2], "ms": 3000}, {"cmd": "fx", "type": "fire", "at": [12, 2], "ms": 3000}, {"cmd": "face", "who": "dax-warden", "dir": "up"}, {"cmd": "emote", "who": "dax-warden", "icon": "light"}],
+    "2": [{"cmd": "shake", "power": 2}, {"cmd": "fx", "type": "sparks", "at": [10, 2], "ms": 1000}, {"cmd": "emote", "who": "ama", "icon": "music"}, {"cmd": "shake", "power": 2}, {"cmd": "emote", "who": "dax-warden", "icon": "heart"}],
+    "3": [{"cmd": "move", "who": "jaro", "to": [5, 8]}, {"cmd": "say", "who": "jaro", "text": "Founder."}, {"cmd": "say", "who": "dax-warden", "text": "Yes. They did. And I'm sorry for it. Where do you work?"}, {"cmd": "emote", "who": "jaro", "icon": "?"}, {"cmd": "say", "who": "jaro", "text": "Number Six. The big one."}, {"cmd": "say", "who": "dax-warden", "text": "Show me."}],
+    "4": [{"cmd": "move", "who": "jaro", "to": [12, 8]}, {"cmd": "move", "who": "dax-warden", "to": [11, 8]}, {"cmd": "move", "who": "kel", "to": [10, 8]}, {"cmd": "emote", "who": "tibor", "icon": "music"}, {"cmd": "emote", "who": "dax-warden", "icon": "heart"}, {"cmd": "move", "who": "dax-warden", "to": [3, 8]}],
+    "5": [{"cmd": "move", "who": "lucia", "to": [8, 10]}, {"cmd": "fx", "type": "sparks", "at": [12, 3], "ms": 800}, {"cmd": "shake", "power": 3}, {"cmd": "emote", "who": "dax-warden", "icon": "!"}, {"cmd": "fx", "type": "fire", "at": [12, 5], "ms": 2500}],
+    "6": [{"cmd": "move", "who": "kel", "to": [6, 4], "async": true}, {"cmd": "say", "who": "ama", "text": "Clear the floor! Clear the floor!"}, {"cmd": "emote", "who": "jaro", "icon": "sweat"}, {"cmd": "fx", "type": "fire", "at": [13, 6], "ms": 2500}, {"cmd": "move", "who": "dax-warden", "to": [14, 8]}, {"cmd": "move", "who": "jaro", "to": [16, 10], "async": true}, {"cmd": "move", "who": "dax-warden", "to": [16, 9]}, {"cmd": "fx", "type": "smoke", "at": [14, 7], "ms": 2500}],
+    "7": [{"cmd": "say", "who": "tibor", "text": "Water! Water!"}, {"cmd": "emote", "who": "dax-warden", "icon": "sweat"}, {"cmd": "say", "who": "jaro", "text": "You. You stupid Founder bastard."}, {"cmd": "emote", "who": "jaro", "icon": "music"}, {"cmd": "emote", "who": "dax-warden", "icon": "music"}],
+    "8": [{"cmd": "move", "who": "ama", "to": [14, 8]}, {"cmd": "move", "who": "tibor", "to": [15, 7], "async": true}, {"cmd": "move", "who": "lucia", "to": [13, 10]}, {"cmd": "move", "who": "jaro", "to": [12, 4]}, {"cmd": "fx", "type": "flash", "at": [12, 3]}, {"cmd": "say", "who": "ama", "text": "Done. Nobody hurt."}],
+    "9": [{"cmd": "move", "who": "jaro", "to": [16, 8]}, {"cmd": "face", "who": "jaro", "dir": "down"}, {"cmd": "say", "who": "jaro", "text": "There. Now you're from Number Six."}, {"cmd": "emote", "who": "tibor", "icon": "heart"}, {"cmd": "emote", "who": "lucia", "icon": "?"}, {"cmd": "emote", "who": "dax-warden", "icon": "..."}],
+    "10": [{"cmd": "move", "who": "dax-warden", "to": [10, 8]}, {"cmd": "spawn", "id": "concord", "at": [14, 3], "fx": "hologram"}, {"cmd": "emote", "who": "ren-warden", "icon": "heart"}, {"cmd": "face", "who": "dax-warden", "dir": "up"}, {"cmd": "emote", "who": "dax-warden", "icon": "..."}, {"cmd": "move", "who": "dax-warden", "to": [10, 9]}]
+  }
+}

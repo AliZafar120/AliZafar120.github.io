@@ -1,0 +1,740 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "greywater/train",
+   "time": "dusk",
+   "weather": "fog",
+   "caption": "Greywater \u00b7 back from Sunder",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      4,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      5,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      3,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "miner",
+     "kind": "worker",
+     "at": [
+      8,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "sw1",
+     "kind": "rebel-mech",
+     "at": [
+      12,
+      9
+     ],
+     "face": "left"
+    },
+    {
+     "id": "sw2",
+     "kind": "rebel-mech",
+     "at": [
+      15,
+      9
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 2,
+   "location": "greywater/street",
+   "time": "dawn",
+   "weather": "rain",
+   "caption": "Greywater \u00b7 the east bank",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      2,
+      4
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      3,
+      4
+     ],
+     "face": "right"
+    },
+    {
+     "id": "lw1",
+     "kind": "rebel-mech",
+     "at": [
+      8,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "rebel1",
+     "kind": "rebel",
+     "at": [
+      10,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "rebel2",
+     "kind": "rebel",
+     "at": [
+      12,
+      9
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      5,
+      10
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 6,
+   "location": "greywater/street",
+   "time": "day",
+   "weather": "rain",
+   "caption": "The hospital quarter",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      0,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      0,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "orderly",
+     "kind": "citizen",
+     "at": [
+      14,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "mother",
+     "kind": "citizen",
+     "at": [
+      17,
+      8
+     ],
+     "face": "left"
+    },
+    {
+     "id": "oldman",
+     "kind": "elder",
+     "at": [
+      9,
+      5
+     ],
+     "face": "down"
+    }
+   ]
+  },
+  {
+   "from_p": 7,
+   "location": "greywater/harbor",
+   "time": "day",
+   "weather": "rain",
+   "caption": "The Lesser Bridge",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      2,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      3,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "cinder",
+     "kind": "rebel-mech",
+     "at": [
+      8,
+      6
+     ],
+     "face": "down"
+    },
+    {
+     "id": "isla",
+     "at": [
+      8,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "enf1",
+     "kind": "enforcer",
+     "at": [
+      18,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "enf2",
+     "kind": "enforcer",
+     "at": [
+      18,
+      7
+     ],
+     "face": "left"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "emote",
+    "who": "miner",
+    "icon": "music"
+   },
+   {
+    "cmd": "spawn",
+    "id": "sefa",
+    "at": [
+     19,
+     6
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     6,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "Something's changed. They stopped probing two days ago."
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "They are just waiting. I don't like it when it waits."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "2": [
+   {
+    "cmd": "spawn",
+    "id": "ww1",
+    "kind": "concord-mech",
+    "at": [
+     19,
+     6
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "dr1",
+    "kind": "war-drone",
+    "at": [
+     19,
+     3
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "ww1",
+    "to": [
+     16,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "light"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Four. Pull back from the corner. Boatmen to the side canal."
+   },
+   {
+    "cmd": "move",
+    "who": "lw1",
+    "to": [
+     6,
+     8
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "dr1",
+    "to": [
+     12,
+     2
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "dr1",
+    "icon": "?"
+   },
+   {
+    "cmd": "emote",
+    "who": "rebel1",
+    "icon": "music"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "say",
+    "who": "rebel1",
+    "text": "Someone's walking in front of them. On foot."
+   },
+   {
+    "cmd": "spawn",
+    "id": "dax-augmented",
+    "at": [
+     19,
+     7
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "enf1",
+    "kind": "enforcer",
+    "at": [
+     19,
+     8
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "dax-augmented",
+    "to": [
+     15,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     10,
+     5
+    ],
+    "to": [
+     15,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "dax-augmented",
+    "to": [
+     15,
+     8
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     15,
+     8
+    ],
+    "to": [
+     12,
+     9
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "rebel2"
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     12,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "dax-augmented",
+    "to": [
+     11,
+     8
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     11,
+     8
+    ],
+    "to": [
+     10,
+     5
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "rebel1"
+   },
+   {
+    "cmd": "move",
+    "who": "enf1",
+    "to": [
+     13,
+     8
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "dax-augmented",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "He's heading for you. I'll stop him at the Lesser Bridge."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Isla, no. Pull back."
+   },
+   {
+    "cmd": "spawn",
+    "id": "cinder",
+    "kind": "rebel-mech",
+    "at": [
+     6,
+     11
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "despawn",
+    "who": "isla"
+   },
+   {
+    "cmd": "move",
+    "who": "cinder",
+    "to": [
+     8,
+     9
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     8,
+     9
+    ],
+    "to": [
+     11,
+     8
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "dax-augmented",
+    "to": [
+     9,
+     8
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     8,
+     9
+    ],
+    "big": true
+   },
+   {
+    "cmd": "shake",
+    "power": 6
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     8,
+     9
+    ]
+   }
+  ],
+  "6": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     8,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     8,
+     8
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "orderly",
+    "to": [
+     3,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "mother",
+    "to": [
+     2,
+     8
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "oldman",
+    "icon": "..."
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     1,
+     4
+    ],
+    "big": true
+   },
+   {
+    "cmd": "shake",
+    "power": 5
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     19,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     19,
+     8
+    ]
+   }
+  ],
+  "7": [
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     8,
+     5
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "My legs. I'm stuck. I'm fine. I'm stuck."
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     7,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     8,
+     7
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "dax-augmented",
+    "at": [
+     19,
+     6
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "dax-augmented",
+    "to": [
+     14,
+     6
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     5,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "anger"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "move",
+    "who": "dax-augmented",
+    "to": [
+     12,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "dax-augmented",
+    "dir": "left"
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     12,
+     5
+    ],
+    "ms": 1500
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Dax."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "..."
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     12,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Ren Halden. Standing zero. Surrender."
+   }
+  ]
+ }
+}

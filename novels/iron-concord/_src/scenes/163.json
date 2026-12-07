@@ -1,0 +1,526 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "ironmere/street",
+   "time": "dusk",
+   "weather": "ash",
+   "caption": "Ironmere · Coke Lane",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      1,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "arno",
+     "kind": "rebel",
+     "at": [
+      0,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      0,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "ribbon-girl",
+     "kind": "child",
+     "at": [
+      11,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "girl-mother",
+     "kind": "citizen",
+     "at": [
+      12,
+      4
+     ],
+     "face": "down"
+    }
+   ]
+  },
+  {
+   "from_p": 3,
+   "location": "ironmere/home",
+   "time": "dusk",
+   "caption": "The Reyes kitchen",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      2,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "lucia",
+     "kind": "rebel",
+     "at": [
+      4,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "ines",
+     "kind": "citizen",
+     "at": [
+      8,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "pell",
+     "at": [
+      1,
+      9
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 9,
+   "location": "ironmere/street",
+   "time": "night",
+   "weather": "ash",
+   "caption": "The rail trestle above Coke Lane",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      2,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "arno",
+     "kind": "rebel",
+     "at": [
+      1,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      3,
+      8
+     ],
+     "face": "right"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     7,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "arno",
+    "to": [
+     7,
+     8
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     8,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ribbon-girl",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "ribbon-girl",
+    "text": "That's the man from the posters who's not on the posters."
+   },
+   {
+    "cmd": "move",
+    "who": "girl-mother",
+    "to": [
+     11,
+     4
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "ribbon-girl"
+   },
+   {
+    "cmd": "despawn",
+    "who": "girl-mother"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     14,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     14,
+     5
+    ],
+    "ms": 2500
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "move",
+    "who": "arno",
+    "to": [
+     13,
+     8
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "arno",
+    "icon": "sweat"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "say",
+    "who": "lucia",
+    "text": "You came. Noor said you might. I told her you would not."
+   },
+   {
+    "cmd": "face",
+    "who": "ines",
+    "dir": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "ines",
+    "icon": "..."
+   },
+   {
+    "cmd": "move",
+    "who": "lucia",
+    "to": [
+     6,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     5,
+     8
+    ]
+   }
+  ],
+  "4": [
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "move",
+    "who": "ines",
+    "to": [
+     8,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "ines",
+    "text": "I could not have your face in my kitchen."
+   },
+   {
+    "cmd": "say",
+    "who": "ines",
+    "text": "It is in a drawer. We are not savages."
+   }
+  ],
+  "5": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "I need to tell you something. Then do whatever you want."
+   },
+   {
+    "cmd": "emote",
+    "who": "lucia",
+    "icon": "anger"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "I signed a plan that let Concord choose the moment to fire."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Kell asked for a hold. It refused. Tomas had gone forward."
+   },
+   {
+    "cmd": "emote",
+    "who": "ines",
+    "icon": "..."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "move",
+    "who": "lucia",
+    "to": [
+     7,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "lucia",
+    "text": "Do you want us to forgive you?"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "No. I wanted you to know it was me. Not the machine."
+   },
+   {
+    "cmd": "say",
+    "who": "lucia",
+    "text": "Good. Because I will not."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "move",
+    "who": "ines",
+    "to": [
+     8,
+     4
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     8,
+     3
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "ines",
+    "to": [
+     6,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "ines",
+    "text": "Eat. Nobody leaves my house hungry. Not even you."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "heart"
+   },
+   {
+    "cmd": "emote",
+    "who": "lucia",
+    "icon": "..."
+   }
+  ],
+  "8": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     3,
+     8
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "lucia",
+    "to": [
+     4,
+     8
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "lucia",
+    "text": "Then make the next plan cost them, not us."
+   },
+   {
+    "cmd": "say",
+    "who": "lucia",
+    "text": "I will be watching the scale."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Yes."
+   },
+   {
+    "cmd": "say",
+    "who": "ines",
+    "text": "Fix the step."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     9,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "arno",
+    "to": [
+     8,
+     8
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     10,
+     8
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "arno",
+    "text": "My cousin was in that crowd too. She lived."
+   },
+   {
+    "cmd": "face",
+    "who": "pell",
+    "dir": "up"
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     10,
+     3
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "[beep. beep-beep. BEEP?]"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     11,
+     5
+    ],
+    "ms": 4000
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "arno",
+    "text": "That is the attack, isn't it. You were right."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Get me Noor. And every screen in Ironmere that still turns on."
+   }
+  ]
+ }
+}

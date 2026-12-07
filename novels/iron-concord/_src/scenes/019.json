@@ -1,0 +1,39 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/control", "time": "night", "weather": "clear", "caption": "The station control room, late",
+     "cast": [{"id": "ren", "at": [8, 7], "face": "up"}, {"id": "varga", "at": [8, 9], "face": "up"}, {"id": "sefa", "at": [11, 7], "face": "up"}]},
+    {"from_p": 4, "location": "vel-arcadia/plaza", "time": "day", "weather": "clear", "caption": "The intake yard · the Council visit",
+     "cast": [{"id": "ren", "at": [3, 9], "face": "right"}, {"id": "tomas", "at": [2, 9], "face": "right"}, {"id": "sefa", "at": [3, 10], "face": "right"},
+              {"id": "dax", "at": [2, 10], "face": "right"}, {"id": "varga", "at": [5, 5], "face": "right"},
+              {"id": "warden-a", "kind": "warden", "at": [4, 5], "face": "right"}, {"id": "warden-b", "kind": "warden", "at": [6, 5], "face": "right"},
+              {"id": "news1", "kind": "drone", "at": [12, 4], "face": "down"}, {"id": "news2", "kind": "drone", "at": [15, 4], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "say", "who": "varga", "text": "Who was in the Water and Works offices on rest day?"}, {"cmd": "spawn", "id": "concord", "at": [10, 4], "fx": "hologram"},
+          {"cmd": "say", "who": "concord", "text": "A cleaner. A hall guard. And a clerk."}, {"cmd": "say", "who": "concord", "text": "Orrin Pask. Forty-four. Eighteen years. No prior concerns."}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "2": [{"cmd": "say", "who": "varga", "text": "No prior concerns."}, {"cmd": "say", "who": "ren", "text": "Did Pask requisition anything from Works stores?"},
+          {"cmd": "say", "who": "concord", "text": "Yes. Six steel service wedges, valve pattern. Not returned."}, {"cmd": "emote", "who": "sefa", "icon": "anger"}, {"cmd": "despawn", "who": "concord"}],
+    "3": [{"cmd": "say", "who": "varga", "text": "The committee visits at the tenth bell. Pask carries the slates."},
+          {"cmd": "say", "who": "varga", "text": "You'll be in the yard. Do nothing unless I tell you."}, {"cmd": "move", "who": "varga", "to": [0, 9]}, {"cmd": "despawn", "who": "varga"},
+          {"cmd": "fx", "type": "hologram", "at": [8, 4], "ms": 2500}, {"cmd": "emote", "who": "ren", "icon": "light"}],
+    "4": [{"cmd": "spawn", "id": "aldric", "at": [19, 6], "face": "left"}, {"cmd": "spawn", "id": "osric", "at": [19, 7], "face": "left"},
+          {"cmd": "spawn", "id": "pask", "kind": "citizen", "at": [19, 8], "face": "left"}, {"cmd": "move", "who": "aldric", "to": [13, 6], "async": true},
+          {"cmd": "move", "who": "osric", "to": [12, 7], "async": true}, {"cmd": "move", "who": "pask", "to": [14, 8]}, {"cmd": "move", "who": "news1", "to": [13, 5]}, {"cmd": "emote", "who": "dax", "icon": "..."}],
+    "5": [{"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "emote", "who": "pask", "icon": "sweat"}, {"cmd": "say", "who": "aldric", "text": "A small joke about plumbing!"},
+          {"cmd": "emote", "who": "news2", "icon": "music"}, {"cmd": "say", "who": "osric", "text": "The Council will not tolerate attacks from beyond the wall."}, {"cmd": "emote", "who": "pask", "icon": "sweat"}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "6": [{"cmd": "move", "who": "varga", "to": [12, 5], "async": true}, {"cmd": "move", "who": "warden-a", "to": [13, 9], "async": true}, {"cmd": "move", "who": "warden-b", "to": [15, 9]},
+          {"cmd": "move", "who": "varga", "to": [12, 8], "face": "right"}, {"cmd": "say", "who": "varga", "text": "Clerk Pask. Why did you issue a zero-pressure instruction?"},
+          {"cmd": "emote", "who": "osric", "icon": "?"}, {"cmd": "emote", "who": "aldric", "icon": "sweat"}],
+    "7": [{"cmd": "face", "who": "pask", "dir": "left"}, {"cmd": "say", "who": "pask", "text": "Because nobody else would."},
+          {"cmd": "say", "who": "pask", "text": "My sister was killed on the scrap road. For a cart of turnips."},
+          {"cmd": "say", "who": "pask", "text": "Concord is too patient. So I gave it something to weigh."}, {"cmd": "emote", "who": "tomas", "icon": "!"}],
+    "8": [{"cmd": "say", "who": "varga", "text": "Two people were hospitalised."}, {"cmd": "say", "who": "pask", "text": "And the carts came. That is what the carts are for."},
+          {"cmd": "say", "who": "pask", "text": "The mirrored lantern. That was you, cadet?"}, {"cmd": "emote", "who": "ren", "icon": "sweat"},
+          {"cmd": "say", "who": "pask", "text": "I suppose you've seen the real thing. No. You wouldn't say."}],
+    "9": [{"cmd": "move", "who": "warden-a", "to": [14, 9], "async": true}, {"cmd": "move", "who": "pask", "to": [14, 10]}, {"cmd": "move", "who": "news1", "to": [14, 6], "async": true},
+          {"cmd": "say", "who": "osric", "text": "Trust betrayed. The Council is committed to transparency."}, {"cmd": "face", "who": "aldric", "dir": "left"}, {"cmd": "emote", "who": "aldric", "icon": "..."}],
+    "10": [{"cmd": "face", "who": "pask", "dir": "left"}, {"cmd": "say", "who": "pask", "text": "Cadet. You follow things back to where they started."},
+           {"cmd": "say", "who": "pask", "text": "So follow this one. Ask who signs my credentials."}, {"cmd": "face", "who": "osric", "dir": "down"},
+           {"cmd": "emote", "who": "ren", "icon": "?"}, {"cmd": "move", "who": "pask", "to": [19, 10], "async": true}, {"cmd": "move", "who": "warden-a", "to": [19, 9]}, {"cmd": "despawn", "who": "pask"}, {"cmd": "despawn", "who": "warden-a"}]
+  }
+}

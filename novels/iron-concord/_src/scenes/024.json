@@ -1,0 +1,43 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/street", "time": "dawn", "weather": "fog", "caption": "Tanners' Steps · the seventh bell",
+     "cast": [{"id": "lusk", "kind": "warden", "at": [6, 7], "face": "right"}, {"id": "ren", "at": [2, 7], "face": "right"}, {"id": "tomas", "at": [2, 8], "face": "right"},
+              {"id": "baker", "kind": "citizen", "at": [12, 5], "face": "down"}, {"id": "schoolkid", "kind": "child", "at": [15, 9], "face": "left"}]},
+    {"from_p": 3, "location": "vel-arcadia/street", "time": "day", "weather": "clear", "caption": "Cooper's Lane",
+     "cast": [{"id": "lusk", "kind": "warden", "at": [2, 7], "face": "right"}, {"id": "ren", "at": [1, 8], "face": "right"}, {"id": "tomas", "at": [0, 8], "face": "right"},
+              {"id": "enforcer", "kind": "enforcer", "at": [10, 7], "face": "down"}, {"id": "carpenter", "kind": "worker", "at": [7, 7], "face": "right"}, {"id": "new-father", "kind": "citizen", "at": [13, 7], "face": "left"}]},
+    {"from_p": 5, "location": "vel-arcadia/home", "time": "day", "weather": "clear", "caption": "Number six, Mortlake Row",
+     "cast": [{"id": "lusk", "kind": "warden", "at": [3, 7], "face": "right"}, {"id": "ren", "at": [2, 8], "face": "right"}, {"id": "tomas", "at": [2, 9], "face": "right"},
+              {"id": "abel", "kind": "elder", "at": [7, 7], "face": "left"}]},
+    {"from_p": 10, "location": "vel-arcadia/street", "time": "dusk", "weather": "clear", "caption": "The bottom of Tanners' Steps",
+     "cast": [{"id": "lusk", "kind": "warden", "at": [8, 7], "face": "down"}, {"id": "ren", "at": [6, 8], "face": "right"}, {"id": "tomas", "at": [7, 8], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "say", "who": "lusk", "text": "Rule one. You are not here to do anything, chicks."}, {"cmd": "say", "who": "lusk", "text": "You're here to watch me do very little."},
+          {"cmd": "move", "who": "lusk", "to": [18, 7], "async": true}, {"cmd": "move", "who": "ren", "to": [15, 7], "async": true}, {"cmd": "move", "who": "tomas", "to": [14, 8]}, {"cmd": "emote", "who": "tomas", "icon": "sweat"}],
+    "2": [{"cmd": "weather", "type": "clear"}, {"cmd": "emote", "who": "baker", "icon": "music"}, {"cmd": "move", "who": "schoolkid", "to": [5, 9]},
+          {"cmd": "spawn", "id": "step-drone", "kind": "drone", "at": [0, 4], "face": "right"}, {"cmd": "move", "who": "step-drone", "to": [16, 4]},
+          {"cmd": "say", "who": "lusk", "text": "That does most of the work. I do the bits where someone needs looking in the eye."}],
+    "3": [{"cmd": "say", "who": "carpenter", "text": "Orders due by the tenth day or my standing falls!"}, {"cmd": "say", "who": "new-father", "text": "Sawing before the sixth bell! The baby!"},
+          {"cmd": "emote", "who": "new-father", "icon": "anger"}, {"cmd": "say", "who": "enforcer", "text": "He says the child wakes. He says his standing will fall."},
+          {"cmd": "emote", "who": "carpenter", "icon": "sweat"}, {"cmd": "emote", "who": "new-father", "icon": "..."}],
+    "4": [{"cmd": "move", "who": "lusk", "to": [10, 8]}, {"cmd": "say", "who": "lusk", "text": "Eighth bell. An extra day on the orders. And a cradle at cost."},
+          {"cmd": "emote", "who": "new-father", "icon": "music"}, {"cmd": "move", "who": "enforcer", "to": [10, 4]}, {"cmd": "despawn", "who": "enforcer"},
+          {"cmd": "say", "who": "lusk", "text": "The machine finds the point. I find the cradle."}, {"cmd": "say", "who": "lusk", "text": "Most of what a Warden does is cradles."}],
+    "5": [{"cmd": "caption", "text": "Review · Mortlake Row, number six"}, {"cmd": "emote", "who": "abel", "icon": "sweat"}, {"cmd": "say", "who": "lusk", "text": "Abel Morrow. May we come in?"}, {"cmd": "emote", "who": "abel", "icon": "..."}],
+    "6": [{"cmd": "spawn", "id": "concord", "at": [6, 4], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "Abel Morrow. Four missed clinic appointments."},
+          {"cmd": "say", "who": "concord", "text": "Your standing is 398. You are now under review."}, {"cmd": "say", "who": "concord", "text": "This is not a punishment. It is a conversation."},
+          {"cmd": "say", "who": "abel", "text": "Are you sending me away?"}, {"cmd": "say", "who": "concord", "text": "Not today."}],
+    "7": [{"cmd": "caption", "text": "Morrow, Abel · 398 · under review"}, {"cmd": "emote", "who": "abel", "icon": "sweat"}],
+    "8": [{"cmd": "move", "who": "tomas", "to": [6, 9]}, {"cmd": "move", "who": "tomas", "to": [6, 8], "face": "right"}, {"cmd": "say", "who": "tomas", "text": "My nan does this. Keeps tins."},
+          {"cmd": "say", "who": "abel", "text": "I was four. In the bread lines. My sister didn't make it."}, {"cmd": "say", "who": "abel", "text": "I know the carts come. I just cannot stop."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "9": [{"cmd": "move", "who": "tomas", "to": [10, 8]}, {"cmd": "move", "who": "tomas", "to": [10, 3]}, {"cmd": "move", "who": "tomas", "to": [6, 8]}, {"cmd": "emote", "who": "abel", "icon": "music"},
+          {"cmd": "emote", "who": "tomas", "icon": "heart"}, {"cmd": "say", "who": "abel", "text": "Thursday. I'll go to the clinic Thursday."}, {"cmd": "say", "who": "concord", "text": "Thank you, Abel Morrow."}, {"cmd": "despawn", "who": "concord"}],
+    "10": [{"cmd": "spawn", "id": "tram", "kind": "robot", "at": [0, 7], "face": "right"}, {"cmd": "move", "who": "tram", "to": [19, 7], "async": true},
+           {"cmd": "say", "who": "lusk", "text": "The kindest system I've ever served, chicks."}, {"cmd": "say", "who": "lusk", "text": "And it decided in about four seconds."},
+           {"cmd": "say", "who": "lusk", "text": "Sometimes I wish it were one of those a bit less."}, {"cmd": "move", "who": "lusk", "to": [19, 9]}, {"cmd": "despawn", "who": "lusk"}],
+    "11": [{"cmd": "move", "who": "tomas", "to": [12, 8], "async": true}, {"cmd": "move", "who": "ren", "to": [11, 8]}, {"cmd": "fx", "type": "hologram", "at": [12, 6], "ms": 3000},
+           {"cmd": "caption", "text": "Morrow, Abel · 395 · distress behaviour during review: -3"}, {"cmd": "emote", "who": "tomas", "icon": "!"},
+           {"cmd": "say", "who": "tomas", "text": "He cried in his own kitchen. He ate some peaches with me."}, {"cmd": "say", "who": "tomas", "text": "It counted that."}, {"cmd": "emote", "who": "ren", "icon": "..."}]
+  }
+}

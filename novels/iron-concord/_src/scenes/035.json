@@ -1,0 +1,36 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/barracks", "time": "night", "weather": "clear", "caption": "The long room, the eve of graduation",
+     "cast": [{"id": "tomas", "at": [12, 6], "face": "down"}, {"id": "sefa", "at": [6, 5], "face": "down"}, {"id": "dax", "at": [15, 4], "face": "down"},
+              {"id": "ren", "at": [9, 6], "face": "right"}, {"id": "pell", "at": [9, 7], "face": "right"}, {"id": "cadet1", "kind": "citizen", "at": [13, 8], "face": "up"}]},
+    {"from_p": 2, "location": "fringe/camp", "time": "night", "weather": "clear", "caption": "The Carcass",
+     "cast": [{"id": "ren", "at": [1, 8], "face": "right"}, {"id": "pell", "at": [0, 9], "face": "right"}, {"id": "hesk", "kind": "worker", "at": [11, 6], "face": "left"},
+              {"id": "dellie", "kind": "citizen", "at": [14, 4], "face": "down"}]},
+    {"from_p": 5, "location": "fringe/tunnel", "time": "night", "weather": "clear", "caption": "The dead passage",
+     "cast": [{"id": "ren", "at": [1, 5], "face": "right"}, {"id": "pell", "at": [2, 6], "face": "right"}]},
+    {"from_p": 6, "location": "fringe/market", "time": "night", "weather": "snow", "caption": "Hollow Street, the last night",
+     "cast": [{"id": "ren", "at": [1, 7], "face": "right"}, {"id": "pell", "at": [1, 8], "face": "right"}, {"id": "old-crane", "at": [10, 5], "face": "down"},
+              {"id": "doorway1", "kind": "citizen", "at": [5, 4], "face": "down"}, {"id": "doorway2", "kind": "elder", "at": [15, 4], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "emote", "who": "tomas", "icon": "music"}, {"cmd": "say", "who": "tomas", "text": "Nan's cake! Everybody gets a piece!"}, {"cmd": "say", "who": "sefa", "text": "I swear to keep the peace of the League..."},
+          {"cmd": "move", "who": "ren", "to": [9, 3]}, {"cmd": "move", "who": "pell", "to": [10, 3]}, {"cmd": "emote", "who": "dax", "icon": "..."}, {"cmd": "despawn", "who": "ren"}, {"cmd": "despawn", "who": "pell"}],
+    "2": [{"cmd": "move", "who": "ren", "to": [8, 7]}, {"cmd": "move", "who": "pell", "to": [7, 8]}, {"cmd": "fx", "type": "fire", "at": [14, 3], "ms": 2000}, {"cmd": "move", "who": "hesk", "to": [10, 7]}],
+    "3": [{"cmd": "say", "who": "hesk", "text": "She's not here. She went south, to the Mercer camp."}, {"cmd": "say", "who": "hesk", "text": "Two days, she said. She is not back."},
+          {"cmd": "say", "who": "ren", "text": "Fitch?"}, {"cmd": "say", "who": "hesk", "text": "Followed her. I should have sat on him."}, {"cmd": "emote", "who": "dellie", "icon": "zzz"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "4": [{"cmd": "say", "who": "ren", "text": "Tomorrow evening. Hollow Street. Directive 4."}, {"cmd": "say", "who": "hesk", "text": "The crates."}, {"cmd": "say", "who": "ren", "text": "I know."},
+          {"cmd": "say", "who": "hesk", "text": "They find the crates, they find the Underway. And Marit."}, {"cmd": "say", "who": "hesk", "text": "Forty children."}, {"cmd": "emote", "who": "hesk", "icon": "sweat"}],
+    "5": [{"cmd": "move", "who": "pell", "to": [10, 6], "async": true}, {"cmd": "move", "who": "ren", "to": [9, 5]}, {"cmd": "spawn", "id": "crates-old", "kind": "robot", "at": [13, 4], "face": "left"},
+          {"cmd": "spawn", "id": "crates-new", "kind": "robot", "at": [15, 7], "face": "left"}, {"cmd": "fx", "type": "flash", "at": [15, 7]}, {"cmd": "emote", "who": "ren", "icon": "!"},
+          {"cmd": "caption", "text": "Six new crates. Fuel. Fuse wire. Fresh mud."}, {"cmd": "fx", "type": "smoke", "at": [18, 5]}],
+    "6": [{"cmd": "move", "who": "ren", "to": [9, 7]}, {"cmd": "move", "who": "pell", "to": [8, 8]}, {"cmd": "fx", "type": "fire", "at": [11, 6], "persist": true},
+          {"cmd": "emote", "who": "doorway1", "icon": "..."}, {"cmd": "say", "who": "old-crane", "text": "My old company's pin. I wear it on the nights that matter."}, {"cmd": "say", "who": "old-crane", "text": "Sit down, boy. You have the face again."}],
+    "7": [{"cmd": "say", "who": "ren", "text": "The sweep. The crates. Isla gone south. Fitch after her."}, {"cmd": "wait", "ms": 800},
+          {"cmd": "say", "who": "old-crane", "text": "Hollow Street has never closed for white armour."}, {"cmd": "say", "who": "old-crane", "text": "I'll tell people. Keep the children home. Don't stand on the marks."},
+          {"cmd": "say", "who": "old-crane", "text": "Some will listen. Most won't."}],
+    "8": [{"cmd": "say", "who": "ren", "text": "And the crates? And Kade?"}, {"cmd": "say", "who": "old-crane", "text": "That's not mine to carry any more. It's yours, boy."},
+          {"cmd": "say", "who": "old-crane", "text": "Tomorrow you'll be wearing the white."}, {"cmd": "say", "who": "old-crane", "text": "I'm not telling you what to do. Only whose it is."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "9": [{"cmd": "weather", "type": "snow"}, {"cmd": "move", "who": "ren", "to": [1, 7], "async": true}, {"cmd": "move", "who": "pell", "to": [1, 8]}, {"cmd": "face", "who": "ren", "dir": "right"},
+          {"cmd": "emote", "who": "old-crane", "icon": "light"}, {"cmd": "emote", "who": "ren", "icon": "light"}, {"cmd": "wait", "ms": 800}, {"cmd": "move", "who": "ren", "to": [0, 7]}, {"cmd": "emote", "who": "ren", "icon": "sweat"}]
+  }
+}

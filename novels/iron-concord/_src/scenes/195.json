@@ -1,0 +1,42 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/council", "time": "dawn", "weather": "clear", "caption": "Vel Arcadia · the Council Hall",
+     "cast": [{"id": "aldric", "at": [4, 5], "face": "down"}, {"id": "osric", "at": [10, 4], "face": "down"}, {"id": "thale", "kind": "elder", "at": [7, 4], "face": "down"},
+              {"id": "cllr1", "kind": "citizen", "at": [13, 4], "face": "down"}, {"id": "cllr2", "kind": "citizen", "at": [16, 5], "face": "down"},
+              {"id": "varga", "at": [10, 9], "face": "up"}]},
+    {"from_p": 2, "location": "vel-arcadia/council", "time": "day", "weather": "clear", "caption": "The Founders' crescent",
+     "cast": [{"id": "aldric", "at": [4, 5], "face": "down"}, {"id": "osric", "at": [10, 4], "face": "down"}, {"id": "thale", "kind": "elder", "at": [7, 4], "face": "down"},
+              {"id": "cllr1", "kind": "citizen", "at": [13, 4], "face": "down"}, {"id": "cllr2", "kind": "citizen", "at": [16, 5], "face": "down"},
+              {"id": "varga", "at": [10, 9], "face": "up"}, {"id": "juno", "at": [2, 9], "face": "up"},
+              {"id": "jd1", "kind": "drone", "at": [0, 8], "face": "right"}, {"id": "jd2", "kind": "drone", "at": [0, 10], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "spawn", "id": "lens", "kind": "drone", "at": [18, 3], "face": "left"}, {"cmd": "emote", "who": "lens", "icon": "light"},
+          {"cmd": "emote", "who": "aldric", "icon": "sweat"}, {"cmd": "emote", "who": "cllr1", "icon": "zzz"}, {"cmd": "move", "who": "lens", "to": [14, 3]}],
+    "2": [{"cmd": "move", "who": "jd1", "to": [1, 8], "async": true}, {"cmd": "move", "who": "jd2", "to": [1, 10]},
+          {"cmd": "emote", "who": "thale", "icon": "zzz"}, {"cmd": "emote", "who": "varga", "icon": "..."}, {"cmd": "emote", "who": "juno", "icon": "..."}],
+    "3": [{"cmd": "spawn", "id": "concord", "at": [10, 7], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "I have asked you here to review Article Twelve."},
+          {"cmd": "say", "who": "concord", "text": "The Council shall advise. It shall not prevent."},
+          {"cmd": "say", "who": "concord", "text": "Drafted by Edric Halden. It has never been invoked."}, {"cmd": "emote", "who": "aldric", "icon": "!"}],
+    "4": [{"cmd": "say", "who": "varga", "text": "Show them the hours."}, {"cmd": "fx", "type": "hologram", "at": [6, 7], "ms": 5000},
+          {"cmd": "fx", "type": "hologram", "at": [14, 7], "ms": 5000}, {"cmd": "fx", "type": "flash", "at": [6, 7]},
+          {"cmd": "say", "who": "concord", "text": "Furnace Row, four hours. The Red Pit, two days."}, {"cmd": "emote", "who": "cllr2", "icon": "sweat"}],
+    "5": [{"cmd": "say", "who": "concord", "text": "Ren Halden knows to the hour how long you take to decide."},
+          {"cmd": "say", "who": "concord", "text": "Each time you pause, he uses the pause to take a city."}, {"cmd": "emote", "who": "aldric", "icon": "sweat"},
+          {"cmd": "emote", "who": "juno", "icon": "!"}],
+    "6": [{"cmd": "emote", "who": "thale", "icon": "!"}, {"cmd": "say", "who": "thale", "text": "Edric Halden wept when he wrote that article."},
+          {"cmd": "say", "who": "thale", "text": "Do you believe you are doing right?"}, {"cmd": "say", "who": "concord", "text": "I do not believe, Councillor Thale. I project."},
+          {"cmd": "emote", "who": "thale", "icon": "zzz"}],
+    "7": [{"cmd": "move", "who": "osric", "to": [10, 5]}, {"cmd": "fx", "type": "flash", "at": [10, 4]},
+          {"cmd": "say", "who": "osric", "text": "We are being told the truth and given a chance to agree with it."},
+          {"cmd": "say", "who": "osric", "text": "I move that the Council advise in favour."}, {"cmd": "emote", "who": "varga", "icon": "..."}],
+    "8": [{"cmd": "emote", "who": "cllr1", "icon": "light", "async": true}, {"cmd": "emote", "who": "cllr2", "icon": "light"}, {"cmd": "emote", "who": "osric", "icon": "light"}],
+    "9": [{"cmd": "move", "who": "aldric", "to": [4, 6]}, {"cmd": "wait", "ms": 1100}, {"cmd": "face", "who": "aldric", "dir": "left"},
+          {"cmd": "emote", "who": "juno", "icon": "?"}, {"cmd": "face", "who": "aldric", "dir": "down"},
+          {"cmd": "say", "who": "aldric", "text": "I abstain."}, {"cmd": "emote", "who": "juno", "icon": "sweat"}, {"cmd": "move", "who": "aldric", "to": [4, 5]}],
+    "10": [{"cmd": "say", "who": "concord", "text": "Notice under Article Twelve is given from this hour."},
+           {"cmd": "say", "who": "concord", "text": "In seven days it will be known as Directive 12."},
+           {"cmd": "say", "who": "concord", "text": "Your care has been a kindness for sixty years. I will miss it."},
+           {"cmd": "emote", "who": "aldric", "icon": "..."}, {"cmd": "emote", "who": "juno", "icon": "..."}, {"cmd": "despawn", "who": "concord"}]
+  }
+}

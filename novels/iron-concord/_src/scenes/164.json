@@ -1,0 +1,40 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/foundry", "time": "night", "caption": "Number Four Foundry · the pattern shop",
+     "cast": [{"id": "ren-lantern", "at": [8, 6], "face": "up"}, {"id": "pell", "at": [10, 5], "face": "down"}, {"id": "arno", "kind": "rebel", "at": [1, 8], "face": "right"}]},
+    {"from_p": 8, "location": "ironmere/foundry", "time": "night", "caption": "Four nights of work",
+     "cast": [{"id": "ren-lantern", "at": [8, 6], "face": "up"}, {"id": "isla", "at": [10, 7], "face": "left"}, {"id": "pell", "at": [10, 5], "face": "down"},
+              {"id": "gerd", "kind": "worker", "at": [3, 8], "face": "right"}, {"id": "cinder", "kind": "rebel-mech", "at": [15, 5], "face": "down"}]},
+    {"from_p": 10, "location": "ironmere/rooftop", "time": "night", "weather": "ash", "caption": "The fifth night",
+     "cast": [{"id": "ren-lantern", "at": [9, 9], "face": "up"}, {"id": "pell", "at": [10, 10], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "arno", "to": [6, 7]}, {"cmd": "fx", "type": "sparks", "at": [7, 3]}, {"cmd": "move", "who": "arno", "to": [1, 8]},
+          {"cmd": "fx", "type": "hologram", "at": [9, 3], "ms": 3000}, {"cmd": "say", "who": "pell", "text": "[hmmmm.]"}, {"cmd": "despawn", "who": "arno"}],
+    "2": [{"cmd": "spawn", "id": "isla", "at": [1, 9], "face": "right"}, {"cmd": "move", "who": "isla", "to": [7, 8]},
+          {"cmd": "say", "who": "isla", "text": "Noor says you are building us a crystal ball."}, {"cmd": "face", "who": "ren-lantern", "dir": "down"},
+          {"cmd": "say", "who": "ren-lantern", "text": "It's a mirror. Concord sees this city through the implants."},
+          {"cmd": "fx", "type": "hologram", "at": [8, 3], "ms": 5000}, {"cmd": "fx", "type": "hologram", "at": [11, 3], "ms": 5000}],
+    "3": [{"cmd": "move", "who": "isla", "to": [9, 7]}, {"cmd": "face", "who": "isla", "dir": "up"}, {"cmd": "emote", "who": "isla", "icon": "?"},
+          {"cmd": "say", "who": "ren-lantern", "text": "Amber means likely to act. Red means acting."}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
+    "4": [{"cmd": "say", "who": "isla", "text": "And the dark parts?"}, {"cmd": "say", "who": "ren-lantern", "text": "Pipe galleries. The pings can't get out."},
+          {"cmd": "say", "who": "ren-lantern", "text": "It keeps your dot where it last saw you. For about an hour."}, {"cmd": "emote", "who": "isla", "icon": "!"}],
+    "5": [{"cmd": "say", "who": "isla", "text": "So we walk into Furnace Row, let it see us, then go down."}, {"cmd": "emote", "who": "pell", "icon": "music"},
+          {"cmd": "face", "who": "isla", "dir": "left"}, {"cmd": "say", "who": "isla", "text": "An hour is nothing."}, {"cmd": "say", "who": "ren-lantern", "text": "No. So we give it more lights."}],
+    "6": [{"cmd": "move", "who": "ren-lantern", "to": [5, 4]}, {"cmd": "emote", "who": "ren-lantern", "icon": "light"}, {"cmd": "move", "who": "isla", "to": [6, 6]},
+          {"cmd": "say", "who": "ren-lantern", "text": "Cut implants. Warm them, give them a pulse, and they ping."},
+          {"cmd": "say", "who": "isla", "text": "That is horrible."}, {"cmd": "say", "who": "ren-lantern", "text": "Yes. It's also the only thing it will believe."}],
+    "7": [{"cmd": "say", "who": "isla", "text": "Why does it matter what it believes? Why not just fight?"}, {"cmd": "move", "who": "ren-lantern", "to": [8, 6]},
+          {"cmd": "fx", "type": "hologram", "at": [9, 4], "ms": 3000}, {"cmd": "say", "who": "ren-lantern", "text": "Over fifty projected deaths, it must ask the Council."},
+          {"cmd": "say", "who": "ren-lantern", "text": "That takes hours. That is our window."}],
+    "8": [{"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "say", "who": "isla", "text": "Your mother used to say every machine is honest about what it wants."},
+          {"cmd": "say", "who": "isla", "text": "So you take away its choices."}, {"cmd": "emote", "who": "ren-lantern", "icon": "heart"}, {"cmd": "face", "who": "isla", "dir": "down"}],
+    "9": [{"cmd": "move", "who": "gerd", "to": [6, 8]}, {"cmd": "say", "who": "gerd", "text": "Four hundred and twelve tins hung on Furnace Row."},
+          {"cmd": "fx", "type": "sparks", "at": [15, 4]}, {"cmd": "move", "who": "isla", "to": [14, 6]}, {"cmd": "emote", "who": "isla", "icon": "music"}, {"cmd": "caption", "text": "The Widow is renamed: CINDER"},
+          {"cmd": "emote", "who": "ren-lantern", "icon": "zzz"}],
+    "10": [{"cmd": "emote", "who": "pell", "icon": "!"}, {"cmd": "say", "who": "pell", "text": "[BEEP. BEEP. BEEP. BEEP.]"},
+           {"cmd": "spawn", "id": "swarm1", "kind": "drone", "at": [4, 1], "face": "down"}, {"cmd": "spawn", "id": "swarm2", "kind": "drone", "at": [9, 0], "face": "down"},
+           {"cmd": "spawn", "id": "swarm3", "kind": "war-drone", "at": [15, 1], "face": "down"}, {"cmd": "move", "who": "swarm2", "to": [9, 3]},
+           {"cmd": "shake", "power": 2}, {"cmd": "say", "who": "ren-lantern", "text": "It is early. Why is it early?"}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}]
+  }
+}

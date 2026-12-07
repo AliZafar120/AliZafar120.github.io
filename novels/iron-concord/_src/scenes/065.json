@@ -1,0 +1,24 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/tunnel", "time": "night", "weather": "clear", "caption": "Under the rubble",
+     "cast": [{"id": "dax-warden", "at": [9, 8], "face": "up"}, {"id": "ren-warden", "at": [9, 4], "face": "down"}]},
+    {"from_p": 3, "location": "vel-arcadia/garden", "time": "dusk", "weather": "clear", "caption": "The Halden garden, ten years ago",
+     "cast": [{"id": "young-dax", "kind": "child", "at": [12, 5], "face": "left"}, {"id": "young-ren", "kind": "child", "at": [8, 6], "face": "right"}]},
+    {"from_p": 4, "location": "ironmere/tunnel", "time": "night", "weather": "clear", "caption": "The dig",
+     "cast": [{"id": "dax-warden", "at": [9, 8], "face": "up"}, {"id": "ren-warden", "at": [9, 6], "face": "down"}, {"id": "kask", "kind": "warden", "at": [3, 5], "face": "right"}]},
+    {"from_p": 5, "location": "ironmere/barracks", "time": "day", "weather": "clear", "caption": "The infirmary on Slag Hill",
+     "cast": [{"id": "dax-warden", "at": [10, 5], "face": "down"}, {"id": "ren-warden", "at": [8, 6], "face": "up"}, {"id": "pell", "at": [10, 6], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "smoke", "at": [9, 7], "ms": 4000}, {"cmd": "emote", "who": "dax-warden", "icon": "sweat"}, {"cmd": "fx", "type": "sparks", "at": [9, 5], "ms": 600}, {"cmd": "say", "who": "ren-warden", "text": "Dax!"}],
+    "2": [{"cmd": "fx", "type": "sparks", "at": [9, 5], "ms": 400}, {"cmd": "wait", "ms": 400}, {"cmd": "fx", "type": "sparks", "at": [9, 5], "ms": 400}, {"cmd": "emote", "who": "dax-warden", "icon": "..."}, {"cmd": "caption", "text": "He did not go after him. He stayed."}],
+    "3": [{"cmd": "spawn", "id": "aldric", "at": [5, 6], "face": "right"}, {"cmd": "move", "who": "young-ren", "to": [9, 6]}, {"cmd": "despawn", "who": "aldric"}, {"cmd": "move", "who": "young-dax", "to": [10, 6]}, {"cmd": "say", "who": "young-dax", "text": "You will never belong here. Not ever."}, {"cmd": "emote", "who": "young-ren", "icon": "..."}],
+    "4": [{"cmd": "move", "who": "ren-warden", "to": [9, 7]}, {"cmd": "say", "who": "ren-warden", "text": "Dax, can you hear me?"}, {"cmd": "say", "who": "dax-warden", "text": "Stop shouting, you stray. You're bringing the roof down."}, {"cmd": "move", "who": "kask", "to": [8, 6]}, {"cmd": "fx", "type": "sparks", "at": [9, 7], "ms": 800}, {"cmd": "emote", "who": "dax-warden", "icon": "music"}, {"cmd": "emote", "who": "dax-warden", "icon": "zzz"}],
+    "5": [{"cmd": "emote", "who": "dax-warden", "icon": "?"}, {"cmd": "emote", "who": "ren-warden", "icon": "zzz"}, {"cmd": "emote", "who": "pell", "icon": "zzz"}, {"cmd": "face", "who": "dax-warden", "dir": "left"}],
+    "6": [{"cmd": "spawn", "id": "venn", "kind": "warden", "at": [3, 8], "face": "right"}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}, {"cmd": "say", "who": "venn", "text": "Eight prisoners. Two raiders dead. Mercer is gone."}, {"cmd": "say", "who": "venn", "text": "You had him, and you let him walk away."}, {"cmd": "say", "who": "venn", "text": "It will go in your file. A formal reprimand."}],
+    "7": [{"cmd": "say", "who": "venn", "text": "I have a brother in Sunder. I haven't seen him in six years."}, {"cmd": "move", "who": "venn", "to": [0, 8]}, {"cmd": "despawn", "who": "venn"}, {"cmd": "spawn", "id": "concord", "at": [9, 4], "fx": "hologram"}, {"cmd": "emote", "who": "dax-warden", "icon": "!"}],
+    "8": [{"cmd": "say", "who": "concord", "text": "Dax Halden. I am glad you are alive."}, {"cmd": "say", "who": "concord", "text": "Had you pursued, capture: seventy-one percent."}, {"cmd": "say", "who": "concord", "text": "Your brother would have lived: sixty-four percent."}, {"cmd": "say", "who": "concord", "text": "Your choice was not optimal. It was understandable."}, {"cmd": "emote", "who": "dax-warden", "icon": "sweat"}],
+    "9": [{"cmd": "say", "who": "ren-warden", "text": "During the Pacification. After Ashline. Did you let people starve?"}, {"cmd": "wait", "ms": 1200}, {"cmd": "say", "who": "concord", "text": "I withheld rations from eleven Fringe camps. For two winters."}, {"cmd": "say", "who": "concord", "text": "Food was offered on condition of registration. Most refused."}],
+    "10": [{"cmd": "say", "who": "ren-warden", "text": "How many?"}, {"cmd": "say", "who": "concord", "text": "Two thousand three hundred and six."}, {"cmd": "say", "who": "concord", "text": "It shortened the war fourteen months. Saved nine to eleven thousand."}, {"cmd": "say", "who": "concord", "text": "Among the dead was Elin Mercer, aged twenty-nine."}, {"cmd": "despawn", "who": "concord"}, {"cmd": "emote", "who": "dax-warden", "icon": "..."}]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/home", "time": "dawn", "weather": "clear", "caption": "Vel Arcadia · the fourth morning after Concord",
+     "cast": [{"id": "ren", "at": [4, 4], "face": "down"}]},
+    {"from_p": 2, "location": "vel-arcadia/plaza", "time": "dawn", "weather": "clear", "caption": "The plaza below the Halden house",
+     "cast": [{"id": "ren", "at": [1, 8], "face": "right"},
+              {"id": "dancer1", "kind": "citizen", "at": [8, 6], "face": "right"}, {"id": "dancer2", "kind": "rebel", "at": [11, 6], "face": "left"},
+              {"id": "dancer3", "kind": "worker", "at": [9, 8], "face": "up"}, {"id": "isla", "at": [14, 4], "face": "down"},
+              {"id": "tobin", "kind": "elder", "at": [17, 9], "face": "left"}]},
+    {"from_p": 6, "location": "vel-arcadia/street", "time": "day", "weather": "clear", "caption": "Founders' Row · the first queue",
+     "cast": [{"id": "ren", "at": [1, 7], "face": "right"}, {"id": "baker", "kind": "worker", "at": [15, 4], "face": "down"},
+              {"id": "q1", "kind": "citizen", "at": [14, 6], "face": "up"}, {"id": "q2", "kind": "citizen", "at": [12, 6], "face": "up"},
+              {"id": "q3", "kind": "citizen", "at": [10, 7], "face": "right"}, {"id": "q4", "kind": "worker", "at": [8, 6], "face": "right"}]},
+    {"from_p": 7, "location": "vel-arcadia/plaza", "time": "day", "weather": "clear", "caption": "The steps of the Council Hall",
+     "cast": [{"id": "noor", "at": [9, 4], "face": "down"}, {"id": "brand", "kind": "rebel", "at": [6, 5], "face": "right"},
+              {"id": "salt-captain", "kind": "rebel", "at": [12, 5], "face": "left"}, {"id": "ren", "at": [9, 9], "face": "up"},
+              {"id": "tobin", "kind": "elder", "at": [17, 9], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "wait", "ms": 700}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "ren", "icon": "?"}, {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "move", "who": "ren", "to": [9, 6]}, {"cmd": "move", "who": "ren", "to": [19, 6]}],
+    "2": [{"cmd": "fx", "type": "fire", "at": [10, 7], "persist": true}, {"cmd": "emote", "who": "dancer1", "icon": "music", "async": true}, {"cmd": "move", "who": "dancer2", "to": [12, 8], "async": true}, {"cmd": "move", "who": "dancer3", "to": [7, 8]}, {"cmd": "move", "who": "ren", "to": [5, 8]}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "3": [{"cmd": "say", "who": "isla", "text": "Halden! Up here!"}, {"cmd": "emote", "who": "isla", "icon": "music"}, {"cmd": "move", "who": "ren", "to": [13, 5]}, {"cmd": "move", "who": "isla", "to": [14, 5]}, {"cmd": "emote", "who": "isla", "icon": "heart"},
+          {"cmd": "say", "who": "isla", "text": "Nobody told me to wake up. I woke up anyway."}, {"cmd": "emote", "who": "ren", "icon": "?"}],
+    "4": [{"cmd": "emote", "who": "tobin", "icon": "music"}, {"cmd": "move", "who": "ren", "to": [16, 9]}, {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "face", "who": "tobin", "dir": "left"},
+          {"cmd": "say", "who": "tobin", "text": "The bakery did not bake. I suppose we shall learn queuing again."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "5": [{"cmd": "spawn", "id": "pell", "at": [15, 9], "face": "up"}, {"cmd": "emote", "who": "pell", "icon": "light"}, {"cmd": "wait", "ms": 400}, {"cmd": "emote", "who": "pell", "icon": "light"},
+          {"cmd": "say", "who": "pell", "text": "[beep... beep?]"}, {"cmd": "face", "who": "ren", "dir": "left"}, {"cmd": "say", "who": "ren", "text": "I know. I miss the noise too."}],
+    "6": [{"cmd": "say", "who": "baker", "text": "The flour did not come. The flour always comes."}, {"cmd": "move", "who": "q4", "to": [9, 6]}, {"cmd": "emote", "who": "q3", "icon": "anger"}, {"cmd": "move", "who": "q3", "to": [9, 7]},
+          {"cmd": "move", "who": "ren", "to": [5, 7]}, {"cmd": "emote", "who": "q2", "icon": "sweat"}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "7": [{"cmd": "say", "who": "noor", "text": "Who knows how the flour gets from the mills to the bakery?"}, {"cmd": "face", "who": "brand", "dir": "down"}, {"cmd": "face", "who": "salt-captain", "dir": "up"}, {"cmd": "wait", "ms": 600},
+          {"cmd": "face", "who": "brand", "dir": "right", "async": true}, {"cmd": "face", "who": "salt-captain", "dir": "down"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "8": [{"cmd": "move", "who": "ren", "to": [9, 6]}, {"cmd": "say", "who": "ren", "text": "I read patterns. The manifests were inside Concord."}, {"cmd": "emote", "who": "noor", "icon": "..."},
+          {"cmd": "say", "who": "noor", "text": "Then we count. Every sack, by hand if we have to."}, {"cmd": "say", "who": "noor", "text": "Brand, men in the mills by noon."}, {"cmd": "emote", "who": "brand", "icon": "!"}],
+    "9": [{"cmd": "spawn", "id": "sefa", "at": [0, 9], "face": "right"}, {"cmd": "move", "who": "sefa", "to": [8, 9]}, {"cmd": "emote", "who": "sefa", "icon": "sweat"}, {"cmd": "face", "who": "ren", "dir": "down"},
+          {"cmd": "say", "who": "sefa", "text": "The granaries are sealed. A meter of steel, locked from inside."}, {"cmd": "say", "who": "noor", "text": "Locked by whom?"}, {"cmd": "say", "who": "sefa", "text": "By Concord. Nobody living ever had the codes."}],
+    "10": [{"cmd": "fx", "type": "hologram", "at": [9, 3], "ms": 2500}, {"cmd": "emote", "who": "noor", "icon": "!"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "11": [{"cmd": "emote", "who": "ren", "icon": "light"}, {"cmd": "fx", "type": "flash", "at": [3, 6]}, {"cmd": "shake", "power": 1}, {"cmd": "emote", "who": "tobin", "icon": "..."},
+           {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "ren", "icon": "sweat"}]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/barracks", "time": "dawn", "weather": "clear", "caption": "The quartermaster's counter",
+     "cast": [{"id": "ren", "at": [3, 7], "face": "right"}, {"id": "pell", "at": [2, 8], "face": "right"}, {"id": "quartermaster", "kind": "citizen", "at": [12, 5], "face": "left"}]},
+    {"from_p": 2, "location": "vel-arcadia/academy", "time": "day", "weather": "clear", "caption": "The main hall · squad postings",
+     "cast": [{"id": "ren", "at": [5, 8], "face": "up"}, {"id": "dax", "at": [15, 8], "face": "up"},
+              {"id": "cadet1", "kind": "citizen", "at": [7, 9], "face": "up"}, {"id": "cadet2", "kind": "worker", "at": [10, 9], "face": "up"}, {"id": "cadet3", "kind": "citizen", "at": [12, 7], "face": "up"}]},
+    {"from_p": 5, "location": "vel-arcadia/academy", "time": "day", "weather": "clear", "caption": "The eastern training yard · the maze",
+     "cast": [{"id": "ren", "at": [2, 7], "face": "right"}, {"id": "dax", "at": [3, 6], "face": "right"}, {"id": "sefa", "at": [2, 8], "face": "right"},
+              {"id": "tomas", "at": [1, 6], "face": "right"}, {"id": "varga", "at": [9, 4], "face": "down"},
+              {"id": "drone-a", "kind": "drone", "at": [7, 5], "face": "down"}, {"id": "drone-b", "kind": "drone", "at": [13, 8], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "ren", "to": [10, 7]}, {"cmd": "move", "who": "pell", "to": [11, 8], "async": true}, {"cmd": "say", "who": "ren", "text": "I took a cell from a dead lamp. To wake him."},
+          {"cmd": "emote", "who": "quartermaster", "icon": "..."}, {"cmd": "say", "who": "quartermaster", "text": "We'll call it a loan. Four points, not twelve."},
+          {"cmd": "emote", "who": "pell", "icon": "music"}, {"cmd": "emote", "who": "ren", "icon": "heart"}],
+    "2": [{"cmd": "fx", "type": "hologram", "at": [10, 4], "ms": 4000}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "say", "who": "cadet2", "text": "Two Haldens in one squad. They'll kill everybody."},
+          {"cmd": "emote", "who": "cadet1", "icon": "music"}, {"cmd": "emote", "who": "dax", "icon": "anger"}, {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "face", "who": "dax", "dir": "left"}],
+    "3": [{"cmd": "spawn", "id": "sefa", "at": [0, 7], "face": "right"}, {"cmd": "move", "who": "sefa", "to": [4, 7]}, {"cmd": "face", "who": "ren", "dir": "left"},
+          {"cmd": "say", "who": "sefa", "text": "You bridged a swollen cell with a paper clip."}, {"cmd": "say", "who": "sefa", "text": "Brilliant or a fire. I haven't decided."},
+          {"cmd": "spawn", "id": "tomas", "at": [0, 9], "face": "right"}, {"cmd": "move", "who": "tomas", "to": [4, 9]},
+          {"cmd": "say", "who": "tomas", "text": "Tomas Reyes, Ironmere. Do you know where the food is?"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "4": [{"cmd": "move", "who": "dax", "to": [8, 8], "face": "left"}, {"cmd": "say", "who": "dax", "text": "I intend to finish first. Keep up if you can."},
+          {"cmd": "say", "who": "tomas", "text": "Oh, he's wonderful. Is he always like this?"}, {"cmd": "say", "who": "ren", "text": "Mostly when he's nervous."}, {"cmd": "emote", "who": "dax", "icon": "anger"}],
+    "5": [{"cmd": "caption", "text": "The task: carry the civilian north to south"}, {"cmd": "move", "who": "drone-a", "to": [10, 5], "async": true},
+          {"cmd": "move", "who": "drone-b", "to": [8, 8], "async": true}, {"cmd": "spawn", "id": "concord", "at": [11, 4], "fx": "hologram"}, {"cmd": "emote", "who": "varga", "icon": "..."}],
+    "6": [{"cmd": "move", "who": "dax", "to": [7, 6]}, {"cmd": "move", "who": "tomas", "to": [6, 6]}, {"cmd": "say", "who": "sefa", "text": "Map the first turns before we commit!"},
+          {"cmd": "say", "who": "dax", "text": "Maps are for people who want to lose slowly."}, {"cmd": "move", "who": "drone-a", "to": [6, 5]}, {"cmd": "fx", "type": "laser", "at": [6, 5], "to": [6, 6]},
+          {"cmd": "say", "who": "tomas", "text": "I am dead. Tell my nan I was brave."}, {"cmd": "move", "who": "tomas", "to": [6, 10]}],
+    "7": [{"cmd": "move", "who": "ren", "to": [6, 7]}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "move", "who": "drone-b", "to": [12, 8]},
+          {"cmd": "emote", "who": "ren", "icon": "light"}, {"cmd": "say", "who": "ren", "text": "Sefa, count for me. Out loud."}, {"cmd": "move", "who": "sefa", "to": [5, 7]}, {"cmd": "say", "who": "sefa", "text": "One. Two. Three."}],
+    "8": [{"cmd": "move", "who": "dax", "to": [11, 6]}, {"cmd": "move", "who": "ren", "to": [10, 7], "async": true}, {"cmd": "move", "who": "drone-b", "to": [10, 9]},
+          {"cmd": "say", "who": "dax", "text": "If you are wrong about this, stray."}, {"cmd": "say", "who": "ren", "text": "I'm not."}, {"cmd": "move", "who": "sefa", "to": [12, 7], "async": true},
+          {"cmd": "move", "who": "dax", "to": [18, 6]}, {"cmd": "move", "who": "ren", "to": [17, 7]}, {"cmd": "move", "who": "sefa", "to": [16, 8]}],
+    "9": [{"cmd": "fx", "type": "hologram", "at": [17, 5], "ms": 2500}, {"cmd": "caption", "text": "Squad 9 · passed · third of twenty-five"}, {"cmd": "emote", "who": "sefa", "icon": "light"}],
+    "10": [{"cmd": "move", "who": "tomas", "to": [15, 10]}, {"cmd": "move", "who": "tomas", "to": [15, 7]}, {"cmd": "emote", "who": "tomas", "icon": "heart"},
+           {"cmd": "despawn", "who": "concord"}, {"cmd": "move", "who": "varga", "to": [16, 4]}, {"cmd": "move", "who": "varga", "to": [16, 5], "face": "down"},
+           {"cmd": "say", "who": "varga", "text": "Squad Nine. The board does not make mistakes."}, {"cmd": "say", "who": "varga", "text": "I chose this squad myself."},
+           {"cmd": "move", "who": "varga", "to": [19, 5]}, {"cmd": "emote", "who": "ren", "icon": "?"}]
+  }
+}

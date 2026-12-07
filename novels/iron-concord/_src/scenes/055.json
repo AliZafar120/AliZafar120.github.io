@@ -1,0 +1,25 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/street", "time": "dawn", "weather": "rain", "caption": "Ironmere · the thaw",
+     "cast": [{"id": "ren-warden", "at": [3, 7], "face": "right"}, {"id": "w1", "kind": "worker", "at": [12, 6], "face": "left"}]},
+    {"from_p": 2, "location": "ironmere/control", "time": "day", "weather": "clear", "caption": "Captain Venn's office",
+     "cast": [{"id": "venn", "kind": "warden", "at": [10, 4], "face": "down"}, {"id": "ren-warden", "at": [8, 7], "face": "up"}, {"id": "dax-warden", "at": [11, 7], "face": "up"}, {"id": "kask", "kind": "warden", "at": [13, 6], "face": "left"}]},
+    {"from_p": 4, "location": "ironmere/barracks", "time": "day", "weather": "clear", "caption": "The locked storeroom",
+     "cast": [{"id": "ren-warden", "at": [8, 7], "face": "down"}, {"id": "dax-warden", "at": [11, 7], "face": "down"}, {"id": "kask", "kind": "warden", "at": [13, 6], "face": "left"}, {"id": "pell", "at": [6, 8], "face": "right"}]},
+    {"from_p": 8, "location": "ironmere/wall", "time": "day", "weather": "fog", "caption": "The east gate · the spring caravans",
+     "cast": [{"id": "ren-warden", "at": [5, 4], "face": "down"}, {"id": "dax-warden", "at": [6, 4], "face": "down"}, {"id": "kask", "kind": "warden", "at": [4, 4], "face": "down"}, {"id": "pell", "at": [7, 4], "face": "down"},
+              {"id": "gatewarden", "kind": "warden", "at": [10, 6], "face": "down"}, {"id": "mule", "kind": "elder", "at": [9, 11], "face": "up"}, {"id": "truck", "kind": "robot", "at": [12, 11], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "smoke", "at": [10, 2], "ms": 2000}, {"cmd": "move", "who": "ren-warden", "to": [9, 7]}, {"cmd": "emote", "who": "ren-warden", "icon": "zzz"}, {"cmd": "emote", "who": "w1", "icon": "music"}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "2": [{"cmd": "say", "who": "venn", "text": "No paper leaves this office with a projection on it."}, {"cmd": "say", "who": "venn", "text": "Somebody in my barracks sells Kade our nights. I can't find them."}, {"cmd": "say", "who": "venn", "text": "So I'll go after the buyer instead."}, {"cmd": "emote", "who": "venn", "icon": "sweat"}],
+    "3": [{"cmd": "caption", "text": "Task order: locate and arrest Kade Mercer. Ninety days."}, {"cmd": "say", "who": "venn", "text": "You see shapes. Kask knows the ground. Your brother is impossible to kill."}, {"cmd": "emote", "who": "dax-warden", "icon": "music"}, {"cmd": "say", "who": "venn", "text": "Don't make me regret this. Or it."}],
+    "4": [{"cmd": "fx", "type": "hologram", "at": [9, 9], "ms": 5000}, {"cmd": "fx", "type": "hologram", "at": [12, 9], "ms": 5000}, {"cmd": "move", "who": "ren-warden", "to": [9, 8]}, {"cmd": "face", "who": "ren-warden", "dir": "down"}, {"cmd": "emote", "who": "kask", "icon": "?"}],
+    "5": [{"cmd": "say", "who": "ren-warden", "text": "He lives in the dark under the city."}, {"cmd": "say", "who": "kask", "text": "You don't find him down there. You get lost down there."}, {"cmd": "face", "who": "ren-warden", "dir": "left"}, {"cmd": "say", "who": "ren-warden", "text": "We send someone who likes pipes."}, {"cmd": "emote", "who": "pell", "icon": "!"}],
+    "6": [{"cmd": "move", "who": "pell", "to": [2, 10]}, {"cmd": "despawn", "who": "pell"}, {"cmd": "wait", "ms": 900}, {"cmd": "spawn", "id": "pell", "at": [2, 10], "face": "right"}, {"cmd": "move", "who": "pell", "to": [7, 8]}, {"cmd": "fx", "type": "hologram", "at": [10, 9], "ms": 3000}, {"cmd": "say", "who": "dax-warden", "text": "There. That is his road."}, {"cmd": "emote", "who": "pell", "icon": "heart"}],
+    "7": [{"cmd": "say", "who": "ren-warden", "text": "Kade doesn't move without buying first. Somebody sells to him."}, {"cmd": "say", "who": "ren-warden", "text": "When do the caravans come?"}, {"cmd": "face", "who": "kask", "dir": "up"}, {"cmd": "say", "who": "kask", "text": "Today. Listen."}, {"cmd": "emote", "who": "kask", "icon": "music"}],
+    "8": [{"cmd": "move", "who": "mule", "to": [9, 8]}, {"cmd": "move", "who": "truck", "to": [12, 8], "async": true}, {"cmd": "spawn", "id": "kid", "kind": "child", "at": [3, 6], "face": "down"}, {"cmd": "move", "who": "kid", "to": [3, 11]}, {"cmd": "emote", "who": "mule", "icon": "music"}],
+    "9": [{"cmd": "emote", "who": "ren-warden", "icon": "heart"}, {"cmd": "move", "who": "mule", "to": [9, 5]}, {"cmd": "move", "who": "truck", "to": [10, 5]}, {"cmd": "spawn", "id": "crawler", "kind": "robot", "at": [10, 11], "face": "up"}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}],
+    "10": [{"cmd": "spawn", "id": "isla", "at": [11, 11], "face": "up"}, {"cmd": "emote", "who": "isla", "icon": "music"}, {"cmd": "say", "who": "dax-warden", "text": "Well. That is going to be a problem."}, {"cmd": "move", "who": "gatewarden", "to": [10, 8]}, {"cmd": "fx", "type": "flash", "at": [10, 9]}, {"cmd": "emote", "who": "isla", "icon": "sweat"}]
+  }
+}

@@ -1,0 +1,547 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "vel-arcadia/wall",
+   "time": "dawn",
+   "weather": "clear",
+   "caption": "Vel Arcadia \u00b7 the eastern rampart",
+   "cast": [
+    {
+     "id": "varga",
+     "at": [
+      2,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "eng1",
+     "kind": "worker",
+     "at": [
+      7,
+      5
+     ],
+     "face": "up"
+    },
+    {
+     "id": "eng2",
+     "kind": "worker",
+     "at": [
+      12,
+      5
+     ],
+     "face": "up"
+    },
+    {
+     "id": "ww1",
+     "kind": "concord-mech",
+     "at": [
+      15,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "ww2",
+     "kind": "concord-mech",
+     "at": [
+      17,
+      9
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 2,
+   "location": "vel-arcadia/home",
+   "time": "day",
+   "weather": "clear",
+   "caption": "The Warden-General's quarters",
+   "cast": [
+    {
+     "id": "juno",
+     "at": [
+      11,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "varga",
+     "at": [
+      2,
+      7
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 4,
+   "location": "vel-arcadia/council",
+   "time": "day",
+   "weather": "clear",
+   "caption": "The oak chamber",
+   "cast": [
+    {
+     "id": "osric",
+     "at": [
+      10,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "varga",
+     "at": [
+      10,
+      8
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 8,
+   "location": "vel-arcadia/control",
+   "time": "day",
+   "weather": "clear",
+   "caption": "The Warden war room",
+   "cast": [
+    {
+     "id": "varga",
+     "at": [
+      8,
+      7
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 9,
+   "location": "vel-arcadia/train",
+   "time": "day",
+   "weather": "fog",
+   "caption": "The rail yard",
+   "cast": [
+    {
+     "id": "dax-augmented",
+     "at": [
+      12,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "col1",
+     "kind": "enforcer",
+     "at": [
+      15,
+      7
+     ],
+     "face": "down"
+    },
+    {
+     "id": "col2",
+     "kind": "warden",
+     "at": [
+      17,
+      7
+     ],
+     "face": "down"
+    },
+    {
+     "id": "varga",
+     "at": [
+      2,
+      6
+     ],
+     "face": "right"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "varga",
+    "to": [
+     10,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     7,
+     4
+    ],
+    "count": 3
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     12,
+     4
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "varga",
+    "dir": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "varga",
+    "icon": "..."
+   },
+   {
+    "cmd": "move",
+    "who": "varga",
+    "to": [
+     14,
+     6
+    ]
+   }
+  ],
+  "2": [
+   {
+    "cmd": "move",
+    "who": "varga",
+    "to": [
+     9,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "juno",
+    "icon": "..."
+   },
+   {
+    "cmd": "caption",
+    "text": "Nine days earlier \u00b7 the Council garden, thirty seconds too late"
+   },
+   {
+    "cmd": "emote",
+    "who": "varga",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "face",
+    "who": "varga",
+    "dir": "right"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "say",
+    "who": "juno",
+    "text": "Would you have stopped them?"
+   },
+   {
+    "cmd": "say",
+    "who": "varga",
+    "text": "Yes. I would have stood between him and the rifles."
+   },
+   {
+    "cmd": "say",
+    "who": "juno",
+    "text": "Then why didn't you get there?"
+   },
+   {
+    "cmd": "say",
+    "who": "varga",
+    "text": "A message came late. I did not ask why. I will not make that mistake twice."
+   },
+   {
+    "cmd": "say",
+    "who": "varga",
+    "text": "Eat your porridge, Juno Halden."
+   },
+   {
+    "cmd": "emote",
+    "who": "juno",
+    "icon": "heart"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     10,
+     6
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "say",
+    "who": "osric",
+    "text": "Twelve names. In custody by nightfall, Ilse. Publicly."
+   },
+   {
+    "cmd": "say",
+    "who": "osric",
+    "text": "You are the Committee's instrument. Do not make me remind you twice."
+   },
+   {
+    "cmd": "emote",
+    "who": "varga",
+    "icon": "anger"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "spawn",
+    "id": "concord",
+    "at": [
+     13,
+     5
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "say",
+    "who": "varga",
+    "text": "Have any of these twelve committed a crime?"
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Four have expressed sympathy. None has taken any action."
+   },
+   {
+    "cmd": "say",
+    "who": "varga",
+    "text": "Then no. I keep order, Councillor. I do not keep yours."
+   },
+   {
+    "cmd": "emote",
+    "who": "osric",
+    "icon": "anger"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "caption",
+    "text": "SECURITY COMMAND: CONFIRMED BY CONCORD"
+   },
+   {
+    "cmd": "emote",
+    "who": "varga",
+    "icon": "!"
+   },
+   {
+    "cmd": "wait",
+    "ms": 600
+   }
+  ],
+  "7": [
+   {
+    "cmd": "say",
+    "who": "osric",
+    "text": "You forget who protects you."
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Her decisions reduce projected unrest. I recommend that she retain command."
+   },
+   {
+    "cmd": "say",
+    "who": "osric",
+    "text": "Of course."
+   },
+   {
+    "cmd": "despawn",
+    "who": "concord"
+   },
+   {
+    "cmd": "move",
+    "who": "varga",
+    "to": [
+     10,
+     10
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "varga",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "move",
+    "who": "varga",
+    "to": [
+     19,
+     10
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "osric",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "osric",
+    "icon": "..."
+   }
+  ],
+  "8": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     9,
+     4
+    ],
+    "ms": 7000
+   },
+   {
+    "cmd": "spawn",
+    "id": "concord",
+    "at": [
+     12,
+     4
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "say",
+    "who": "varga",
+    "text": "You knew before they did."
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "I knew what they would value."
+   },
+   {
+    "cmd": "say",
+    "who": "varga",
+    "text": "And who will hold Hollowmarch?"
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Dax Halden. He leaves within the hour."
+   },
+   {
+    "cmd": "despawn",
+    "who": "concord"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "move",
+    "who": "varga",
+    "to": [
+     10,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "dax-augmented",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Warden-General Varga."
+   },
+   {
+    "cmd": "say",
+    "who": "varga",
+    "text": "I buried your father. I thought you should know."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Thank you, Warden-General."
+   },
+   {
+    "cmd": "spawn",
+    "id": "juno",
+    "at": [
+     0,
+     5
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "juno",
+    "text": "Dax!"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "face",
+    "who": "dax-augmented",
+    "dir": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "dax-augmented",
+    "icon": "..."
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     12,
+     5
+    ],
+    "ms": 1500
+   },
+   {
+    "cmd": "face",
+    "who": "dax-augmented",
+    "dir": "down"
+   },
+   {
+    "cmd": "move",
+    "who": "dax-augmented",
+    "to": [
+     12,
+     8
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "dax-augmented"
+   },
+   {
+    "cmd": "despawn",
+    "who": "col1"
+   },
+   {
+    "cmd": "despawn",
+    "who": "col2"
+   },
+   {
+    "cmd": "time",
+    "time": "night"
+   },
+   {
+    "cmd": "emote",
+    "who": "juno",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "varga",
+    "icon": "..."
+   }
+  ]
+ }
+}

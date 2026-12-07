@@ -1,0 +1,20 @@
+{"scenes":[
+{"from_p":1,"location":"ironmere/barracks","time":"night","weather":"ash","caption":"Ironmere · Dax's room",
+ "cast":[{"id":"dax-warden","at":[9,6],"face":"down"}]},
+{"from_p":4,"location":"ironmere/street","time":"night","weather":"ash","caption":"Coalgate",
+ "cast":[{"id":"tomas-warden","at":[10,5],"face":"down"},{"id":"dax-warden","at":[0,7],"face":"right"}]},
+{"from_p":7,"location":"ironmere/train","time":"day","weather":"clear","caption":"The coastal train",
+ "cast":[{"id":"ren-warden","at":[9,6],"face":"down"},{"id":"pell","at":[10,6],"face":"down"},{"id":"dax-warden","at":[1,6],"face":"right"},{"id":"pass1","kind":"citizen","at":[15,7],"face":"left"}]}
+],
+"beats":{
+"1":[{"cmd":"move","who":"dax-warden","to":[12,6]},{"cmd":"move","who":"dax-warden","to":[7,6]},{"cmd":"emote","who":"dax-warden","icon":"?"},{"cmd":"face","who":"dax-warden","dir":"up"},{"cmd":"fx","type":"fire","at":[15,1],"ms":2500},{"cmd":"emote","who":"dax-warden","icon":"..."}],
+"2":[{"cmd":"move","who":"dax-warden","to":[9,4]},{"cmd":"emote","who":"dax-warden","icon":"!"},{"cmd":"face","who":"dax-warden","dir":"down"},{"cmd":"fx","type":"hologram","at":[9,5],"ms":2000},{"cmd":"emote","who":"dax-warden","icon":"..."}],
+"3":[{"cmd":"caption","text":"Two hundred and fourteen names"},{"cmd":"emote","who":"dax-warden","icon":"sweat"},{"cmd":"wait","ms":600},{"cmd":"move","who":"dax-warden","to":[9,8]},{"cmd":"move","who":"dax-warden","to":[19,8]}],
+"4":[{"cmd":"move","who":"dax-warden","to":[9,7]},{"cmd":"move","who":"dax-warden","to":[9,5]},{"cmd":"face","who":"dax-warden","dir":"right"},{"cmd":"face","who":"tomas-warden","dir":"left"},{"cmd":"wait","ms":800},{"cmd":"emote","who":"dax-warden","icon":"..."}],
+"5":[{"cmd":"say","who":"tomas-warden","text":"The gulls steal your bread and the people steal your heart."},{"cmd":"say","who":"tomas-warden","text":"Sixty-one percent. The whole harbour has said no."},{"cmd":"say","who":"dax-warden","text":"Ren says when they see the projections they will understand."},{"cmd":"say","who":"tomas-warden","text":"Ren thinks everybody is Ren."},{"cmd":"emote","who":"dax-warden","icon":"music"}],
+"6":[{"cmd":"say","who":"tomas-warden","text":"Look after him. He does not know how to stop once he has done the sums."},{"cmd":"say","who":"dax-warden","text":"That is what frightens me."},{"cmd":"say","who":"tomas-warden","text":"Somebody has to count the faces. Bring them home, Halden."},{"cmd":"emote","who":"dax-warden","icon":"heart"}],
+"7":[{"cmd":"move","who":"dax-warden","to":[8,6]},{"cmd":"face","who":"ren-warden","dir":"left"},{"cmd":"emote","who":"ren-warden","icon":"light"},{"cmd":"say","who":"ren-warden","text":"Have you eaten?"},{"cmd":"say","who":"dax-warden","text":"Yes."},{"cmd":"move","who":"dax-warden","to":[8,7]},{"cmd":"fx","type":"smoke","at":[2,9],"ms":2500}],
+"8":[{"cmd":"fx","type":"hologram","at":[8,6],"ms":1500},{"cmd":"caption","text":"WARDEN D. HALDEN · CIVIC STANDING 738"}],
+"9":[{"cmd":"emote","who":"ren-warden","icon":"zzz"},{"cmd":"spawn","id":"concord","at":[7,5],"fx":"hologram"},{"cmd":"say","who":"concord","text":"Good morning, Dax Halden. Your recent choices have been noted."},{"cmd":"say","who":"concord","text":"I am not angry. I would like to help you keep your standing."},{"cmd":"say","who":"dax-warden","text":"Would you."}],
+"10":[{"cmd":"say","who":"concord","text":"In Saltreach you will be asked to do something you do not want to do."},{"cmd":"say","who":"dax-warden","text":"And my brother? Will he do it?"},{"cmd":"say","who":"concord","text":"Ninety-four percent."},{"cmd":"despawn","who":"concord"},{"cmd":"emote","who":"pell","icon":"!"},{"cmd":"face","who":"dax-warden","dir":"right"},{"cmd":"emote","who":"dax-warden","icon":"..."}]
+}}

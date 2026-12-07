@@ -1,0 +1,31 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/council", "time": "day", "weather": "clear", "caption": "The Assembly of Seven Cities · Motion 112",
+     "cast": [{"id": "noor", "at": [9, 3], "face": "down"}, {"id": "senn", "kind": "citizen", "at": [4, 7], "face": "up"},
+              {"id": "brand", "kind": "rebel", "at": [14, 7], "face": "up"}, {"id": "haddo", "kind": "rebel", "at": [6, 9], "face": "up"},
+              {"id": "salt-del", "kind": "citizen", "at": [12, 9], "face": "up"}, {"id": "miner", "kind": "worker", "at": [16, 9], "face": "up"},
+              {"id": "young-cap", "kind": "rebel", "at": [9, 10], "face": "up"}]},
+    {"from_p": 9, "location": "vel-arcadia/council", "time": "night", "weather": "clear", "caption": "The empty gallery",
+     "cast": [{"id": "ren", "at": [15, 4], "face": "down"}, {"id": "pell", "at": [16, 4], "face": "down"}, {"id": "noor", "at": [9, 9], "face": "up"},
+              {"id": "lamplighter", "kind": "worker", "at": [2, 8], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "noor", "to": [9, 4]}, {"cmd": "face", "who": "noor", "dir": "down"}, {"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "noor", "icon": "..."}, {"cmd": "emote", "who": "senn", "icon": "sweat"}],
+    "2": [{"cmd": "move", "who": "senn", "to": [7, 6]}, {"cmd": "say", "who": "senn", "text": "Patients on the day Concord went dark. Patients now."}, {"cmd": "emote", "who": "salt-del", "icon": "..."},
+          {"cmd": "say", "who": "senn", "text": "I am not asking for Concord. I helped you pull it down."}, {"cmd": "say", "who": "senn", "text": "I am asking for a clerk who never sleeps."}],
+    "3": [{"cmd": "fx", "type": "hologram", "at": [9, 2], "ms": 2000}, {"cmd": "emote", "who": "noor", "icon": "..."}, {"cmd": "move", "who": "senn", "to": [4, 7]}],
+    "4": [{"cmd": "move", "who": "brand", "to": [13, 6]}, {"cmd": "say", "who": "brand", "text": "Ironmere is eating its own scaffolding."}, {"cmd": "say", "who": "brand", "text": "If it finds coal, I'll vote for a talking kettle. Twice."},
+          {"cmd": "emote", "who": "miner", "icon": "music"}, {"cmd": "emote", "who": "young-cap", "icon": "anger"}],
+    "5": [{"cmd": "move", "who": "brand", "to": [14, 7]}, {"cmd": "move", "who": "haddo", "to": [7, 7]}, {"cmd": "say", "who": "haddo", "text": "We know what a helper is. Then the list had a number on it."},
+          {"cmd": "say", "who": "haddo", "text": "The doctor's grandchildren won't decide what his clerk becomes."}, {"cmd": "emote", "who": "noor", "icon": "light"}],
+    "6": [{"cmd": "move", "who": "haddo", "to": [6, 9]}, {"cmd": "say", "who": "salt-del", "text": "Saltreach is against. But our fleet needs a ledger it can trust."}, {"cmd": "say", "who": "miner", "text": "Sunder is for."},
+          {"cmd": "move", "who": "young-cap", "to": [9, 7]}, {"cmd": "say", "who": "young-cap", "text": "I buried my whole squad to tear the last one out..."}, {"cmd": "emote", "who": "young-cap", "icon": "sweat"}, {"cmd": "emote", "who": "noor", "icon": "..."}],
+    "7": [{"cmd": "move", "who": "young-cap", "to": [9, 10]}, {"cmd": "emote", "who": "noor", "icon": "?"}, {"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "noor", "icon": "sweat"}, {"cmd": "face", "who": "noor", "dir": "left"}],
+    "8": [{"cmd": "face", "who": "noor", "dir": "down"}, {"cmd": "say", "who": "noor", "text": "The chair moves to table Motion 112 until we have a design."}, {"cmd": "emote", "who": "brand", "icon": "anger"},
+          {"cmd": "say", "who": "noor", "text": "We will not vote on a machine nobody can describe."}, {"cmd": "shake", "power": 1}, {"cmd": "emote", "who": "senn", "icon": "..."}],
+    "9": [{"cmd": "move", "who": "lamplighter", "to": [8, 8]}, {"cmd": "move", "who": "noor", "to": [14, 9]}, {"cmd": "move", "who": "noor", "to": [14, 4]}, {"cmd": "emote", "who": "pell", "icon": "light"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "10": [{"cmd": "say", "who": "noor", "text": "There is nobody else. You know that."}, {"cmd": "face", "who": "ren", "dir": "left"},
+           {"cmd": "say", "who": "noor", "text": "I'd rather it was someone who knows what he's afraid of."}, {"cmd": "say", "who": "noor", "text": "Draw me something I can put limits on. Please."},
+           {"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "move", "who": "lamplighter", "to": [18, 8]}]
+  }
+}

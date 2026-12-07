@@ -1,0 +1,37 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/wall", "time": "day", "weather": "clear", "caption": "The eastern wall, noon",
+     "cast": [{"id": "ren-warden", "at": [6, 5], "face": "down"}, {"id": "engineer", "kind": "worker", "at": [12, 8], "face": "up"}]},
+    {"from_p": 2, "location": "vel-arcadia/control", "time": "dusk", "weather": "clear", "caption": "The gatehouse · reports",
+     "cast": [{"id": "ren-warden", "at": [5, 7], "face": "right"}, {"id": "lusk", "kind": "warden", "at": [13, 5], "face": "left"},
+              {"id": "w1", "kind": "warden", "at": [9, 8], "face": "up"}, {"id": "w2", "kind": "warden", "at": [11, 8], "face": "up"}, {"id": "concord", "at": [9, 4]}]},
+    {"from_p": 5, "location": "vel-arcadia/street", "time": "dusk", "weather": "snow", "caption": "The clinic on Tanners' Steps",
+     "cast": [{"id": "ren-warden", "at": [2, 7], "face": "right"}, {"id": "dispenser", "kind": "citizen", "at": [8, 5], "face": "down"}]},
+    {"from_p": 6, "location": "fringe/slum", "time": "night", "weather": "snow", "caption": "The ditch by the culvert grille, midnight",
+     "cast": [{"id": "ren-warden", "at": [4, 7], "face": "right"}, {"id": "pell", "at": [3, 8], "face": "right"}, {"id": "fitch", "kind": "child", "at": [10, 4], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "explosion", "at": [12, 10], "big": true}, {"cmd": "shake", "power": 3}, {"cmd": "fx", "type": "smoke", "at": [10, 10], "big": true},
+          {"cmd": "fx", "type": "smoke", "at": [15, 9]}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}, {"cmd": "caption", "text": "The Underway is closed"}],
+    "2": [{"cmd": "say", "who": "concord", "text": "Eleven detained. Forty crates recovered. Shale not found."}, {"cmd": "say", "who": "concord", "text": "Armed incursion: four percent."},
+          {"cmd": "say", "who": "concord", "text": "No action will be taken against the clusters."}, {"cmd": "emote", "who": "w1", "icon": "music"}, {"cmd": "face", "who": "lusk", "dir": "left"}, {"cmd": "emote", "who": "lusk", "icon": "..."}],
+    "3": [{"cmd": "caption", "text": "Civic standing: 742 → 790 · decisive intelligence"}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}],
+    "4": [{"cmd": "say", "who": "ren-warden", "text": "The woman in the medical chamber. Where is she?"}, {"cmd": "say", "who": "concord", "text": "She declined registration. She is held pending placement."},
+          {"cmd": "say", "who": "concord", "text": "She is warm. Her spectacles have been repaired."}, {"cmd": "say", "who": "concord", "text": "A nurse on Tanners' Steps is now under review."}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}],
+    "5": [{"cmd": "move", "who": "ren-warden", "to": [8, 7]}, {"cmd": "say", "who": "ren-warden", "text": "Burn dressings. Antiseptic. The cream for deep burns."}, {"cmd": "emote", "who": "dispenser", "icon": "..."},
+          {"cmd": "move", "who": "ren-warden", "to": [19, 7]}, {"cmd": "despawn", "who": "ren-warden"}],
+    "6": [{"cmd": "say", "who": "fitch", "text": "She says midnight. Here. Come alone. Leave the robot."}, {"cmd": "say", "who": "fitch", "text": "Crane is going to live. Dellie says. Said. Before."},
+          {"cmd": "emote", "who": "ren-warden", "icon": "..."}, {"cmd": "move", "who": "fitch", "to": [19, 4]}, {"cmd": "despawn", "who": "fitch"}, {"cmd": "move", "who": "pell", "to": [1, 9]}],
+    "7": [{"cmd": "spawn", "id": "isla", "at": [16, 4], "face": "left"}, {"cmd": "move", "who": "isla", "to": [10, 7]}, {"cmd": "fx", "type": "fire", "at": [8, 7], "ms": 9000},
+          {"cmd": "say", "who": "isla", "text": "They came down our stair. Straight to it. Without searching."},
+          {"cmd": "say", "who": "isla", "text": "Ten families know that stair. And one person in white armour."}, {"cmd": "say", "who": "isla", "text": "I showed you that stair myself."}],
+    "8": [{"cmd": "say", "who": "ren-warden", "text": "Isla."}, {"cmd": "say", "who": "isla", "text": "Was it you?"}, {"cmd": "wait", "ms": 1000}, {"cmd": "say", "who": "ren-warden", "text": "Yes."},
+          {"cmd": "say", "who": "isla", "text": "Why?"}, {"cmd": "say", "who": "ren-warden", "text": "Sixty to two hundred dead. The depot. The Carcass first."}, {"cmd": "emote", "who": "isla", "icon": "..."}],
+    "9": [{"cmd": "say", "who": "ren-warden", "text": "I tried."}, {"cmd": "say", "who": "isla", "text": "Dellie is gone. Marit is under review."},
+          {"cmd": "say", "who": "isla", "text": "You didn't bring the roof down on Kade. You brought it down on us."}, {"cmd": "say", "who": "isla", "text": "Did you think of one other way?"}],
+    "10": [{"cmd": "say", "who": "ren-warden", "text": "None that worked."}, {"cmd": "say", "who": "isla", "text": "You promised. Unless they asked you straight."},
+           {"cmd": "say", "who": "isla", "text": "Did they ask you, Ren?"}, {"cmd": "weather", "type": "snow"}, {"cmd": "wait", "ms": 1200}, {"cmd": "say", "who": "ren-warden", "text": "No."}],
+    "11": [{"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "move", "who": "isla", "to": [9, 7]}, {"cmd": "move", "who": "isla", "to": [19, 7]}, {"cmd": "despawn", "who": "isla"},
+           {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}, {"cmd": "wait", "ms": 1500}, {"cmd": "move", "who": "ren-warden", "to": [2, 7]}, {"cmd": "emote", "who": "pell", "icon": "..."}]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/barracks", "time": "night", "weather": "clear", "caption": "Gate Barracks · a long night",
+     "cast": [{"id": "ren-warden", "at": [6, 6], "face": "up"}, {"id": "pell", "at": [7, 7], "face": "up"}]},
+    {"from_p": 5, "location": "ironmere/control", "time": "dusk", "weather": "clear", "caption": "Beneath the spire · Wednesday",
+     "cast": [{"id": "ren-warden", "at": [9, 7], "face": "down"}]},
+    {"from_p": 6, "location": "ironmere/rooftop", "time": "dusk", "weather": "ash", "caption": "The Reyes balcony",
+     "cast": [{"id": "tomas-warden", "at": [10, 5], "face": "left"}, {"id": "ren-warden", "at": [8, 5], "face": "right"}]},
+    {"from_p": 8, "location": "ironmere/street", "time": "dawn", "weather": "ash", "caption": "The north station",
+     "cast": [{"id": "tomas-warden", "at": [12, 6], "face": "left"}, {"id": "ren-warden", "at": [6, 7], "face": "right"}, {"id": "dax-warden", "at": [5, 8], "face": "right"},
+              {"id": "ines", "kind": "worker", "at": [10, 7], "face": "right"}, {"id": "mateo", "kind": "worker", "at": [9, 8], "face": "right"}, {"id": "lucia", "kind": "child", "at": [8, 9], "face": "right"}]},
+    {"from_p": 9, "location": "ironmere/control", "time": "night", "weather": "clear", "caption": "Beneath the spire",
+     "cast": [{"id": "ren-warden", "at": [2, 8], "face": "right"}, {"id": "tech1", "kind": "citizen", "at": [3, 3], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "emote", "who": "ren-warden", "icon": "..."}, {"cmd": "fx", "type": "hologram", "at": [6, 5], "ms": 2500}, {"cmd": "emote", "who": "pell", "icon": "zzz"}, {"cmd": "emote", "who": "ren-warden", "icon": "light"}],
+    "2": [{"cmd": "fx", "type": "hologram", "at": [6, 5], "ms": 2000}, {"cmd": "caption", "text": "Association. Absences. One night near the depot."}, {"cmd": "emote", "who": "ren-warden", "icon": "?"}, {"cmd": "move", "who": "ren-warden", "to": [8, 6]}],
+    "3": [{"cmd": "fx", "type": "hologram", "at": [8, 5], "ms": 2000}, {"cmd": "caption", "text": "Presence check: Lucía Reyes. Long Shift Hall. Patrol Seven."}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}, {"cmd": "emote", "who": "pell", "icon": "?"}],
+    "4": [{"cmd": "spawn", "id": "patrol", "kind": "warden", "at": [0, 9], "face": "right"}, {"cmd": "move", "who": "patrol", "to": [10, 9]}, {"cmd": "emote", "who": "patrol", "icon": "..."}, {"cmd": "despawn", "who": "patrol"}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}],
+    "5": [{"cmd": "fx", "type": "hologram", "at": [9, 9], "ms": 3000}, {"cmd": "face", "who": "ren-warden", "dir": "left"}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}, {"cmd": "caption", "text": "Patrol Seven: drain gratings first. Plus forty minutes."}, {"cmd": "emote", "who": "ren-warden", "icon": "light"}],
+    "6": [{"cmd": "say", "who": "ren-warden", "text": "Keep her home on Thursday. Any way you can."}, {"cmd": "say", "who": "ren-warden", "text": "It goes back on the rota. Three months."}, {"cmd": "move", "who": "tomas-warden", "to": [9, 5]}, {"cmd": "emote", "who": "tomas-warden", "icon": "heart"}],
+    "7": [{"cmd": "spawn", "id": "lucia", "kind": "child", "at": [14, 7], "face": "left"}, {"cmd": "emote", "who": "lucia", "icon": "anger"}, {"cmd": "move", "who": "tomas-warden", "to": [13, 6]}, {"cmd": "emote", "who": "tomas-warden", "icon": "music"}, {"cmd": "despawn", "who": "lucia"}],
+    "8": [{"cmd": "emote", "who": "ines", "icon": "sweat"}, {"cmd": "move", "who": "tomas-warden", "to": [18, 6]}, {"cmd": "move", "who": "lucia", "to": [11, 9]}, {"cmd": "say", "who": "lucia", "text": "Tomas!"}, {"cmd": "face", "who": "tomas-warden", "dir": "left"}, {"cmd": "despawn", "who": "tomas-warden"}],
+    "9": [{"cmd": "spawn", "id": "concord", "at": [10, 5], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "Ren Halden. You altered the route of Patrol Seven. Please explain."}, {"cmd": "move", "who": "ren-warden", "to": [9, 8]}, {"cmd": "face", "who": "ren-warden", "dir": "up"}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}],
+    "10": [{"cmd": "say", "who": "ren-warden", "text": "Her brother is my friend. He asked me to help."}, {"cmd": "say", "who": "concord", "text": "I accept the change. It was within the margin."}, {"cmd": "say", "who": "concord", "text": "But you changed it for Tomas Reyes. I know the difference."}, {"cmd": "say", "who": "concord", "text": "I do not mind it. Yet."}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}, {"cmd": "despawn", "who": "concord"}]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/council", "time": "day", "weather": "snow", "caption": "The Assembly chamber · every bench full",
+     "cast": [{"id": "noor", "at": [9, 3], "face": "down"}, {"id": "brand", "kind": "rebel", "at": [4, 6], "face": "right"},
+              {"id": "senn", "kind": "citizen", "at": [14, 6], "face": "left"}, {"id": "thale", "kind": "citizen", "at": [15, 9], "face": "up"},
+              {"id": "clerk", "kind": "citizen", "at": [17, 10], "face": "up"}, {"id": "salt-delegate", "kind": "citizen", "at": [13, 8], "face": "up"},
+              {"id": "ren", "at": [18, 5], "face": "left"}, {"id": "varga", "at": [9, 10], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "varga", "to": [9, 7]}, {"cmd": "face", "who": "brand", "dir": "down"}, {"cmd": "emote", "who": "brand", "icon": "anger"},
+          {"cmd": "emote", "who": "thale", "icon": "...", "async": true}, {"cmd": "emote", "who": "clerk", "icon": "..."}, {"cmd": "move", "who": "varga", "to": [9, 5]}, {"cmd": "face", "who": "varga", "dir": "down"}],
+    "2": [{"cmd": "say", "who": "varga", "text": "Twenty-six years ago, the night before the Pacification..."}, {"cmd": "say", "who": "varga", "text": "I asked what would happen if the Free Lantern won."},
+          {"cmd": "fx", "type": "hologram", "at": [9, 8], "ms": 2000}, {"cmd": "say", "who": "varga", "text": "It showed me."}, {"cmd": "emote", "who": "senn", "icon": "!"}],
+    "3": [{"cmd": "say", "who": "varga", "text": "The stores lost. The coast selling over the sea."}, {"cmd": "say", "who": "varga", "text": "A raider at the desert water. Grain in the old cellars."},
+          {"cmd": "emote", "who": "thale", "icon": "sweat", "async": true}, {"cmd": "say", "who": "varga", "text": "Soldiers with guns at the bread lines."},
+          {"cmd": "say", "who": "varga", "text": "And someone from the old Council, returning with ships."}, {"cmd": "emote", "who": "clerk", "icon": "!"}],
+    "4": [{"cmd": "move", "who": "brand", "to": [6, 6]}, {"cmd": "say", "who": "brand", "text": "A machine's trick! A lie in a frightened head!"}, {"cmd": "say", "who": "salt-delegate", "text": "Our fleet sold to the islands. Who told it that?"},
+          {"cmd": "shake", "power": 1}, {"cmd": "face", "who": "varga", "dir": "left"}, {"cmd": "say", "who": "varga", "text": "It never lied. It chose what to show. That was worse."},
+          {"cmd": "say", "who": "varga", "text": "It never predicted a girl feeding a district from a garden."}],
+    "5": [{"cmd": "face", "who": "varga", "dir": "down"}, {"cmd": "say", "who": "varga", "text": "In the second year the cities arm. The mech yards open."},
+          {"cmd": "say", "who": "varga", "text": "Within ten years, the numbers of the Rust Wars."}, {"cmd": "face", "who": "varga", "dir": "up"}, {"cmd": "emote", "who": "varga", "icon": "..."},
+          {"cmd": "say", "who": "varga", "text": "I was not mad. I was afraid of something real."}],
+    "6": [{"cmd": "say", "who": "varga", "text": "It showed him too. In the Core. To the one who switched it off."}, {"cmd": "face", "who": "brand", "dir": "right", "async": true},
+          {"cmd": "face", "who": "senn", "dir": "right", "async": true}, {"cmd": "face", "who": "noor", "dir": "right", "async": true}, {"cmd": "face", "who": "salt-delegate", "dir": "right"},
+          {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "7": [{"cmd": "say", "who": "noor", "text": "Ren. Is it true?"}, {"cmd": "wait", "ms": 700}, {"cmd": "say", "who": "ren", "text": "Yes. It showed me. I knew."},
+          {"cmd": "emote", "who": "senn", "icon": "sweat", "async": true}, {"cmd": "emote", "who": "brand", "icon": "anger", "async": true}, {"cmd": "emote", "who": "thale", "icon": "music"}, {"cmd": "emote", "who": "clerk", "icon": "..."}],
+    "8": [{"cmd": "face", "who": "varga", "dir": "down"}, {"cmd": "say", "who": "varga", "text": "I did not come to tell you to build it again."},
+          {"cmd": "say", "who": "varga", "text": "The list is real and it is not finished."}, {"cmd": "say", "who": "varga", "text": "Whatever you choose, choose with your eyes open."}, {"cmd": "move", "who": "varga", "to": [9, 7]}],
+    "9": [{"cmd": "face", "who": "varga", "dir": "right"}, {"cmd": "spawn", "id": "pell", "at": [17, 5], "face": "left"}, {"cmd": "fx", "type": "flash", "at": [17, 5]},
+          {"cmd": "fx", "type": "hologram", "at": [16, 6], "ms": 900}, {"cmd": "emote", "who": "pell", "icon": "light"}, {"cmd": "face", "who": "ren", "dir": "down"}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "emote", "who": "varga", "icon": "?"}]
+  }
+}

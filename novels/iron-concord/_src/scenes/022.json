@@ -1,0 +1,40 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/academy", "time": "day", "weather": "clear", "caption": "Open day at the Academy",
+     "cast": [{"id": "ren", "at": [10, 6], "face": "down"}, {"id": "dax", "at": [12, 6], "face": "down"}, {"id": "tomas", "at": [6, 7], "face": "right"},
+              {"id": "sefa", "at": [5, 8], "face": "right"}, {"id": "pell", "at": [11, 7], "face": "down"},
+              {"id": "visitor1", "kind": "elder", "at": [15, 8], "face": "left"}, {"id": "visitor2", "kind": "child", "at": [16, 9], "face": "left"}]},
+    {"from_p": 5, "location": "vel-arcadia/garden", "time": "day", "weather": "clear", "caption": "Under the plane trees",
+     "cast": [{"id": "ren", "at": [8, 6], "face": "right"}, {"id": "dax", "at": [10, 6], "face": "left"}, {"id": "juno", "at": [9, 7], "face": "up"}, {"id": "pell", "at": [7, 8], "face": "right"}]},
+    {"from_p": 8, "location": "vel-arcadia/academy", "time": "dusk", "weather": "clear", "caption": "The yard steps, the fifth hour",
+     "cast": [{"id": "ren", "at": [3, 4], "face": "right"}, {"id": "aldric", "at": [12, 9], "face": "right"}, {"id": "osric", "at": [13, 9], "face": "left"},
+              {"id": "parent1", "kind": "citizen", "at": [6, 7], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "spawn", "id": "juno", "at": [19, 8], "face": "left"}, {"cmd": "move", "who": "juno", "to": [10, 7]}, {"cmd": "emote", "who": "ren", "icon": "sweat"},
+          {"cmd": "emote", "who": "juno", "icon": "heart"}, {"cmd": "spawn", "id": "aldric", "at": [19, 10], "face": "left"}, {"cmd": "move", "who": "aldric", "to": [16, 10]}, {"cmd": "emote", "who": "ren", "icon": "heart"}],
+    "2": [{"cmd": "move", "who": "pell", "to": [11, 8]}, {"cmd": "move", "who": "pell", "to": [9, 8]}, {"cmd": "move", "who": "pell", "to": [11, 8]}, {"cmd": "emote", "who": "pell", "icon": "music"},
+          {"cmd": "say", "who": "juno", "text": "He learned a song. Ren, he learned a song for me!"}, {"cmd": "emote", "who": "ren", "icon": "?"}, {"cmd": "say", "who": "ren", "text": "Yes. He did."}],
+    "3": [{"cmd": "move", "who": "tomas", "to": [9, 7]}, {"cmd": "move", "who": "juno", "to": [9, 6]}, {"cmd": "move", "who": "tomas", "to": [16, 9], "async": true}, {"cmd": "move", "who": "juno", "to": [16, 8]},
+          {"cmd": "emote", "who": "juno", "icon": "music"}, {"cmd": "move", "who": "juno", "to": [6, 8]}, {"cmd": "say", "who": "sefa", "text": "An Osterman punch. Hold it flat."},
+          {"cmd": "say", "who": "juno", "text": "What happens if the tread pitch is wrong?"}, {"cmd": "say", "who": "sefa", "text": "That is actually a very good question."}],
+    "4": [{"cmd": "emote", "who": "dax", "icon": "..."}, {"cmd": "move", "who": "dax", "to": [7, 7]}, {"cmd": "say", "who": "dax", "text": "I'll take her. I know a shortcut."},
+          {"cmd": "say", "who": "ren", "text": "Count the panels. He knows the way."}, {"cmd": "emote", "who": "dax", "icon": "!"},
+          {"cmd": "move", "who": "dax", "to": [18, 7], "async": true}, {"cmd": "move", "who": "juno", "to": [18, 8]}, {"cmd": "emote", "who": "juno", "icon": "heart"}, {"cmd": "emote", "who": "dax", "icon": "music"}],
+    "5": [{"cmd": "move", "who": "pell", "to": [7, 9]}, {"cmd": "move", "who": "pell", "to": [11, 9]}, {"cmd": "move", "who": "pell", "to": [7, 8]}, {"cmd": "emote", "who": "juno", "icon": "heart"},
+          {"cmd": "say", "who": "juno", "text": "Ren. Were you born in the Fringe?"}, {"cmd": "say", "who": "juno", "text": "Our teacher says they're not bad. They're confused."}, {"cmd": "say", "who": "juno", "text": "Were you confused?"}],
+    "6": [{"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "face", "who": "dax", "dir": "down"},
+          {"cmd": "say", "who": "ren", "text": "I was eight. My mother didn't have a wrist line."}, {"cmd": "say", "who": "juno", "text": "Was she confused?"}, {"cmd": "say", "who": "ren", "text": "No."},
+          {"cmd": "say", "who": "juno", "text": "Then why did she say no?"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "7": [{"cmd": "say", "who": "dax", "text": "Some would rather a bad choice of their own than a good one made for them."},
+          {"cmd": "say", "who": "juno", "text": "If Concord was wrong about them, were they right?"}, {"cmd": "wait", "ms": 900},
+          {"cmd": "say", "who": "juno", "text": "You two are useless."}, {"cmd": "emote", "who": "dax", "icon": "music"}, {"cmd": "emote", "who": "ren", "icon": "music"}],
+    "8": [{"cmd": "move", "who": "parent1", "to": [6, 11]}, {"cmd": "despawn", "who": "parent1"}, {"cmd": "emote", "who": "ren", "icon": "?"},
+          {"cmd": "move", "who": "aldric", "to": [15, 9], "async": true}, {"cmd": "move", "who": "osric", "to": [16, 9]}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "9": [{"cmd": "face", "who": "osric", "dir": "left"}, {"cmd": "emote", "who": "osric", "icon": "..."}, {"cmd": "face", "who": "aldric", "dir": "down"},
+          {"cmd": "emote", "who": "aldric", "icon": "sweat"}, {"cmd": "move", "who": "aldric", "to": [12, 9], "async": true}, {"cmd": "move", "who": "osric", "to": [13, 9]}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "10": [{"cmd": "spawn", "id": "juno", "at": [3, 7], "face": "up"}, {"cmd": "spawn", "id": "dax", "at": [4, 7], "face": "up"},
+           {"cmd": "say", "who": "juno", "text": "That's the silver lady. She came to dinner twice this month."}, {"cmd": "say", "who": "juno", "text": "Come and say goodbye properly. You always forget."},
+           {"cmd": "move", "who": "ren", "to": [3, 6]}, {"cmd": "face", "who": "osric", "dir": "up"}, {"cmd": "emote", "who": "osric", "icon": "music"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}]
+  }
+}

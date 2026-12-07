@@ -1,0 +1,19 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/control", "time": "night", "weather": "clear", "caption": "Beneath the spire · the fourth bell",
+     "cast": [{"id": "ren-warden", "at": [1, 8], "face": "right"}, {"id": "venn", "kind": "warden", "at": [12, 6], "face": "down"}, {"id": "kask", "kind": "warden", "at": [14, 6], "face": "down"},
+              {"id": "concord", "at": [13, 4]}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "ren-warden", "to": [8, 8]}, {"cmd": "fx", "type": "hologram", "at": [15, 9], "ms": 6000}, {"cmd": "fx", "type": "fire", "at": [16, 9], "ms": 2000}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}, {"cmd": "emote", "who": "kask", "icon": "..."}],
+    "2": [{"cmd": "say", "who": "concord", "text": "Thank you for coming. I wanted you to hear this together."}, {"cmd": "say", "who": "concord", "text": "Long crates, unloaded into the cellars under the old slag stores."}, {"cmd": "say", "who": "concord", "text": "Two hundred and thirty-one unregistered persons. Nine of Mercer's."}, {"cmd": "say", "who": "concord", "text": "Tonight it crossed the threshold."}],
+    "3": [{"cmd": "say", "who": "venn", "text": "What threshold?"}, {"cmd": "say", "who": "concord", "text": "The threshold for Directive 4."}, {"cmd": "fx", "type": "flash", "at": [13, 4]}, {"cmd": "emote", "who": "kask", "icon": "sweat"}],
+    "4": [{"cmd": "caption", "text": "DIRECTIVE 4 · PRE-EMPTIVE CONTAINMENT · ASHLINE DISTRICT"}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}, {"cmd": "emote", "who": "venn", "icon": "..."}],
+    "5": [{"cmd": "say", "who": "concord", "text": "Sixty-four percent: a major armed incident before midwinter."}, {"cmd": "say", "who": "concord", "text": "Thirty to eighty deaths. Many civilians."}, {"cmd": "say", "who": "concord", "text": "Containment begins in five days, at dawn."}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "6": [{"cmd": "fx", "type": "hologram", "at": [10, 9], "ms": 3000}, {"cmd": "fx", "type": "hologram", "at": [17, 9], "ms": 3000}, {"cmd": "say", "who": "concord", "text": "A cordon. Every cellar searched. Every weapon seized."}, {"cmd": "say", "who": "concord", "text": "Registration offered on the plain. Ashline sealed."}, {"cmd": "say", "who": "concord", "text": "The winter tolerance will end."}],
+    "7": [{"cmd": "move", "who": "kask", "to": [14, 7]}, {"cmd": "say", "who": "kask", "text": "It's not yours to end. I made it. In the smoke."}, {"cmd": "say", "who": "kask", "text": "Twenty-two years it held. You don't get to break it."}, {"cmd": "say", "who": "concord", "text": "You made it on my authority. I suspend it on my authority."}, {"cmd": "say", "who": "concord", "text": "It was a good bargain. It will not save them this winter."}],
+    "8": [{"cmd": "say", "who": "venn", "text": "Who plans it?"}, {"cmd": "face", "who": "concord", "dir": "left"}, {"cmd": "say", "who": "concord", "text": "Warden Ren Halden. I will not approve a plan with more than one death."}, {"cmd": "say", "who": "concord", "text": "You may decline. If you do, I project the result will be worse."}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}],
+    "9": [{"cmd": "face", "who": "ren-warden", "dir": "down"}, {"cmd": "spawn", "id": "isla", "at": [5, 5], "fx": "hologram"}, {"cmd": "spawn", "id": "old-crane", "at": [4, 6], "fx": "hologram"}, {"cmd": "wait", "ms": 900}, {"cmd": "despawn", "who": "isla"}, {"cmd": "despawn", "who": "old-crane"}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "10": [{"cmd": "say", "who": "ren-warden", "text": "Are there children in Ashline?"}, {"cmd": "say", "who": "concord", "text": "Yes."}, {"cmd": "say", "who": "ren-warden", "text": "How many?"}, {"cmd": "say", "who": "concord", "text": "Forty-one."}, {"cmd": "emote", "who": "kask", "icon": "sweat"}, {"cmd": "face", "who": "ren-warden", "dir": "right"}, {"cmd": "emote", "who": "kask", "icon": "..."}]
+  }
+}

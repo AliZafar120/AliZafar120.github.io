@@ -1,0 +1,25 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/garden", "time": "day", "weather": "clear", "caption": "The Garden Terraces · forty-one steps",
+     "cast": [{"id": "garden-drone", "kind": "drone", "at": [10, 2], "face": "down"}, {"id": "gw1", "kind": "warden", "at": [14, 3], "face": "down"}]},
+    {"from_p": 2, "location": "vel-arcadia/home", "time": "day", "weather": "clear", "caption": "Piet Varo's bakery · the planning table",
+     "cast": [{"id": "ren-lantern", "at": [9, 6], "face": "down"}, {"id": "pell", "at": [10, 5], "face": "down"}, {"id": "sefa", "at": [7, 7], "face": "right"},
+              {"id": "brenna", "kind": "rebel", "at": [12, 7], "face": "left"}, {"id": "isla", "at": [15, 9], "face": "left"}, {"id": "piet", "kind": "elder", "at": [3, 4], "face": "right"}]},
+    {"from_p": 6, "location": "vel-arcadia/home", "time": "night", "weather": "clear", "caption": "The storeroom above the bakery",
+     "cast": [{"id": "ren-lantern", "at": [9, 6], "face": "right"}, {"id": "isla", "at": [10, 6], "face": "left"}]},
+    {"from_p": 7, "location": "vel-arcadia/garden", "time": "night", "weather": "clear", "caption": "The plane-tree square · the muster",
+     "cast": [{"id": "ren-lantern", "at": [6, 8], "face": "up"}, {"id": "mm1", "kind": "rebel-mech", "at": [4, 5], "face": "up"}, {"id": "mm2", "kind": "rebel-mech", "at": [9, 5], "face": "up"},
+              {"id": "mf1", "kind": "rebel", "at": [12, 7], "face": "up"}, {"id": "mf2", "kind": "warden", "at": [13, 8], "face": "up"}, {"id": "wagon-guard", "kind": "rebel", "at": [16, 9], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "garden-drone", "to": [4, 2]}, {"cmd": "fx", "type": "hologram", "at": [8, 4], "ms": 1500}, {"cmd": "move", "who": "gw1", "to": [15, 4]}, {"cmd": "move", "who": "garden-drone", "to": [16, 2]}, {"cmd": "emote", "who": "gw1", "icon": "zzz"}],
+    "2": [{"cmd": "fx", "type": "hologram", "at": [9, 4], "ms": 3000}, {"cmd": "say", "who": "pell", "text": "[beep. boop.]"}, {"cmd": "emote", "who": "brenna", "icon": "anger"}, {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "emote", "who": "ren-lantern", "icon": "?"}],
+    "3": [{"cmd": "say", "who": "ren-lantern", "text": "Concord predicts generals. Varga marks the Terraces impassable."}, {"cmd": "say", "who": "pell", "text": "[beep.]"}, {"cmd": "say", "who": "ren-lantern", "text": "We come out on top of her line instead of in front of it."}, {"cmd": "say", "who": "brenna", "text": "And how do the mechs get up the hill?"}, {"cmd": "say", "who": "isla", "text": "They climb."}],
+    "4": [{"cmd": "move", "who": "isla", "to": [11, 6]}, {"cmd": "say", "who": "isla", "text": "Rust War legs have grapple claws. Nobody used them in sixty years."}, {"cmd": "say", "who": "isla", "text": "It will be the stupidest thing any army has done here. That is the point."}, {"cmd": "emote", "who": "brenna", "icon": "!"}, {"cmd": "say", "who": "pell", "text": "[beep-beep-beep!]"}],
+    "5": [{"cmd": "say", "who": "sefa", "text": "My defectors go up the stairs first, in white."}, {"cmd": "spawn", "id": "abel", "kind": "elder", "at": [1, 9], "face": "right"}, {"cmd": "move", "who": "abel", "to": [7, 9]}, {"cmd": "say", "who": "abel", "text": "Noor will hold the kitchens. She will not come."}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "move", "who": "abel", "to": [1, 9]}, {"cmd": "despawn", "who": "abel"}],
+    "6": [{"cmd": "say", "who": "isla", "text": "If you had to choose between right and safe, what would you do?"}, {"cmd": "say", "who": "ren-lantern", "text": "Ask what Concord would do. Then remember why I left."}, {"cmd": "say", "who": "isla", "text": "Ren. There is something I need to tell you."}, {"cmd": "wait", "ms": 900}, {"cmd": "say", "who": "isla", "text": "Tomorrow. After."}, {"cmd": "emote", "who": "isla", "icon": "heart"}, {"cmd": "emote", "who": "isla", "icon": "zzz"}],
+    "7": [{"cmd": "move", "who": "mm1", "to": [4, 4], "async": true}, {"cmd": "move", "who": "mm2", "to": [9, 4], "async": true}, {"cmd": "move", "who": "mf1", "to": [11, 6]}, {"cmd": "emote", "who": "mf2", "icon": "..."}, {"cmd": "face", "who": "ren-lantern", "dir": "up"}],
+    "8": [{"cmd": "spawn", "id": "sefa", "at": [3, 9], "face": "right"}, {"cmd": "move", "who": "sefa", "to": [6, 9]}, {"cmd": "move", "who": "ren-lantern", "to": [15, 8], "async": true}, {"cmd": "move", "who": "sefa", "to": [14, 9]}, {"cmd": "emote", "who": "wagon-guard", "icon": "sweat"}, {"cmd": "emote", "who": "ren-lantern", "icon": "!"}],
+    "9": [{"cmd": "say", "who": "sefa", "text": "He went in the night. Nobody saw him go."}, {"cmd": "say", "who": "sefa", "text": "He knows the Terraces, the stairs, where she does not look."}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}, {"cmd": "spawn", "id": "isla", "at": [10, 9], "face": "right"}, {"cmd": "face", "who": "ren-lantern", "dir": "left"}, {"cmd": "say", "who": "isla", "text": "I opened it. Yesterday, at dusk."}, {"cmd": "say", "who": "isla", "text": "That was what I was going to tell you."}]
+  }
+}

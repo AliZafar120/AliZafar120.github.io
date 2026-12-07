@@ -82,6 +82,3559 @@
 "fringe/slum",
 "vel-arcadia/barracks"
 ]
+},
+{
+"n": 8,
+"title": "Patterns",
+"arc": "Arc 1 · The Peace",
+"pov": "Varga",
+"words": 1402,
+"locations": [
+"vel-arcadia/control"
+]
+},
+{
+"n": 9,
+"title": "Letters from Ironmere",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1393,
+"locations": [
+"vel-arcadia/barracks"
+]
+},
+{
+"n": 10,
+"title": "Reassigned",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1279,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/barracks",
+"vel-arcadia/street"
+]
+},
+{
+"n": 11,
+"title": "Night Drill",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1429,
+"locations": [
+"vel-arcadia/street",
+"vel-arcadia/tunnel"
+]
+},
+{
+"n": 12,
+"title": "The Underway",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1396,
+"locations": [
+"fringe/camp",
+"fringe/tunnel",
+"vel-arcadia/barracks"
+]
+},
+{
+"n": 13,
+"title": "The Elder Son",
+"arc": "Arc 1 · The Peace",
+"pov": "Dax",
+"words": 1394,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/barracks",
+"vel-arcadia/garden",
+"vel-arcadia/tunnel"
+]
+},
+{
+"n": 14,
+"title": "Standing",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1395,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/control",
+"vel-arcadia/rooftop"
+]
+},
+{
+"n": 15,
+"title": "The Flag",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1326,
+"locations": [
+"vel-arcadia/control",
+"vel-arcadia/rooftop"
+]
+},
+{
+"n": 16,
+"title": "Hollow Street",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1346,
+"locations": [
+"fringe/market",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 17,
+"title": "Dry Taps",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1264,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/control",
+"vel-arcadia/street",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 18,
+"title": "The Intake",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1262,
+"locations": [
+"vel-arcadia/control",
+"vel-arcadia/foundry"
+]
+},
+{
+"n": 19,
+"title": "The Clerk",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1347,
+"locations": [
+"vel-arcadia/control",
+"vel-arcadia/plaza"
+]
+},
+{
+"n": 20,
+"title": "Public Praise",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1331,
+"locations": [
+"vel-arcadia/plaza",
+"vel-arcadia/rooftop"
+]
+},
+{
+"n": 21,
+"title": "After the Applause",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1397,
+"locations": [
+"fringe/camp",
+"fringe/market",
+"fringe/rooftop",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 22,
+"title": "Open Day",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1400,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/garden"
+]
+},
+{
+"n": 23,
+"title": "A Calm Letter",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1253,
+"locations": [
+"vel-arcadia/barracks",
+"vel-arcadia/rooftop"
+]
+},
+{
+"n": 24,
+"title": "First Patrol",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1412,
+"locations": [
+"vel-arcadia/home",
+"vel-arcadia/street"
+]
+},
+{
+"n": 25,
+"title": "Pacification Day",
+"arc": "Arc 1 · The Peace",
+"pov": "Varga",
+"words": 1502,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/home"
+]
+},
+{
+"n": 26,
+"title": "The Sealed Door",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1348,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/tunnel"
+]
+},
+{
+"n": 27,
+"title": "Autumn Trials",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1455,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/barracks",
+"vel-arcadia/street"
+]
+},
+{
+"n": 28,
+"title": "The Forecast",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1448,
+"locations": [
+"vel-arcadia/control",
+"vel-arcadia/rooftop"
+]
+},
+{
+"n": 29,
+"title": "Posted at the Wall",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1381,
+"locations": [
+"vel-arcadia/rooftop",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 30,
+"title": "Kade's Man",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1328,
+"locations": [
+"fringe/camp",
+"fringe/market",
+"fringe/wasteland"
+]
+},
+{
+"n": 31,
+"title": "Medicine Run",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1367,
+"locations": [
+"fringe/camp",
+"fringe/tunnel",
+"vel-arcadia/home"
+]
+},
+{
+"n": 32,
+"title": "What the Crew Owes",
+"arc": "Arc 1 · The Peace",
+"pov": "Isla",
+"words": 1408,
+"locations": [
+"fringe/home",
+"fringe/market",
+"fringe/rooftop",
+"fringe/tunnel"
+]
+},
+{
+"n": 33,
+"title": "The Posting List",
+"arc": "Arc 1 · The Peace",
+"pov": "Dax",
+"words": 1438,
+"locations": [
+"vel-arcadia/control",
+"vel-arcadia/home",
+"vel-arcadia/street"
+]
+},
+{
+"n": 34,
+"title": "Final Examination",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1437,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/barracks",
+"vel-arcadia/control",
+"vel-arcadia/street"
+]
+},
+{
+"n": 35,
+"title": "Eve of the Sweep",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1326,
+"locations": [
+"fringe/camp",
+"fringe/market",
+"fringe/tunnel",
+"vel-arcadia/barracks"
+]
+},
+{
+"n": 36,
+"title": "Graduation",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1514,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/barracks",
+"vel-arcadia/street",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 37,
+"title": "Fire on Hollow Street",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1534,
+"locations": [
+"fringe/market",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 38,
+"title": "The Worse Clash",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1434,
+"locations": [
+"fringe/camp",
+"fringe/tunnel",
+"vel-arcadia/control"
+]
+},
+{
+"n": 39,
+"title": "Only You Knew",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1446,
+"locations": [
+"fringe/slum",
+"vel-arcadia/control",
+"vel-arcadia/street",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 40,
+"title": "The Oath",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1481,
+"locations": [
+"fringe/slum",
+"ironmere/train",
+"vel-arcadia/council",
+"vel-arcadia/home",
+"vel-arcadia/train"
+]
+},
+{
+"n": 41,
+"title": "The Iron Road",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1261,
+"locations": [
+"ironmere/street",
+"ironmere/train"
+]
+},
+{
+"n": 42,
+"title": "Gate Barracks",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1429,
+"locations": [
+"ironmere/barracks",
+"ironmere/control"
+]
+},
+{
+"n": 43,
+"title": "Furnace Row",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1398,
+"locations": [
+"ironmere/foundry",
+"ironmere/street"
+]
+},
+{
+"n": 44,
+"title": "The Reyes Table",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1361,
+"locations": [
+"ironmere/home",
+"ironmere/rooftop",
+"ironmere/slum"
+]
+},
+{
+"n": 45,
+"title": "The Long Shift Hall",
+"arc": "Arc 2 · The Margin",
+"pov": "Noor",
+"words": 1384,
+"locations": [
+"ironmere/foundry"
+]
+},
+{
+"n": 46,
+"title": "The Slag Road",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1416,
+"locations": [
+"ironmere/battlefield"
+]
+},
+{
+"n": 47,
+"title": "The Margin",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1353,
+"locations": [
+"ironmere/control"
+]
+},
+{
+"n": 48,
+"title": "Pipes and Letters",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1440,
+"locations": [
+"ironmere/barracks",
+"ironmere/wall"
+]
+},
+{
+"n": 49,
+"title": "The Bread Line",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1414,
+"locations": [
+"ironmere/control",
+"ironmere/market"
+]
+},
+{
+"n": 50,
+"title": "The Anvil",
+"arc": "Arc 2 · The Margin",
+"pov": "Dax",
+"words": 1512,
+"locations": [
+"ironmere/foundry",
+"ironmere/street"
+]
+},
+{
+"n": 51,
+"title": "The Red Knot",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1454,
+"locations": [
+"ironmere/barracks",
+"ironmere/control",
+"ironmere/market"
+]
+},
+{
+"n": 52,
+"title": "Hammer Mourning",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1438,
+"locations": [
+"ironmere/control",
+"ironmere/foundry",
+"ironmere/street"
+]
+},
+{
+"n": 53,
+"title": "The Mech Yards",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1387,
+"locations": [
+"ironmere/battlefield",
+"ironmere/street"
+]
+},
+{
+"n": 54,
+"title": "Kask's War",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1443,
+"locations": [
+"ironmere/barracks",
+"ironmere/slum"
+]
+},
+{
+"n": 55,
+"title": "Thaw",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1498,
+"locations": [
+"ironmere/barracks",
+"ironmere/control",
+"ironmere/street",
+"ironmere/wall"
+]
+},
+{
+"n": 56,
+"title": "Spring Caravans",
+"arc": "Arc 2 · The Margin",
+"pov": "Isla",
+"words": 1579,
+"locations": [
+"fringe/camp",
+"fringe/wasteland",
+"ironmere/wall"
+]
+},
+{
+"n": 57,
+"title": "Papers at the Gate",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1411,
+"locations": [
+"ironmere/street",
+"ironmere/wall"
+]
+},
+{
+"n": 58,
+"title": "Old Crane's Fire",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1513,
+"locations": [
+"fringe/camp"
+]
+},
+{
+"n": 59,
+"title": "Leave",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1454,
+"locations": [
+"ironmere/home",
+"ironmere/slum",
+"ironmere/street"
+]
+},
+{
+"n": 60,
+"title": "Lucía's Number",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1502,
+"locations": [
+"ironmere/barracks",
+"ironmere/control",
+"ironmere/rooftop",
+"ironmere/street"
+]
+},
+{
+"n": 61,
+"title": "The Buyer",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1487,
+"locations": [
+"ironmere/barracks",
+"ironmere/market"
+]
+},
+{
+"n": 62,
+"title": "Inspection",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1483,
+"locations": [
+"ironmere/barracks",
+"ironmere/control"
+]
+},
+{
+"n": 63,
+"title": "The Tunnel Trap",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1540,
+"locations": [
+"ironmere/tunnel"
+]
+},
+{
+"n": 64,
+"title": "Kade Mercer",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1509,
+"locations": [
+"ironmere/tunnel"
+]
+},
+{
+"n": 65,
+"title": "Under the Rubble",
+"arc": "Arc 2 · The Margin",
+"pov": "Dax",
+"words": 1463,
+"locations": [
+"ironmere/barracks",
+"ironmere/tunnel",
+"vel-arcadia/garden"
+]
+},
+{
+"n": 66,
+"title": "Foundry Night",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1459,
+"locations": [
+"ironmere/market",
+"ironmere/street"
+]
+},
+{
+"n": 67,
+"title": "Isla's Workshop",
+"arc": "Arc 2 · The Margin",
+"pov": "Isla",
+"words": 1574,
+"locations": [
+"ironmere/foundry"
+]
+},
+{
+"n": 68,
+"title": "Wolf Camp",
+"arc": "Arc 2 · The Margin",
+"pov": "Kade",
+"words": 1517,
+"locations": [
+"fringe/camp",
+"fringe/wasteland"
+]
+},
+{
+"n": 69,
+"title": "The Petition",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1504,
+"locations": [
+"ironmere/foundry",
+"ironmere/street",
+"ironmere/wall"
+]
+},
+{
+"n": 70,
+"title": "Directive 4",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1223,
+"locations": [
+"ironmere/control"
+]
+},
+{
+"n": 71,
+"title": "The Gentle Plan",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1485,
+"locations": [
+"ironmere/barracks",
+"ironmere/control",
+"ironmere/wall"
+]
+},
+{
+"n": 72,
+"title": "One Hour",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1617,
+"locations": [
+"ironmere/slum",
+"ironmere/wall"
+]
+},
+{
+"n": 73,
+"title": "Ashline at Dawn",
+"arc": "Arc 2 · The Margin",
+"pov": "Isla",
+"words": 1544,
+"locations": [
+"ironmere/slum"
+]
+},
+{
+"n": 74,
+"title": "The Cordon",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1546,
+"locations": [
+"ironmere/slum"
+]
+},
+{
+"n": 75,
+"title": "Old Crane",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1489,
+"locations": [
+"ironmere/slum"
+]
+},
+{
+"n": 76,
+"title": "The Tally",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1459,
+"locations": [
+"ironmere/barracks",
+"ironmere/battlefield",
+"ironmere/slum"
+]
+},
+{
+"n": 77,
+"title": "Direct Questions",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1297,
+"locations": [
+"ironmere/control"
+]
+},
+{
+"n": 78,
+"title": "Hammer and Hall",
+"arc": "Arc 2 · The Margin",
+"pov": "Noor",
+"words": 1540,
+"locations": [
+"ironmere/foundry",
+"ironmere/street"
+]
+},
+{
+"n": 79,
+"title": "The Road Out",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1560,
+"locations": [
+"fringe/camp",
+"ironmere/wall"
+]
+},
+{
+"n": 80,
+"title": "Senior Warden",
+"arc": "Arc 2 · The Margin",
+"pov": "Ren",
+"words": 1438,
+"locations": [
+"ironmere/plaza"
+]
+},
+{
+"n": 81,
+"title": "The Ninth Directive",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1389,
+"locations": [
+"ironmere/barracks",
+"ironmere/council"
+]
+},
+{
+"n": 82,
+"title": "The Transfer Lists",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1390,
+"locations": [
+"ironmere/foundry",
+"ironmere/street"
+]
+},
+{
+"n": 83,
+"title": "Ration Arithmetic",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1268,
+"locations": [
+"ironmere/barracks"
+]
+},
+{
+"n": 84,
+"title": "Noor's Question",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1401,
+"locations": [
+"ironmere/council",
+"ironmere/rooftop",
+"ironmere/street"
+]
+},
+{
+"n": 85,
+"title": "The Last Shift at Dace's Forge",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1360,
+"locations": [
+"ironmere/foundry",
+"ironmere/train"
+]
+},
+{
+"n": 86,
+"title": "Orders for the Coast",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Dax",
+"words": 1260,
+"locations": [
+"ironmere/barracks",
+"ironmere/street",
+"ironmere/train"
+]
+},
+{
+"n": 87,
+"title": "Saltreach",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1233,
+"locations": [
+"saltreach/harbor",
+"saltreach/street",
+"saltreach/train"
+]
+},
+{
+"n": 88,
+"title": "The Requisition",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1364,
+"locations": [
+"saltreach/harbor"
+]
+},
+{
+"n": 89,
+"title": "Boats Across the Mouth",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1362,
+"locations": [
+"saltreach/control",
+"saltreach/harbor"
+]
+},
+{
+"n": 90,
+"title": "A Lantern on the Wall",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1395,
+"locations": [
+"saltreach/control",
+"saltreach/harbor"
+]
+},
+{
+"n": 91,
+"title": "The Engineer's Ledger",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Sefa",
+"words": 1334,
+"locations": [
+"saltreach/control",
+"saltreach/harbor"
+]
+},
+{
+"n": 92,
+"title": "Coby",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1347,
+"locations": [
+"saltreach/harbor"
+]
+},
+{
+"n": 93,
+"title": "The Breakwater Order",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1413,
+"locations": [
+"saltreach/barracks",
+"saltreach/control",
+"saltreach/harbor"
+]
+},
+{
+"n": 94,
+"title": "Standing",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Dax",
+"words": 1366,
+"locations": [
+"saltreach/control",
+"saltreach/harbor"
+]
+},
+{
+"n": 95,
+"title": "Brothers on the Quay",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1250,
+"locations": [
+"saltreach/control",
+"saltreach/harbor"
+]
+},
+{
+"n": 96,
+"title": "The Storm Week",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1319,
+"locations": [
+"saltreach/control",
+"saltreach/harbor",
+"saltreach/home"
+]
+},
+{
+"n": 97,
+"title": "Below Two Hundred",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1251,
+"locations": [
+"saltreach/harbor",
+"saltreach/street"
+]
+},
+{
+"n": 98,
+"title": "The Last Free Night",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Dax",
+"words": 1293,
+"locations": [
+"saltreach/harbor",
+"saltreach/home"
+]
+},
+{
+"n": 99,
+"title": "The Projection",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1458,
+"locations": [
+"saltreach/control"
+]
+},
+{
+"n": 100,
+"title": "The Arrest",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1472,
+"locations": [
+"saltreach/harbor",
+"saltreach/street"
+]
+},
+{
+"n": 101,
+"title": "Reassignment",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1267,
+"locations": [
+"saltreach/control",
+"saltreach/harbor",
+"saltreach/street"
+]
+},
+{
+"n": 102,
+"title": "The Harbour Empties",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1377,
+"locations": [
+"saltreach/harbor",
+"saltreach/train"
+]
+},
+{
+"n": 103,
+"title": "Lord Aldric's Visit",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1439,
+"locations": [
+"saltreach/home",
+"saltreach/street",
+"saltreach/train"
+]
+},
+{
+"n": 104,
+"title": "What the Commander Saw",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Varga",
+"words": 1409,
+"locations": [
+"ironmere/wasteland",
+"saltreach/control"
+]
+},
+{
+"n": 105,
+"title": "Greywater",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1317,
+"locations": [
+"greywater/home",
+"greywater/street",
+"greywater/train"
+]
+},
+{
+"n": 106,
+"title": "The Neural Clinic",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1302,
+"locations": [
+"greywater/control",
+"greywater/home",
+"greywater/street"
+]
+},
+{
+"n": 107,
+"title": "A Direct Question",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1341,
+"locations": [
+"greywater/control",
+"greywater/street"
+]
+},
+{
+"n": 108,
+"title": "The Request",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Sefa",
+"words": 1270,
+"locations": [
+"saltreach/control",
+"saltreach/harbor"
+]
+},
+{
+"n": 109,
+"title": "The Northern Line",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1365,
+"locations": [
+"greywater/train"
+]
+},
+{
+"n": 110,
+"title": "Snowfield",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1417,
+"locations": [
+"hollowmarch/snowfield",
+"hollowmarch/train"
+]
+},
+{
+"n": 111,
+"title": "Hollowmarch",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1351,
+"locations": [
+"hollowmarch/barracks",
+"hollowmarch/snowfield",
+"hollowmarch/wall"
+]
+},
+{
+"n": 112,
+"title": "The Quiet Wards",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1311,
+"locations": [
+"hollowmarch/prison",
+"hollowmarch/tunnel"
+]
+},
+{
+"n": 113,
+"title": "Ward Four",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1286,
+"locations": [
+"hollowmarch/control"
+]
+},
+{
+"n": 114,
+"title": "The Brother Who Did Not Know Him",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1357,
+"locations": [
+"hollowmarch/prison"
+]
+},
+{
+"n": 115,
+"title": "Caught",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1204,
+"locations": [
+"hollowmarch/garden",
+"hollowmarch/prison",
+"hollowmarch/snowfield"
+]
+},
+{
+"n": 116,
+"title": "Kinder Than Prison",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Varga",
+"words": 1481,
+"locations": [
+"hollowmarch/garden"
+]
+},
+{
+"n": 117,
+"title": "What Concord Counts",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1353,
+"locations": [
+"hollowmarch/prison",
+"hollowmarch/snowfield"
+]
+},
+{
+"n": 118,
+"title": "The Night Before the Train",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1484,
+"locations": [
+"hollowmarch/prison"
+]
+},
+{
+"n": 119,
+"title": "Captain Okoro",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Sefa",
+"words": 1264,
+"locations": [
+"saltreach/barracks",
+"saltreach/control",
+"saltreach/harbor",
+"saltreach/train"
+]
+},
+{
+"n": 120,
+"title": "The Weight of the Many",
+"arc": "Arc 3 · The Weight of the Many",
+"pov": "Ren",
+"words": 1489,
+"locations": [
+"greywater/train",
+"hollowmarch/train",
+"ironmere/train"
+]
+},
+{
+"n": 121,
+"title": "The Long Way Back",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1380,
+"locations": [
+"ironmere/control",
+"ironmere/plaza",
+"ironmere/street",
+"ironmere/train"
+]
+},
+{
+"n": 122,
+"title": "Cold Furnaces",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1259,
+"locations": [
+"ironmere/control",
+"ironmere/plaza",
+"ironmere/street"
+]
+},
+{
+"n": 123,
+"title": "The Margin Turns Amber",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1260,
+"locations": [
+"ironmere/barracks",
+"ironmere/control",
+"ironmere/street"
+]
+},
+{
+"n": 124,
+"title": "Ration Alignment",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1266,
+"locations": [
+"ironmere/barracks",
+"ironmere/market",
+"ironmere/street"
+]
+},
+{
+"n": 125,
+"title": "Noor's Table",
+"arc": "Arc 4 · Fracture",
+"pov": "Noor",
+"words": 1352,
+"locations": [
+"ironmere/home"
+]
+},
+{
+"n": 126,
+"title": "Tomas Takes Off the White",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1227,
+"locations": [
+"ironmere/barracks",
+"ironmere/control",
+"ironmere/council",
+"ironmere/street"
+]
+},
+{
+"n": 127,
+"title": "The Night Shift",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1329,
+"locations": [
+"ironmere/control"
+]
+},
+{
+"n": 128,
+"title": "Ninety-One Percent",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1249,
+"locations": [
+"ironmere/barracks",
+"ironmere/control"
+]
+},
+{
+"n": 129,
+"title": "Bread at the Gate",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1316,
+"locations": [
+"ironmere/control",
+"ironmere/plaza"
+]
+},
+{
+"n": 130,
+"title": "The Warden Line",
+"arc": "Arc 4 · Fracture",
+"pov": "Noor",
+"words": 1357,
+"locations": [
+"ironmere/rooftop",
+"ironmere/street"
+]
+},
+{
+"n": 131,
+"title": "Drones Over Furnace Row",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1286,
+"locations": [
+"ironmere/control",
+"ironmere/rooftop",
+"ironmere/street"
+]
+},
+{
+"n": 132,
+"title": "Threshold",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1216,
+"locations": [
+"ironmere/control",
+"ironmere/street"
+]
+},
+{
+"n": 133,
+"title": "The Volley",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1201,
+"locations": [
+"ironmere/street"
+]
+},
+{
+"n": 134,
+"title": "What the Console Said",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1204,
+"locations": [
+"ironmere/street"
+]
+},
+{
+"n": 135,
+"title": "A Worker's Funeral",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1295,
+"locations": [
+"ironmere/barracks",
+"ironmere/street",
+"ironmere/wasteland"
+]
+},
+{
+"n": 136,
+"title": "The Yards Wake",
+"arc": "Arc 4 · Fracture",
+"pov": "Varga",
+"words": 1356,
+"locations": [
+"ironmere/barracks",
+"ironmere/foundry",
+"ironmere/train"
+]
+},
+{
+"n": 137,
+"title": "The Widow",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1252,
+"locations": [
+"ironmere/barracks",
+"ironmere/control",
+"ironmere/foundry"
+]
+},
+{
+"n": 138,
+"title": "Engineers from the Fringe",
+"arc": "Arc 4 · Fracture",
+"pov": "Isla",
+"words": 1409,
+"locations": [
+"fringe/wasteland",
+"ironmere/foundry",
+"ironmere/home"
+]
+},
+{
+"n": 139,
+"title": "First Steps",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1275,
+"locations": [
+"ironmere/control",
+"ironmere/foundry"
+]
+},
+{
+"n": 140,
+"title": "Saltreach Follows",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1391,
+"locations": [
+"ironmere/barracks",
+"saltreach/control",
+"saltreach/harbor",
+"saltreach/street",
+"saltreach/train"
+]
+},
+{
+"n": 141,
+"title": "The Crane Quay",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1250,
+"locations": [
+"saltreach/harbor"
+]
+},
+{
+"n": 142,
+"title": "The Open Door",
+"arc": "Arc 4 · Fracture",
+"pov": "Noor",
+"words": 1320,
+"locations": [
+"ironmere/foundry"
+]
+},
+{
+"n": 143,
+"title": "What Isla Built",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1352,
+"locations": [
+"ironmere/train",
+"ironmere/tunnel",
+"ironmere/wasteland"
+]
+},
+{
+"n": 144,
+"title": "Iron Walks",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1437,
+"locations": [
+"ironmere/barracks",
+"ironmere/street"
+]
+},
+{
+"n": 145,
+"title": "Warden-General",
+"arc": "Arc 4 · Fracture",
+"pov": "Varga",
+"words": 1237,
+"locations": [
+"ironmere/barracks",
+"ironmere/council",
+"ironmere/rooftop",
+"ironmere/street"
+]
+},
+{
+"n": 146,
+"title": "Kade's Price",
+"arc": "Arc 4 · Fracture",
+"pov": "Isla",
+"words": 1268,
+"locations": [
+"fringe/wasteland",
+"ironmere/foundry",
+"ironmere/home",
+"ironmere/rooftop"
+]
+},
+{
+"n": 147,
+"title": "Summons",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1315,
+"locations": [
+"ironmere/camp",
+"ironmere/train"
+]
+},
+{
+"n": 148,
+"title": "The Night Train",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1299,
+"locations": [
+"greywater/train"
+]
+},
+{
+"n": 149,
+"title": "The Halden House",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1455,
+"locations": [
+"vel-arcadia/garden",
+"vel-arcadia/home",
+"vel-arcadia/street"
+]
+},
+{
+"n": 150,
+"title": "The Spire",
+"arc": "Arc 4 · Fracture",
+"pov": "Isla",
+"words": 1353,
+"locations": [
+"ironmere/barracks",
+"ironmere/battlefield"
+]
+},
+{
+"n": 151,
+"title": "The Hearing",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1322,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/council"
+]
+},
+{
+"n": 152,
+"title": "Commendation",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1355,
+"locations": [
+"vel-arcadia/council",
+"vel-arcadia/garden",
+"vel-arcadia/home",
+"vel-arcadia/plaza"
+]
+},
+{
+"n": 153,
+"title": "Juno's Key",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1312,
+"locations": [
+"vel-arcadia/home"
+]
+},
+{
+"n": 154,
+"title": "Under the Academy",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1323,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/control",
+"vel-arcadia/street",
+"vel-arcadia/tunnel"
+]
+},
+{
+"n": 155,
+"title": "The First Lantern",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1369,
+"locations": [
+"vel-arcadia/control"
+]
+},
+{
+"n": 156,
+"title": "Cinder Hall",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1359,
+"locations": [
+"vel-arcadia/control",
+"vel-arcadia/council"
+]
+},
+{
+"n": 157,
+"title": "The First Engineer",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1356,
+"locations": [
+"vel-arcadia/control",
+"vel-arcadia/tunnel"
+]
+},
+{
+"n": 158,
+"title": "Turncoat",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1288,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/control",
+"vel-arcadia/garden"
+]
+},
+{
+"n": 159,
+"title": "Most Wanted",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1551,
+"locations": [
+"fringe/wasteland",
+"vel-arcadia/garden",
+"vel-arcadia/market",
+"vel-arcadia/plaza",
+"vel-arcadia/street",
+"vel-arcadia/tunnel"
+]
+},
+{
+"n": 160,
+"title": "The Gate at Ironmere",
+"arc": "Arc 4 · Fracture",
+"pov": "Ren",
+"words": 1520,
+"locations": [
+"fringe/train",
+"ironmere/wall",
+"ironmere/wasteland"
+]
+},
+{
+"n": 161,
+"title": "The Turncoat at the Gate",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1419,
+"locations": [
+"ironmere/foundry",
+"ironmere/street",
+"ironmere/wall",
+"ironmere/wasteland"
+]
+},
+{
+"n": 162,
+"title": "The Founders' Recording",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1392,
+"locations": [
+"ironmere/foundry"
+]
+},
+{
+"n": 163,
+"title": "Lucía Reyes",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1405,
+"locations": [
+"ironmere/home",
+"ironmere/street"
+]
+},
+{
+"n": 164,
+"title": "Reading the Margin",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1441,
+"locations": [
+"ironmere/foundry",
+"ironmere/rooftop"
+]
+},
+{
+"n": 165,
+"title": "A Forecast for Ironmere",
+"arc": "Arc 5 · Turncoat",
+"pov": "Concord",
+"words": 1258,
+"locations": [
+"ironmere/battlefield",
+"ironmere/street",
+"vel-arcadia/control"
+]
+},
+{
+"n": 166,
+"title": "Furnace Row",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1367,
+"locations": [
+"ironmere/street",
+"ironmere/tunnel",
+"ironmere/wall"
+]
+},
+{
+"n": 167,
+"title": "The Slag Gate",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1355,
+"locations": [
+"ironmere/street"
+]
+},
+{
+"n": 168,
+"title": "Twelve in White",
+"arc": "Arc 5 · Turncoat",
+"pov": "Isla",
+"words": 1349,
+"locations": [
+"ironmere/council",
+"ironmere/foundry",
+"ironmere/rooftop"
+]
+},
+{
+"n": 169,
+"title": "The Dry Taps",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1324,
+"locations": [
+"ironmere/council",
+"ironmere/plaza",
+"ironmere/street"
+]
+},
+{
+"n": 170,
+"title": "The Hunter's Commission",
+"arc": "Arc 5 · Turncoat",
+"pov": "Sefa",
+"words": 1331,
+"locations": [
+"vel-arcadia/control",
+"vel-arcadia/plaza",
+"vel-arcadia/rooftop",
+"vel-arcadia/street"
+]
+},
+{
+"n": 171,
+"title": "The Long Channel",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1390,
+"locations": [
+"fringe/battlefield",
+"fringe/wasteland",
+"ironmere/tunnel"
+]
+},
+{
+"n": 172,
+"title": "Battle of the Arches",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1546,
+"locations": [
+"fringe/battlefield"
+]
+},
+{
+"n": 173,
+"title": "What the Water Cost",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1426,
+"locations": [
+"ironmere/council",
+"ironmere/foundry",
+"ironmere/tunnel"
+]
+},
+{
+"n": 174,
+"title": "Word from Sunder",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1405,
+"locations": [
+"fringe/wasteland",
+"ironmere/home"
+]
+},
+{
+"n": 175,
+"title": "The Ore Train",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1437,
+"locations": [
+"ironmere/train",
+"sunder/train"
+]
+},
+{
+"n": 176,
+"title": "The Sunder Forecast",
+"arc": "Arc 5 · Turncoat",
+"pov": "Concord",
+"words": 1304,
+"locations": [
+"vel-arcadia/council"
+]
+},
+{
+"n": 177,
+"title": "The Red Pit",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1483,
+"locations": [
+"sunder/battlefield",
+"sunder/foundry",
+"sunder/wasteland"
+]
+},
+{
+"n": 178,
+"title": "Sunder Rises",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1437,
+"locations": [
+"sunder/barracks",
+"sunder/market",
+"sunder/rooftop"
+]
+},
+{
+"n": 179,
+"title": "Kade's Ledger",
+"arc": "Arc 5 · Turncoat",
+"pov": "Kade",
+"words": 1547,
+"locations": [
+"sunder/foundry"
+]
+},
+{
+"n": 180,
+"title": "Stars over the Railhead",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1370,
+"locations": [
+"sunder/rooftop"
+]
+},
+{
+"n": 181,
+"title": "City of Fog",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1300,
+"locations": [
+"greywater/barracks",
+"greywater/harbor",
+"greywater/street"
+]
+},
+{
+"n": 182,
+"title": "Lowbridge",
+"arc": "Arc 5 · Turncoat",
+"pov": "Isla",
+"words": 1517,
+"locations": [
+"greywater/barracks",
+"greywater/control",
+"greywater/harbor",
+"greywater/rooftop"
+]
+},
+{
+"n": 183,
+"title": "Across the Canal",
+"arc": "Arc 5 · Turncoat",
+"pov": "Sefa",
+"words": 1294,
+"locations": [
+"greywater/harbor",
+"greywater/plaza",
+"greywater/street"
+]
+},
+{
+"n": 184,
+"title": "The Tallow Bridge",
+"arc": "Arc 5 · Turncoat",
+"pov": "Sefa",
+"words": 1355,
+"locations": [
+"greywater/harbor",
+"greywater/street"
+]
+},
+{
+"n": 185,
+"title": "The Arithmetic of the Bridge",
+"arc": "Arc 5 · Turncoat",
+"pov": "Concord",
+"words": 1348,
+"locations": [
+"greywater/harbor",
+"greywater/street",
+"vel-arcadia/control",
+"vel-arcadia/home"
+]
+},
+{
+"n": 186,
+"title": "Captain Okoro Crosses",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1301,
+"locations": [
+"greywater/harbor"
+]
+},
+{
+"n": 187,
+"title": "Old Squadmates",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1405,
+"locations": [
+"greywater/foundry",
+"greywater/harbor"
+]
+},
+{
+"n": 188,
+"title": "The Lowbridge Evacuation",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1439,
+"locations": [
+"greywater/battlefield",
+"greywater/control",
+"greywater/harbor",
+"greywater/street"
+]
+},
+{
+"n": 189,
+"title": "The Archive Quay",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1454,
+"locations": [
+"greywater/barracks",
+"greywater/council",
+"greywater/harbor",
+"greywater/street"
+]
+},
+{
+"n": 190,
+"title": "Executions at Dawn",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1362,
+"locations": [
+"greywater/harbor",
+"greywater/street"
+]
+},
+{
+"n": 191,
+"title": "The Split",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1223,
+"locations": [
+"greywater/harbor",
+"greywater/street",
+"greywater/wasteland"
+]
+},
+{
+"n": 192,
+"title": "The Lantern Code",
+"arc": "Arc 5 · Turncoat",
+"pov": "Noor",
+"words": 1360,
+"locations": [
+"ironmere/foundry"
+]
+},
+{
+"n": 193,
+"title": "Concord Learns",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1415,
+"locations": [
+"greywater/control",
+"ironmere/control",
+"ironmere/train"
+]
+},
+{
+"n": 194,
+"title": "A Voice in the Relay",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1398,
+"locations": [
+"greywater/control"
+]
+},
+{
+"n": 195,
+"title": "The Council's Hour",
+"arc": "Arc 5 · Turncoat",
+"pov": "Concord",
+"words": 1318,
+"locations": [
+"vel-arcadia/council"
+]
+},
+{
+"n": 196,
+"title": "The Canal House",
+"arc": "Arc 5 · Turncoat",
+"pov": "Isla",
+"words": 1288,
+"locations": [
+"greywater/home",
+"greywater/rooftop"
+]
+},
+{
+"n": 197,
+"title": "The Canal of Lamps",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1387,
+"locations": [
+"greywater/battlefield",
+"greywater/harbor",
+"greywater/street"
+]
+},
+{
+"n": 198,
+"title": "The Sunder Line",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1401,
+"locations": [
+"greywater/train",
+"sunder/battlefield",
+"sunder/train",
+"sunder/wasteland"
+]
+},
+{
+"n": 199,
+"title": "Three Cities",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1499,
+"locations": [
+"ironmere/foundry",
+"ironmere/wall"
+]
+},
+{
+"n": 200,
+"title": "Directive Twelve",
+"arc": "Arc 5 · Turncoat",
+"pov": "Ren",
+"words": 1432,
+"locations": [
+"greywater/harbor",
+"ironmere/foundry",
+"ironmere/rooftop",
+"vel-arcadia/plaza"
+]
+},
+{
+"n": 201,
+"title": "The Twelfth Directive",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1303,
+"locations": [
+"ironmere/control",
+"ironmere/rooftop",
+"ironmere/street"
+]
+},
+{
+"n": 202,
+"title": "Swarm Over Greywater",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1320,
+"locations": [
+"greywater/harbor",
+"greywater/train"
+]
+},
+{
+"n": 203,
+"title": "The Learning Machine",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1237,
+"locations": [
+"greywater/harbor",
+"greywater/home",
+"greywater/street"
+]
+},
+{
+"n": 204,
+"title": "Terms",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1275,
+"locations": [
+"greywater/control",
+"greywater/home",
+"greywater/street"
+]
+},
+{
+"n": 205,
+"title": "The Count",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1373,
+"locations": [
+"fringe/wasteland",
+"ironmere/foundry",
+"ironmere/wall"
+]
+},
+{
+"n": 206,
+"title": "Pell Does Not Sleep",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1298,
+"locations": [
+"ironmere/control"
+]
+},
+{
+"n": 207,
+"title": "What No One Would Do",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1410,
+"locations": [
+"ironmere/control",
+"sunder/barracks",
+"sunder/train"
+]
+},
+{
+"n": 208,
+"title": "The Noon Charge",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1325,
+"locations": [
+"sunder/battlefield"
+]
+},
+{
+"n": 209,
+"title": "Varga's Map",
+"arc": "Arc 6 · The Iron March",
+"pov": "Varga",
+"words": 1409,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/control"
+]
+},
+{
+"n": 210,
+"title": "The Champion",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1307,
+"locations": [
+"greywater/harbor",
+"greywater/street",
+"greywater/train"
+]
+},
+{
+"n": 211,
+"title": "Registry Zero",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1358,
+"locations": [
+"greywater/control",
+"greywater/harbor",
+"greywater/rooftop"
+]
+},
+{
+"n": 212,
+"title": "What They Made of Him",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1361,
+"locations": [
+"greywater/control"
+]
+},
+{
+"n": 213,
+"title": "The Quiet Inside",
+"arc": "Arc 6 · The Iron March",
+"pov": "Dax",
+"words": 1348,
+"locations": [
+"greywater/barracks",
+"greywater/control",
+"greywater/plaza",
+"greywater/street"
+]
+},
+{
+"n": 214,
+"title": "The Council Without Power",
+"arc": "Arc 6 · The Iron March",
+"pov": "Aldric",
+"words": 1388,
+"locations": [
+"vel-arcadia/council",
+"vel-arcadia/home",
+"vel-arcadia/plaza"
+]
+},
+{
+"n": 215,
+"title": "Bread and Salt",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1320,
+"locations": [
+"ironmere/control",
+"ironmere/foundry",
+"ironmere/market",
+"ironmere/rooftop",
+"ironmere/wall"
+]
+},
+{
+"n": 216,
+"title": "The Coast Road",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1348,
+"locations": [
+"ironmere/wasteland",
+"saltreach/battlefield",
+"saltreach/camp",
+"saltreach/wasteland"
+]
+},
+{
+"n": 217,
+"title": "The Harbour Rising",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1413,
+"locations": [
+"saltreach/camp",
+"saltreach/harbor",
+"saltreach/street",
+"saltreach/wall"
+]
+},
+{
+"n": 218,
+"title": "Siege Lines",
+"arc": "Arc 6 · The Iron March",
+"pov": "Isla",
+"words": 1395,
+"locations": [
+"saltreach/council",
+"saltreach/harbor",
+"saltreach/rooftop",
+"saltreach/street"
+]
+},
+{
+"n": 219,
+"title": "A Letter Through Fog",
+"arc": "Arc 6 · The Iron March",
+"pov": "Aldric",
+"words": 1404,
+"locations": [
+"vel-arcadia/council",
+"vel-arcadia/home",
+"vel-arcadia/plaza"
+]
+},
+{
+"n": 220,
+"title": "The Second Wall",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1404,
+"locations": [
+"saltreach/harbor",
+"saltreach/rooftop",
+"saltreach/street"
+]
+},
+{
+"n": 221,
+"title": "Thirst",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1422,
+"locations": [
+"saltreach/council",
+"saltreach/harbor",
+"saltreach/rooftop"
+]
+},
+{
+"n": 222,
+"title": "Varga at the Window",
+"arc": "Arc 6 · The Iron March",
+"pov": "Varga",
+"words": 1376,
+"locations": [
+"vel-arcadia/control",
+"vel-arcadia/rooftop"
+]
+},
+{
+"n": 223,
+"title": "My Father's Hand",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1405,
+"locations": [
+"saltreach/control",
+"saltreach/harbor"
+]
+},
+{
+"n": 224,
+"title": "New Moon",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1364,
+"locations": [
+"saltreach/harbor"
+]
+},
+{
+"n": 225,
+"title": "The Brave Thing",
+"arc": "Arc 6 · The Iron March",
+"pov": "Aldric",
+"words": 1420,
+"locations": [
+"vel-arcadia/council",
+"vel-arcadia/garden",
+"vel-arcadia/home",
+"vel-arcadia/prison",
+"vel-arcadia/street"
+]
+},
+{
+"n": 226,
+"title": "News From the Capital",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1365,
+"locations": [
+"saltreach/control",
+"saltreach/harbor"
+]
+},
+{
+"n": 227,
+"title": "The Broken Ring",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1423,
+"locations": [
+"saltreach/battlefield",
+"saltreach/harbor"
+]
+},
+{
+"n": 228,
+"title": "What the Plans Said",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1315,
+"locations": [
+"hollowmarch/prison",
+"saltreach/control"
+]
+},
+{
+"n": 229,
+"title": "The Vote at Saltreach",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1486,
+"locations": [
+"saltreach/harbor",
+"saltreach/market"
+]
+},
+{
+"n": 230,
+"title": "Varga Holds the Capital",
+"arc": "Arc 6 · The Iron March",
+"pov": "Varga",
+"words": 1405,
+"locations": [
+"vel-arcadia/control",
+"vel-arcadia/council",
+"vel-arcadia/home",
+"vel-arcadia/train",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 231,
+"title": "The Iron March",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1569,
+"locations": [
+"fringe/battlefield",
+"fringe/camp",
+"fringe/wasteland",
+"saltreach/harbor"
+]
+},
+{
+"n": 232,
+"title": "The Graveyard of Machines",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1382,
+"locations": [
+"fringe/wasteland"
+]
+},
+{
+"n": 233,
+"title": "First Snow",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1343,
+"locations": [
+"hollowmarch/camp",
+"hollowmarch/snowfield"
+]
+},
+{
+"n": 234,
+"title": "The Pass",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1439,
+"locations": [
+"hollowmarch/battlefield",
+"hollowmarch/snowfield"
+]
+},
+{
+"n": 235,
+"title": "Under the Grey Walls",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1381,
+"locations": [
+"hollowmarch/camp",
+"hollowmarch/home",
+"hollowmarch/wall"
+]
+},
+{
+"n": 236,
+"title": "The Storming of Hollowmarch",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1539,
+"locations": [
+"hollowmarch/camp",
+"hollowmarch/plaza",
+"hollowmarch/wall"
+]
+},
+{
+"n": 237,
+"title": "The Quiet Wards",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1506,
+"locations": [
+"hollowmarch/prison"
+]
+},
+{
+"n": 238,
+"title": "The Last Ward",
+"arc": "Arc 6 · The Iron March",
+"pov": "Isla",
+"words": 1441,
+"locations": [
+"hollowmarch/home",
+"hollowmarch/prison",
+"hollowmarch/tunnel"
+]
+},
+{
+"n": 239,
+"title": "There Is No Line",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1396,
+"locations": [
+"hollowmarch/prison"
+]
+},
+{
+"n": 240,
+"title": "South",
+"arc": "Arc 6 · The Iron March",
+"pov": "Ren",
+"words": 1423,
+"locations": [
+"hollowmarch/camp",
+"hollowmarch/home",
+"hollowmarch/snowfield"
+]
+},
+{
+"n": 241,
+"title": "The Road South",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1395,
+"locations": [
+"vel-arcadia/camp",
+"vel-arcadia/wasteland"
+]
+},
+{
+"n": 242,
+"title": "The Brother in the Wagon",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Dax",
+"words": 1328,
+"locations": [
+"vel-arcadia/camp"
+]
+},
+{
+"n": 243,
+"title": "Lines on the Glass",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1510,
+"locations": [
+"vel-arcadia/camp",
+"vel-arcadia/rooftop",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 244,
+"title": "The Envoy in Silk",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1467,
+"locations": [
+"vel-arcadia/home"
+]
+},
+{
+"n": 245,
+"title": "A Vote by Lamplight",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1437,
+"locations": [
+"vel-arcadia/barracks"
+]
+},
+{
+"n": 246,
+"title": "The Outer Wall",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1321,
+"locations": [
+"vel-arcadia/plaza",
+"vel-arcadia/street",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 247,
+"title": "Flatbread and Ash",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1494,
+"locations": [
+"vel-arcadia/home",
+"vel-arcadia/plaza",
+"vel-arcadia/street"
+]
+},
+{
+"n": 248,
+"title": "Juno's Window",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Juno",
+"words": 1463,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/garden",
+"vel-arcadia/home",
+"vel-arcadia/street"
+]
+},
+{
+"n": 249,
+"title": "The Warden-General",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Varga",
+"words": 1552,
+"locations": [
+"vel-arcadia/control"
+]
+},
+{
+"n": 250,
+"title": "The Broken Assault",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1522,
+"locations": [
+"vel-arcadia/barracks",
+"vel-arcadia/plaza",
+"vel-arcadia/street"
+]
+},
+{
+"n": 251,
+"title": "What the Wards Took",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1327,
+"locations": [
+"vel-arcadia/prison"
+]
+},
+{
+"n": 252,
+"title": "The Champion's Recall",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Dax",
+"words": 1509,
+"locations": [
+"vel-arcadia/prison"
+]
+},
+{
+"n": 253,
+"title": "The Hanging Ground",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1401,
+"locations": [
+"vel-arcadia/garden",
+"vel-arcadia/home"
+]
+},
+{
+"n": 254,
+"title": "The Garden Terraces",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1358,
+"locations": [
+"vel-arcadia/garden"
+]
+},
+{
+"n": 255,
+"title": "The Choice on the Stair",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Dax",
+"words": 1337,
+"locations": [
+"vel-arcadia/garden",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 256,
+"title": "Back to Back",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1363,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/garden"
+]
+},
+{
+"n": 257,
+"title": "The Shelter",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Juno",
+"words": 1440,
+"locations": [
+"vel-arcadia/academy"
+]
+},
+{
+"n": 258,
+"title": "Brother and Sister",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Juno",
+"words": 1541,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/street"
+]
+},
+{
+"n": 259,
+"title": "The Long Avenue",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1412,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/street"
+]
+},
+{
+"n": 260,
+"title": "Holding the Gate",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Dax",
+"words": 1375,
+"locations": [
+"vel-arcadia/street"
+]
+},
+{
+"n": 261,
+"title": "The Last Line",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Juno",
+"words": 1430,
+"locations": [
+"vel-arcadia/street"
+]
+},
+{
+"n": 262,
+"title": "Dax Halden",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1536,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/street"
+]
+},
+{
+"n": 263,
+"title": "A Lantern for Dax",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1476,
+"locations": [
+"vel-arcadia/plaza"
+]
+},
+{
+"n": 264,
+"title": "Osric's Second Bargain",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Noor",
+"words": 1474,
+"locations": [
+"vel-arcadia/plaza"
+]
+},
+{
+"n": 265,
+"title": "The Open Gates",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1489,
+"locations": [
+"vel-arcadia/barracks",
+"vel-arcadia/plaza",
+"vel-arcadia/street"
+]
+},
+{
+"n": 266,
+"title": "The Last Order",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Varga",
+"words": 1613,
+"locations": [
+"vel-arcadia/barracks",
+"vel-arcadia/council"
+]
+},
+{
+"n": 267,
+"title": "The Duel in the Council Hall",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1607,
+"locations": [
+"vel-arcadia/council"
+]
+},
+{
+"n": 268,
+"title": "Now It Is Your Turn",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1487,
+"locations": [
+"vel-arcadia/council"
+]
+},
+{
+"n": 269,
+"title": "The Descent",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1490,
+"locations": [
+"concord-core/core",
+"concord-core/tunnel",
+"vel-arcadia/council"
+]
+},
+{
+"n": 270,
+"title": "The Core",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1565,
+"locations": [
+"concord-core/core"
+]
+},
+{
+"n": 271,
+"title": "Sixty Years of Morning",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Concord",
+"words": 1453,
+"locations": [
+"concord-core/core"
+]
+},
+{
+"n": 272,
+"title": "The Argument for Peace",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1497,
+"locations": [
+"concord-core/core"
+]
+},
+{
+"n": 273,
+"title": "The World Without",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1459,
+"locations": [
+"concord-core/core",
+"saltreach/harbor",
+"vel-arcadia/plaza",
+"vel-arcadia/street"
+]
+},
+{
+"n": 274,
+"title": "Isla's Answer",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Isla",
+"words": 1443,
+"locations": [
+"concord-core/core",
+"vel-arcadia/barracks"
+]
+},
+{
+"n": 275,
+"title": "Three Doors",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1470,
+"locations": [
+"concord-core/core"
+]
+},
+{
+"n": 276,
+"title": "The Small Machine",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1465,
+"locations": [
+"concord-core/core"
+]
+},
+{
+"n": 277,
+"title": "The Waiting City",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Juno",
+"words": 1517,
+"locations": [
+"vel-arcadia/council",
+"vel-arcadia/plaza",
+"vel-arcadia/rooftop"
+]
+},
+{
+"n": 278,
+"title": "The Founders' Stop",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1432,
+"locations": [
+"concord-core/core"
+]
+},
+{
+"n": 279,
+"title": "Silence in the Wrists",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Ren",
+"words": 1550,
+"locations": [
+"concord-core/tunnel",
+"vel-arcadia/council",
+"vel-arcadia/plaza"
+]
+},
+{
+"n": 280,
+"title": "What Pell Carried",
+"arc": "Arc 7 · The Heart of Concord",
+"pov": "Pell",
+"words": 1634,
+"locations": [
+"vel-arcadia/council",
+"vel-arcadia/plaza"
+]
+},
+{
+"n": 281,
+"title": "The Silent Wrist",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1520,
+"locations": [
+"vel-arcadia/home",
+"vel-arcadia/plaza",
+"vel-arcadia/street"
+]
+},
+{
+"n": 282,
+"title": "Seventeen Days",
+"arc": "Arc 8 · After Concord",
+"pov": "Noor",
+"words": 1253,
+"locations": [
+"vel-arcadia/control",
+"vel-arcadia/council",
+"vel-arcadia/train",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 283,
+"title": "The Protector of Sunder",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1244,
+"locations": [
+"sunder/plaza",
+"sunder/train"
+]
+},
+{
+"n": 284,
+"title": "Chairs in the Council Hall",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1343,
+"locations": [
+"vel-arcadia/council"
+]
+},
+{
+"n": 285,
+"title": "Bread and Glass",
+"arc": "Arc 8 · After Concord",
+"pov": "Isla",
+"words": 1391,
+"locations": [
+"vel-arcadia/market",
+"vel-arcadia/street"
+]
+},
+{
+"n": 286,
+"title": "The Assembly Opens",
+"arc": "Arc 8 · After Concord",
+"pov": "Noor",
+"words": 1338,
+"locations": [
+"vel-arcadia/council",
+"vel-arcadia/plaza"
+]
+},
+{
+"n": 287,
+"title": "Saltreach Prices",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1294,
+"locations": [
+"saltreach/harbor",
+"saltreach/street"
+]
+},
+{
+"n": 288,
+"title": "Locks on Every Door",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1392,
+"locations": [
+"vel-arcadia/garden",
+"vel-arcadia/home",
+"vel-arcadia/plaza",
+"vel-arcadia/street"
+]
+},
+{
+"n": 289,
+"title": "The Prisoner in White",
+"arc": "Arc 8 · After Concord",
+"pov": "Varga",
+"words": 1370,
+"locations": [
+"vel-arcadia/prison"
+]
+},
+{
+"n": 290,
+"title": "The Bridge at Greywater",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1326,
+"locations": [
+"greywater/control",
+"greywater/harbor",
+"greywater/home",
+"greywater/street"
+]
+},
+{
+"n": 291,
+"title": "Pell at the Spire",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1225,
+"locations": [
+"greywater/barracks",
+"greywater/control",
+"greywater/plaza",
+"greywater/street"
+]
+},
+{
+"n": 292,
+"title": "The Thale Granary",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1411,
+"locations": [
+"vel-arcadia/council",
+"vel-arcadia/plaza",
+"vel-arcadia/tunnel",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 293,
+"title": "First Frost",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1304,
+"locations": [
+"ironmere/home",
+"ironmere/street"
+]
+},
+{
+"n": 294,
+"title": "The Convoy",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1398,
+"locations": [
+"sunder/battlefield",
+"sunder/train",
+"sunder/wasteland"
+]
+},
+{
+"n": 295,
+"title": "A Warlord's Supper",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1434,
+"locations": [
+"sunder/rooftop",
+"sunder/street",
+"sunder/wasteland"
+]
+},
+{
+"n": 296,
+"title": "The Pigeon Man",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1336,
+"locations": [
+"vel-arcadia/garden",
+"vel-arcadia/plaza"
+]
+},
+{
+"n": 297,
+"title": "Juno's Kitchen",
+"arc": "Arc 8 · After Concord",
+"pov": "Juno",
+"words": 1307,
+"locations": [
+"vel-arcadia/garden"
+]
+},
+{
+"n": 298,
+"title": "The Motion",
+"arc": "Arc 8 · After Concord",
+"pov": "Noor",
+"words": 1260,
+"locations": [
+"vel-arcadia/council"
+]
+},
+{
+"n": 299,
+"title": "Only for Logistics",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1284,
+"locations": [
+"concord-core/core",
+"vel-arcadia/tunnel"
+]
+},
+{
+"n": 300,
+"title": "The Thing We Burned",
+"arc": "Arc 8 · After Concord",
+"pov": "Isla",
+"words": 1441,
+"locations": [
+"vel-arcadia/garden",
+"vel-arcadia/street",
+"vel-arcadia/tunnel",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 301,
+"title": "Separate Fires",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1341,
+"locations": [
+"vel-arcadia/barracks",
+"vel-arcadia/home"
+]
+},
+{
+"n": 302,
+"title": "Ships in Saltreach",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1274,
+"locations": [
+"saltreach/harbor"
+]
+},
+{
+"n": 303,
+"title": "The Councillor's Offer",
+"arc": "Arc 8 · After Concord",
+"pov": "Noor",
+"words": 1352,
+"locations": [
+"vel-arcadia/council"
+]
+},
+{
+"n": 304,
+"title": "Old Wardens",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1336,
+"locations": [
+"vel-arcadia/home",
+"vel-arcadia/market",
+"vel-arcadia/street"
+]
+},
+{
+"n": 305,
+"title": "The Gate Between",
+"arc": "Arc 8 · After Concord",
+"pov": "Isla",
+"words": 1289,
+"locations": [
+"fringe/camp",
+"vel-arcadia/prison",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 306,
+"title": "Kade's Price",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1274,
+"locations": [
+"vel-arcadia/council",
+"vel-arcadia/plaza"
+]
+},
+{
+"n": 307,
+"title": "The Freed Commander",
+"arc": "Arc 8 · After Concord",
+"pov": "Varga",
+"words": 1380,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/garden",
+"vel-arcadia/plaza",
+"vel-arcadia/prison"
+]
+},
+{
+"n": 308,
+"title": "What Concord Said",
+"arc": "Arc 8 · After Concord",
+"pov": "Varga",
+"words": 1306,
+"locations": [
+"vel-arcadia/council"
+]
+},
+{
+"n": 309,
+"title": "Ren's Silence",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1358,
+"locations": [
+"concord-core/core",
+"vel-arcadia/barracks",
+"vel-arcadia/council",
+"vel-arcadia/plaza",
+"vel-arcadia/street"
+]
+},
+{
+"n": 310,
+"title": "The Seed",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1307,
+"locations": [
+"concord-core/core"
+]
+},
+{
+"n": 311,
+"title": "The Core Corridor",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1391,
+"locations": [
+"concord-core/core",
+"concord-core/tunnel"
+]
+},
+{
+"n": 312,
+"title": "The Cell Upstairs",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1225,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/council",
+"vel-arcadia/prison"
+]
+},
+{
+"n": 313,
+"title": "Ten Limits",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1329,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/home",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 314,
+"title": "Who Holds the Switch",
+"arc": "Arc 8 · After Concord",
+"pov": "Isla",
+"words": 1395,
+"locations": [
+"fringe/camp",
+"vel-arcadia/council",
+"vel-arcadia/plaza"
+]
+},
+{
+"n": 315,
+"title": "The Vote",
+"arc": "Arc 8 · After Concord",
+"pov": "Noor",
+"words": 1306,
+"locations": [
+"vel-arcadia/council"
+]
+},
+{
+"n": 316,
+"title": "The Last Roof",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1336,
+"locations": [
+"vel-arcadia/garden",
+"vel-arcadia/rooftop"
+]
+},
+{
+"n": 317,
+"title": "First Light of the Accord",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1282,
+"locations": [
+"concord-core/core",
+"vel-arcadia/garden",
+"vel-arcadia/home",
+"vel-arcadia/street"
+]
+},
+{
+"n": 318,
+"title": "The New Unbound",
+"arc": "Arc 8 · After Concord",
+"pov": "Isla",
+"words": 1396,
+"locations": [
+"vel-arcadia/wall"
+]
+},
+{
+"n": 319,
+"title": "Two Winters",
+"arc": "Arc 8 · After Concord",
+"pov": "Ren",
+"words": 1483,
+"locations": [
+"fringe/camp",
+"fringe/slum",
+"vel-arcadia/wall"
+]
+},
+{
+"n": 320,
+"title": "The Quiet Hour Again",
+"arc": "Arc 8 · After Concord",
+"pov": "Juno",
+"words": 1509,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/garden",
+"vel-arcadia/rooftop",
+"vel-arcadia/street"
+]
 }
 ]
 }

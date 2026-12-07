@@ -1,0 +1,23 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/street", "time": "dawn", "weather": "snow", "caption": "Ironmere under snow",
+     "cast": [{"id": "ren-warden", "at": [3, 7], "face": "right"}, {"id": "pell", "at": [4, 8], "face": "right"},
+              {"id": "kid1", "kind": "child", "at": [11, 6], "face": "right"}, {"id": "kid2", "kind": "child", "at": [14, 6], "face": "left"}]},
+    {"from_p": 2, "location": "ironmere/battlefield", "time": "day", "weather": "snow", "caption": "The mech yards · the Boneyard",
+     "cast": [{"id": "ren-warden", "at": [1, 7], "face": "right"}, {"id": "pell", "at": [1, 8], "face": "right"},
+              {"id": "bigtibor", "kind": "mech", "at": [5, 3], "face": "down"}, {"id": "kettle", "kind": "mech", "at": [10, 3], "face": "down"},
+              {"id": "armless", "kind": "mech", "at": [16, 4], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "emote", "who": "ren-warden", "icon": "?"}, {"cmd": "emote", "who": "kid1", "icon": "music"}, {"cmd": "move", "who": "kid2", "to": [12, 6]}, {"cmd": "emote", "who": "kid2", "icon": "heart"}, {"cmd": "face", "who": "ren-warden", "dir": "up"}],
+    "2": [{"cmd": "move", "who": "ren-warden", "to": [5, 7]}, {"cmd": "move", "who": "pell", "to": [5, 8]}, {"cmd": "face", "who": "ren-warden", "dir": "up"}, {"cmd": "move", "who": "ren-warden", "to": [9, 7]}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "3": [{"cmd": "move", "who": "ren-warden", "to": [10, 5]}, {"cmd": "face", "who": "ren-warden", "dir": "up"}, {"cmd": "emote", "who": "ren-warden", "icon": "light"}, {"cmd": "move", "who": "pell", "to": [9, 6]}, {"cmd": "emote", "who": "pell", "icon": "?"}],
+    "4": [{"cmd": "spawn", "id": "hessa", "kind": "elder", "at": [13, 8], "face": "left"}, {"cmd": "say", "who": "hessa", "text": "They're not dead, you know. Only sleeping. Like old dogs."}, {"cmd": "face", "who": "ren-warden", "dir": "down"}, {"cmd": "say", "who": "hessa", "text": "Hessa. I keep the yard. You're the clever Halden boy."}, {"cmd": "say", "who": "ren-warden", "text": "Someone seems to be looking after them."}, {"cmd": "say", "who": "hessa", "text": "Someone does."}],
+    "5": [{"cmd": "move", "who": "hessa", "to": [6, 6]}, {"cmd": "say", "who": "hessa", "text": "That's Big Tibor. Slow, and can't be stopped."}, {"cmd": "move", "who": "ren-warden", "to": [7, 6]}, {"cmd": "move", "who": "hessa", "to": [15, 6]}, {"cmd": "move", "who": "ren-warden", "to": [14, 6]}, {"cmd": "say", "who": "hessa", "text": "And this one is the Ashe girl's."}],
+    "6": [{"cmd": "emote", "who": "ren-warden", "icon": "!"}, {"cmd": "say", "who": "hessa", "text": "A Fringe girl. She could listen to a joint and tell you where it hurt."}, {"cmd": "move", "who": "hessa", "to": [16, 5]}, {"cmd": "fx", "type": "sparks", "at": [16, 4], "ms": 600}, {"cmd": "caption", "text": "M.A., and a star with one long point"}, {"cmd": "say", "who": "hessa", "text": "She signed her work. Not many did."}],
+    "7": [{"cmd": "move", "who": "ren-warden", "to": [15, 5]}, {"cmd": "face", "who": "ren-warden", "dir": "right"}, {"cmd": "emote", "who": "ren-warden", "icon": "heart"}, {"cmd": "move", "who": "pell", "to": [15, 6]}, {"cmd": "say", "who": "pell", "text": "[beep?]"}],
+    "8": [{"cmd": "face", "who": "hessa", "dir": "left"}, {"cmd": "say", "who": "hessa", "text": "Ah. So that's where the clever comes from."}, {"cmd": "say", "who": "hessa", "text": "She said one day someone would need it to walk."}, {"cmd": "say", "who": "hessa", "text": "And someone ought to know how."}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "9": [{"cmd": "weather", "type": "ash"}, {"cmd": "say", "who": "ren-warden", "text": "When did she stop coming?"}, {"cmd": "face", "who": "hessa", "dir": "right"}, {"cmd": "emote", "who": "hessa", "icon": "..."}, {"cmd": "face", "who": "ren-warden", "dir": "right"}],
+    "10": [{"cmd": "say", "who": "hessa", "text": "The winter Ashline burned. The Pacification winter."}, {"cmd": "say", "who": "hessa", "text": "She went in with a tall young man who carried her bag."}, {"cmd": "say", "who": "hessa", "text": "I never saw her come out."}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}, {"cmd": "say", "who": "hessa", "text": "But she must have. Or you wouldn't be in my yard."}]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/slum", "time": "dusk", "weather": "ash", "caption": "Ironmere · Slag Hill tenements",
+     "cast": [{"id": "ines", "kind": "worker", "at": [4, 7], "face": "right"}, {"id": "ren-warden", "at": [2, 7], "face": "right"}, {"id": "dax-warden", "at": [1, 8], "face": "right"},
+              {"id": "kid1", "kind": "child", "at": [12, 5], "face": "left"}, {"id": "kid2", "kind": "child", "at": [14, 6], "face": "left"}, {"id": "neighbour", "kind": "elder", "at": [16, 8], "face": "left"}]},
+    {"from_p": 2, "location": "ironmere/home", "time": "night", "weather": "ash", "caption": "The Reyes kitchen",
+     "cast": [{"id": "ines", "kind": "worker", "at": [12, 4], "face": "down"}, {"id": "mateo", "kind": "worker", "at": [9, 6], "face": "right"},
+              {"id": "ren-warden", "at": [4, 7], "face": "right"}, {"id": "dax-warden", "at": [3, 8], "face": "right"}]},
+    {"from_p": 6, "location": "ironmere/rooftop", "time": "night", "weather": "ash", "caption": "The balcony above the courtyard",
+     "cast": [{"id": "mateo", "kind": "worker", "at": [9, 5], "face": "up"}, {"id": "ren-warden", "at": [11, 5], "face": "up"}]},
+    {"from_p": 9, "location": "ironmere/slum", "time": "night", "weather": "ash", "caption": "Slag Hill",
+     "cast": [{"id": "ines", "kind": "worker", "at": [9, 4], "face": "down"}, {"id": "ren-warden", "at": [9, 6], "face": "up"}, {"id": "dax-warden", "at": [10, 6], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "ines", "to": [10, 7]}, {"cmd": "move", "who": "ren-warden", "to": [8, 7], "async": true}, {"cmd": "move", "who": "dax-warden", "to": [7, 8]}, {"cmd": "say", "who": "ines", "text": "My son's friends. Yes, Wardens. Yes, I know. Be nice."}, {"cmd": "emote", "who": "kid1", "icon": "!"}, {"cmd": "emote", "who": "neighbour", "icon": "..."}],
+    "2": [{"cmd": "fx", "type": "smoke", "at": [14, 2], "ms": 2000}, {"cmd": "move", "who": "ren-warden", "to": [7, 6]}, {"cmd": "face", "who": "ren-warden", "dir": "up"}, {"cmd": "say", "who": "ines", "text": "Tomas's grandfather. Forty years at the Anvil."}, {"cmd": "say", "who": "ines", "text": "We do not keep the man. We keep the hammer."}],
+    "3": [{"cmd": "say", "who": "mateo", "text": "You are the brother. Tomas wrote about you also."}, {"cmd": "say", "who": "dax-warden", "text": "Nothing good, I expect."}, {"cmd": "say", "who": "mateo", "text": "A pain in the backside. Who'd carry a man two miles. Sit. Eat."}, {"cmd": "move", "who": "dax-warden", "to": [8, 8]}, {"cmd": "emote", "who": "dax-warden", "icon": "sweat"}],
+    "4": [{"cmd": "spawn", "id": "lucia", "kind": "child", "at": [0, 7], "face": "right"}, {"cmd": "move", "who": "lucia", "to": [2, 7]}, {"cmd": "emote", "who": "lucia", "icon": "anger"}, {"cmd": "say", "who": "lucia", "text": "They are Wardens."}, {"cmd": "say", "who": "ines", "text": "They can be both. Wash your face."}, {"cmd": "move", "who": "lucia", "to": [16, 8]}, {"cmd": "face", "who": "lucia", "dir": "left"}],
+    "5": [{"cmd": "move", "who": "ines", "to": [12, 6]}, {"cmd": "say", "who": "ines", "text": "Gulls steal his lunch. Nobody in Saltreach can make a stew."}, {"cmd": "emote", "who": "dax-warden", "icon": "music"}, {"cmd": "say", "who": "ines", "text": "He says you do not know how to be happy. Would we teach you."}, {"cmd": "emote", "who": "ren-warden", "icon": "heart"}],
+    "6": [{"cmd": "fx", "type": "smoke", "at": [9, 4], "ms": 1500}, {"cmd": "say", "who": "mateo", "text": "Crucible chain. It snapped. My hand was where it shouldn't be."}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}, {"cmd": "say", "who": "mateo", "text": "My standing went down two hundred points that year."}, {"cmd": "face", "who": "ren-warden", "dir": "left"}],
+    "7": [{"cmd": "spawn", "id": "cart", "kind": "robot", "at": [0, 9], "face": "right"}, {"cmd": "move", "who": "cart", "to": [10, 9]}, {"cmd": "say", "who": "mateo", "text": "It did not lie to me. It showed me the numbers. I just didn't like them."}, {"cmd": "say", "who": "mateo", "text": "Every year we get better. Every year we have to."}, {"cmd": "move", "who": "cart", "to": [19, 9]}],
+    "8": [{"cmd": "say", "who": "ren-warden", "text": "I don't completely see."}, {"cmd": "face", "who": "mateo", "dir": "right"}, {"cmd": "say", "who": "mateo", "text": "Then come and look. Tomorrow night. The Long Shift Hall."}, {"cmd": "say", "who": "mateo", "text": "Noor Sayed will speak. Come stand at the back."}, {"cmd": "emote", "who": "ren-warden", "icon": "?"}],
+    "9": [{"cmd": "emote", "who": "dax-warden", "icon": "heart"}, {"cmd": "move", "who": "ines", "to": [9, 5]}, {"cmd": "emote", "who": "ines", "icon": "heart"}, {"cmd": "move", "who": "ren-warden", "to": [9, 9]}, {"cmd": "move", "who": "dax-warden", "to": [10, 9]}, {"cmd": "spawn", "id": "lucia", "kind": "child", "at": [9, 7], "face": "down"}],
+    "10": [{"cmd": "say", "who": "lucia", "text": "In white, they'll put you by the door. Without it, they'll know anyway."}, {"cmd": "say", "who": "lucia", "text": "Noor says the numbers are the enemy."}, {"cmd": "say", "who": "lucia", "text": "Tomas says you're good with numbers. So which one are you?"}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}, {"cmd": "move", "who": "lucia", "to": [9, 4]}, {"cmd": "despawn", "who": "lucia"}]
+  }
+}

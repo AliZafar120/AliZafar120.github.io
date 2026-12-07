@@ -1,0 +1,42 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/street", "time": "day", "weather": "ash", "caption": "Ironmere · the cistern queues",
+     "cast": [{"id": "ren-lantern", "at": [1, 7], "face": "right"}, {"id": "pell", "at": [0, 8], "face": "right"},
+              {"id": "q1", "kind": "citizen", "at": [6, 5], "face": "right"}, {"id": "q2", "kind": "worker", "at": [8, 5], "face": "right"},
+              {"id": "q3", "kind": "citizen", "at": [10, 5], "face": "right"}, {"id": "q4", "kind": "child", "at": [12, 5], "face": "right"},
+              {"id": "old-man", "kind": "elder", "at": [9, 9], "face": "left"}, {"id": "gerd", "kind": "worker", "at": [15, 5], "face": "left"}]},
+    {"from_p": 5, "location": "ironmere/plaza", "time": "day", "weather": "ash", "caption": "The dark relay spire above the foundries",
+     "cast": [{"id": "ren-lantern", "at": [9, 9], "face": "up"}, {"id": "pell", "at": [10, 10], "face": "up"}]},
+    {"from_p": 8, "location": "ironmere/council", "time": "dusk", "caption": "The casting hall",
+     "cast": [{"id": "ren-lantern", "at": [8, 8], "face": "up"}, {"id": "noor", "at": [9, 4], "face": "down"}, {"id": "isla", "at": [12, 6], "face": "left"},
+              {"id": "kade", "at": [5, 6], "face": "right"}, {"id": "gerd", "kind": "worker", "at": [14, 7], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "ren-lantern", "to": [7, 8], "async": true}, {"cmd": "move", "who": "pell", "to": [6, 8]}, {"cmd": "fx", "type": "smoke", "at": [16, 4]},
+          {"cmd": "emote", "who": "q4", "icon": "sweat"}, {"cmd": "move", "who": "q1", "to": [7, 5]},
+          {"cmd": "say", "who": "old-man", "text": "Last week, water and Wardens. This week neither. That's freedom."}],
+    "2": [{"cmd": "emote", "who": "q1", "icon": "!", "async": true}, {"cmd": "emote", "who": "q2", "icon": "!", "async": true}, {"cmd": "emote", "who": "q3", "icon": "!"},
+          {"cmd": "spawn", "id": "hailer", "kind": "drone", "at": [0, 3], "face": "right"}, {"cmd": "move", "who": "hailer", "to": [10, 3]}, {"cmd": "fx", "type": "smoke", "at": [10, 4]}, {"cmd": "say", "who": "q3", "text": "The Highline Aqueduct has been closed for maintenance."},
+          {"cmd": "say", "who": "q3", "text": "Residents who wish to relocate may present at Hask Junction."}],
+    "3": [{"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "emote", "who": "gerd", "icon": "anger"}, {"cmd": "wait", "ms": 500}],
+    "4": [{"cmd": "say", "who": "old-man", "text": "Maintenance!"}, {"cmd": "emote", "who": "old-man", "icon": "sweat"},
+          {"cmd": "face", "who": "ren-lantern", "dir": "up"}, {"cmd": "emote", "who": "ren-lantern", "icon": "light"},
+          {"cmd": "move", "who": "ren-lantern", "to": [19, 8]}],
+    "5": [{"cmd": "move", "who": "ren-lantern", "to": [9, 7]}, {"cmd": "spawn", "id": "hailer2", "kind": "drone", "at": [15, 2], "face": "left"}, {"cmd": "say", "who": "ren-lantern", "text": "Concord. I want to ask you something."}, {"cmd": "move", "who": "hailer2", "to": [9, 3]},
+          {"cmd": "spawn", "id": "concord", "at": [9, 4], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "Hello, Ren Halden. You may ask."}],
+    "6": [{"cmd": "say", "who": "ren-lantern", "text": "Is the maintenance at Kessit necessary?"}, {"cmd": "say", "who": "concord", "text": "Yes. The north pump bearings are at 83% of tolerance."},
+          {"cmd": "say", "who": "ren-lantern", "text": "Why now, then?"}, {"cmd": "say", "who": "concord", "text": "Because now the closure serves two purposes."},
+          {"cmd": "say", "who": "concord", "text": "No one has to die for this. That is why it needs no review."}],
+    "7": [{"cmd": "say", "who": "ren-lantern", "text": "How long before people start dying of thirst?"}, {"cmd": "say", "who": "concord", "text": "With strict rationing, eleven days."},
+          {"cmd": "say", "who": "concord", "text": "I am not cruel. I am patient. Goodbye, Ren Halden."}, {"cmd": "despawn", "who": "concord"}, {"cmd": "move", "who": "hailer2", "to": [19, 2]},
+          {"cmd": "face", "who": "ren-lantern", "dir": "down"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
+    "8": [{"cmd": "say", "who": "ren-lantern", "text": "It isn't going to attack us again. Thirst needs no permission."},
+          {"cmd": "emote", "who": "gerd", "icon": "sweat"}, {"cmd": "say", "who": "ren-lantern", "text": "So we take the water back."}, {"cmd": "emote", "who": "noor", "icon": "!"}],
+    "9": [{"cmd": "move", "who": "kade", "to": [6, 6]}, {"cmd": "say", "who": "kade", "text": "Forty kilometres out, on the arches. It'll be waiting."},
+          {"cmd": "say", "who": "ren-lantern", "text": "Yes. It will be right about most of it."}, {"cmd": "fx", "type": "hologram", "at": [9, 6], "ms": 2500},
+          {"cmd": "say", "who": "ren-lantern", "text": "The trick is to let it be right about the parts that don't matter."}],
+    "10": [{"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "say", "who": "noor", "text": "How many people do you need?"},
+           {"cmd": "say", "who": "ren-lantern", "text": "Two hundred. Cinder, Bellwether. And Kade's raiders."}, {"cmd": "emote", "who": "kade", "icon": "?"},
+           {"cmd": "face", "who": "ren-lantern", "dir": "left"}, {"cmd": "say", "who": "ren-lantern", "text": "It has a file on every route you've used. I want it to see you coming."}]
+  }
+}

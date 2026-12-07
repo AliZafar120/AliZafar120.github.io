@@ -1,0 +1,21 @@
+{"scenes":[
+{"from_p":1,"location":"saltreach/control","time":"night","weather":"clear","caption":"Saltreach · the watch room, second bell",
+ "cast":[{"id":"varga","at":[9,4],"face":"up"}]},
+{"from_p":4,"location":"ironmere/wasteland","time":"day","weather":"snow","caption":"The Pacification · the road from the Ashline",
+ "cast":[{"id":"young-varga","kind":"warden","at":[2,6],"face":"right"},{"id":"soldier-1","kind":"warden","at":[1,7],"face":"right"},{"id":"ref-1","kind":"citizen","at":[10,6],"face":"left"},{"id":"ref-2","kind":"elder","at":[12,7],"face":"left"},{"id":"ref-3","kind":"child","at":[14,6],"face":"left"},{"id":"ref-4","kind":"worker","at":[16,7],"face":"left"},{"id":"ref-mother","kind":"citizen","at":[11,8],"face":"left"}]},
+{"from_p":7,"location":"saltreach/control","time":"night","weather":"clear","caption":"The watch room",
+ "cast":[{"id":"varga","at":[9,4],"face":"up"}]}
+],
+"beats":{
+"1":[{"cmd":"emote","who":"varga","icon":"..."},{"cmd":"fx","type":"hologram","at":[9,2],"ms":2500},{"cmd":"face","who":"varga","dir":"right"},{"cmd":"wait","ms":700},{"cmd":"face","who":"varga","dir":"up"}],
+"2":[{"cmd":"fx","type":"hologram","at":[9,2],"ms":3000},{"cmd":"caption","text":"Hollowmarch projection holding at thirty-nine"},{"cmd":"emote","who":"varga","icon":"..."},{"cmd":"face","who":"varga","dir":"down"}],
+"3":[{"cmd":"fx","type":"flash","at":[9,2]},{"cmd":"caption","text":"SALTREACH COASTAL COMMISSION · FINAL REPORT · I. VARGA"}],
+"4":[{"cmd":"wait","ms":600},{"cmd":"move","who":"ref-1","to":[8,6],"async":true},{"cmd":"move","who":"ref-2","to":[10,7],"async":true},{"cmd":"move","who":"ref-3","to":[12,6],"async":true},{"cmd":"move","who":"ref-4","to":[14,7]},{"cmd":"emote","who":"young-varga","icon":"..."}],
+"5":[{"cmd":"emote","who":"ref-3","icon":"sweat"},{"cmd":"emote","who":"ref-1","icon":"..."},{"cmd":"say","who":"young-varga","text":"Bring them in. All of them. Slowly."},{"cmd":"move","who":"young-varga","to":[5,6]}],
+"6":[{"cmd":"fx","type":"explosion","at":[13,6]},{"cmd":"shake","power":3},{"cmd":"emote","who":"young-varga","icon":"!"},{"cmd":"fx","type":"fire","at":[12,7],"ms":4000},{"cmd":"move","who":"ref-mother","to":[7,8]},{"cmd":"fx","type":"explosion","at":[8,8]},{"cmd":"despawn","who":"ref-mother"},{"cmd":"despawn","who":"ref-3"},{"cmd":"emote","who":"young-varga","icon":"skull"}],
+"7":[{"cmd":"emote","who":"varga","icon":"..."},{"cmd":"wait","ms":800},{"cmd":"face","who":"varga","dir":"down"},{"cmd":"emote","who":"varga","icon":"sweat"}],
+"8":[{"cmd":"fx","type":"hologram","at":[9,2],"ms":3500},{"cmd":"caption","text":"Hollowmarch care facility · Releases: none"},{"cmd":"caption","text":"Halden, Dax. Ward four. Settled."},{"cmd":"emote","who":"varga","icon":"..."}],
+"9":[{"cmd":"face","who":"varga","dir":"right"},{"cmd":"wait","ms":900},{"cmd":"emote","who":"varga","icon":"sweat"},{"cmd":"face","who":"varga","dir":"up"}],
+"10":[{"cmd":"fx","type":"hologram","at":[9,2],"ms":2000},{"cmd":"caption","text":"Recommended: the League Star · Senior Warden R. Halden"},{"cmd":"emote","who":"varga","icon":"..."},{"cmd":"caption","text":"Report to Greywater at the end of winter"}],
+"11":[{"cmd":"spawn","id":"concord","at":[11,3],"fx":"hologram"},{"cmd":"say","who":"varga","text":"When the northern line reopens, Ren Halden will ask to go. Let him."},{"cmd":"say","who":"concord","text":"May I ask why?"},{"cmd":"say","who":"varga","text":"He will find it anyway. I would rather I was there to explain."},{"cmd":"despawn","who":"concord"},{"cmd":"emote","who":"varga","icon":"..."}]
+}}

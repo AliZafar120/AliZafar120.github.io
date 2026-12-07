@@ -1,0 +1,25 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/slum", "time": "dusk", "weather": "clear", "caption": "Slag Hill · the first warm day",
+     "cast": [{"id": "tomas-warden", "at": [10, 5], "face": "down"}, {"id": "ines", "kind": "worker", "at": [12, 5], "face": "left"},
+              {"id": "kid1", "kind": "child", "at": [9, 6], "face": "up"}, {"id": "kid2", "kind": "child", "at": [11, 6], "face": "up"},
+              {"id": "ren-warden", "at": [2, 9], "face": "right"}, {"id": "dax-warden", "at": [1, 9], "face": "right"}]},
+    {"from_p": 3, "location": "ironmere/home", "time": "night", "weather": "clear", "caption": "The Reyes kitchen",
+     "cast": [{"id": "mateo", "kind": "worker", "at": [9, 4], "face": "down"}, {"id": "tomas-warden", "at": [10, 5], "face": "down"}, {"id": "ines", "kind": "worker", "at": [13, 4], "face": "down"},
+              {"id": "dax-warden", "at": [8, 6], "face": "right"}, {"id": "ren-warden", "at": [4, 8], "face": "right"}, {"id": "lucia", "kind": "child", "at": [16, 8], "face": "left"}]},
+    {"from_p": 8, "location": "ironmere/street", "time": "night", "weather": "ash", "caption": "The stairwell, one floor down",
+     "cast": [{"id": "tomas-warden", "at": [9, 6], "face": "left"}, {"id": "ren-warden", "at": [8, 6], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "say", "who": "tomas-warden", "text": "Ha! Ambush! I surrender!"}, {"cmd": "emote", "who": "kid1", "icon": "heart"}, {"cmd": "move", "who": "kid2", "to": [10, 6]}, {"cmd": "emote", "who": "ines", "icon": "sweat"}, {"cmd": "move", "who": "ren-warden", "to": [7, 8]}, {"cmd": "move", "who": "dax-warden", "to": [6, 8]}],
+    "2": [{"cmd": "move", "who": "tomas-warden", "to": [8, 7]}, {"cmd": "emote", "who": "ren-warden", "icon": "heart"}, {"cmd": "say", "who": "tomas-warden", "text": "Halden. You stray. You did not write enough."}, {"cmd": "say", "who": "tomas-warden", "text": "Mama, he is thin."}, {"cmd": "face", "who": "tomas-warden", "dir": "left"}, {"cmd": "say", "who": "tomas-warden", "text": "Number Six? They gave you Number Six?"}, {"cmd": "emote", "who": "dax-warden", "icon": "music"}],
+    "3": [{"cmd": "say", "who": "tomas-warden", "text": "Gulls, cranes, the sea at night like a road of light."}, {"cmd": "say", "who": "tomas-warden", "text": "There's a girl who sells fried fish on the quay..."}, {"cmd": "emote", "who": "ines", "icon": "?"}, {"cmd": "emote", "who": "dax-warden", "icon": "music"}, {"cmd": "emote", "who": "mateo", "icon": "heart"}],
+    "4": [{"cmd": "emote", "who": "ren-warden", "icon": "heart"}, {"cmd": "face", "who": "ren-warden", "dir": "up"}, {"cmd": "face", "who": "ren-warden", "dir": "right"}, {"cmd": "emote", "who": "lucia", "icon": "..."}],
+    "5": [{"cmd": "face", "who": "tomas-warden", "dir": "right"}, {"cmd": "say", "who": "tomas-warden", "text": "That's new. What is it, a fashion?"}, {"cmd": "say", "who": "lucia", "text": "Noor wears one. It means we're waiting for an answer."}, {"cmd": "say", "who": "mateo", "text": "Eleven thousand safety stops. Concord says it is under review."}],
+    "6": [{"cmd": "say", "who": "ines", "text": "She sits in the front. She stands up and says things."}, {"cmd": "say", "who": "tomas-warden", "text": "Lu. When you stand up in a room, it's written down."}, {"cmd": "say", "who": "lucia", "text": "So? It's allowed. It's registered."}, {"cmd": "emote", "who": "tomas-warden", "icon": "sweat"}],
+    "7": [{"cmd": "move", "who": "tomas-warden", "to": [16, 4]}, {"cmd": "move", "who": "lucia", "to": [17, 4]}, {"cmd": "emote", "who": "lucia", "icon": "anger"}, {"cmd": "face", "who": "tomas-warden", "dir": "right"}, {"cmd": "emote", "who": "tomas-warden", "icon": "!"}, {"cmd": "face", "who": "tomas-warden", "dir": "left"}, {"cmd": "emote", "who": "ren-warden", "icon": "?"}],
+    "8": [{"cmd": "emote", "who": "tomas-warden", "icon": "sweat"}, {"cmd": "say", "who": "tomas-warden", "text": "Three hundred and eighty-eight. Ren. Her standing is 388."}, {"cmd": "say", "who": "tomas-warden", "text": "She was at six hundred last summer. She's under review."}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}],
+    "9": [{"cmd": "say", "who": "tomas-warden", "text": "It's the meetings. She doesn't even look."}, {"cmd": "say", "who": "tomas-warden", "text": "She thinks because it's allowed it doesn't count."}, {"cmd": "say", "who": "tomas-warden", "text": "She's fourteen. She doesn't know everything counts."}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "10": [{"cmd": "fx", "type": "hologram", "at": [8, 5], "ms": 2500}, {"cmd": "caption", "text": "Lucía Reyes. Civil disorder association. Rising."}, {"cmd": "move", "who": "tomas-warden", "to": [9, 5]}, {"cmd": "say", "who": "tomas-warden", "text": "You can see her on that thing."}, {"cmd": "say", "who": "tomas-warden", "text": "Then you can help her. Tell me you can help her."}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}]
+  }
+}

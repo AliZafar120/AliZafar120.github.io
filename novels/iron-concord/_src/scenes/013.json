@@ -1,0 +1,40 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/garden", "time": "day", "weather": "clear", "caption": "The Halden house · nine years ago",
+     "cast": [{"id": "dax", "at": [12, 3], "face": "down"}, {"id": "aldric", "at": [10, 3], "face": "down"}]},
+    {"from_p": 5, "location": "vel-arcadia/barracks", "time": "night", "weather": "clear", "caption": "The long room · now",
+     "cast": [{"id": "dax", "at": [14, 5], "face": "down"}, {"id": "ren", "at": [11, 5], "face": "down"}, {"id": "pell", "at": [11, 6], "face": "left"},
+              {"id": "tomas", "at": [16, 5], "face": "down"}]},
+    {"from_p": 6, "location": "vel-arcadia/tunnel", "time": "night", "weather": "clear", "caption": "The culverts",
+     "cast": [{"id": "dax", "at": [0, 5], "face": "right"}]},
+    {"from_p": 8, "location": "vel-arcadia/academy", "time": "day", "weather": "clear", "caption": "The training yard, morning",
+     "cast": [{"id": "dax", "at": [3, 9], "face": "right"}, {"id": "ren", "at": [10, 6], "face": "right"}, {"id": "tomas", "at": [8, 5], "face": "right"}, {"id": "sefa", "at": [14, 8], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "say", "who": "aldric", "text": "A ward is a child the House takes in. You will be kind to him."}, {"cmd": "emote", "who": "dax", "icon": "?"},
+          {"cmd": "spawn", "id": "car", "kind": "robot", "at": [0, 8], "face": "right"}, {"cmd": "move", "who": "car", "to": [9, 8]},
+          {"cmd": "spawn", "id": "ren", "at": [10, 8], "face": "up"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "despawn", "who": "car"}],
+    "2": [{"cmd": "emote", "who": "dax", "icon": "..."}, {"cmd": "face", "who": "aldric", "dir": "left"}, {"cmd": "move", "who": "aldric", "to": [0, 3]}, {"cmd": "despawn", "who": "aldric"},
+          {"cmd": "spawn", "id": "juno", "at": [11, 9], "face": "left"}, {"cmd": "move", "who": "juno", "to": [11, 8]}, {"cmd": "say", "who": "juno", "text": "Wen!"}, {"cmd": "emote", "who": "dax", "icon": "anger"}],
+    "3": [{"cmd": "move", "who": "dax", "to": [12, 6]}, {"cmd": "say", "who": "dax", "text": "Stray."}, {"cmd": "emote", "who": "ren", "icon": "..."},
+          {"cmd": "move", "who": "dax", "to": [12, 3]}, {"cmd": "move", "who": "ren", "to": [5, 8], "async": true}, {"cmd": "move", "who": "juno", "to": [6, 8]}, {"cmd": "emote", "who": "juno", "icon": "music"}],
+    "4": [{"cmd": "spawn", "id": "aldric", "at": [17, 4], "face": "left"}, {"cmd": "say", "who": "aldric", "text": "A year at the Council first. Then you go in with Ren."},
+          {"cmd": "say", "who": "dax", "text": "I am not his nursemaid!"}, {"cmd": "emote", "who": "dax", "icon": "anger"},
+          {"cmd": "say", "who": "aldric", "text": "Somebody needs to keep an eye on him, Dax."}, {"cmd": "emote", "who": "dax", "icon": "..."}],
+    "5": [{"cmd": "emote", "who": "tomas", "icon": "zzz"}, {"cmd": "move", "who": "ren", "to": [11, 3], "async": true}, {"cmd": "move", "who": "pell", "to": [12, 3]},
+          {"cmd": "despawn", "who": "ren"}, {"cmd": "despawn", "who": "pell"}, {"cmd": "emote", "who": "dax", "icon": "..."}, {"cmd": "move", "who": "dax", "to": [11, 4], "face": "up"}],
+    "6": [{"cmd": "move", "who": "dax", "to": [6, 5]}, {"cmd": "emote", "who": "dax", "icon": "sweat"}, {"cmd": "move", "who": "dax", "to": [13, 5]},
+          {"cmd": "emote", "who": "dax", "icon": "?"}, {"cmd": "move", "who": "dax", "to": [17, 5], "face": "right"}, {"cmd": "fx", "type": "fire", "at": [19, 4], "ms": 2000}],
+    "7": [{"cmd": "spawn", "id": "ren", "at": [19, 7], "face": "left", "async": true}, {"cmd": "spawn", "id": "isla", "at": [19, 8], "face": "up"},
+          {"cmd": "emote", "who": "ren", "icon": "music"}, {"cmd": "emote", "who": "isla", "icon": "music"}, {"cmd": "wait", "ms": 900}, {"cmd": "emote", "who": "dax", "icon": "..."},
+          {"cmd": "despawn", "who": "ren"}, {"cmd": "despawn", "who": "isla"}, {"cmd": "move", "who": "dax", "to": [0, 5]}],
+    "8": [{"cmd": "move", "who": "tomas", "to": [16, 5]}, {"cmd": "say", "who": "sefa", "text": "Thirty-one seconds. Reyes, you are a cart horse."},
+          {"cmd": "move", "who": "ren", "to": [16, 6]}, {"cmd": "move", "who": "tomas", "to": [18, 9], "async": true}, {"cmd": "move", "who": "sefa", "to": [18, 10]},
+          {"cmd": "face", "who": "dax", "dir": "right"}, {"cmd": "move", "who": "ren", "to": [5, 6]}, {"cmd": "move", "who": "ren", "to": [5, 9], "face": "left"}],
+    "9": [{"cmd": "say", "who": "dax", "text": "I know where you go."}, {"cmd": "say", "who": "dax", "text": "The grate. The culvert. The girl on the drum."}, {"cmd": "emote", "who": "ren", "icon": "!"},
+          {"cmd": "say", "who": "dax", "text": "I followed you. On this. Stupidest thing I've ever done."},
+          {"cmd": "spawn", "id": "yard-drone", "kind": "drone", "at": [0, 4], "face": "right"}, {"cmd": "move", "who": "yard-drone", "to": [19, 4], "async": true}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "face", "who": "ren", "dir": "left"}],
+    "10": [{"cmd": "say", "who": "dax", "text": "I've told no one. I'm not going to."}, {"cmd": "say", "who": "ren", "text": "Why?"}, {"cmd": "face", "who": "dax", "dir": "down"}, {"cmd": "wait", "ms": 900},
+           {"cmd": "say", "who": "dax", "text": "Because Juno would kill me."}, {"cmd": "move", "who": "dax", "to": [0, 9]}, {"cmd": "despawn", "who": "dax"}, {"cmd": "emote", "who": "ren", "icon": "heart"}]
+  }
+}

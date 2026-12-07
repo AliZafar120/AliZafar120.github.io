@@ -1,0 +1,20 @@
+{"scenes":[
+{"from_p":1,"location":"greywater/train","time":"night","weather":"fog","caption":"Greywater · the eastern station, before dawn",
+ "cast":[{"id":"ren-warden","at":[3,6],"face":"right"},{"id":"pell","at":[2,7],"face":"right"},{"id":"medic-tesk","kind":"citizen","at":[16,5],"face":"left"},{"id":"res-1","kind":"elder","at":[17,6],"face":"left"},{"id":"res-2","kind":"citizen","at":[18,6],"face":"left"},{"id":"res-girl","kind":"child","at":[19,7],"face":"left"}]},
+{"from_p":2,"location":"greywater/train","time":"day","weather":"clear","caption":"The transfer carriage",
+ "cast":[{"id":"ren-warden","at":[2,6],"face":"right"},{"id":"pell","at":[2,7],"face":"right"},{"id":"medic-tesk","kind":"citizen","at":[8,5],"face":"down"},{"id":"medic-b","kind":"citizen","at":[14,5],"face":"down"},{"id":"guard","kind":"enforcer","at":[18,6],"face":"left"},
+  {"id":"imelda","kind":"elder","at":[10,7],"face":"up"},{"id":"res-girl","kind":"child","at":[13,7],"face":"up"},{"id":"res-3","kind":"citizen","at":[6,7],"face":"up"},{"id":"res-4","kind":"worker","at":[16,7],"face":"up"}]}
+],
+"beats":{
+"1":[{"cmd":"move","who":"medic-tesk","to":[10,5],"async":true},{"cmd":"move","who":"res-1","to":[11,6],"async":true},{"cmd":"move","who":"res-2","to":[12,6]},{"cmd":"move","who":"res-girl","to":[13,7]},{"cmd":"emote","who":"res-1","icon":"zzz"},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"2":[{"cmd":"fx","type":"smoke","at":[2,9],"ms":2500},{"cmd":"emote","who":"res-3","icon":"zzz"},{"cmd":"emote","who":"res-4","icon":"zzz"},{"cmd":"emote","who":"pell","icon":"..."}],
+"3":[{"cmd":"fx","type":"flash","at":[9,5]},{"cmd":"caption","text":"NORTHERN LINE · TRANSFER 1 · 62 RESIDENTS"}],
+"4":[{"cmd":"move","who":"medic-tesk","to":[12,5]},{"cmd":"emote","who":"res-girl","icon":"zzz"},{"cmd":"say","who":"medic-tesk","text":"Light settling. Just for the journey. Without it, panic."},{"cmd":"say","who":"medic-tesk","text":"With it, there is rest. Kinder, really."},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"5":[{"cmd":"move","who":"ren-warden","to":[5,5]},{"cmd":"face","who":"ren-warden","dir":"up"},{"cmd":"caption","text":"Pines, snowmelt, and white mountains"},{"cmd":"emote","who":"ren-warden","icon":"light"},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"6":[{"cmd":"emote","who":"imelda","icon":"?"},{"cmd":"say","who":"imelda","text":"You are not one of them. You look at us as if we were people."},{"cmd":"face","who":"ren-warden","dir":"right"},{"cmd":"say","who":"imelda","text":"Imelda Rook. I taught at the girls' school in Sunder."}],
+"7":[{"cmd":"move","who":"ren-warden","to":[10,6]},{"cmd":"face","who":"ren-warden","dir":"down"},{"cmd":"say","who":"ren-warden","text":"Ren Halden. Senior Warden. I am the escort."},{"cmd":"say","who":"imelda","text":"I was reassigned for teaching the wrong songs."},{"cmd":"say","who":"imelda","text":"Concord says they encourage grievance. I said memory."}],
+"8":[{"cmd":"say","who":"imelda","text":"Tell me what Hollowmarch is like. Nobody will."},{"cmd":"say","who":"imelda","text":"Comfortable is not a description. It is a promise."},{"cmd":"emote","who":"ren-warden","icon":"sweat"}],
+"9":[{"cmd":"emote","who":"ren-warden","icon":"..."},{"cmd":"say","who":"ren-warden","text":"There are pines. The beds look out on the pines."},{"cmd":"say","who":"ren-warden","text":"I have not seen it. The same as you."}],
+"10":[{"cmd":"say","who":"imelda","text":"Then we shall find out together."},{"cmd":"emote","who":"imelda","icon":"music"},{"cmd":"emote","who":"res-girl","icon":"music"},{"cmd":"wait","ms":900},{"cmd":"emote","who":"imelda","icon":"zzz"}],
+"11":[{"cmd":"time","time":"night"},{"cmd":"weather","type":"snow"},{"cmd":"move","who":"medic-tesk","to":[11,5]},{"cmd":"say","who":"medic-tesk","text":"We stop at the snowfield halt in the morning. We fit the bands there."},{"cmd":"say","who":"ren-warden","text":"What bands?"},{"cmd":"say","who":"medic-tesk","text":"So they stay calm on their own. They hardly feel it."},{"cmd":"emote","who":"ren-warden","icon":"!"}]
+}}

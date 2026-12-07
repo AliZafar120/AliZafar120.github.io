@@ -1,0 +1,641 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "greywater/train",
+   "time": "dawn",
+   "weather": "fog",
+   "caption": "Greywater \u00b7 the freight platform",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      5,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      4,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      9,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "bram",
+     "kind": "rebel",
+     "at": [
+      14,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "hen-walker",
+     "kind": "rebel-mech",
+     "at": [
+      15,
+      5
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 4,
+   "location": "greywater/harbor",
+   "time": "dawn",
+   "weather": "fog",
+   "caption": "Greywater \u00b7 the Great Canal bridges",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      2,
+      3
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      3,
+      3
+     ],
+     "face": "right"
+    },
+    {
+     "id": "hen-walker",
+     "kind": "rebel-mech",
+     "at": [
+      9,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "walker2",
+     "kind": "rebel-mech",
+     "at": [
+      13,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "walker3",
+     "kind": "rebel-mech",
+     "at": [
+      16,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "boatman1",
+     "kind": "worker",
+     "at": [
+      6,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "boatman2",
+     "kind": "worker",
+     "at": [
+      11,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      4,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "bram",
+     "kind": "rebel",
+     "at": [
+      8,
+      6
+     ],
+     "face": "up"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     7,
+     6
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     6,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "!"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     8,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "It has circled since midnight. Not one shot. Like a dog deciding where to lie."
+   },
+   {
+    "cmd": "move",
+    "who": "bram",
+    "to": [
+     14,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "bram",
+    "icon": "music"
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It is waiting for light. We are the ones who have to hurry."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     9,
+     4
+    ],
+    "ms": 4000
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Nets under the arches. Smoke from the incinerators. Tar barrels on the bank."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Fire short bursts. Move after every one."
+   },
+   {
+    "cmd": "emote",
+    "who": "bram",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "For a while, it is going to be guessing."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "caption",
+    "text": "CIVILIAN PRESENCE ON BRIDGES: 312"
+   },
+   {
+    "cmd": "emote",
+    "who": "boatman1",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "wait",
+    "ms": 500
+   }
+  ],
+  "5": [
+   {
+    "cmd": "spawn",
+    "id": "sw1",
+    "kind": "war-drone",
+    "at": [
+     6,
+     0
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "sw2",
+    "kind": "war-drone",
+    "at": [
+     9,
+     0
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "sw3",
+    "kind": "war-drone",
+    "at": [
+     12,
+     0
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "sw1",
+    "to": [
+     6,
+     9
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "sw2",
+    "to": [
+     9,
+     9
+    ],
+    "async": true
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     9,
+     7
+    ],
+    "to": [
+     12,
+     2
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "sw3",
+    "fx": "explode"
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     7,
+     9
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "sw1"
+   },
+   {
+    "cmd": "despawn",
+    "who": "sw2"
+   },
+   {
+    "cmd": "emote",
+    "who": "boatman2",
+    "icon": "music"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     5,
+     6
+    ],
+    "persist": true
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     15,
+     4
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "sw4",
+    "kind": "war-drone",
+    "at": [
+     5,
+     1
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "sw4",
+    "to": [
+     5,
+     5
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "sw4",
+    "fx": "explode"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     16,
+     7
+    ],
+    "to": [
+     15,
+     3
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "walker2",
+    "to": [
+     12,
+     5
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "bram",
+    "text": "Did you see that, Ren?"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "sweat"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "spawn",
+    "id": "probe1",
+    "kind": "war-drone",
+    "at": [
+     10,
+     2
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "probe2",
+    "kind": "war-drone",
+    "at": [
+     11,
+     2
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "probe1",
+    "to": [
+     10,
+     9
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "probe2",
+    "icon": "?"
+   },
+   {
+    "cmd": "move",
+    "who": "probe2",
+    "to": [
+     11,
+     10
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "probe2",
+    "to": [
+     18,
+     10
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Sefa. They have learned the nets."
+   },
+   {
+    "cmd": "spawn",
+    "id": "sw5",
+    "kind": "war-drone",
+    "at": [
+     8,
+     10
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "sw6",
+    "kind": "war-drone",
+    "at": [
+     10,
+     10
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "sw5",
+    "to": [
+     9,
+     8
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "sw6",
+    "to": [
+     10,
+     8
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     9,
+     7
+    ],
+    "big": true
+   },
+   {
+    "cmd": "shake",
+    "power": 6
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     9,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "sw5",
+    "to": [
+     13,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "sw6",
+    "to": [
+     13,
+     8
+    ]
+   }
+  ],
+  "9": [
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "[beep?]"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It is not fighting us. It is studying us."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "The first hour was the exam. We just taught it the answers."
+   }
+  ],
+  "10": [
+   {
+    "cmd": "spawn",
+    "id": "ww1",
+    "kind": "concord-mech",
+    "at": [
+     19,
+     4
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "ww2",
+    "kind": "concord-mech",
+    "at": [
+     19,
+     6
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "enf1",
+    "kind": "enforcer",
+    "at": [
+     19,
+     8
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "ww1",
+    "to": [
+     17,
+     4
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "ww2",
+    "to": [
+     18,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "...damn."
+   },
+   {
+    "cmd": "shake",
+    "power": 3
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/street", "time": "night", "weather": "clear", "caption": "Cistern Street · the grey coats",
+     "cast": [{"id": "ren", "at": [2, 5], "face": "right"}, {"id": "watch1", "kind": "soldier", "at": [12, 7], "face": "left"},
+              {"id": "watch2", "kind": "soldier", "at": [13, 8], "face": "left"}]},
+    {"from_p": 5, "location": "vel-arcadia/home", "time": "day", "weather": "clear", "caption": "Two days before · the ward's room",
+     "cast": [{"id": "ren", "at": [8, 5], "face": "right"}, {"id": "noor", "at": [11, 5], "face": "left"}, {"id": "pell", "at": [14, 4], "face": "down"}]},
+    {"from_p": 6, "location": "vel-arcadia/market", "time": "day", "weather": "clear", "caption": "The lower market · the broken tram arch",
+     "cast": [{"id": "ren", "at": [1, 7], "face": "right"}, {"id": "hesk", "kind": "elder", "at": [15, 5], "face": "down"},
+              {"id": "crew1", "kind": "rebel", "at": [16, 6], "face": "down"}, {"id": "crew2", "kind": "rebel", "at": [13, 5], "face": "down"},
+              {"id": "tansy", "kind": "child", "at": [17, 5], "face": "left"}, {"id": "stall1", "kind": "citizen", "at": [6, 4], "face": "down"},
+              {"id": "watch1", "kind": "soldier", "at": [9, 8], "face": "right"}, {"id": "watch2", "kind": "soldier", "at": [10, 9], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "watch1", "to": [8, 7], "async": true}, {"cmd": "move", "who": "watch2", "to": [9, 8]}, {"cmd": "fx", "type": "flash", "at": [8, 6]},
+          {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "face", "who": "watch1", "dir": "up"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "2": [{"cmd": "spawn", "id": "woman", "kind": "citizen", "at": [19, 6], "face": "left"}, {"cmd": "move", "who": "woman", "to": [10, 6]}, {"cmd": "emote", "who": "woman", "icon": "music"},
+          {"cmd": "face", "who": "watch1", "dir": "right"}, {"cmd": "emote", "who": "watch1", "icon": "..."}, {"cmd": "move", "who": "woman", "to": [0, 6]}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "3": [{"cmd": "fx", "type": "hologram", "at": [9, 3], "ms": 1800}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "despawn", "who": "woman"}],
+    "4": [{"cmd": "spawn", "id": "dree", "kind": "soldier", "at": [6, 7], "face": "left"}, {"cmd": "move", "who": "dree", "to": [3, 5]}, {"cmd": "face", "who": "ren", "dir": "right"},
+          {"cmd": "say", "who": "dree", "text": "You're thinking it's better. It is better."}, {"cmd": "say", "who": "dree", "text": "My sister's boy can walk to school again."},
+          {"cmd": "say", "who": "dree", "text": "I'm here for the bread. That's all most of us ever were."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "5": [{"cmd": "say", "who": "noor", "text": "What did you carry up the Core stairs that night?"}, {"cmd": "say", "who": "ren", "text": "Nothing. Isla's pistol. Pell, barely moving."},
+          {"cmd": "emote", "who": "noor", "icon": "..."}, {"cmd": "move", "who": "noor", "to": [11, 10]}, {"cmd": "despawn", "who": "noor"}, {"cmd": "say", "who": "ren", "text": "Pell?"},
+          {"cmd": "emote", "who": "pell", "icon": "light"}, {"cmd": "emote", "who": "pell", "icon": "zzz"}, {"cmd": "emote", "who": "ren", "icon": "?"}],
+    "6": [{"cmd": "move", "who": "ren", "to": [7, 7]}, {"cmd": "emote", "who": "stall1", "icon": "music"}, {"cmd": "move", "who": "watch1", "to": [11, 7], "async": true},
+          {"cmd": "move", "who": "watch2", "to": [12, 8]}, {"cmd": "emote", "who": "tansy", "icon": "heart"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "7": [{"cmd": "move", "who": "watch1", "to": [14, 6]}, {"cmd": "move", "who": "watch2", "to": [15, 7]}, {"cmd": "face", "who": "watch1", "dir": "up"},
+          {"cmd": "say", "who": "watch1", "text": "Card, please."}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "say", "who": "hesk", "text": "I sleep in the Fringe. Where's my card for that?"}],
+    "8": [{"cmd": "say", "who": "watch2", "text": "Copper from the tram depot. Assembly property."}, {"cmd": "move", "who": "hesk", "to": [15, 6]},
+          {"cmd": "say", "who": "hesk", "text": "Out of the ground, where your lot left it to rot."}, {"cmd": "move", "who": "ren", "to": [10, 7]}, {"cmd": "emote", "who": "hesk", "icon": "anger"}, {"cmd": "emote", "who": "watch1", "icon": "anger"}],
+    "9": [{"cmd": "say", "who": "ren", "text": "Hold!"}, {"cmd": "face", "who": "watch1", "dir": "left"}, {"cmd": "say", "who": "watch1", "text": "Mr. Halden. No card, stolen copper. Nobody's going to hurt him."},
+          {"cmd": "say", "who": "ren", "text": "I'll vouch for him."}, {"cmd": "say", "who": "watch1", "text": "With respect, sir, you're not on the list. Those are the rules."}, {"cmd": "emote", "who": "stall1", "icon": "..."}],
+    "10": [{"cmd": "move", "who": "hesk", "to": [19, 7], "async": true}, {"cmd": "move", "who": "watch1", "to": [18, 7], "async": true}, {"cmd": "move", "who": "watch2", "to": [19, 8]},
+           {"cmd": "despawn", "who": "hesk"}, {"cmd": "despawn", "who": "watch1"}, {"cmd": "despawn", "who": "watch2"}, {"cmd": "emote", "who": "crew1", "icon": "anger"},
+           {"cmd": "move", "who": "tansy", "to": [17, 10]}, {"cmd": "move", "who": "tansy", "to": [0, 10]}, {"cmd": "emote", "who": "ren", "icon": "!"}]
+  }
+}

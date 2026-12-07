@@ -1,0 +1,485 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "hollowmarch/prison",
+   "time": "night",
+   "weather": "clear",
+   "caption": "The long room \u00b7 the Quiet Wards",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      8,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "dax-augmented",
+     "at": [
+      11,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "freckled-girl",
+     "kind": "child",
+     "at": [
+      10,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "davi",
+     "kind": "worker",
+     "at": [
+      9,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "old-sleeper",
+     "kind": "elder",
+     "at": [
+      9,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "sleeper3",
+     "kind": "citizen",
+     "at": [
+      10,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "warden1",
+     "kind": "warden",
+     "at": [
+      14,
+      4
+     ],
+     "face": "left"
+    },
+    {
+     "id": "enf1",
+     "kind": "enforcer",
+     "at": [
+      13,
+      9
+     ],
+     "face": "left"
+    },
+    {
+     "id": "isla",
+     "at": [
+      18,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "pell",
+     "at": [
+      5,
+      9
+     ],
+     "face": "right"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     9,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Citizens. Step aside. This man is Ren Halden, registry zero."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "He is the reason you are cold."
+   },
+   {
+    "cmd": "emote",
+    "who": "freckled-girl",
+    "icon": "sweat"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Dax. Look at me. Not at the registry. At me."
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     11,
+     6
+    ],
+    "ms": 1500
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "You were a ward of House Halden. Your standing is zero."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "All true. What else?"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Nothing else. Nothing else is relevant."
+   },
+   {
+    "cmd": "emote",
+    "who": "warden1",
+    "icon": "..."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "caption",
+    "text": "CHAMPION LINK \u00b7 HALDEN, DAX: UNSTABLE"
+   },
+   {
+    "cmd": "emote",
+    "who": "dax-augmented",
+    "icon": "?"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "light"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "There is a garden behind our house. A statue with its hand up."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Juno came out barefoot, in a coat far too big. It was your coat, Dax."
+   },
+   {
+    "cmd": "emote",
+    "who": "dax-augmented",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "I think you weren't laughing at me. I think you were just lonely."
+   }
+  ],
+  "5": [
+   {
+    "cmd": "face",
+    "who": "dax-augmented",
+    "dir": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "You wrote her name so they could not take it."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "It keeps being flagged. I keep writing it."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Why?"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "I do not know."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     11,
+     9
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     11,
+     8
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     11,
+     7
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "concord",
+    "at": [
+     12,
+     6
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Dax Halden. These memories are not relevant. I will file them for you."
+   },
+   {
+    "cmd": "fx",
+    "type": "emp",
+    "at": [
+     11,
+     8
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "anger"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "face",
+    "who": "dax-augmented",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Stray. You are standing on my side of the line."
+   },
+   {
+    "cmd": "wait",
+    "ms": 1200
+   },
+   {
+    "cmd": "emote",
+    "who": "dax-augmented",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "There is no line."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Ren. There is no line."
+   }
+  ],
+  "8": [
+   {
+    "cmd": "despawn",
+    "who": "concord"
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     11,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "freckled-girl",
+    "to": [
+     12,
+     9
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "light"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Juno's feet were cold. I gave her my coat. I remember the coat."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "There are years with holes in them. It is still talking."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "caption",
+    "text": "QUIET WARDS \u00b7 ALL WARDS RELEASED"
+   },
+   {
+    "cmd": "emote",
+    "who": "enf1",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "emote",
+    "who": "warden1",
+    "icon": "light"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "What is it saying?"
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     15,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "It says you arrested me. It says you came here after, and did nothing."
+   },
+   {
+    "cmd": "face",
+    "who": "dax-augmented",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Is it true?"
+   }
+  ],
+  "11": [
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "wait",
+    "ms": 900
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Yes. It is true. I did all of that. I am sorry."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "And I came back."
+   },
+   {
+    "cmd": "emote",
+    "who": "dax-augmented",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "heart"
+   },
+   {
+    "cmd": "spawn",
+    "id": "walker1",
+    "kind": "citizen",
+    "at": [
+     6,
+     4
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "walker2",
+    "kind": "elder",
+    "at": [
+     7,
+     4
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "walker1",
+    "to": [
+     0,
+     4
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "walker2",
+    "to": [
+     0,
+     4
+    ]
+   }
+  ]
+ }
+}

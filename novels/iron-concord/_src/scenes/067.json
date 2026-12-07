@@ -1,0 +1,21 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/foundry", "time": "day", "weather": "clear", "caption": "The back room of the iron shoe",
+     "cast": [{"id": "isla", "at": [9, 5], "face": "down"}, {"id": "jory", "kind": "rebel", "at": [16, 8], "face": "left"}]},
+    {"from_p": 2, "location": "ironmere/foundry", "time": "day", "weather": "clear", "caption": "End of summer",
+     "cast": [{"id": "isla", "at": [9, 5], "face": "down"}, {"id": "jory", "kind": "rebel", "at": [16, 8], "face": "left"},
+              {"id": "ren", "at": [2, 7], "face": "right"}, {"id": "pell", "at": [3, 7], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "fire", "at": [12, 2], "ms": 2500}, {"cmd": "fx", "type": "sparks", "at": [9, 4], "ms": 800}, {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "face", "who": "isla", "dir": "right"}, {"cmd": "emote", "who": "jory", "icon": "music"}],
+    "2": [{"cmd": "move", "who": "ren", "to": [8, 7]}, {"cmd": "move", "who": "pell", "to": [9, 7]}, {"cmd": "say", "who": "pell", "text": "[beep!]"}, {"cmd": "say", "who": "isla", "text": "You used solder. On a load-bearing link."}, {"cmd": "say", "who": "ren", "text": "She threw me out once. I was seven. I used glue."}, {"cmd": "emote", "who": "isla", "icon": "music"}],
+    "3": [{"cmd": "move", "who": "pell", "to": [9, 6]}, {"cmd": "fx", "type": "sparks", "at": [9, 5], "ms": 700}, {"cmd": "say", "who": "isla", "text": "Hand me the small one."}, {"cmd": "say", "who": "ren", "text": "There."}, {"cmd": "fx", "type": "sparks", "at": [9, 5], "ms": 700}, {"cmd": "emote", "who": "isla", "icon": "heart"}],
+    "4": [{"cmd": "say", "who": "isla", "text": "What is it? Really. Not what they tell people."}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "fx", "type": "hologram", "at": [9, 6], "ms": 5000}, {"cmd": "emote", "who": "isla", "icon": "!"}],
+    "5": [{"cmd": "fx", "type": "hologram", "at": [9, 6], "ms": 3000}, {"cmd": "say", "who": "isla", "text": "That's us. That's me. I'm a hole."}, {"cmd": "say", "who": "isla", "text": "We're just the shape of where nobody is."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "6": [{"cmd": "say", "who": "ren", "text": "It sees you by the shape around the hole."}, {"cmd": "move", "who": "isla", "to": [12, 5]}, {"cmd": "face", "who": "isla", "dir": "left"}, {"cmd": "say", "who": "isla", "text": "I'm not angry about the fire. Not now."}, {"cmd": "say", "who": "isla", "text": "You were always trying to stop something worse. Even at eight."}],
+    "7": [{"cmd": "say", "who": "isla", "text": "You chose for me. That's it. You never once asked."}, {"cmd": "say", "who": "isla", "text": "I'd have listened. I might even have agreed."}, {"cmd": "say", "who": "isla", "text": "Crane says I'm slow at forgiving. Like a cold engine."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "8": [{"cmd": "say", "who": "ren", "text": "You're right. I should have asked."}, {"cmd": "say", "who": "ren", "text": "I don't know if I'd decide differently. But I would ask."}, {"cmd": "emote", "who": "isla", "icon": "music"}, {"cmd": "fx", "type": "sparks", "at": [10, 6], "ms": 300}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "9": [{"cmd": "move", "who": "pell", "to": [5, 6]}, {"cmd": "move", "who": "pell", "to": [12, 6]}, {"cmd": "say", "who": "pell", "text": "[beep-beep-BEEP!]"}, {"cmd": "emote", "who": "isla", "icon": "heart"}, {"cmd": "spawn", "id": "tam", "kind": "child", "at": [3, 3], "face": "down"}, {"cmd": "emote", "who": "tam", "icon": "anger"}, {"cmd": "despawn", "who": "tam"}, {"cmd": "say", "who": "jory", "text": "Coffee."}],
+    "10": [{"cmd": "fx", "type": "hologram", "at": [8, 6], "ms": 3000}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "move", "who": "isla", "to": [9, 6]}, {"cmd": "caption", "text": "Ashline. Thirty-four percent. Winter occupancy. Armed association."}, {"cmd": "say", "who": "isla", "text": "What does that mean?"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "concord-core/core", "time": "night", "weather": "clear", "caption": "The Core · lamps on the stair",
+     "cast": [{"id": "ren", "at": [10, 5], "face": "left"}, {"id": "pell", "at": [9, 5], "face": "left"},
+              {"id": "osric", "at": [1, 7], "face": "right"}, {"id": "pask", "kind": "warden", "at": [2, 5], "face": "right"},
+              {"id": "dree", "kind": "warden", "at": [2, 9], "face": "right"}, {"id": "gc1", "kind": "warden", "at": [1, 4], "face": "right"},
+              {"id": "gc2", "kind": "warden", "at": [1, 10], "face": "right"}]},
+    {"from_p": 5, "location": "concord-core/tunnel", "time": "night", "weather": "clear", "caption": "The service duct behind the dais",
+     "cast": [{"id": "ren", "at": [17, 6], "face": "left"}, {"id": "pell", "at": [18, 6], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "flash", "at": [2, 7]}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "move", "who": "gc1", "to": [4, 4], "async": true},
+          {"cmd": "move", "who": "gc2", "to": [4, 10], "async": true}, {"cmd": "move", "who": "osric", "to": [4, 7]}, {"cmd": "emote", "who": "osric", "icon": "music"}],
+    "2": [{"cmd": "move", "who": "osric", "to": [6, 7]}, {"cmd": "say", "who": "osric", "text": "My clerk has very good eyes. A ring of light, for a breath."},
+          {"cmd": "say", "who": "osric", "text": "Concord never did anything without keeping a copy."}, {"cmd": "face", "who": "osric", "dir": "up"},
+          {"cmd": "say", "who": "osric", "text": "I would never have guessed the bag."}, {"cmd": "emote", "who": "pell", "icon": "sweat"}],
+    "3": [{"cmd": "say", "who": "osric", "text": "Inside a month the carts run again. Nobody freezes on a bench."},
+          {"cmd": "say", "who": "osric", "text": "You can build it. No one need know a Halden built it twice."},
+          {"cmd": "say", "who": "osric", "text": "I only say out loud what everyone already wants."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "4": [{"cmd": "say", "who": "ren", "text": "No."}, {"cmd": "emote", "who": "osric", "icon": "..."}, {"cmd": "move", "who": "pask", "to": [7, 5], "async": true},
+          {"cmd": "move", "who": "dree", "to": [7, 9], "async": true}, {"cmd": "move", "who": "ren", "to": [19, 5], "async": true}, {"cmd": "move", "who": "pell", "to": [19, 6]}],
+    "5": [{"cmd": "move", "who": "ren", "to": [18, 6]}, {"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "emote", "who": "pell", "icon": "sweat"},
+          {"cmd": "spawn", "id": "pask", "kind": "warden", "at": [0, 5], "face": "right"}, {"cmd": "spawn", "id": "dree", "kind": "warden", "at": [0, 7], "face": "right"},
+          {"cmd": "move", "who": "pask", "to": [12, 5], "async": true}, {"cmd": "move", "who": "dree", "to": [12, 7]}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "6": [{"cmd": "say", "who": "ren", "text": "Pask. You kept the line this morning. No one got hurt."}, {"cmd": "say", "who": "pask", "text": "Orders, sir. She feeds my children. You did not."},
+          {"cmd": "move", "who": "dree", "to": [14, 7]}, {"cmd": "spawn", "id": "osric", "at": [2, 6], "face": "right"}, {"cmd": "emote", "who": "pell", "icon": "light"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "7": [{"cmd": "spawn", "id": "varga", "at": [0, 8], "face": "right"}, {"cmd": "say", "who": "varga", "text": "Sergeant Pask."}, {"cmd": "face", "who": "pask", "dir": "left"},
+          {"cmd": "move", "who": "varga", "to": [12, 8]}, {"cmd": "move", "who": "varga", "to": [12, 6]}, {"cmd": "say", "who": "varga", "text": "Lower your weapon, Sergeant."}, {"cmd": "emote", "who": "pask", "icon": "sweat"}],
+    "8": [{"cmd": "say", "who": "varga", "text": "Dree."}, {"cmd": "wait", "ms": 900}, {"cmd": "emote", "who": "dree", "icon": "..."},
+          {"cmd": "say", "who": "osric", "text": "You have no rank. You are a prisoner on paper."}, {"cmd": "say", "who": "varga", "text": "I never needed rank for this, Lys. I trained them."},
+          {"cmd": "spawn", "id": "sefa", "at": [0, 4], "face": "right"}, {"cmd": "spawn", "id": "guard1", "kind": "rebel", "at": [0, 9], "face": "right"},
+          {"cmd": "move", "who": "sefa", "to": [4, 5]}, {"cmd": "emote", "who": "sefa", "icon": "sweat"}],
+    "9": [{"cmd": "move", "who": "guard1", "to": [3, 7]}, {"cmd": "face", "who": "osric", "dir": "right"}, {"cmd": "emote", "who": "osric", "icon": "music"}, {"cmd": "despawn", "who": "osric"},
+          {"cmd": "despawn", "who": "pask"}, {"cmd": "despawn", "who": "dree"}, {"cmd": "move", "who": "varga", "to": [16, 6]},
+          {"cmd": "say", "who": "varga", "text": "Whatever you build will be obeyed by people trained to obey."}, {"cmd": "say", "who": "varga", "text": "That is the real machine. It always was."}],
+    "10": [{"cmd": "time", "time": "dawn"}, {"cmd": "spawn", "id": "noor", "at": [0, 6], "face": "right"}, {"cmd": "move", "who": "noor", "to": [14, 6]},
+           {"cmd": "say", "who": "noor", "text": "From Sunder. Kade will deal with whoever holds the seed."}, {"cmd": "emote", "who": "pell", "icon": "zzz"},
+           {"cmd": "say", "who": "noor", "text": "So now we hold it. Now it is ours."}, {"cmd": "emote", "who": "ren", "icon": "..."}]
+  }
+}

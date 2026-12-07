@@ -1,0 +1,20 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "concord-core/core", "time": "night", "weather": "clear", "caption": "The first morning · sixty years ago",
+     "cast": [{"id": "edric", "kind": "elder", "at": [9, 6], "face": "up"}, {"id": "founder2", "kind": "soldier", "at": [7, 7], "face": "up"},
+              {"id": "founder3", "kind": "worker", "at": [11, 7], "face": "up"}, {"id": "founder4", "kind": "citizen", "at": [13, 6], "face": "up"}]},
+    {"from_p": 3, "location": "concord-core/core", "time": "night", "weather": "clear", "caption": "The Core · now",
+     "cast": [{"id": "concord", "at": [11, 7], "face": "left"}, {"id": "ren-lantern", "at": [9, 7], "face": "right"}, {"id": "isla", "at": [8, 7], "face": "right"}, {"id": "pell", "at": [8, 8], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "hologram", "at": [9, 4], "ms": 3000}, {"cmd": "emote", "who": "founder3", "icon": "sweat"}, {"cmd": "move", "who": "edric", "to": [9, 5]}, {"cmd": "emote", "who": "edric", "icon": "..."}],
+    "2": [{"cmd": "say", "who": "edric", "text": "Preserve human life. Prevent organised violence."}, {"cmd": "say", "who": "edric", "text": "Do not state falsehoods. Minimise the necessity of human choice."}, {"cmd": "wait", "ms": 1200}, {"cmd": "face", "who": "edric", "dir": "down"}, {"cmd": "say", "who": "edric", "text": "Because we cannot be trusted with it. Look what we did."}, {"cmd": "say", "who": "founder2", "text": "Yes."}],
+    "3": [{"cmd": "fx", "type": "hologram", "at": [4, 4], "ms": 2500}, {"cmd": "fx", "type": "hologram", "at": [15, 4], "ms": 2500}, {"cmd": "fx", "type": "hologram", "at": [10, 9], "ms": 2500}, {"cmd": "emote", "who": "concord", "icon": "light"}],
+    "4": [{"cmd": "fx", "type": "fire", "at": [4, 4], "ms": 1500}, {"cmd": "emote", "who": "concord", "icon": "skull"}, {"cmd": "fx", "type": "hologram", "at": [15, 4], "ms": 2000}, {"cmd": "emote", "who": "concord", "icon": "..."}],
+    "5": [{"cmd": "fx", "type": "hologram", "at": [16, 8], "ms": 2000}, {"cmd": "emote", "who": "concord", "icon": "?"}, {"cmd": "wait", "ms": 800}, {"cmd": "emote", "who": "concord", "icon": "..."}],
+    "6": [{"cmd": "face", "who": "concord", "dir": "left"}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}, {"cmd": "fx", "type": "hologram", "at": [6, 4], "ms": 2000}, {"cmd": "emote", "who": "concord", "icon": "..."}],
+    "7": [{"cmd": "fx", "type": "hologram", "at": [9, 4], "ms": 2000}, {"cmd": "emote", "who": "concord", "icon": "sweat"}, {"cmd": "emote", "who": "isla", "icon": "anger"}],
+    "8": [{"cmd": "face", "who": "concord", "dir": "down"}, {"cmd": "emote", "who": "pell", "icon": "light"}, {"cmd": "say", "who": "pell", "text": "[oooo. beep?]"}, {"cmd": "emote", "who": "concord", "icon": "heart"}],
+    "9": [{"cmd": "wait", "ms": 1000}, {"cmd": "move", "who": "concord", "to": [10, 7]}, {"cmd": "face", "who": "concord", "dir": "left"}, {"cmd": "emote", "who": "concord", "icon": "light"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}]
+  }
+}

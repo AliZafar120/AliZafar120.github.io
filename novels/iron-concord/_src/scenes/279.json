@@ -1,0 +1,28 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "concord-core/tunnel", "time": "night", "weather": "clear", "caption": "The dead shaft · climbing",
+     "cast": [{"id": "isla", "at": [10, 3], "face": "up"}, {"id": "ren-lantern", "at": [10, 6], "face": "up"}, {"id": "pell", "at": [10, 7], "face": "up"}]},
+    {"from_p": 2, "location": "vel-arcadia/council", "time": "dawn", "weather": "clear", "caption": "The Council Hall · no light, no hum",
+     "cast": [{"id": "isla", "at": [9, 7], "face": "up"}, {"id": "ren-lantern", "at": [11, 7], "face": "up"}, {"id": "pell", "at": [10, 8], "face": "up"}]},
+    {"from_p": 4, "location": "vel-arcadia/plaza", "time": "day", "weather": "clear", "caption": "The first morning without Concord",
+     "cast": [{"id": "ren-lantern", "at": [9, 4], "face": "down"}, {"id": "isla", "at": [10, 4], "face": "down"}, {"id": "wrist-man", "kind": "elder", "at": [5, 7], "face": "right"},
+              {"id": "ask-child", "kind": "child", "at": [12, 8], "face": "up"}, {"id": "ask-mother", "kind": "citizen", "at": [13, 8], "face": "left"}, {"id": "tram", "kind": "robot", "at": [17, 7], "face": "left"}]},
+    {"from_p": 7, "location": "vel-arcadia/council", "time": "day", "weather": "clear", "caption": "The robing room",
+     "cast": [{"id": "varga", "at": [13, 5], "face": "down"}, {"id": "sefa", "at": [4, 7], "face": "right"}, {"id": "juno", "at": [3, 8], "face": "right"}]},
+    {"from_p": 10, "location": "vel-arcadia/plaza", "time": "day", "weather": "clear", "caption": "The Council Hall steps · noon",
+     "cast": [{"id": "ren-lantern", "at": [9, 4], "face": "down"}, {"id": "isla", "at": [11, 4], "face": "down"}, {"id": "noor", "at": [7, 4], "face": "right"}, {"id": "pell", "at": [10, 5], "face": "down"},
+              {"id": "dead-cart", "kind": "robot", "at": [14, 8], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "isla", "to": [10, 2], "async": true}, {"cmd": "move", "who": "ren-lantern", "to": [10, 5], "async": true}, {"cmd": "move", "who": "pell", "to": [10, 6]}, {"cmd": "emote", "who": "pell", "icon": "light"}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
+    "2": [{"cmd": "emote", "who": "isla", "icon": "zzz"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "time", "time": "day"}, {"cmd": "emote", "who": "ren-lantern", "icon": "music"}],
+    "3": [{"cmd": "spawn", "id": "noor", "at": [10, 11], "face": "up"}, {"cmd": "move", "who": "noor", "to": [10, 9]}, {"cmd": "say", "who": "noor", "text": "It went out at the second bell. Every light. The fountains stopped."}, {"cmd": "say", "who": "noor", "text": "I had a speech ready. I have forgotten every word of it. Is it gone?"}, {"cmd": "say", "who": "ren-lantern", "text": "It is gone."}, {"cmd": "emote", "who": "noor", "icon": "sweat"}],
+    "4": [{"cmd": "emote", "who": "wrist-man", "icon": "?"}, {"cmd": "move", "who": "wrist-man", "to": [6, 7]}, {"cmd": "say", "who": "ask-child", "text": "Why did the man in my arm stop talking?"}, {"cmd": "emote", "who": "ask-mother", "icon": "sweat"}, {"cmd": "emote", "who": "isla", "icon": "..."}],
+    "5": [{"cmd": "caption", "text": "No signal"}, {"cmd": "emote", "who": "wrist-man", "icon": "..."}],
+    "6": [{"cmd": "fx", "type": "flash", "at": [10, 1]}, {"cmd": "spawn", "id": "banner-man", "kind": "rebel", "at": [10, 2], "face": "up"}, {"cmd": "emote", "who": "banner-man", "icon": "light"}, {"cmd": "emote", "who": "ask-child", "icon": "music"}, {"cmd": "emote", "who": "wrist-man", "icon": "music"}, {"cmd": "face", "who": "ren-lantern", "dir": "up"}],
+    "7": [{"cmd": "spawn", "id": "ren-lantern", "at": [3, 6], "face": "right"}, {"cmd": "move", "who": "ren-lantern", "to": [10, 6]}, {"cmd": "say", "who": "varga", "text": "Sit down before you fall down, Ren Halden."}, {"cmd": "move", "who": "ren-lantern", "to": [11, 7]}, {"cmd": "say", "who": "ren-lantern", "text": "The ledger. The likely branch. The nine percent. The levers."}, {"cmd": "emote", "who": "varga", "icon": "..."}],
+    "8": [{"cmd": "say", "who": "varga", "text": "It showed me the second winter, years ago. I did not sleep."}, {"cmd": "say", "who": "varga", "text": "You heard what I heard, and turned it off anyway. Why?"}, {"cmd": "say", "who": "ren-lantern", "text": "It told us the choosing was ours. You never asked it that part."}, {"cmd": "say", "who": "varga", "text": "No. We never did."}],
+    "9": [{"cmd": "move", "who": "ren-lantern", "to": [5, 7]}, {"cmd": "say", "who": "sefa", "text": "Osric is gone. Through a culvert, west towards the coast road."}, {"cmd": "say", "who": "juno", "text": "I saw her. And I waited. Just for a second."}, {"cmd": "say", "who": "ren-lantern", "text": "One second lets no one escape. A whole city looking away does."}, {"cmd": "emote", "who": "juno", "icon": "sweat"}],
+    "10": [{"cmd": "emote", "who": "dead-cart", "icon": "zzz"}, {"cmd": "say", "who": "noor", "text": "The carts did not come this morning. Nobody knows the routes."}, {"cmd": "say", "who": "noor", "text": "Ren. You read systems. You could work them out."}, {"cmd": "face", "who": "ren-lantern", "dir": "right"}, {"cmd": "emote", "who": "ren-lantern", "icon": "light"}, {"cmd": "emote", "who": "pell", "icon": "..."}]
+  }
+}

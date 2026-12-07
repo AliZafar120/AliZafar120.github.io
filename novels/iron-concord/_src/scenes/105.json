@@ -1,0 +1,22 @@
+{"scenes":[
+{"from_p":1,"location":"greywater/train","time":"day","weather":"fog","caption":"The line into Greywater",
+ "cast":[{"id":"ren-warden","at":[9,6],"face":"down"},{"id":"pell","at":[10,6],"face":"down"},{"id":"passenger","kind":"citizen","at":[15,7],"face":"left"}]},
+{"from_p":4,"location":"greywater/street","time":"day","weather":"fog","caption":"Greywater · the old town",
+ "cast":[{"id":"ren-warden","at":[0,7],"face":"right"},{"id":"pell","at":[0,8],"face":"right"},{"id":"medic-a","kind":"citizen","at":[12,5],"face":"left"},{"id":"archivist","kind":"elder","at":[16,8],"face":"left"},{"id":"canal-drone","kind":"drone","at":[19,4],"face":"left"}]},
+{"from_p":6,"location":"greywater/home","time":"day","weather":"fog","caption":"Civic Infirmary · Dr. Tamsin Veyl",
+ "cast":[{"id":"ren-warden","at":[7,6],"face":"right"},{"id":"veyl","kind":"elder","at":[11,6],"face":"left"},{"id":"pell","at":[8,7],"face":"right"}]},
+{"from_p":10,"location":"greywater/street","time":"day","weather":"fog","caption":"The Infirmary courtyard",
+ "cast":[{"id":"ren-warden","at":[4,6],"face":"right"},{"id":"pell","at":[3,7],"face":"right"}]}
+],
+"beats":{
+"1":[{"cmd":"weather","type":"fog"},{"cmd":"emote","who":"pell","icon":"sweat"},{"cmd":"face","who":"ren-warden","dir":"right"},{"cmd":"caption","text":"Three hours and forty minutes a night"},{"cmd":"emote","who":"ren-warden","icon":"zzz"}],
+"2":[{"cmd":"emote","who":"ren-warden","icon":"..."},{"cmd":"caption","text":"The League Star, unopened"},{"cmd":"wait","ms":600},{"cmd":"emote","who":"ren-warden","icon":"light"}],
+"3":[{"cmd":"fx","type":"flash","at":[9,5]},{"cmd":"caption","text":"STANDARD EVALUATION · GREYWATER CIVIC INFIRMARY"}],
+"4":[{"cmd":"move","who":"ren-warden","to":[8,7],"async":true},{"cmd":"move","who":"pell","to":[7,8]},{"cmd":"move","who":"medic-a","to":[3,5]},{"cmd":"move","who":"canal-drone","to":[2,4]},{"cmd":"emote","who":"archivist","icon":"..."},{"cmd":"face","who":"ren-warden","dir":"up"}],
+"5":[{"cmd":"move","who":"ren-warden","to":[12,7]},{"cmd":"face","who":"ren-warden","dir":"up"},{"cmd":"caption","text":"Whoever comes, we keep."},{"cmd":"emote","who":"ren-warden","icon":"..."},{"cmd":"move","who":"ren-warden","to":[12,4]}],
+"6":[{"cmd":"say","who":"veyl","text":"I am Dr. Tamsin Veyl. You are not in any trouble."},{"cmd":"say","who":"veyl","text":"Have you eaten?"},{"cmd":"say","who":"ren-warden","text":"Yes."},{"cmd":"emote","who":"veyl","icon":"..."},{"cmd":"emote","who":"ren-warden","icon":"heart"}],
+"7":[{"cmd":"say","who":"veyl","text":"How do you sleep?"},{"cmd":"say","who":"ren-warden","text":"Well enough."},{"cmd":"say","who":"veyl","text":"Your robot disagrees. Three hours and forty minutes."},{"cmd":"say","who":"veyl","text":"Nobody arrests their brother and sleeps well afterwards."},{"cmd":"emote","who":"pell","icon":"!"}],
+"8":[{"cmd":"emote","who":"ren-warden","icon":"..."},{"cmd":"say","who":"ren-warden","text":"The faces come back at the second bell. One at a time."},{"cmd":"say","who":"veyl","text":"You know they are alive. Because of what you did."},{"cmd":"say","who":"ren-warden","text":"I know. That is why I cannot sleep."}],
+"9":[{"cmd":"move","who":"veyl","to":[10,6]},{"cmd":"say","who":"veyl","text":"Walk an hour a day. Nobody can see your face in the fog."},{"cmd":"say","who":"veyl","text":"Your brother came through Greywater, in the winter."},{"cmd":"emote","who":"ren-warden","icon":"!"}],
+"10":[{"cmd":"spawn","id":"grey-van","kind":"robot","at":[19,4],"face":"left"},{"cmd":"move","who":"grey-van","to":[12,4]},{"cmd":"emote","who":"ren-warden","icon":"!"},{"cmd":"caption","text":"GREYWATER NEURAL SERVICES"},{"cmd":"move","who":"grey-van","to":[12,0]},{"cmd":"despawn","who":"grey-van"},{"cmd":"weather","type":"fog"},{"cmd":"emote","who":"ren-warden","icon":"..."}]
+}}

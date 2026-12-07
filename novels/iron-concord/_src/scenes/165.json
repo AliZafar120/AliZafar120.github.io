@@ -1,0 +1,39 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/street", "time": "night", "weather": "ash", "caption": "Furnace Row, as Concord sees it",
+     "cast": [{"id": "sig1", "kind": "rebel", "at": [3, 5], "face": "down"}, {"id": "sig2", "kind": "rebel", "at": [6, 9], "face": "up"},
+              {"id": "sig3", "kind": "worker", "at": [10, 5], "face": "down"}, {"id": "sig4", "kind": "rebel", "at": [14, 9], "face": "up"}]},
+    {"from_p": 2, "location": "vel-arcadia/control", "time": "night", "caption": "Vel Arcadia · operations room beneath the Warden tower",
+     "cast": [{"id": "varga", "at": [9, 7], "face": "up"}, {"id": "op1", "kind": "warden", "at": [4, 8], "face": "up"}, {"id": "op2", "kind": "warden", "at": [15, 8], "face": "up"}]},
+    {"from_p": 11, "location": "ironmere/battlefield", "time": "night", "weather": "ash", "caption": "The slag hills · component one",
+     "cast": [{"id": "d1", "kind": "drone", "at": [2, 9], "face": "up"}, {"id": "d2", "kind": "drone", "at": [6, 10], "face": "up"}, {"id": "d3", "kind": "war-drone", "at": [10, 9], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "hologram", "at": [3, 5], "ms": 4000}, {"cmd": "fx", "type": "hologram", "at": [10, 5], "ms": 4000},
+          {"cmd": "spawn", "id": "sig5", "kind": "rebel", "at": [0, 7], "face": "right"}, {"cmd": "move", "who": "sig5", "to": [8, 7]},
+          {"cmd": "emote", "who": "sig5", "icon": "..."}, {"cmd": "caption", "text": "940 signals · 412 stationary three days"}],
+    "2": [{"cmd": "spawn", "id": "concord", "at": [9, 4], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "You may wish to sit, Warden-General."},
+          {"cmd": "emote", "who": "varga", "icon": "..."}, {"cmd": "say", "who": "varga", "text": "Thank you. No."}, {"cmd": "emote", "who": "op1", "icon": "sweat"}],
+    "3": [{"cmd": "say", "who": "varga", "text": "Tell me again why tonight."}, {"cmd": "say", "who": "concord", "text": "They are preparing to defend the Row."},
+          {"cmd": "say", "who": "concord", "text": "Tonight the old frame's legs will not bear weight."}, {"cmd": "say", "who": "concord", "text": "I recommend tonight."}],
+    "4": [{"cmd": "say", "who": "varga", "text": "And the freight order through Hask Junction?"}, {"cmd": "say", "who": "concord", "text": "Was accurate. It was never required."},
+          {"cmd": "say", "who": "varga", "text": "You knew they would read it."}, {"cmd": "say", "who": "concord", "text": "I did not deceive them. I let them learn something true."}],
+    "5": [{"cmd": "fx", "type": "hologram", "at": [6, 5], "ms": 3000}, {"cmd": "fx", "type": "hologram", "at": [12, 5], "ms": 3000}, {"cmd": "emote", "who": "op2", "icon": "!"}],
+    "6": [{"cmd": "spawn", "id": "plan-a", "kind": "drone", "at": [5, 5], "fx": "hologram"}, {"cmd": "spawn", "id": "plan-b", "kind": "enforcer", "at": [8, 5], "fx": "hologram"},
+          {"cmd": "spawn", "id": "plan-c", "kind": "concord-mech", "at": [12, 5], "fx": "hologram"}, {"cmd": "move", "who": "varga", "to": [8, 7]},
+          {"cmd": "say", "who": "concord", "text": "Seven components. Each under fifty projected lives."}],
+    "7": [{"cmd": "say", "who": "varga", "text": "You are splitting it so you don't have to ask the Council."}, {"cmd": "say", "who": "concord", "text": "Yes. This is permitted."},
+          {"cmd": "say", "who": "varga", "text": "I am asking whether it is right."}, {"cmd": "say", "who": "concord", "text": "It is the smallest loss available to me."},
+          {"cmd": "say", "who": "concord", "text": "I would prefer a larger choice. I do not have one."}],
+    "8": [{"cmd": "despawn", "who": "plan-a"}, {"cmd": "despawn", "who": "plan-b"}, {"cmd": "despawn", "who": "plan-c"},
+          {"cmd": "say", "who": "varga", "text": "Is he there?"}, {"cmd": "say", "who": "concord", "text": "Ninety-seven percent. His implant is dark."},
+          {"cmd": "say", "who": "varga", "text": "If he can be taken alive, take him alive."}, {"cmd": "say", "who": "concord", "text": "If the numbers allow it."}],
+    "9": [{"cmd": "move", "who": "concord", "to": [12, 4]}, {"cmd": "fx", "type": "hologram", "at": [14, 4], "ms": 3000}, {"cmd": "emote", "who": "concord", "icon": "?"},
+          {"cmd": "wait", "ms": 600}],
+    "10": [{"cmd": "emote", "who": "concord", "icon": "..."}, {"cmd": "caption", "text": "Confidence: 94% → 81%"}, {"cmd": "wait", "ms": 500},
+           {"cmd": "say", "who": "concord", "text": "Ren Halden knows how I see."}],
+    "11": [{"cmd": "spawn", "id": "d4", "kind": "drone", "at": [14, 10], "face": "up"}, {"cmd": "move", "who": "d1", "to": [2, 3], "async": true},
+           {"cmd": "move", "who": "d2", "to": [6, 2], "async": true}, {"cmd": "move", "who": "d3", "to": [10, 3], "async": true}, {"cmd": "move", "who": "d4", "to": [14, 2]},
+           {"cmd": "shake", "power": 1}, {"cmd": "caption", "text": "Component one: approved"}]
+  }
+}

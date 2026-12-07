@@ -8,3 +8,4 @@ leetgpu/sessions/
 conferences/**/*.pdf
 leetcode/**/*.pdf
 _playtest/
+__pycache__/

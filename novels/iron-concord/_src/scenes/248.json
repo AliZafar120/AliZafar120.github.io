@@ -1,0 +1,26 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/home", "time": "night", "weather": "clear", "caption": "The Halden house · Juno's room",
+     "cast": [{"id": "juno", "at": [14, 4], "face": "up"}, {"id": "grey-guard", "kind": "citizen", "at": [3, 8], "face": "right"}]},
+    {"from_p": 4, "location": "vel-arcadia/garden", "time": "night", "weather": "clear", "caption": "The Halden garden · second bell",
+     "cast": [{"id": "juno", "at": [3, 3], "face": "down"}]},
+    {"from_p": 5, "location": "vel-arcadia/academy", "time": "night", "weather": "clear", "caption": "The Warden Academy · a shelter",
+     "cast": [{"id": "juno", "at": [1, 9], "face": "right"}, {"id": "fam1", "kind": "citizen", "at": [5, 6], "face": "down"}, {"id": "fam2", "kind": "child", "at": [6, 7], "face": "down"},
+              {"id": "fam3", "kind": "elder", "at": [9, 5], "face": "down"}, {"id": "fam4", "kind": "citizen", "at": [12, 7], "face": "left"},
+              {"id": "fam5", "kind": "child", "at": [13, 8], "face": "up"}, {"id": "fam6", "kind": "elder", "at": [15, 6], "face": "left"}]},
+    {"from_p": 10, "location": "vel-arcadia/street", "time": "night", "weather": "clear", "caption": "The Archivists' Steps",
+     "cast": [{"id": "juno", "at": [2, 8], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "fire", "at": [16, 1], "ms": 4000}, {"cmd": "emote", "who": "juno", "icon": "..."}, {"cmd": "move", "who": "juno", "to": [15, 4]}, {"cmd": "face", "who": "juno", "dir": "up"}],
+    "2": [{"cmd": "emote", "who": "grey-guard", "icon": "..."}, {"cmd": "face", "who": "juno", "dir": "left"}, {"cmd": "move", "who": "juno", "to": [6, 7]}, {"cmd": "face", "who": "grey-guard", "dir": "right"}, {"cmd": "move", "who": "juno", "to": [14, 5]}, {"cmd": "emote", "who": "juno", "icon": "anger"}],
+    "3": [{"cmd": "spawn", "id": "mira", "kind": "worker", "at": [3, 10], "face": "right"}, {"cmd": "move", "who": "juno", "to": [6, 9]}, {"cmd": "emote", "who": "mira", "icon": "sweat"}, {"cmd": "despawn", "who": "mira"}, {"cmd": "move", "who": "juno", "to": [14, 5]}, {"cmd": "emote", "who": "juno", "icon": "heart"}, {"cmd": "say", "who": "juno", "text": "Stay away from Osric's people. I am coming. Eat something."}, {"cmd": "emote", "who": "grey-guard", "icon": "zzz"}],
+    "4": [{"cmd": "move", "who": "juno", "to": [3, 7]}, {"cmd": "spawn", "id": "edric-statue", "kind": "elder", "at": [10, 6], "face": "down"}, {"cmd": "move", "who": "juno", "to": [9, 7]}, {"cmd": "face", "who": "juno", "dir": "up"}, {"cmd": "emote", "who": "juno", "icon": "..."}, {"cmd": "move", "who": "juno", "to": [19, 7]}],
+    "5": [{"cmd": "spawn", "id": "patrol1", "kind": "warden", "at": [16, 5], "face": "left"}, {"cmd": "move", "who": "patrol1", "to": [19, 5], "async": true}, {"cmd": "move", "who": "juno", "to": [3, 9]}, {"cmd": "emote", "who": "juno", "icon": "sweat"}, {"cmd": "despawn", "who": "patrol1"}],
+    "6": [{"cmd": "move", "who": "juno", "to": [7, 9]}, {"cmd": "emote", "who": "fam2", "icon": "zzz"}, {"cmd": "emote", "who": "fam5", "icon": "zzz"}, {"cmd": "spawn", "id": "concord", "at": [10, 4], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "You are safe. Rest now."}, {"cmd": "emote", "who": "juno", "icon": "sweat"}],
+    "7": [{"cmd": "move", "who": "juno", "to": [10, 7]}, {"cmd": "face", "who": "juno", "dir": "up"}, {"cmd": "say", "who": "concord", "text": "Good evening, Juno Halden. You are a long way from your bed."}, {"cmd": "say", "who": "juno", "text": "Why did she bring them all here?"}, {"cmd": "say", "who": "concord", "text": "An army that must cross the Academy will be slower to fire."}, {"cmd": "say", "who": "concord", "text": "You should go home now."}, {"cmd": "despawn", "who": "concord"}],
+    "8": [{"cmd": "move", "who": "juno", "to": [17, 7]}, {"cmd": "spawn", "id": "corwin-dell", "kind": "citizen", "at": [18, 4], "face": "up"}, {"cmd": "fx", "type": "hologram", "at": [18, 3], "ms": 4000}, {"cmd": "face", "who": "juno", "dir": "up"}, {"cmd": "emote", "who": "juno", "icon": "?"}],
+    "9": [{"cmd": "say", "who": "corwin-dell", "text": "Priority to the Warden-General, under the Councillor's seal."}, {"cmd": "say", "who": "corwin-dell", "text": "Assault at the fourth bell, Weavers' Gate. Feint at the Halden Steps."}, {"cmd": "say", "who": "corwin-dell", "text": "Source: their own political chief."}, {"cmd": "emote", "who": "juno", "icon": "!"}, {"cmd": "move", "who": "juno", "to": [17, 9]}],
+    "10": [{"cmd": "move", "who": "juno", "to": [9, 8]}, {"cmd": "spawn", "id": "varga", "at": [14, 5], "face": "left"}, {"cmd": "emote", "who": "juno", "icon": "!"}, {"cmd": "face", "who": "juno", "dir": "right"}, {"cmd": "move", "who": "varga", "to": [12, 7]}, {"cmd": "say", "who": "varga", "text": "Juno Halden. I think you had better come with me."}, {"cmd": "emote", "who": "juno", "icon": "sweat"}]
+  }
+}

@@ -1,0 +1,21 @@
+{"scenes":[
+{"from_p":1,"location":"saltreach/harbor","time":"dawn","weather":"clear","caption":"Saltreach · the inner quay, morning",
+ "cast":[{"id":"varga","at":[16,6],"face":"left"},{"id":"ren-warden","at":[5,5],"face":"right"},{"id":"family","kind":"citizen","at":[10,7],"face":"up"}]},
+{"from_p":2,"location":"saltreach/street","time":"day","weather":"clear","caption":"Up toward the customs house",
+ "cast":[{"id":"varga","at":[2,7],"face":"right"},{"id":"ren-warden","at":[2,8],"face":"right"}]},
+{"from_p":3,"location":"saltreach/harbor","time":"day","weather":"clear","caption":"The deck of the Kittiwake, noon",
+ "cast":[{"id":"ren-warden","at":[6,3],"face":"down"},{"id":"varga","at":[6,4],"face":"down"},{"id":"dax-warden","at":[13,7],"face":"left"},{"id":"coby","kind":"child","at":[14,7],"face":"left"},{"id":"odile","kind":"elder","at":[15,8],"face":"left"},
+  {"id":"fisher-red","kind":"elder","at":[18,7],"face":"left"},{"id":"mother","kind":"citizen","at":[3,8],"face":"up"}]}
+],
+"beats":{
+"1":[{"cmd":"move","who":"varga","to":[12,6]},{"cmd":"emote","who":"family","icon":"!"},{"cmd":"move","who":"varga","to":[7,5]},{"cmd":"say","who":"varga","text":"I read your report on the launch. It was honest."},{"cmd":"say","who":"varga","text":"I am sorry that it had to be."},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"2":[{"cmd":"move","who":"varga","to":[12,7],"async":true},{"cmd":"move","who":"ren-warden","to":[11,8]},{"cmd":"say","who":"varga","text":"The Council is frightened of a city that says no."},{"cmd":"say","who":"varga","text":"I taught you both. I know what you are each made of."},{"cmd":"emote","who":"ren-warden","icon":"sweat"}],
+"3":[{"cmd":"move","who":"varga","to":[11,4]},{"cmd":"move","who":"varga","to":[11,7]},{"cmd":"emote","who":"mother","icon":"!"},{"cmd":"face","who":"dax-warden","dir":"left"},{"cmd":"emote","who":"dax-warden","icon":"!"},{"cmd":"emote","who":"varga","icon":"..."}],
+"4":[{"cmd":"say","who":"varga","text":"Withdraw your objection and come ashore. You keep your standing."},{"cmd":"say","who":"varga","text":"The children will be brought off by hand first. I give you my word."},{"cmd":"say","who":"varga","text":"Come ashore, Dax. There is nothing left here to win."}],
+"5":[{"cmd":"face","who":"dax-warden","dir":"right"},{"cmd":"say","who":"dax-warden","text":"The Commander keeps her word. Get your children ashore."},{"cmd":"emote","who":"fisher-red","icon":"..."},{"cmd":"emote","who":"odile","icon":"..."}],
+"6":[{"cmd":"face","who":"dax-warden","dir":"left"},{"cmd":"say","who":"dax-warden","text":"But I will not come with you. Thank you, Commander. But no."},{"cmd":"say","who":"varga","text":"You will fall below two hundred. You know what that means."},{"cmd":"say","who":"dax-warden","text":"Do it without me. Do it in your own name."}],
+"7":[{"cmd":"emote","who":"varga","icon":"..."},{"cmd":"say","who":"varga","text":"Then I will. In my own name."},{"cmd":"say","who":"varga","text":"Section forty review to be heard now, by Concord, on this deck."},{"cmd":"spawn","id":"concord","at":[12,4],"fx":"hologram"},{"cmd":"emote","who":"coby","icon":"?"}],
+"8":[{"cmd":"say","who":"concord","text":"You have refused lawful orders. You have also saved a life."},{"cmd":"say","who":"concord","text":"I do not doubt your sincerity. Sincerity is not the measure."},{"cmd":"say","who":"concord","text":"I hope that where you go, you will find peace."},{"cmd":"despawn","who":"concord"},{"cmd":"emote","who":"ren-warden","icon":"sweat"}],
+"9":[{"cmd":"fx","type":"flash","at":[13,6]},{"cmd":"caption","text":"D. HALDEN · 438 → 187 · REASSIGNMENT PROTOCOL"}],
+"10":[{"cmd":"emote","who":"fisher-red","icon":"..."},{"cmd":"emote","who":"mother","icon":"sweat"},{"cmd":"say","who":"coby","text":"What does the number mean?"},{"cmd":"face","who":"dax-warden","dir":"right"},{"cmd":"move","who":"varga","to":[7,4]},{"cmd":"say","who":"varga","text":"Dawn, the day after tomorrow. Concord will name the arresting officer."},{"cmd":"say","who":"varga","text":"Go and sleep, Ren. You are going to need to be awake."}]
+}}

@@ -1,0 +1,23 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/tunnel", "time": "night", "weather": "clear", "caption": "The Ninth Cutting, under the east wall",
+     "cast": [{"id": "ren-warden", "at": [9, 3], "face": "down"}, {"id": "dax-warden", "at": [10, 3], "face": "down"}, {"id": "kask", "kind": "warden", "at": [8, 3], "face": "down"},
+              {"id": "w1", "kind": "warden", "at": [11, 3], "face": "down"}, {"id": "pell", "at": [9, 4], "face": "down"},
+              {"id": "enf-w", "kind": "enforcer", "at": [0, 5], "face": "right"}, {"id": "enf-e", "kind": "enforcer", "at": [19, 5], "face": "left"}]},
+    {"from_p": 3, "location": "ironmere/tunnel", "time": "night", "weather": "clear", "caption": "The ration train",
+     "cast": [{"id": "ren-warden", "at": [9, 3], "face": "down"}, {"id": "dax-warden", "at": [10, 3], "face": "down"}, {"id": "kask", "kind": "warden", "at": [8, 3], "face": "down"},
+              {"id": "w1", "kind": "warden", "at": [11, 3], "face": "down"}, {"id": "train", "kind": "robot", "at": [0, 6], "face": "right"}, {"id": "driver", "kind": "elder", "at": [1, 6], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "emote", "who": "ren-warden", "icon": "..."}, {"cmd": "fx", "type": "smoke", "at": [14, 6], "ms": 2000}, {"cmd": "emote", "who": "pell", "icon": "?"}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}],
+    "2": [{"cmd": "fx", "type": "flash", "at": [0, 5]}, {"cmd": "emote", "who": "enf-w", "icon": "light"}, {"cmd": "emote", "who": "enf-e", "icon": "light"}, {"cmd": "caption", "text": "The obvious trap, lit like bonfires. The real one waits in the dark."}, {"cmd": "emote", "who": "kask", "icon": "..."}],
+    "3": [{"cmd": "move", "who": "train", "to": [14, 6], "async": true}, {"cmd": "move", "who": "driver", "to": [15, 6]}, {"cmd": "fx", "type": "explosion", "at": [18, 6]}, {"cmd": "shake", "power": 3}, {"cmd": "fx", "type": "sparks", "at": [15, 6], "ms": 1200}, {"cmd": "emote", "who": "driver", "icon": "!"}],
+    "4": [{"cmd": "spawn", "id": "r1", "kind": "rebel", "at": [16, 8], "face": "left"}, {"cmd": "spawn", "id": "r2", "kind": "rebel", "at": [12, 8], "face": "right"}, {"cmd": "spawn", "id": "r3", "kind": "rebel", "at": [6, 8], "face": "right"}, {"cmd": "move", "who": "driver", "to": [16, 9]}, {"cmd": "spawn", "id": "carwarden", "kind": "warden", "at": [12, 7], "face": "down"}, {"cmd": "say", "who": "carwarden", "text": "Down. Now."}],
+    "5": [{"cmd": "fx", "type": "gunfire", "at": [12, 7], "to": [12, 8]}, {"cmd": "fx", "type": "gunfire", "at": [16, 8], "to": [12, 7], "async": true}, {"cmd": "shake", "power": 2}, {"cmd": "move", "who": "r1", "to": [10, 8], "async": true}, {"cmd": "move", "who": "r3", "to": [9, 8]}, {"cmd": "say", "who": "kask", "text": "Now."}, {"cmd": "move", "who": "ren-warden", "to": [9, 5]}, {"cmd": "move", "who": "kask", "to": [8, 5], "async": true}, {"cmd": "move", "who": "dax-warden", "to": [10, 5]}],
+    "6": [{"cmd": "spawn", "id": "boy", "kind": "child", "at": [9, 7], "face": "up"}, {"cmd": "emote", "who": "boy", "icon": "sweat"}, {"cmd": "fx", "type": "gunfire", "at": [8, 5], "to": [9, 8]}, {"cmd": "despawn", "who": "r3"}, {"cmd": "move", "who": "r1", "to": [10, 6]}, {"cmd": "emote", "who": "dax-warden", "icon": "anger"}, {"cmd": "fx", "type": "gunfire", "at": [12, 7], "to": [12, 8]}, {"cmd": "despawn", "who": "r2"}],
+    "7": [{"cmd": "fx", "type": "smoke", "at": [10, 7], "ms": 2500}, {"cmd": "emote", "who": "r1", "icon": "sweat"}, {"cmd": "emote", "who": "w1", "icon": "anger"}, {"cmd": "caption", "text": "Eight prisoners. Two dead. No Wardens lost."}, {"cmd": "emote", "who": "ren-warden", "icon": "?"}],
+    "8": [{"cmd": "say", "who": "dax-warden", "text": "He is not here. Kade. He is not here."}, {"cmd": "say", "who": "kask", "text": "He sent them in and he did not come."}, {"cmd": "fx", "type": "hologram", "at": [9, 4], "ms": 1500}, {"cmd": "emote", "who": "driver", "icon": "sweat"}, {"cmd": "emote", "who": "ren-warden", "icon": "light"}],
+    "9": [{"cmd": "move", "who": "ren-warden", "to": [9, 9]}, {"cmd": "move", "who": "ren-warden", "to": [16, 9]}, {"cmd": "move", "who": "dax-warden", "to": [10, 9]}, {"cmd": "move", "who": "dax-warden", "to": [14, 9]}, {"cmd": "face", "who": "ren-warden", "dir": "right"}],
+    "10": [{"cmd": "spawn", "id": "kade", "at": [19, 8], "face": "left"}, {"cmd": "move", "who": "ren-warden", "to": [17, 8]}, {"cmd": "emote", "who": "kade", "icon": "music"}, {"cmd": "say", "who": "kade", "text": "Ren Halden. At last."}, {"cmd": "say", "who": "kade", "text": "You know, you have her eyes."}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}]
+  }
+}

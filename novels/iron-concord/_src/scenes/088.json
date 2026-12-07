@@ -1,0 +1,21 @@
+{"scenes":[
+{"from_p":1,"location":"saltreach/harbor","time":"dawn","weather":"clear","caption":"Saltreach · Lowquay pier, dawn",
+ "cast":[{"id":"ren-warden","at":[4,5],"face":"right"},{"id":"dax-warden","at":[6,5],"face":"right"},{"id":"sw1","kind":"warden","at":[3,4],"face":"right"},{"id":"sw2","kind":"warden","at":[7,4],"face":"right"},
+  {"id":"fisher1","kind":"worker","at":[12,7],"face":"up"},{"id":"fisher2","kind":"citizen","at":[16,6],"face":"up"}]},
+{"from_p":5,"location":"saltreach/harbor","time":"dawn","weather":"clear","caption":"The inner quay",
+ "cast":[{"id":"ren-warden","at":[2,6],"face":"right"},{"id":"odile","kind":"elder","at":[11,6],"face":"left"},{"id":"coby","kind":"child","at":[13,5],"face":"left"},{"id":"silas","kind":"worker","at":[15,4],"face":"left"},
+  {"id":"watcher1","kind":"citizen","at":[8,8],"face":"up"},{"id":"watcher2","kind":"worker","at":[17,7],"face":"left"}]}
+],
+"beats":{
+"1":[{"cmd":"spawn","id":"concord","at":[10,3],"fx":"hologram"},{"cmd":"face","who":"fisher1","dir":"up"},{"cmd":"emote","who":"fisher2","icon":"!"},{"cmd":"say","who":"concord","text":"Good morning, Lowquay. I have a difficult thing to ask of you."},{"cmd":"say","who":"concord","text":"Please listen to all of it before you decide how you feel."}],
+"2":[{"cmd":"say","who":"concord","text":"The cod run under the ice off Hollowmarch. Only your boats can reach them."},{"cmd":"say","who":"concord","text":"I know this is your home. I would not ask if there were a kinder answer."},{"cmd":"emote","who":"fisher1","icon":"sweat"},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"3":[{"cmd":"despawn","who":"concord"},{"cmd":"fx","type":"flash","at":[10,3]},{"cmd":"caption","text":"LOWQUAY FLEET REQUISITIONED · NOTICES ISSUED"}],
+"4":[{"cmd":"wait","ms":800},{"cmd":"emote","who":"fisher2","icon":"..."},{"cmd":"move","who":"fisher2","to":[19,6]},{"cmd":"face","who":"ren-warden","dir":"right"},{"cmd":"face","who":"dax-warden","dir":"left"},{"cmd":"move","who":"dax-warden","to":[16,5],"async":true},{"cmd":"move","who":"ren-warden","to":[4,7]}],
+"5":[{"cmd":"move","who":"ren-warden","to":[8,6]},{"cmd":"fx","type":"hologram","at":[8,5],"ms":2000},{"cmd":"emote","who":"ren-warden","icon":"!"},{"cmd":"caption","text":"Family separation authorised: skills requirement"}],
+"6":[{"cmd":"emote","who":"coby","icon":"?"},{"cmd":"move","who":"silas","to":[15,5]},{"cmd":"emote","who":"silas","icon":"..."},{"cmd":"face","who":"odile","dir":"left"},{"cmd":"wait","ms":500}],
+"7":[{"cmd":"say","who":"odile","text":"You are the Halden boy. The one with the machine that sees the future."},{"cmd":"move","who":"ren-warden","to":[10,6]},{"cmd":"say","who":"ren-warden","text":"Odile Teague, your household has been assigned a transfer."},{"cmd":"say","who":"ren-warden","text":"I am sorry for the disruption."},{"cmd":"emote","who":"odile","icon":"..."}],
+"8":[{"cmd":"say","who":"odile","text":"Sixty-one years I have mended nets on this quay."},{"cmd":"say","who":"odile","text":"I have never once asked anything of anyone."},{"cmd":"say","who":"odile","text":"And your machine writes down that this is a kindness."},{"cmd":"emote","who":"coby","icon":"sweat"}],
+"9":[{"cmd":"emote","who":"odile","icon":"anger"},{"cmd":"fx","type":"sparks","at":[11,7]},{"cmd":"emote","who":"coby","icon":"!"},{"cmd":"face","who":"watcher1","dir":"right"},{"cmd":"face","who":"watcher2","dir":"left"},{"cmd":"emote","who":"silas","icon":"!"},{"cmd":"emote","who":"ren-warden","icon":"sweat"}],
+"10":[{"cmd":"say","who":"ren-warden","text":"Your standing will fall. Destroying a notice is a mark."},{"cmd":"say","who":"odile","text":"Write it down, then. The Lowquay fleet is not going anywhere."},{"cmd":"face","who":"odile","dir":"right"},{"cmd":"say","who":"odile","text":"Silas. Ring the bell."}],
+"11":[{"cmd":"move","who":"silas","to":[18,4]},{"cmd":"shake","power":2},{"cmd":"caption","text":"The fleet bell rings again"},{"cmd":"move","who":"watcher1","to":[8,4],"async":true},{"cmd":"move","who":"watcher2","to":[19,8],"async":true},{"cmd":"spawn","id":"dax-warden","at":[16,8],"face":"left"},{"cmd":"emote","who":"dax-warden","icon":"!"},{"cmd":"fx","type":"smoke","at":[14,9],"ms":3000},{"cmd":"emote","who":"ren-warden","icon":"!"}]
+}}

@@ -1,0 +1,39 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "fringe/camp", "time": "day", "weather": "clear", "caption": "The Carcass",
+     "cast": [{"id": "ren", "at": [3, 8], "face": "right"}, {"id": "pell", "at": [2, 9], "face": "right"}, {"id": "hesk", "kind": "worker", "at": [9, 6], "face": "left"}, {"id": "dellie", "kind": "citizen", "at": [12, 5], "face": "down"}]},
+    {"from_p": 2, "location": "fringe/market", "time": "day", "weather": "clear", "caption": "Hollow Street · a harder kind of busy",
+     "cast": [{"id": "old-crane", "at": [10, 5], "face": "down"}, {"id": "ren", "at": [0, 7], "face": "right"}, {"id": "pell", "at": [0, 8], "face": "right"},
+              {"id": "corner1", "kind": "rebel", "at": [15, 8], "face": "left"}, {"id": "corner2", "kind": "worker", "at": [16, 9], "face": "left"}]},
+    {"from_p": 5, "location": "fringe/wasteland", "time": "dusk", "weather": "clear", "caption": "The burial ground beyond the dunes",
+     "cast": [{"id": "ren", "at": [4, 8], "face": "right"}, {"id": "old-crane", "at": [3, 8], "face": "right"}, {"id": "pell", "at": [4, 9], "face": "right"}]},
+    {"from_p": 6, "location": "fringe/market", "time": "night", "weather": "clear", "caption": "The fire by the standpipe",
+     "cast": [{"id": "ren", "at": [3, 6], "face": "right"}, {"id": "old-crane", "at": [2, 6], "face": "right"}, {"id": "pell", "at": [3, 7], "face": "right"},
+              {"id": "shale", "kind": "rebel", "at": [13, 6], "face": "left"}, {"id": "fitch", "kind": "child", "at": [10, 8], "face": "right"},
+              {"id": "youth1", "kind": "worker", "at": [12, 8], "face": "up"}, {"id": "youth2", "kind": "rebel", "at": [15, 8], "face": "up"}, {"id": "youth3", "kind": "citizen", "at": [11, 5], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "ren", "to": [7, 7]}, {"cmd": "say", "who": "hesk", "text": "She's out on salvage. Gone till dark."}, {"cmd": "face", "who": "hesk", "dir": "down"},
+          {"cmd": "emote", "who": "dellie", "icon": "..."}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "move", "who": "ren", "to": [0, 7]}],
+    "2": [{"cmd": "move", "who": "ren", "to": [9, 7]}, {"cmd": "move", "who": "pell", "to": [9, 8]}, {"cmd": "fx", "type": "fire", "at": [11, 6], "ms": 3000},
+          {"cmd": "say", "who": "old-crane", "text": "She'll come round. Or she won't. Either way, not today."}, {"cmd": "emote", "who": "corner1", "icon": "..."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "3": [{"cmd": "say", "who": "old-crane", "text": "Three weeks ago those boys were fixing kites."}, {"cmd": "say", "who": "ren", "text": "Kade Mercer."},
+          {"cmd": "emote", "who": "old-crane", "icon": "!"}, {"cmd": "say", "who": "old-crane", "text": "They bring meat off the southern convoys. They hand it out."},
+          {"cmd": "say", "who": "old-crane", "text": "They say the Lantern never should have put its hands up."}],
+    "4": [{"cmd": "say", "who": "ren", "text": "Is it true? That the Lantern shouldn't have?"}, {"cmd": "say", "who": "old-crane", "text": "I put my hands up, boy. Third night."},
+          {"cmd": "say", "who": "old-crane", "text": "They took the boy beside me to a clinic. He's a grandfather now."},
+          {"cmd": "say", "who": "old-crane", "text": "Kade doesn't want a lantern on a door. He wants a city."}, {"cmd": "emote", "who": "corner2", "icon": "anger"}],
+    "5": [{"cmd": "move", "who": "ren", "to": [10, 6]}, {"cmd": "move", "who": "old-crane", "to": [8, 7]}, {"cmd": "fx", "type": "fire", "at": [11, 5], "ms": 3000},
+          {"cmd": "caption", "text": "Mara Ashe · a cairn with a wrench for a flag"}, {"cmd": "say", "who": "old-crane", "text": "Isla. Every month. For nine years."},
+          {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "move", "who": "pell", "to": [11, 7]}, {"cmd": "emote", "who": "ren", "icon": "heart"}],
+    "6": [{"cmd": "fx", "type": "fire", "at": [13, 4], "persist": true}, {"cmd": "say", "who": "shale", "text": "They tried to poison your water. They'll try again."},
+          {"cmd": "emote", "who": "youth1", "icon": "anger"}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "say", "who": "old-crane", "text": "That's one of Kade's. Shale. Don't go near the fire."}],
+    "7": [{"cmd": "face", "who": "shale", "dir": "left"}, {"cmd": "emote", "who": "shale", "icon": "music"}, {"cmd": "say", "who": "shale", "text": "Well, now. The famous cadet. Out of his white."},
+          {"cmd": "move", "who": "shale", "to": [6, 6]}, {"cmd": "say", "who": "shale", "text": "Told the city it wasn't us. Then searched our carts."}, {"cmd": "say", "who": "shale", "text": "Which one are you? Kade wonders too."}],
+    "8": [{"cmd": "emote", "who": "pell", "icon": "sweat"}, {"cmd": "say", "who": "shale", "text": "Kade knows your father's name. Your brother's."},
+          {"cmd": "say", "who": "shale", "text": "The little sister in the yellow dress."}, {"cmd": "emote", "who": "ren", "icon": "anger"},
+          {"cmd": "say", "who": "shale", "text": "You'll have to decide which side of that wall your mother's buried on."}],
+    "9": [{"cmd": "move", "who": "shale", "to": [12, 6]}, {"cmd": "move", "who": "old-crane", "to": [0, 6], "async": true}, {"cmd": "move", "who": "ren", "to": [1, 6]},
+          {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "move", "who": "fitch", "to": [12, 7]}, {"cmd": "move", "who": "shale", "to": [12, 6], "face": "down"}, {"cmd": "emote", "who": "fitch", "icon": "..."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}]
+  }
+}

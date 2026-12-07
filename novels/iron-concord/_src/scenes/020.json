@@ -1,0 +1,41 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/plaza", "time": "day", "weather": "clear", "caption": "The Founders' Plaza, noon",
+     "cast": [{"id": "ren", "at": [8, 5], "face": "down"}, {"id": "sefa", "at": [7, 5], "face": "down"}, {"id": "tomas", "at": [9, 5], "face": "down"},
+              {"id": "dax", "at": [10, 5], "face": "down"}, {"id": "varga", "at": [13, 5], "face": "down"},
+              {"id": "crowd1", "kind": "citizen", "at": [4, 9], "face": "up"}, {"id": "crowd2", "kind": "worker", "at": [7, 9], "face": "up"},
+              {"id": "crowd3", "kind": "elder", "at": [11, 9], "face": "up"}, {"id": "crowd4", "kind": "child", "at": [14, 9], "face": "up"}, {"id": "crowd5", "kind": "citizen", "at": [16, 8], "face": "up"}]},
+    {"from_p": 7, "location": "vel-arcadia/plaza", "time": "dusk", "weather": "clear", "caption": "After the ceremony",
+     "cast": [{"id": "ren", "at": [8, 7], "face": "down"}, {"id": "sefa", "at": [6, 7], "face": "right"}, {"id": "tomas", "at": [10, 7], "face": "left"},
+              {"id": "news-drone", "kind": "drone", "at": [8, 9], "face": "up"}]},
+    {"from_p": 10, "location": "vel-arcadia/rooftop", "time": "night", "weather": "clear", "caption": "The barracks roof",
+     "cast": [{"id": "ren", "at": [9, 7], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "hologram", "at": [9, 3], "ms": 9000}, {"cmd": "spawn", "id": "concord", "at": [9, 3]}, {"cmd": "move", "who": "crowd4", "to": [14, 7]},
+          {"cmd": "emote", "who": "crowd4", "icon": "music"}, {"cmd": "move", "who": "crowd4", "to": [14, 9]}, {"cmd": "emote", "who": "crowd3", "icon": "heart"}],
+    "2": [{"cmd": "say", "who": "dax", "text": "Do not."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "say", "who": "dax", "text": "Do not."},
+          {"cmd": "emote", "who": "sefa", "icon": "..."}, {"cmd": "emote", "who": "varga", "icon": "..."}],
+    "3": [{"cmd": "say", "who": "concord", "text": "Citizens of Vel Arcadia. Five days ago the water was cut."},
+          {"cmd": "say", "who": "concord", "text": "I told you the Fringe was most likely responsible. I was wrong."},
+          {"cmd": "emote", "who": "crowd1", "icon": "!"}, {"cmd": "emote", "who": "crowd2", "icon": "!"}, {"cmd": "say", "who": "concord", "text": "It was a clerk of the Civic Council. I am sorry."}],
+    "4": [{"cmd": "say", "who": "concord", "text": "The Marr salvage group has been cleared."}, {"cmd": "say", "who": "concord", "text": "Water carts went to every Fringe standpipe this morning."},
+          {"cmd": "say", "who": "crowd2", "text": "It said sorry. To the Fringe."}, {"cmd": "say", "who": "crowd1", "text": "Well, it should."}, {"cmd": "say", "who": "crowd2", "text": "I know. But it DID."}],
+    "5": [{"cmd": "say", "who": "concord", "text": "The error was found by cadets of the Academy."}, {"cmd": "say", "who": "concord", "text": "Above all by Cadet Ren Halden."},
+          {"cmd": "say", "who": "concord", "text": "You found my mistake and corrected it. Thank you."}, {"cmd": "emote", "who": "crowd3", "icon": "heart"}, {"cmd": "emote", "who": "crowd5", "icon": "music"},
+          {"cmd": "spawn", "id": "juno", "at": [18, 10], "face": "up"}, {"cmd": "say", "who": "juno", "text": "REN! REN! REN!"}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "6": [{"cmd": "caption", "text": "Civic standing: 621 → 701 · public commendation"}, {"cmd": "despawn", "who": "concord"}, {"cmd": "emote", "who": "tomas", "icon": "heart"}],
+    "7": [{"cmd": "say", "who": "news-drone", "text": "Cadet Halden, how does it feel?"}, {"cmd": "say", "who": "sefa", "text": "It feels like a correct result."},
+          {"cmd": "spawn", "id": "juno", "at": [19, 7], "face": "left"}, {"cmd": "move", "who": "juno", "to": [9, 7]}, {"cmd": "emote", "who": "juno", "icon": "heart"},
+          {"cmd": "spawn", "id": "aldric", "at": [8, 4], "face": "down"}, {"cmd": "move", "who": "aldric", "to": [8, 6]}, {"cmd": "say", "who": "aldric", "text": "This is my boy."},
+          {"cmd": "say", "who": "aldric", "text": "My ward. My family's pride."}, {"cmd": "emote", "who": "ren", "icon": "heart"}],
+    "8": [{"cmd": "move", "who": "juno", "to": [19, 7], "async": true}, {"cmd": "move", "who": "aldric", "to": [3, 4]}, {"cmd": "spawn", "id": "osric", "at": [0, 8], "face": "right"},
+          {"cmd": "move", "who": "osric", "to": [7, 8]}, {"cmd": "face", "who": "ren", "dir": "left"}, {"cmd": "say", "who": "osric", "text": "Lys Osric. I chair Water and Works."},
+          {"cmd": "say", "who": "osric", "text": "Pask's credential bore my signature. I did not know."}, {"cmd": "say", "who": "osric", "text": "Ask who signs his credentials? Now you know. It was me."}],
+    "9": [{"cmd": "say", "who": "ren", "text": "Thank you, Councillor."}, {"cmd": "say", "who": "osric", "text": "You will be a remarkable Warden."},
+          {"cmd": "say", "who": "osric", "text": "I think you and I could be very useful to one another."}, {"cmd": "face", "who": "osric", "dir": "up"}, {"cmd": "emote", "who": "aldric", "icon": "music"},
+          {"cmd": "move", "who": "osric", "to": [0, 8]}, {"cmd": "despawn", "who": "osric"}, {"cmd": "emote", "who": "ren", "icon": "?"}],
+    "10": [{"cmd": "say", "who": "ren", "text": "Did Councillor Osric know what Pask intended?"}, {"cmd": "spawn", "id": "concord", "at": [11, 4], "fx": "hologram"},
+           {"cmd": "wait", "ms": 1500}, {"cmd": "say", "who": "concord", "text": "I do not know, Ren Halden."}, {"cmd": "despawn", "who": "concord"}, {"cmd": "emote", "who": "ren", "icon": "!"}]
+  }
+}

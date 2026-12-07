@@ -1,0 +1,25 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/street", "time": "night", "weather": "clear", "caption": "Ironmere · Foundry Night",
+     "cast": [{"id": "ines", "kind": "worker", "at": [8, 7], "face": "right"}, {"id": "ren", "at": [9, 7], "face": "left"}, {"id": "pell", "at": [10, 8], "face": "left"}]},
+    {"from_p": 2, "location": "ironmere/market", "time": "night", "weather": "clear", "caption": "The Copper Market, strung with lamps",
+     "cast": [{"id": "ren", "at": [1, 8], "face": "right"}, {"id": "pell", "at": [2, 8], "face": "right"},
+              {"id": "dax-warden", "at": [14, 5], "face": "left"}, {"id": "ama", "kind": "worker", "at": [15, 4], "face": "left"}, {"id": "jaro", "kind": "worker", "at": [13, 6], "face": "left"},
+              {"id": "lucia", "kind": "child", "at": [8, 5], "face": "down"}, {"id": "noor", "at": [7, 4], "face": "down"},
+              {"id": "fiddler", "kind": "rebel", "at": [10, 4], "face": "down"}, {"id": "dancer1", "kind": "citizen", "at": [5, 9], "face": "up"}]},
+    {"from_p": 8, "location": "ironmere/market", "time": "night", "weather": "clear", "caption": "The chapel steps",
+     "cast": [{"id": "ren", "at": [4, 5], "face": "right"}, {"id": "isla", "at": [5, 5], "face": "left"}, {"id": "pell", "at": [3, 6], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "say", "who": "ines", "text": "It doesn't matter when it began. Hold still."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "fx", "type": "fire", "at": [4, 2], "ms": 2000}, {"cmd": "fx", "type": "fire", "at": [15, 2], "ms": 2000}, {"cmd": "emote", "who": "ines", "icon": "heart"}],
+    "2": [{"cmd": "move", "who": "ren", "to": [5, 8]}, {"cmd": "move", "who": "pell", "to": [6, 8]}, {"cmd": "emote", "who": "pell", "icon": "music"}, {"cmd": "emote", "who": "fiddler", "icon": "music"}, {"cmd": "fx", "type": "smoke", "at": [12, 3], "ms": 1500}],
+    "3": [{"cmd": "emote", "who": "jaro", "icon": "music"}, {"cmd": "emote", "who": "ama", "icon": "heart"}, {"cmd": "face", "who": "dax-warden", "dir": "left"}, {"cmd": "say", "who": "dax-warden", "text": "The stray! The stray who saved me!"}, {"cmd": "say", "who": "dax-warden", "text": "Somebody give him a drink before he starts counting things!"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "4": [{"cmd": "move", "who": "lucia", "to": [6, 7]}, {"cmd": "say", "who": "lucia", "text": "Tomas told me what you did. I'm still angry."}, {"cmd": "say", "who": "lucia", "text": "But thank you."}, {"cmd": "move", "who": "lucia", "to": [8, 5]}, {"cmd": "face", "who": "noor", "dir": "left"}, {"cmd": "emote", "who": "noor", "icon": "..."}],
+    "5": [{"cmd": "shake", "power": 2}, {"cmd": "fx", "type": "flash", "at": [10, 2]}, {"cmd": "fx", "type": "fire", "at": [10, 1], "ms": 4000}, {"cmd": "emote", "who": "dancer1", "icon": "!"}, {"cmd": "emote", "who": "ren", "icon": "light"}, {"cmd": "spawn", "id": "isla", "at": [5, 9], "face": "up"}, {"cmd": "say", "who": "isla", "text": "Close your mouth, Halden. You look like a fish."}],
+    "6": [{"cmd": "face", "who": "ren", "dir": "down"}, {"cmd": "say", "who": "isla", "text": "Crane sent me. You're not to stand alone at Foundry Night."}, {"cmd": "say", "who": "isla", "text": "Also Tam bet me two power cells you wouldn't dance."}, {"cmd": "emote", "who": "ren", "icon": "heart"}],
+    "7": [{"cmd": "emote", "who": "fiddler", "icon": "music"}, {"cmd": "move", "who": "isla", "to": [8, 9]}, {"cmd": "move", "who": "ren", "to": [8, 8]}, {"cmd": "move", "who": "isla", "to": [10, 8], "async": true}, {"cmd": "move", "who": "ren", "to": [10, 9]}, {"cmd": "move", "who": "dancer1", "to": [12, 9]}, {"cmd": "emote", "who": "ren", "icon": "music"}, {"cmd": "emote", "who": "isla", "icon": "music"}],
+    "8": [{"cmd": "say", "who": "ren", "text": "She said someone ought to know how."}, {"cmd": "say", "who": "isla", "text": "She used to say that to me. Every time."}, {"cmd": "say", "who": "isla", "text": "Crane says digging out your brother, that's your mother."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "9": [{"cmd": "say", "who": "ren", "text": "Kade said that too."}, {"cmd": "emote", "who": "isla", "icon": "!"}, {"cmd": "say", "who": "isla", "text": "He sat with Crane an hour in spring. Crane looked a hundred after."}, {"cmd": "say", "who": "isla", "text": "He's going to Ashline this winter. So are we."}],
+    "10": [{"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "say", "who": "isla", "text": "Crane will keep his promise in person, standing in the street."}, {"cmd": "say", "who": "isla", "text": "We're wintering in Ashline this year, Ren. All of us."}, {"cmd": "fx", "type": "flash", "at": [10, 1]}, {"cmd": "fx", "type": "hologram", "at": [4, 6], "ms": 1200}, {"cmd": "emote", "who": "ren", "icon": "sweat"}]
+  }
+}

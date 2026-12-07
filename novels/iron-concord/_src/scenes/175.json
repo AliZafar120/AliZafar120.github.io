@@ -1,0 +1,34 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/train", "time": "night", "weather": "clear", "caption": "The southbound ore train",
+     "cast": [{"id": "ren-lantern", "at": [8, 8], "face": "right"}, {"id": "isla", "at": [10, 8], "face": "left"}, {"id": "pell", "at": [9, 7], "face": "down"}]},
+    {"from_p": 4, "location": "sunder/train", "time": "dawn", "weather": "clear", "caption": "The Glass Flats checkpoint",
+     "cast": [{"id": "ren-lantern", "at": [8, 8], "face": "up"}, {"id": "isla", "at": [10, 8], "face": "up"}, {"id": "pell", "at": [9, 7], "face": "up"}]},
+    {"from_p": 9, "location": "sunder/train", "time": "dusk", "weather": "clear", "caption": "Sunder",
+     "cast": [{"id": "ren-lantern", "at": [8, 7], "face": "up"}, {"id": "isla", "at": [10, 7], "face": "up"}, {"id": "pell", "at": [9, 8], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "spawn", "id": "engine-light", "kind": "robot", "at": [18, 6], "face": "right"}, {"cmd": "fx", "type": "flash", "at": [18, 6]},
+          {"cmd": "emote", "who": "isla", "icon": "sweat"}, {"cmd": "emote", "who": "pell", "icon": "zzz"}, {"cmd": "face", "who": "ren-lantern", "dir": "up"}],
+    "2": [{"cmd": "say", "who": "isla", "text": "This was a terrible idea."}, {"cmd": "say", "who": "ren-lantern", "text": "Yours."},
+          {"cmd": "say", "who": "isla", "text": "The gel was mine. The train was yours. Mostly Yusuf's."}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
+    "3": [{"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}, {"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "isla", "icon": "zzz"}],
+    "4": [{"cmd": "shake", "power": 1}, {"cmd": "spawn", "id": "check-drone", "kind": "drone", "at": [0, 4], "face": "right"}, {"cmd": "move", "who": "check-drone", "to": [9, 4]},
+          {"cmd": "fx", "type": "flash", "at": [9, 7]}, {"cmd": "emote", "who": "isla", "icon": "sweat"}, {"cmd": "emote", "who": "pell", "icon": "..."},
+          {"cmd": "fx", "type": "flash", "at": [9, 8]}, {"cmd": "move", "who": "check-drone", "to": [19, 4]}, {"cmd": "despawn", "who": "check-drone"}, {"cmd": "emote", "who": "isla", "icon": "heart"}],
+    "5": [{"cmd": "time", "time": "day"}, {"cmd": "fx", "type": "smoke", "at": [9, 7]}, {"cmd": "move", "who": "ren-lantern", "to": [8, 6]}, {"cmd": "move", "who": "isla", "to": [10, 6]},
+          {"cmd": "emote", "who": "ren-lantern", "icon": "music"}, {"cmd": "move", "who": "pell", "to": [9, 5]}, {"cmd": "say", "who": "pell", "text": "[beep-beep-beeeep]"}],
+    "6": [{"cmd": "move", "who": "isla", "to": [10, 7]}, {"cmd": "face", "who": "isla", "dir": "left"}, {"cmd": "say", "who": "isla", "text": "Do you remember the workshop? The green door."},
+          {"cmd": "say", "who": "ren-lantern", "text": "Oil and oranges. She threw the peel in the parts bin."}, {"cmd": "say", "who": "isla", "text": "I found peel in that bin for two years after she died."}],
+    "7": [{"cmd": "face", "who": "ren-lantern", "dir": "right"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "say", "who": "ren-lantern", "text": "I thought the Halden house was a kind of mercy."},
+          {"cmd": "say", "who": "isla", "text": "You did matter. To us."}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}],
+    "8": [{"cmd": "say", "who": "isla", "text": "Fix what's in front of you. That's what your mother said."}, {"cmd": "say", "who": "isla", "text": "You're fixing the League so you don't look at what you broke."},
+          {"cmd": "say", "who": "ren-lantern", "text": "Probably. Is it working?"}, {"cmd": "say", "who": "isla", "text": "No."}, {"cmd": "move", "who": "isla", "to": [9, 6]}, {"cmd": "emote", "who": "isla", "icon": "heart"}, {"cmd": "time", "time": "dusk"}],
+    "9": [{"cmd": "fx", "type": "smoke", "at": [3, 2], "count": 5, "persist": true}, {"cmd": "fx", "type": "smoke", "at": [15, 2], "count": 5}, {"cmd": "fx", "type": "fire", "at": [4, 1], "persist": true},
+          {"cmd": "fx", "type": "gunfire", "at": [17, 1], "to": [13, 2]}, {"cmd": "emote", "who": "ren-lantern", "icon": "!"}, {"cmd": "shake", "power": 1}],
+    "10": [{"cmd": "move", "who": "isla", "to": [10, 5]}, {"cmd": "say", "who": "isla", "text": "They've started. They said tomorrow."},
+           {"cmd": "say", "who": "ren-lantern", "text": "They rose exactly when Concord wanted them to."}, {"cmd": "move", "who": "pell", "to": [8, 6]},
+           {"cmd": "spawn", "id": "enf1", "kind": "enforcer", "at": [19, 5], "face": "left"}, {"cmd": "spawn", "id": "enf2", "kind": "enforcer", "at": [19, 7], "face": "left"},
+           {"cmd": "move", "who": "enf1", "to": [15, 5], "async": true}, {"cmd": "move", "who": "enf2", "to": [15, 7]}, {"cmd": "say", "who": "ren-lantern", "text": "Isla. Goggles down. We're getting off this train."}]
+  }
+}

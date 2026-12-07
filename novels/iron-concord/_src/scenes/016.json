@@ -1,0 +1,36 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/wall", "time": "day", "weather": "clear", "caption": "The eastern gate of Vel Arcadia",
+     "cast": [{"id": "ren", "at": [9, 11], "face": "up"}, {"id": "gate-warden", "kind": "warden", "at": [8, 5], "face": "down"}, {"id": "gate-warden2", "kind": "warden", "at": [11, 5], "face": "down"}]},
+    {"from_p": 3, "location": "fringe/market", "time": "day", "weather": "clear", "caption": "Hollow Street",
+     "cast": [{"id": "ren", "at": [0, 7], "face": "right"}, {"id": "dough-man", "kind": "worker", "at": [4, 5], "face": "down"},
+              {"id": "wire-woman1", "kind": "citizen", "at": [7, 9], "face": "right"}, {"id": "wire-woman2", "kind": "citizen", "at": [8, 9], "face": "left"},
+              {"id": "kite-kid", "kind": "child", "at": [10, 6], "face": "left"}, {"id": "old-crane", "at": [14, 5], "face": "down"}, {"id": "isla", "at": [15, 5], "face": "down"}]},
+    {"from_p": 8, "location": "fringe/market", "time": "dusk", "weather": "clear", "caption": "The standpipe square",
+     "cast": [{"id": "ren", "at": [2, 7], "face": "right"}, {"id": "isla", "at": [3, 7], "face": "right"}, {"id": "old-crane", "at": [2, 8], "face": "right"},
+              {"id": "bucket-woman", "kind": "citizen", "at": [11, 6], "face": "up"}, {"id": "queue1", "kind": "elder", "at": [13, 7], "face": "left"},
+              {"id": "queue2", "kind": "citizen", "at": [14, 8], "face": "left"}, {"id": "queue-child", "kind": "child", "at": [15, 8], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "ren", "to": [9, 7]}, {"cmd": "fx", "type": "hologram", "at": [9, 6], "ms": 1200}, {"cmd": "say", "who": "gate-warden", "text": "Fringe on your rest day?"},
+          {"cmd": "say", "who": "ren", "text": "Visiting friends."}, {"cmd": "move", "who": "ren", "to": [9, 4]}, {"cmd": "despawn", "who": "ren"}],
+    "2": [{"cmd": "emote", "who": "gate-warden", "icon": "..."}, {"cmd": "face", "who": "gate-warden", "dir": "up"}, {"cmd": "wait", "ms": 600}, {"cmd": "face", "who": "gate-warden2", "dir": "up"}],
+    "3": [{"cmd": "move", "who": "ren", "to": [5, 7]}, {"cmd": "fx", "type": "smoke", "at": [4, 4]}, {"cmd": "say", "who": "wire-woman1", "text": "That wire is worth twice that!"},
+          {"cmd": "emote", "who": "wire-woman2", "icon": "anger"}, {"cmd": "move", "who": "kite-kid", "to": [3, 6], "async": true}, {"cmd": "emote", "who": "ren", "icon": "music"}, {"cmd": "move", "who": "ren", "to": [12, 7]}],
+    "4": [{"cmd": "emote", "who": "isla", "icon": "!"}, {"cmd": "say", "who": "isla", "text": "Through the gate. In daylight. Like a citizen."},
+          {"cmd": "say", "who": "isla", "text": "Crane, look, he's come to buy a radio."}, {"cmd": "say", "who": "old-crane", "text": "He's come to tell us something. That's not a radio face."}, {"cmd": "move", "who": "ren", "to": [14, 7], "face": "up"}],
+    "5": [{"cmd": "say", "who": "ren", "text": "Cluster seven. Thirty-one percent."}, {"cmd": "say", "who": "ren", "text": "Medical use four times what they can explain."},
+          {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "say", "who": "ren", "text": "And now I'm a source."}, {"cmd": "emote", "who": "old-crane", "icon": "..."}],
+    "6": [{"cmd": "emote", "who": "isla", "icon": "music"}, {"cmd": "say", "who": "isla", "text": "We've been orange before. They get bored."},
+          {"cmd": "say", "who": "isla", "text": "And they can't see underground. Let them count shadows."}, {"cmd": "say", "who": "isla", "text": "You didn't lie and you didn't tell. That's Fringe manners."}],
+    "7": [{"cmd": "say", "who": "old-crane", "text": "When the machine counts your medicine, it's counting your children."},
+          {"cmd": "say", "who": "old-crane", "text": "A source. That's a thing they say about rivers."}, {"cmd": "say", "who": "old-crane", "text": "Be careful which way you run, boy."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "8": [{"cmd": "move", "who": "isla", "to": [8, 7], "async": true}, {"cmd": "move", "who": "ren", "to": [7, 7], "async": true}, {"cmd": "move", "who": "old-crane", "to": [7, 8]},
+          {"cmd": "say", "who": "isla", "text": "Solder, lamp oil, apricots for Fitch."}, {"cmd": "fx", "type": "hologram", "at": [10, 5], "ms": 1500}, {"cmd": "emote", "who": "bucket-woman", "icon": "music"}],
+    "9": [{"cmd": "fx", "type": "smoke", "at": [10, 5]}, {"cmd": "emote", "who": "bucket-woman", "icon": "!"}, {"cmd": "move", "who": "bucket-woman", "to": [11, 7]},
+          {"cmd": "say", "who": "queue1", "text": "It's never once failed in twenty years!"}, {"cmd": "face", "who": "ren", "dir": "left"}, {"cmd": "caption", "text": "In the city, the fountains go out one by one"}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "10": [{"cmd": "face", "who": "queue2", "dir": "up"}, {"cmd": "move", "who": "queue-child", "to": [14, 9]}, {"cmd": "say", "who": "queue2", "text": "They will say it was us. You watch."},
+           {"cmd": "emote", "who": "isla", "icon": "sweat"}, {"cmd": "spawn", "id": "wall-drone1", "kind": "drone", "at": [5, 2], "face": "down"}, {"cmd": "spawn", "id": "wall-drone2", "kind": "drone", "at": [12, 2], "face": "down"},
+           {"cmd": "emote", "who": "wall-drone1", "icon": "!"}, {"cmd": "emote", "who": "wall-drone2", "icon": "!"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/council", "time": "dawn", "weather": "clear", "caption": "Vel Arcadia · the Council Hall",
+     "cast": [{"id": "noor", "at": [2, 8], "face": "right"}]},
+    {"from_p": 2, "location": "vel-arcadia/plaza", "time": "day", "weather": "clear", "caption": "The ticket line",
+     "cast": [{"id": "clerk", "kind": "citizen", "at": [9, 4], "face": "down"},
+              {"id": "l1", "kind": "worker", "at": [9, 6], "face": "up"}, {"id": "l2", "kind": "citizen", "at": [9, 7], "face": "up"},
+              {"id": "l3", "kind": "elder", "at": [9, 8], "face": "up"}, {"id": "l4", "kind": "citizen", "at": [10, 9], "face": "up"},
+              {"id": "kid1", "kind": "child", "at": [14, 8], "face": "left"}, {"id": "kid2", "kind": "child", "at": [16, 8], "face": "left"}]},
+    {"from_p": 3, "location": "vel-arcadia/council", "time": "day", "weather": "clear", "caption": "The first session",
+     "cast": [{"id": "noor", "at": [9, 3], "face": "down"},
+              {"id": "thale", "kind": "citizen", "at": [4, 6], "face": "right"}, {"id": "brand", "kind": "rebel", "at": [15, 6], "face": "left"},
+              {"id": "greywater-del", "kind": "elder", "at": [6, 8], "face": "up"}, {"id": "hollow-del", "kind": "citizen", "at": [12, 8], "face": "up"},
+              {"id": "rook", "kind": "citizen", "at": [9, 9], "face": "up"},
+              {"id": "isla", "at": [17, 4], "face": "down"}, {"id": "tansy", "kind": "child", "at": [18, 4], "face": "down"}, {"id": "ren", "at": [16, 4], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "noor", "to": [6, 8]}, {"cmd": "face", "who": "noor", "dir": "up"}, {"cmd": "move", "who": "noor", "to": [12, 8]}, {"cmd": "move", "who": "noor", "to": [17, 8]},
+          {"cmd": "face", "who": "noor", "dir": "right"}, {"cmd": "emote", "who": "noor", "icon": "..."}],
+    "2": [{"cmd": "say", "who": "clerk", "text": "Ticket. One loaf, one twist of lentils."}, {"cmd": "move", "who": "l1", "to": [3, 6]}, {"cmd": "emote", "who": "l1", "icon": "heart"},
+          {"cmd": "move", "who": "kid1", "to": [16, 6], "async": true}, {"cmd": "move", "who": "kid2", "to": [13, 6]}, {"cmd": "move", "who": "l2", "to": [9, 6]}, {"cmd": "emote", "who": "l3", "icon": "zzz"}],
+    "3": [{"cmd": "caption", "text": "Assembly of the Seven Cities · First Session"}, {"cmd": "emote", "who": "noor", "icon": "!"}, {"cmd": "wait", "ms": 500}],
+    "4": [{"cmd": "say", "who": "greywater-del", "text": "Is acclamation a lawful method of election?"}, {"cmd": "say", "who": "hollow-del", "text": "Under what law? The old law was Concord's."},
+          {"cmd": "say", "who": "thale", "text": "The Founders' Charter remains in force until replaced."}, {"cmd": "say", "who": "brand", "text": "The Charter can go in the bonfire with the banners."},
+          {"cmd": "say", "who": "noor", "text": "Anyone who objects to me in this chair, raise a hand."}, {"cmd": "wait", "ms": 800}, {"cmd": "emote", "who": "noor", "icon": "sweat"}],
+    "5": [{"cmd": "say", "who": "brand", "text": "Ironmere moves to amend the motion on motions."}, {"cmd": "emote", "who": "rook", "icon": "..."}, {"cmd": "say", "who": "thale", "text": "The Houses sit as Houses."},
+          {"cmd": "emote", "who": "brand", "icon": "anger"}, {"cmd": "face", "who": "noor", "dir": "right"}, {"cmd": "emote", "who": "noor", "icon": "..."}],
+    "6": [{"cmd": "emote", "who": "tansy", "icon": "zzz"}, {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "face", "who": "noor", "dir": "up"},
+          {"cmd": "emote", "who": "noor", "icon": "music"}, {"cmd": "emote", "who": "ren", "icon": "light"}],
+    "7": [{"cmd": "spawn", "id": "note-clerk", "kind": "citizen", "at": [0, 4], "face": "right"}, {"cmd": "move", "who": "note-clerk", "to": [8, 4]},
+          {"cmd": "say", "who": "note-clerk", "text": "Ticket office has run out of ink. Please advise."}, {"cmd": "emote", "who": "noor", "icon": "?"},
+          {"cmd": "say", "who": "noor", "text": "Use charcoal."}, {"cmd": "move", "who": "note-clerk", "to": [0, 4]}, {"cmd": "despawn", "who": "note-clerk"}],
+    "8": [{"cmd": "say", "who": "greywater-del", "text": "The dispensers have stopped. What will this Assembly do?"}, {"cmd": "say", "who": "thale", "text": "Is that in order under the motion?"},
+          {"cmd": "emote", "who": "brand", "icon": "anger", "async": true}, {"cmd": "emote", "who": "hollow-del", "icon": "anger"}, {"cmd": "shake", "power": 1},
+          {"cmd": "fx", "type": "sparks", "at": [9, 4]}, {"cmd": "emote", "who": "noor", "icon": "anger"}],
+    "9": [{"cmd": "move", "who": "rook", "to": [9, 7]}, {"cmd": "say", "who": "rook", "text": "Saltreach has listened all day. Saltreach has also counted."},
+          {"cmd": "say", "who": "rook", "text": "The islands pay in gold. You pay in paper with lanterns on it."}, {"cmd": "emote", "who": "noor", "icon": "!"}],
+    "10": [{"cmd": "say", "who": "rook", "text": "Our boats will sell where they are paid. Saltreach is a free city."}, {"cmd": "say", "who": "brand", "text": "Traitor! Merchant!"},
+           {"cmd": "emote", "who": "thale", "icon": "anger", "async": true}, {"cmd": "move", "who": "rook", "to": [9, 10]}, {"cmd": "move", "who": "rook", "to": [19, 10]}, {"cmd": "despawn", "who": "rook"},
+           {"cmd": "move", "who": "ren", "to": [16, 5]}, {"cmd": "face", "who": "noor", "dir": "right"}, {"cmd": "say", "who": "noor", "text": "Pack a bag. We are going to the sea."}]
+  }
+}

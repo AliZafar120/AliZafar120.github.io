@@ -1,0 +1,39 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/barracks", "time": "dusk", "weather": "clear", "caption": "The cadet workshop, rest day evening",
+     "cast": [{"id": "ren", "at": [6, 6], "face": "right"}, {"id": "pell", "at": [12, 4], "face": "up"}]},
+    {"from_p": 2, "location": "vel-arcadia/tunnel", "time": "dusk", "weather": "clear", "caption": "The old culverts under the eastern quarter",
+     "cast": [{"id": "ren", "at": [1, 5], "face": "right"}, {"id": "pell", "at": [3, 5], "face": "right"}]},
+    {"from_p": 3, "location": "fringe/slum", "time": "dusk", "weather": "clear", "caption": "The Fringe, beyond the eastern wall",
+     "cast": [{"id": "ren", "at": [2, 8], "face": "right"}, {"id": "pell", "at": [1, 9], "face": "right"}, {"id": "isla", "at": [8, 4], "face": "down"},
+              {"id": "goat-kid", "kind": "child", "at": [14, 7], "face": "left"}, {"id": "skewer-woman", "kind": "citizen", "at": [15, 4], "face": "down"}]},
+    {"from_p": 6, "location": "fringe/camp", "time": "dusk", "weather": "clear", "caption": "The Carcass",
+     "cast": [{"id": "ren", "at": [5, 7], "face": "right"}, {"id": "isla", "at": [6, 6], "face": "right"}, {"id": "pell", "at": [4, 8], "face": "right"},
+              {"id": "hesk", "kind": "worker", "at": [11, 5], "face": "left"}, {"id": "dellie", "kind": "citizen", "at": [12, 7], "face": "left"}, {"id": "fitch", "kind": "child", "at": [10, 8], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "pell", "to": [16, 4]}, {"cmd": "move", "who": "pell", "to": [12, 4]}, {"cmd": "emote", "who": "ren", "icon": "?"},
+          {"cmd": "move", "who": "ren", "to": [12, 5], "face": "up"}, {"cmd": "fx", "type": "sparks", "at": [12, 3]}, {"cmd": "say", "who": "pell", "text": "[trrrill!]"}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "2": [{"cmd": "move", "who": "pell", "to": [9, 5], "async": true}, {"cmd": "move", "who": "ren", "to": [7, 5]}, {"cmd": "emote", "who": "ren", "icon": "..."},
+          {"cmd": "fx", "type": "flash", "at": [7, 5]}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "move", "who": "pell", "to": [18, 5], "async": true}, {"cmd": "move", "who": "ren", "to": [17, 5]}],
+    "3": [{"cmd": "fx", "type": "smoke", "at": [12, 3]}, {"cmd": "emote", "who": "goat-kid", "icon": "music"}, {"cmd": "emote", "who": "skewer-woman", "icon": "music"},
+          {"cmd": "move", "who": "ren", "to": [5, 8]}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "emote", "who": "ren", "icon": "heart"}],
+    "4": [{"cmd": "say", "who": "isla", "text": "You took your time."}, {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "move", "who": "pell", "to": [4, 9]},
+          {"cmd": "say", "who": "pell", "text": "[beep!]"}, {"cmd": "emote", "who": "isla", "icon": "music"}, {"cmd": "say", "who": "isla", "text": "You fixed him. I gave him to you because I couldn't."}],
+    "5": [{"cmd": "move", "who": "isla", "to": [8, 7]}, {"cmd": "move", "who": "ren", "to": [7, 7]}, {"cmd": "move", "who": "isla", "to": [14, 6], "async": true}, {"cmd": "move", "who": "ren", "to": [13, 6]},
+          {"cmd": "emote", "who": "skewer-woman", "icon": "?"}, {"cmd": "say", "who": "isla", "text": "He's with me."}, {"cmd": "emote", "who": "skewer-woman", "icon": "music"}],
+    "6": [{"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "face", "who": "hesk", "dir": "down"}, {"cmd": "face", "who": "hesk", "dir": "left"},
+          {"cmd": "say", "who": "dellie", "text": "So this is the Halden stray. You look underfed."},
+          {"cmd": "move", "who": "fitch", "to": [7, 8]}, {"cmd": "say", "who": "fitch", "text": "Is it true Wardens can't fall in love?"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "7": [{"cmd": "say", "who": "isla", "text": "Ignore Fitch. He believes everything he hears."}, {"cmd": "move", "who": "fitch", "to": [10, 8]},
+          {"cmd": "say", "who": "isla", "text": "We sell to the depots through a broker. He takes a third."}, {"cmd": "say", "who": "isla", "text": "I wanted you to see a friendly face."},
+          {"cmd": "say", "who": "isla", "text": "And to see you squirm. Mostly to see you squirm."}, {"cmd": "emote", "who": "ren", "icon": "music"}],
+    "8": [{"cmd": "face", "who": "isla", "dir": "left"}, {"cmd": "say", "who": "isla", "text": "You like it there."}, {"cmd": "say", "who": "ren", "text": "It's the first place that ever wanted me for something I could do."},
+          {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "say", "who": "isla", "text": "Then I hope they deserve you."}, {"cmd": "move", "who": "isla", "to": [12, 4]}],
+    "9": [{"cmd": "time", "time": "night"}, {"cmd": "fx", "type": "fire", "at": [9, 6], "persist": true}, {"cmd": "spawn", "id": "fiddler", "kind": "citizen", "at": [13, 6], "face": "left"},
+          {"cmd": "emote", "who": "fiddler", "icon": "music"}, {"cmd": "emote", "who": "pell", "icon": "zzz"}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "10": [{"cmd": "spawn", "id": "old-crane", "at": [12, 8], "face": "left"}, {"cmd": "fx", "type": "sparks", "at": [5, 6]}, {"cmd": "emote", "who": "old-crane", "icon": "..."},
+           {"cmd": "move", "who": "old-crane", "to": [11, 7]}, {"cmd": "emote", "who": "fiddler", "icon": "!"},
+           {"cmd": "say", "who": "old-crane", "text": "Boy. Where did you get Mara Ashe's hands?"}, {"cmd": "emote", "who": "ren", "icon": "!"}]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/plaza", "time": "dawn", "weather": "clear", "caption": "The eastern ration depot",
+     "cast": [{"id": "ren", "at": [6, 8], "face": "up"}, {"id": "tomas", "at": [7, 8], "face": "up"}, {"id": "sefa", "at": [9, 8], "face": "up"},
+              {"id": "dax", "at": [10, 8], "face": "up"}, {"id": "vey", "kind": "warden", "at": [8, 5], "face": "down"},
+              {"id": "cadet1", "kind": "citizen", "at": [12, 9], "face": "up"}, {"id": "cadet2", "kind": "worker", "at": [13, 8], "face": "up"}]},
+    {"from_p": 2, "location": "vel-arcadia/street", "time": "dawn", "weather": "clear", "caption": "Kettle Row, the lower city",
+     "cast": [{"id": "ren", "at": [1, 7], "face": "right"}, {"id": "tomas", "at": [1, 8], "face": "right"},
+              {"id": "cart", "kind": "robot", "at": [2, 7], "face": "right"}]},
+    {"from_p": 7, "location": "vel-arcadia/street", "time": "day", "weather": "clear", "caption": "The house with the blue door",
+     "cast": [{"id": "ren", "at": [12, 7], "face": "up"}, {"id": "tomas", "at": [15, 8], "face": "left"}, {"id": "cart", "kind": "robot", "at": [16, 7], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "emote", "who": "dax", "icon": "zzz"}, {"cmd": "say", "who": "vey", "text": "Nobody here has gone hungry in fifty-eight years."},
+          {"cmd": "say", "who": "vey", "text": "Today you learn how."}, {"cmd": "emote", "who": "tomas", "icon": "light"},
+          {"cmd": "say", "who": "vey", "text": "When someone says order is cruel, remember the carts."}],
+    "2": [{"cmd": "spawn", "id": "cart2", "kind": "robot", "at": [0, 8], "face": "right"}, {"cmd": "move", "who": "cart", "to": [6, 7], "async": true},
+          {"cmd": "move", "who": "ren", "to": [5, 7], "async": true}, {"cmd": "move", "who": "tomas", "to": [5, 8]},
+          {"cmd": "fx", "type": "sparks", "at": [6, 6]}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "move", "who": "cart2", "to": [3, 8]}],
+    "3": [{"cmd": "move", "who": "cart", "to": [9, 7]}, {"cmd": "say", "who": "tomas", "text": "Watch this one. New baby."}, {"cmd": "spawn", "id": "mother", "kind": "citizen", "at": [9, 4], "face": "down"},
+          {"cmd": "move", "who": "mother", "to": [9, 6]}, {"cmd": "say", "who": "tomas", "text": "The cart knows before the neighbours do."}, {"cmd": "emote", "who": "mother", "icon": "heart"}, {"cmd": "move", "who": "mother", "to": [9, 4]}, {"cmd": "despawn", "who": "mother"}],
+    "4": [{"cmd": "face", "who": "tomas", "dir": "up"}, {"cmd": "say", "who": "tomas", "text": "My nan keeps a crust of bread in her pocket. Just in case."},
+          {"cmd": "say", "who": "tomas", "text": "First thing she remembers is being hungry."}, {"cmd": "emote", "who": "ren", "icon": "..."},
+          {"cmd": "say", "who": "tomas", "text": "She says Concord fed her grandchildren. End of argument."}, {"cmd": "say", "who": "tomas", "text": "I think she's right. Mostly."}],
+    "5": [{"cmd": "spawn", "id": "schoolboy", "kind": "child", "at": [18, 5], "face": "left"}, {"cmd": "move", "who": "schoolboy", "to": [12, 5], "async": true},
+          {"cmd": "spawn", "id": "bench-man", "kind": "elder", "at": [14, 9], "face": "up"}, {"cmd": "spawn", "id": "clinic-drone", "kind": "drone", "at": [14, 8], "face": "down"},
+          {"cmd": "fx", "type": "hologram", "at": [14, 8], "ms": 1500}, {"cmd": "emote", "who": "bench-man", "icon": "music"}, {"cmd": "emote", "who": "ren", "icon": "heart"}],
+    "6": [{"cmd": "despawn", "who": "clinic-drone"}, {"cmd": "move", "who": "cart", "to": [15, 7]}, {"cmd": "emote", "who": "ren", "icon": "?"},
+          {"cmd": "face", "who": "ren", "dir": "left"}, {"cmd": "move", "who": "ren", "to": [12, 7]}, {"cmd": "face", "who": "ren", "dir": "up"}],
+    "7": [{"cmd": "fx", "type": "hologram", "at": [12, 5], "ms": 3000}, {"cmd": "caption", "text": "Household rebalanced"}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "8": [{"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "spawn", "id": "vey", "kind": "warden", "at": [0, 8], "face": "right"}, {"cmd": "move", "who": "vey", "to": [10, 8]},
+          {"cmd": "say", "who": "vey", "text": "Rebalancing. Routine."}, {"cmd": "say", "who": "vey", "text": "Concord finds them a place where they fit better."},
+          {"cmd": "say", "who": "vey", "text": "It is not a punishment, Cadet. It's the opposite."}, {"cmd": "move", "who": "vey", "to": [19, 8]}, {"cmd": "despawn", "who": "vey"}],
+    "9": [{"cmd": "move", "who": "ren", "to": [15, 6]}, {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "fx", "type": "hologram", "at": [16, 6], "ms": 2500},
+          {"cmd": "say", "who": "cart", "text": "Household of four. Standing at last review: 388."}, {"cmd": "say", "who": "cart", "text": "Destination: placement pending."}, {"cmd": "emote", "who": "ren", "icon": "?"}],
+    "10": [{"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "face", "who": "tomas", "dir": "up"}, {"cmd": "emote", "who": "tomas", "icon": "..."},
+           {"cmd": "face", "who": "ren", "dir": "left"}, {"cmd": "wait", "ms": 800}, {"cmd": "move", "who": "cart", "to": [19, 7], "async": true},
+           {"cmd": "move", "who": "tomas", "to": [19, 8], "async": true}, {"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "move", "who": "ren", "to": [18, 6]}]
+  }
+}

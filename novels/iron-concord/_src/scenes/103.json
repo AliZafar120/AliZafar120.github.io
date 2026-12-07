@@ -1,0 +1,23 @@
+{"scenes":[
+{"from_p":1,"location":"saltreach/train","time":"day","weather":"clear","caption":"Saltreach · the morning train from Vel Arcadia",
+ "cast":[{"id":"ren-warden","at":[6,6],"face":"right"},{"id":"pell","at":[5,7],"face":"right"},{"id":"porter","kind":"worker","at":[15,5],"face":"left"}]},
+{"from_p":2,"location":"saltreach/home","time":"day","weather":"clear","caption":"The Harbourmaster's House",
+ "cast":[{"id":"aldric","at":[11,5],"face":"left"},{"id":"ren-warden","at":[8,5],"face":"right"},{"id":"waiter","kind":"citizen","at":[15,7],"face":"left"}]},
+{"from_p":9,"location":"saltreach/train","time":"day","weather":"clear","caption":"The noon train",
+ "cast":[{"id":"aldric","at":[10,6],"face":"left"},{"id":"ren-warden","at":[8,6],"face":"right"},{"id":"pell","at":[7,7],"face":"right"}]},
+{"from_p":10,"location":"saltreach/street","time":"day","weather":"clear","caption":"Down the hill",
+ "cast":[{"id":"ren-warden","at":[2,7],"face":"right"},{"id":"pell","at":[1,7],"face":"right"}]}
+],
+"beats":{
+"1":[{"cmd":"spawn","id":"aldric","at":[12,8],"face":"up"},{"cmd":"move","who":"aldric","to":[12,6]},{"cmd":"face","who":"aldric","dir":"left"},{"cmd":"emote","who":"porter","icon":"!"},{"cmd":"emote","who":"aldric","icon":"music"},{"cmd":"move","who":"aldric","to":[8,6]},{"cmd":"say","who":"aldric","text":"Ren. My dear boy. You look exhausted."}],
+"2":[{"cmd":"fx","type":"fire","at":[17,1],"ms":4000},{"cmd":"move","who":"waiter","to":[12,6]},{"cmd":"move","who":"waiter","to":[15,7]},{"cmd":"say","who":"aldric","text":"The fountain debate went on for four hours, can you imagine?"},{"cmd":"emote","who":"aldric","icon":"music"},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"3":[{"cmd":"face","who":"aldric","dir":"up"},{"cmd":"wait","ms":800},{"cmd":"face","who":"aldric","dir":"left"},{"cmd":"say","who":"aldric","text":"Where is he, Ren?"},{"cmd":"say","who":"aldric","text":"I am his father. I would like to know where my son is."}],
+"4":[{"cmd":"fx","type":"hologram","at":[9,4],"ms":1500},{"cmd":"caption","text":"R. HALDEN 905 · LORD A. HALDEN 871"}],
+"5":[{"cmd":"say","who":"ren-warden","text":"Hollowmarch. His record says care. That is all it says."},{"cmd":"say","who":"ren-warden","text":"A medic put something against his neck. He went calm."},{"cmd":"say","who":"aldric","text":"Calm. Dax was never calm. Even as a baby."},{"cmd":"emote","who":"aldric","icon":"sweat"}],
+"6":[{"cmd":"say","who":"ren-warden","text":"You voted against it. Sharing the shortfall."},{"cmd":"say","who":"ren-warden","text":"The first time you voted no. The second time you abstained."},{"cmd":"say","who":"ren-warden","text":"If four more had said yes, Dax would be home."},{"cmd":"emote","who":"aldric","icon":"!"}],
+"7":[{"cmd":"say","who":"aldric","text":"Osric had the numbers. I abstained so I could stay in the room."},{"cmd":"say","who":"aldric","text":"It is the only place anything can be done."},{"cmd":"say","who":"ren-warden","text":"And what have you done? From the room?"},{"cmd":"emote","who":"aldric","icon":"sweat"}],
+"8":[{"cmd":"face","who":"aldric","dir":"up"},{"cmd":"say","who":"aldric","text":"I will speak to Lys Osric. I will ask for a review."},{"cmd":"face","who":"aldric","dir":"left"},{"cmd":"move","who":"aldric","to":[9,5]},{"cmd":"say","who":"aldric","text":"You did the right thing, Ren. The brave thing."},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"9":[{"cmd":"move","who":"aldric","to":[9,6]},{"cmd":"face","who":"aldric","dir":"left"},{"cmd":"emote","who":"aldric","icon":"..."},{"cmd":"say","who":"aldric","text":"Look after yourself, my dear boy."},{"cmd":"move","who":"aldric","to":[10,8]},{"cmd":"despawn","who":"aldric"},{"cmd":"fx","type":"smoke","at":[14,9],"ms":2500}],
+"10":[{"cmd":"move","who":"ren-warden","to":[9,7]},{"cmd":"emote","who":"ren-warden","icon":"!"},{"cmd":"caption","text":"A message from Juno"},{"cmd":"emote","who":"pell","icon":"heart"},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"11":[{"cmd":"spawn","id":"cart","kind":"worker","at":[0,8],"face":"right"},{"cmd":"move","who":"cart","to":[19,8],"async":true},{"cmd":"say","who":"ren-warden","text":"Concord. I want to go to Hollowmarch. I want to see him."},{"cmd":"spawn","id":"concord","at":[10,5],"fx":"hologram"},{"cmd":"say","who":"concord","text":"The northern passes are closed by snow until the thaw."},{"cmd":"say","who":"concord","text":"No train will reach Hollowmarch for eleven weeks. I promise to tell you."},{"cmd":"despawn","who":"concord"}]
+}}

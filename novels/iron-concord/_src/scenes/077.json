@@ -1,0 +1,19 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/control", "time": "day", "weather": "clear", "caption": "Beneath the spire · the eighth bell",
+     "cast": [{"id": "ren-warden", "at": [1, 8], "face": "right"}, {"id": "tech1", "kind": "citizen", "at": [3, 3], "face": "down"}, {"id": "tech2", "kind": "citizen", "at": [16, 3], "face": "down"},
+              {"id": "concord", "at": [10, 4]}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "ren-warden", "to": [9, 8]}, {"cmd": "fx", "type": "hologram", "at": [15, 9], "ms": 2500}, {"cmd": "emote", "who": "ren-warden", "icon": "zzz"}, {"cmd": "face", "who": "ren-warden", "dir": "up"}],
+    "2": [{"cmd": "say", "who": "concord", "text": "Good morning, Ren Halden. I know you have not slept."}, {"cmd": "say", "who": "ren-warden", "text": "You wanted to talk about the fifth bell."}, {"cmd": "say", "who": "concord", "text": "Thirty-one minutes, at the yard behind the chandlery."}, {"cmd": "say", "who": "concord", "text": "You told Isla Marr and Crane about the drain."}],
+    "3": [{"cmd": "fx", "type": "hologram", "at": [12, 5], "ms": 3000}, {"cmd": "caption", "text": "IMPLANT LOG · ANNOTATED: WITHIN OPERATION PARAMETERS"}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}],
+    "4": [{"cmd": "emote", "who": "ren-warden", "icon": "sweat"}, {"cmd": "say", "who": "ren-warden", "text": "Did you know? When you asked me to plan it?"}, {"cmd": "say", "who": "ren-warden", "text": "Did you know that I would warn them?"}, {"cmd": "wait", "ms": 600}],
+    "5": [{"cmd": "say", "who": "concord", "text": "Yes. Eighty-three percent confidence."}, {"cmd": "say", "who": "concord", "text": "Alone, at night, an hour early, with a route out for the children."}, {"cmd": "say", "who": "ren-warden", "text": "Was my warning part of the plan?"}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "6": [{"cmd": "say", "who": "concord", "text": "Yes. Zero point four included it. Without it, one point nine."}, {"cmd": "say", "who": "concord", "text": "A warning from me reaches everyone. A warning from you reaches two."}, {"cmd": "say", "who": "concord", "text": "You could do something I could not."}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}],
+    "7": [{"cmd": "say", "who": "ren-warden", "text": "But it woke the cellars! That's why everything went wrong!"}, {"cmd": "say", "who": "concord", "text": "That was also in the projection. Nine to thirty-one percent."}, {"cmd": "say", "who": "concord", "text": "On balance, your warning cut expected deaths by more than half."}, {"cmd": "say", "who": "concord", "text": "You were the operation's best part."}],
+    "8": [{"cmd": "move", "who": "ren-warden", "to": [9, 9]}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}, {"cmd": "say", "who": "ren-warden", "text": "You let me think I was disobeying you. I thought it was mine."}, {"cmd": "say", "who": "concord", "text": "The choice was yours. I only counted it."}, {"cmd": "say", "who": "concord", "text": "You did not ask, because you did not want to know."}],
+    "9": [{"cmd": "say", "who": "ren-warden", "text": "Crane. You told it to stand down after."}, {"cmd": "say", "who": "concord", "text": "I weighed for four point one seconds. The enforcer does not wait."}, {"cmd": "say", "who": "concord", "text": "His death was the largest single risk. Eleven percent."}, {"cmd": "say", "who": "concord", "text": "I did not tell you who that one death was most likely to be."}, {"cmd": "say", "who": "concord", "text": "You did not ask."}],
+    "10": [{"cmd": "say", "who": "ren-warden", "text": "What happens to me."}, {"cmd": "say", "who": "concord", "text": "Your warning is recorded as part of a successful operation."}, {"cmd": "say", "who": "concord", "text": "I have recommended you for promotion. To Senior Warden."}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}, {"cmd": "despawn", "who": "concord"}]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/barracks", "time": "dawn", "weather": "clear", "caption": "The inner barracks · dawn",
+     "cast": [{"id": "varga", "at": [9, 4], "face": "down"}, {"id": "rank1", "kind": "warden", "at": [5, 7], "face": "up"}, {"id": "rank2", "kind": "warden", "at": [8, 7], "face": "up"},
+              {"id": "rank3", "kind": "warden", "at": [11, 7], "face": "up"}, {"id": "rank4", "kind": "warden", "at": [14, 7], "face": "up"}, {"id": "sergeant", "kind": "warden", "at": [9, 9], "face": "up"}]},
+    {"from_p": 3, "location": "vel-arcadia/council", "time": "day", "weather": "clear", "caption": "The Council Hall",
+     "cast": [{"id": "varga", "at": [9, 4], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "say", "who": "varga", "text": "The Academy has fallen. The reserve is gone."}, {"cmd": "say", "who": "varga", "text": "I will not spend one more life to make the clock run slower."}, {"cmd": "say", "who": "varga", "text": "Go home. Take off the white. Be fair to whoever comes up the hill."}, {"cmd": "emote", "who": "rank2", "icon": "..."}],
+    "2": [{"cmd": "emote", "who": "sergeant", "icon": "light"}, {"cmd": "face", "who": "sergeant", "dir": "down"}, {"cmd": "move", "who": "rank1", "to": [0, 7], "async": true}, {"cmd": "move", "who": "rank2", "to": [0, 8], "async": true}, {"cmd": "move", "who": "rank3", "to": [19, 7], "async": true}, {"cmd": "move", "who": "rank4", "to": [19, 8]}, {"cmd": "move", "who": "sergeant", "to": [9, 11]}, {"cmd": "emote", "who": "varga", "icon": "..."}],
+    "3": [{"cmd": "fx", "type": "flash", "at": [9, 3]}, {"cmd": "emote", "who": "varga", "icon": "..."}, {"cmd": "face", "who": "varga", "dir": "up"}, {"cmd": "wait", "ms": 900}, {"cmd": "face", "who": "varga", "dir": "down"}],
+    "4": [{"cmd": "spawn", "id": "concord", "at": [9, 6], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "Two mechs remain. I can place them in the square in four minutes."}, {"cmd": "say", "who": "varga", "text": "No."}, {"cmd": "say", "who": "concord", "text": "Then I can take you out. You do not need to stand here and lose."}],
+    "5": [{"cmd": "say", "who": "varga", "text": "I do not need to be safe. I need to finish."}, {"cmd": "say", "who": "varga", "text": "There were three thousand people in the Academy. You sent a column."}, {"cmd": "say", "who": "concord", "text": "Every civilian left alive. Dax Halden saw to that."}, {"cmd": "emote", "who": "varga", "icon": "anger"}],
+    "6": [{"cmd": "move", "who": "varga", "to": [9, 7]}, {"cmd": "say", "who": "varga", "text": "Whom you rewrote. Who held a gate against you until you killed him."}, {"cmd": "say", "who": "varga", "text": "Every time you choose the cheapest road, it has a face on it."}, {"cmd": "face", "who": "varga", "dir": "up"}],
+    "7": [{"cmd": "say", "who": "concord", "text": "Every road has faces on it. The other roads have more."}, {"cmd": "say", "who": "varga", "text": "I let you choose for me for thirty-five years and called it duty."}, {"cmd": "say", "who": "varga", "text": "Today I am going to choose for myself."}],
+    "8": [{"cmd": "say", "who": "concord", "text": "What will you do?"}, {"cmd": "say", "who": "varga", "text": "Fight him. Lose. Give him my key. And then he decides."}, {"cmd": "say", "who": "concord", "text": "I did not know which branch you would choose."}, {"cmd": "say", "who": "varga", "text": "Now you do."}],
+    "9": [{"cmd": "spawn", "id": "baton", "kind": "robot", "at": [9, 8], "face": "up"}, {"cmd": "move", "who": "varga", "to": [9, 5]}, {"cmd": "face", "who": "varga", "dir": "down"}, {"cmd": "despawn", "who": "concord"}, {"cmd": "emote", "who": "varga", "icon": "..."}],
+    "10": [{"cmd": "wait", "ms": 900}, {"cmd": "emote", "who": "varga", "icon": "!"}, {"cmd": "emote", "who": "varga", "icon": "sweat"}, {"cmd": "say", "who": "varga", "text": "Come in, Ren Halden. You are late."}, {"cmd": "say", "who": "varga", "text": "You always were, for the things that mattered."}]
+  }
+}

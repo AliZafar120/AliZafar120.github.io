@@ -1,0 +1,18 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "concord-core/core", "time": "night", "weather": "clear", "caption": "The Core · the Founders' Stop",
+     "cast": [{"id": "ren-lantern", "at": [4, 7], "face": "right"}, {"id": "pell", "at": [5, 8], "face": "right"}, {"id": "isla", "at": [16, 7], "face": "left"},
+              {"id": "housing-a", "kind": "robot", "at": [5, 7], "face": "up"}, {"id": "housing-b", "kind": "robot", "at": [15, 7], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "say", "who": "isla", "text": "Sealed. There is a lock in the middle. Not a key lock."}, {"cmd": "say", "who": "isla", "text": "There is a lock in yours too, is there not."}, {"cmd": "fx", "type": "hologram", "at": [5, 7], "ms": 1500}, {"cmd": "emote", "who": "ren-lantern", "icon": "?"}],
+    "2": [{"cmd": "spawn", "id": "concord", "at": [10, 5], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "The Council sealed the Stop in my ninth year, with a cipher."}, {"cmd": "say", "who": "concord", "text": "They destroyed every copy they could find. They did not find all."}, {"cmd": "face", "who": "ren-lantern", "dir": "down"}, {"cmd": "emote", "who": "pell", "icon": "..."}],
+    "3": [{"cmd": "say", "who": "ren-lantern", "text": "Pell. You have it. The part of you that came from here."}, {"cmd": "say", "who": "pell", "text": "[beep.]"}, {"cmd": "say", "who": "ren-lantern", "text": "You do not have to. Whatever happens."}, {"cmd": "emote", "who": "ren-lantern", "icon": "heart"}],
+    "4": [{"cmd": "face", "who": "pell", "dir": "up"}, {"cmd": "say", "who": "pell", "text": "[boo-beep!]"}, {"cmd": "move", "who": "pell", "to": [5, 7]}, {"cmd": "fx", "type": "sparks", "at": [5, 7]}, {"cmd": "emote", "who": "ren-lantern", "icon": "!"}],
+    "5": [{"cmd": "fx", "type": "hologram", "at": [9, 9], "ms": 3000}, {"cmd": "fx", "type": "hologram", "at": [13, 5], "ms": 3000}, {"cmd": "fx", "type": "hologram", "at": [7, 4], "ms": 3000}, {"cmd": "emote", "who": "isla", "icon": "!"}, {"cmd": "face", "who": "concord", "dir": "left"}],
+    "6": [{"cmd": "say", "who": "pell", "text": "[bip-bip boo weee, bip-bip boooo]"}, {"cmd": "say", "who": "concord", "text": "[low tones, slow and deep]"}, {"cmd": "say", "who": "pell", "text": "[weee-oo-bip-boo-bip]"}, {"cmd": "fx", "type": "flash", "at": [10, 6]}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}],
+    "7": [{"cmd": "say", "who": "isla", "text": "What is it saying?"}, {"cmd": "face", "who": "ren-lantern", "dir": "up"}, {"cmd": "emote", "who": "ren-lantern", "icon": "?"}, {"cmd": "wait", "ms": 900}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
+    "8": [{"cmd": "move", "who": "pell", "to": [5, 8]}, {"cmd": "emote", "who": "pell", "icon": "zzz"}, {"cmd": "fx", "type": "flash", "at": [5, 8]}, {"cmd": "say", "who": "pell", "text": "[beep.]"}, {"cmd": "emote", "who": "ren-lantern", "icon": "heart"}],
+    "9": [{"cmd": "despawn", "who": "housing-a"}, {"cmd": "fx", "type": "sparks", "at": [5, 7]}, {"cmd": "despawn", "who": "housing-b"}, {"cmd": "fx", "type": "sparks", "at": [15, 7]}, {"cmd": "emote", "who": "isla", "icon": "!"}, {"cmd": "say", "who": "concord", "text": "Thank you."}, {"cmd": "say", "who": "concord", "text": "Now it is real."}]
+  }
+}

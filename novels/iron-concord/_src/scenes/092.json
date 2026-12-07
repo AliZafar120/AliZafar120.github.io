@@ -1,0 +1,22 @@
+{"scenes":[
+{"from_p":1,"location":"saltreach/harbor","time":"day","weather":"clear","caption":"Saltreach · the end of the breakwater",
+ "cast":[{"id":"dax-warden","at":[11,6],"face":"down"},{"id":"coby","kind":"child","at":[12,6],"face":"down"},{"id":"ren-warden","at":[0,4],"face":"right"}]},
+{"from_p":4,"location":"saltreach/harbor","time":"dusk","weather":"clear","caption":"Lowquay, the fourth day",
+ "cast":[{"id":"ren-warden","at":[2,4],"face":"down"},{"id":"dax-warden","at":[6,7],"face":"right"},{"id":"coby","kind":"child","at":[7,7],"face":"right"},{"id":"odile","kind":"elder","at":[13,8],"face":"left"},
+  {"id":"fisher-a","kind":"worker","at":[16,7],"face":"left"},{"id":"fisher-b","kind":"worker","at":[18,7],"face":"left"}]},
+{"from_p":7,"location":"saltreach/harbor","time":"dusk","weather":"clear","caption":"The fifth evening",
+ "cast":[{"id":"ren-warden","at":[8,4],"face":"down"},{"id":"coby","kind":"child","at":[2,5],"face":"right"},{"id":"dax-warden","at":[16,7],"face":"left"},{"id":"odile","kind":"elder","at":[17,8],"face":"left"}]}
+],
+"beats":{
+"1":[{"cmd":"move","who":"ren-warden","to":[7,4]},{"cmd":"emote","who":"ren-warden","icon":"?"},{"cmd":"fx","type":"hologram","at":[7,3],"ms":1500},{"cmd":"emote","who":"dax-warden","icon":"music"}],
+"2":[{"cmd":"say","who":"coby","text":"You do not pull when they bite. You wait. Then you lift slow."},{"cmd":"say","who":"coby","text":"Like you are lifting a sleeping cat."},{"cmd":"emote","who":"dax-warden","icon":"!"},{"cmd":"emote","who":"coby","icon":"heart"},{"cmd":"say","who":"dax-warden","text":"Got one!"}],
+"3":[{"cmd":"face","who":"coby","dir":"left"},{"cmd":"move","who":"coby","to":[13,6]},{"cmd":"say","who":"dax-warden","text":"This is my brother. He has never caught a crab in his life."},{"cmd":"say","who":"coby","text":"Never?"},{"cmd":"say","who":"ren-warden","text":"Never. We do not have them in Vel Arcadia. We have fountains."},{"cmd":"emote","who":"coby","icon":"?"}],
+"4":[{"cmd":"move","who":"dax-warden","to":[12,7]},{"cmd":"emote","who":"odile","icon":"heart"},{"cmd":"emote","who":"fisher-a","icon":"anger"},{"cmd":"emote","who":"fisher-b","icon":"anger"},{"cmd":"say","who":"fisher-a","text":"Dax! Get over here!"},{"cmd":"move","who":"dax-warden","to":[17,7]},{"cmd":"emote","who":"fisher-b","icon":"..."},{"cmd":"move","who":"dax-warden","to":[12,7]}],
+"5":[{"cmd":"move","who":"coby","to":[14,7],"async":true},{"cmd":"move","who":"dax-warden","to":[15,7]},{"cmd":"say","who":"odile","text":"Mind that boy, Warden!"},{"cmd":"emote","who":"dax-warden","icon":"music"},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"6":[{"cmd":"fx","type":"hologram","at":[2,3],"ms":2000},{"cmd":"caption","text":"TRUST INDEX · WARDEN D. HALDEN: 0.81"}],
+"7":[{"cmd":"fx","type":"hologram","at":[8,3],"ms":2500},{"cmd":"emote","who":"ren-warden","icon":"!"},{"cmd":"caption","text":"Recommend front line of any clearing action"},{"cmd":"emote","who":"ren-warden","icon":"sweat"}],
+"8":[{"cmd":"move","who":"coby","to":[7,5]},{"cmd":"say","who":"coby","text":"Dax says you are the best at sums in the whole League."},{"cmd":"say","who":"coby","text":"Da goes north. I go to Greywater. How many days is that?"},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"9":[{"cmd":"say","who":"ren-warden","text":"About a hundred and forty days. Until the thaw."},{"cmd":"say","who":"coby","text":"That is too many. Dax says he will count them for me."},{"cmd":"move","who":"coby","to":[15,7]},{"cmd":"emote","who":"dax-warden","icon":"heart"},{"cmd":"emote","who":"odile","icon":"music"}],
+"10":[{"cmd":"face","who":"ren-warden","dir":"right"},{"cmd":"fx","type":"hologram","at":[8,3],"ms":1500},{"cmd":"emote","who":"ren-warden","icon":"light"}],
+"11":[{"cmd":"fx","type":"flash","at":[8,3]},{"cmd":"caption","text":"Clearing order. Dawn. Front line: Warden D. Halden"},{"cmd":"emote","who":"ren-warden","icon":"!"},{"cmd":"emote","who":"coby","icon":"music"},{"cmd":"emote","who":"ren-warden","icon":"sweat"}]
+}}

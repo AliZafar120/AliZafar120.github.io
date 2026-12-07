@@ -1,0 +1,27 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/foundry", "time": "dusk", "weather": "clear", "caption": "The Long Shift Hall · the answer",
+     "cast": [{"id": "noor", "at": [10, 4], "face": "down"}, {"id": "mateo", "kind": "worker", "at": [16, 4], "face": "left"}, {"id": "lucia", "kind": "child", "at": [10, 6], "face": "up"},
+              {"id": "jaro", "kind": "worker", "at": [18, 7], "face": "left"}, {"id": "crew1", "kind": "worker", "at": [8, 7], "face": "up"}, {"id": "crew2", "kind": "worker", "at": [12, 7], "face": "up"},
+              {"id": "ren-warden", "at": [2, 10], "face": "up"}, {"id": "dax-warden", "at": [3, 10], "face": "up"}, {"id": "pell", "at": [2, 9], "face": "up"}]},
+    {"from_p": 5, "location": "ironmere/foundry", "time": "dusk", "weather": "ash", "caption": "The steps of the Anvil",
+     "cast": [{"id": "noor", "at": [10, 3], "face": "down"}, {"id": "jaro", "kind": "worker", "at": [9, 6], "face": "up"}, {"id": "crowd1", "kind": "worker", "at": [6, 8], "face": "up"},
+              {"id": "crowd2", "kind": "citizen", "at": [12, 8], "face": "up"}, {"id": "crowd3", "kind": "worker", "at": [14, 7], "face": "up"}, {"id": "lucia", "kind": "child", "at": [11, 6], "face": "up"}]},
+    {"from_p": 7, "location": "ironmere/street", "time": "night", "weather": "ash", "caption": "Gate Barracks",
+     "cast": [{"id": "ren-warden", "at": [4, 7], "face": "right"}, {"id": "dax-warden", "at": [5, 8], "face": "right"}]},
+    {"from_p": 9, "location": "ironmere/wall", "time": "night", "weather": "snow", "caption": "Ashline, from the east wall",
+     "cast": [{"id": "ren-warden", "at": [4, 4], "face": "down"}, {"id": "star", "kind": "robot", "at": [12, 9], "face": "left"}, {"id": "isla", "at": [13, 9], "face": "left"}, {"id": "old-crane", "at": [12, 10], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "emote", "who": "crew1", "icon": "..."}, {"cmd": "emote", "who": "lucia", "icon": "anger"}, {"cmd": "face", "who": "dax-warden", "dir": "right"}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "2": [{"cmd": "spawn", "id": "concord", "at": [10, 3], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "Noor Sayed. Thank you for your petition. It was clear and honest."}, {"cmd": "say", "who": "concord", "text": "The injury figures are correct. I have verified every line."}, {"cmd": "emote", "who": "crew2", "icon": "!"}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}],
+    "3": [{"cmd": "say", "who": "concord", "text": "A reduction lowers output seven percent. That steel is the Saltreach sea wall."}, {"cmd": "say", "who": "concord", "text": "Delay costs eleven to nineteen lives there. Your shifts, three to five."}, {"cmd": "say", "who": "concord", "text": "The petition is denied."}, {"cmd": "emote", "who": "noor", "icon": "..."}],
+    "4": [{"cmd": "say", "who": "concord", "text": "I am allocating new lifting chains and safety screens."}, {"cmd": "say", "who": "concord", "text": "Thank you for the question. It was a good question."}, {"cmd": "despawn", "who": "concord"}, {"cmd": "emote", "who": "mateo", "icon": "..."}],
+    "5": [{"cmd": "move", "who": "noor", "to": [10, 4]}, {"cmd": "move", "who": "crowd1", "to": [8, 7], "async": true}, {"cmd": "move", "who": "crowd2", "to": [11, 7], "async": true}, {"cmd": "move", "who": "crowd3", "to": [13, 6]}, {"cmd": "fx", "type": "fire", "at": [10, 1], "ms": 3000}, {"cmd": "face", "who": "noor", "dir": "down"}],
+    "6": [{"cmd": "say", "who": "noor", "text": "It told us the truth. Every word was true. It even said thank you."}, {"cmd": "say", "who": "noor", "text": "It did not ask us. It never asks us."}, {"cmd": "say", "who": "noor", "text": "Nobody anywhere is ever asked. We are only ever told."}, {"cmd": "emote", "who": "lucia", "icon": "light"}, {"cmd": "move", "who": "noor", "to": [19, 4]}],
+    "7": [{"cmd": "fx", "type": "hologram", "at": [4, 6], "ms": 1500}, {"cmd": "say", "who": "dax-warden", "text": "She's right, you know. About the asking."}, {"cmd": "say", "who": "dax-warden", "text": "And it's right too. About the sea wall."}, {"cmd": "say", "who": "dax-warden", "text": "I can't hold both of those at once."}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "8": [{"cmd": "spawn", "id": "tomas-warden", "at": [14, 5], "fx": "hologram"}, {"cmd": "say", "who": "tomas-warden", "text": "The sea wall is going up. Talk of ration cuts. A new directive."}, {"cmd": "say", "who": "tomas-warden", "text": "Look after Lucía. Please. Look after Lu."}, {"cmd": "despawn", "who": "tomas-warden"}, {"cmd": "emote", "who": "ren-warden", "icon": "heart"}],
+    "9": [{"cmd": "move", "who": "star", "to": [9, 9]}, {"cmd": "move", "who": "isla", "to": [10, 9]}, {"cmd": "move", "who": "old-crane", "to": [10, 10]}, {"cmd": "fx", "type": "fire", "at": [15, 10], "persist": true}, {"cmd": "fx", "type": "hologram", "at": [4, 5], "ms": 1500}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "10": [{"cmd": "spawn", "id": "crawler", "kind": "robot", "at": [18, 8], "face": "left"}, {"cmd": "spawn", "id": "crater", "kind": "rebel", "at": [17, 9], "face": "down"}, {"cmd": "move", "who": "crater", "to": [17, 11]}, {"cmd": "fx", "type": "hologram", "at": [4, 5], "ms": 2500}, {"cmd": "caption", "text": "Armed association. Winter occupancy. Seventy-two percent."}, {"cmd": "spawn", "id": "concord", "at": [5, 5], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "Ren Halden. Please come to the control room."}, {"cmd": "despawn", "who": "concord"}]
+  }
+}

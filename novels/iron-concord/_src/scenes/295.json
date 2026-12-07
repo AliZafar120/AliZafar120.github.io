@@ -1,0 +1,39 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "sunder/wasteland", "time": "day", "weather": "clear", "caption": "The road south",
+     "cast": [{"id": "ren", "at": [2, 6], "face": "right"}, {"id": "isla", "at": [4, 5], "face": "left"}, {"id": "pell", "at": [2, 7], "face": "right"}]},
+    {"from_p": 2, "location": "sunder/street", "time": "dusk", "weather": "clear", "caption": "Sunder · the pump house line",
+     "cast": [{"id": "ren", "at": [0, 7], "face": "right"}, {"id": "ledger-man", "kind": "citizen", "at": [15, 5], "face": "down"},
+              {"id": "exw1", "kind": "warden", "at": [14, 4], "face": "down"}, {"id": "exw2", "kind": "warden", "at": [16, 4], "face": "down"},
+              {"id": "m1", "kind": "worker", "at": [13, 7], "face": "right"}, {"id": "m2", "kind": "citizen", "at": [11, 7], "face": "right"},
+              {"id": "m3", "kind": "elder", "at": [9, 7], "face": "right"}, {"id": "ladle-boy", "kind": "child", "at": [15, 6], "face": "left"}]},
+    {"from_p": 3, "location": "sunder/rooftop", "time": "dusk", "weather": "clear", "caption": "The Protector's terrace",
+     "cast": [{"id": "kade", "at": [11, 6], "face": "left"}, {"id": "ren", "at": [3, 7], "face": "right"}, {"id": "pell", "at": [3, 8], "face": "right"}]},
+    {"from_p": 8, "location": "sunder/street", "time": "night", "weather": "clear", "caption": "The edge of town",
+     "cast": [{"id": "kade", "at": [8, 7], "face": "right"}, {"id": "ren", "at": [9, 7], "face": "right"}, {"id": "pell", "at": [9, 8], "face": "right"}, {"id": "liner", "kind": "worker", "at": [6, 5], "face": "down"}]},
+    {"from_p": 9, "location": "sunder/wasteland", "time": "night", "weather": "clear", "caption": "The ridge north of Sunder",
+     "cast": [{"id": "ren", "at": [5, 4], "face": "down"}, {"id": "pell", "at": [6, 4], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "say", "who": "isla", "text": "If he keeps you, I'm coming to get you."}, {"cmd": "say", "who": "isla", "text": "With every walker Brand has left."}, {"cmd": "face", "who": "isla", "dir": "up"},
+          {"cmd": "move", "who": "ren", "to": [18, 6], "async": true}, {"cmd": "move", "who": "pell", "to": [18, 7]}, {"cmd": "emote", "who": "isla", "icon": "..."}],
+    "2": [{"cmd": "move", "who": "ren", "to": [6, 8]}, {"cmd": "say", "who": "ledger-man", "text": "Name. One ladle."}, {"cmd": "move", "who": "ladle-boy", "to": [3, 6]},
+          {"cmd": "move", "who": "m1", "to": [15, 6]}, {"cmd": "emote", "who": "ladle-boy", "icon": "sweat"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "3": [{"cmd": "move", "who": "ren", "to": [8, 7]}, {"cmd": "say", "who": "kade", "text": "Sit. Eat. You came a long way on a bad horse."}, {"cmd": "move", "who": "kade", "to": [10, 7]},
+          {"cmd": "say", "who": "kade", "text": "I hate to see a guest go hungry."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "4": [{"cmd": "say", "who": "kade", "text": "You nearly had me in Ironmere. I could hear your boots."}, {"cmd": "say", "who": "kade", "text": "In Greywater you were right about the prisoners."},
+          {"cmd": "say", "who": "kade", "text": "The riverbed was a waste. I said: send for the one who can count."}, {"cmd": "emote", "who": "ren", "icon": "anger"}],
+    "5": [{"cmd": "say", "who": "ren", "text": "There's a line at your pump house. Four hundred buckets."}, {"cmd": "say", "who": "kade", "text": "One ladle a head. Every soul. Me too."},
+          {"cmd": "say", "who": "kade", "text": "They call me Protector because I decide. And I decided everybody."}, {"cmd": "emote", "who": "kade", "icon": "light"}],
+    "6": [{"cmd": "say", "who": "kade", "text": "Your Assembly is afraid to be blamed."}, {"cmd": "say", "who": "kade", "text": "The blame's on the floor like a dropped coat. I'll pick up Sunder's."},
+          {"cmd": "say", "who": "kade", "text": "Coal and grain north. For a seat, and the word Protector."}, {"cmd": "emote", "who": "ren", "icon": "?"}],
+    "7": [{"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "wait", "ms": 800}, {"cmd": "say", "who": "ren", "text": "I'll carry your offer. Word for word. That's all."},
+          {"cmd": "emote", "who": "kade", "icon": "music"}, {"cmd": "shake", "power": 1}],
+    "8": [{"cmd": "say", "who": "kade", "text": "To the man who broke the machine."}, {"cmd": "move", "who": "ren", "to": [13, 7], "async": true}, {"cmd": "move", "who": "kade", "to": [12, 7]},
+          {"cmd": "emote", "who": "liner", "icon": "heart"}, {"cmd": "say", "who": "kade", "text": "For the girl with goggles. Tell her she was right."}, {"cmd": "move", "who": "ren", "to": [19, 7]}, {"cmd": "say", "who": "pell", "text": "[bad]"}],
+    "9": [{"cmd": "face", "who": "ren", "dir": "left"}, {"cmd": "spawn", "id": "courier", "kind": "citizen", "at": [10, 9], "face": "left"}, {"cmd": "spawn", "id": "dree", "kind": "warden", "at": [11, 9], "face": "left"},
+          {"cmd": "fx", "type": "fire", "at": [10, 10], "ms": 1500}, {"cmd": "move", "who": "courier", "to": [1, 9], "async": true}, {"cmd": "move", "who": "dree", "to": [2, 9]}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "10": [{"cmd": "despawn", "who": "courier"}, {"cmd": "despawn", "who": "dree"}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "emote", "who": "pell", "icon": "?"},
+           {"cmd": "wait", "ms": 700}, {"cmd": "emote", "who": "ren", "icon": "light"}, {"cmd": "face", "who": "ren", "dir": "up"}]
+  }
+}

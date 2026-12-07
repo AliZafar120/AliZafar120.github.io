@@ -1,0 +1,38 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/garden", "time": "day", "weather": "clear", "caption": "The Halden house · the garden door",
+     "cast": [{"id": "juno", "at": [3, 6], "face": "right"}, {"id": "ren", "at": [19, 7], "face": "left"}]},
+    {"from_p": 2, "location": "vel-arcadia/home", "time": "day", "weather": "clear", "caption": "Inside the Halden house",
+     "cast": [{"id": "juno", "at": [3, 6], "face": "right"}, {"id": "ren", "at": [2, 7], "face": "right"}]},
+    {"from_p": 3, "location": "vel-arcadia/street", "time": "day", "weather": "clear", "caption": "Copper Lane",
+     "cast": [{"id": "ren", "at": [0, 7], "face": "right"}, {"id": "lockq1", "kind": "citizen", "at": [6, 5], "face": "up"}, {"id": "lockq2", "kind": "citizen", "at": [7, 5], "face": "up"},
+              {"id": "lockq3", "kind": "elder", "at": [8, 5], "face": "up"}, {"id": "nailer", "kind": "worker", "at": [15, 4], "face": "up"}, {"id": "gawker", "kind": "citizen", "at": [14, 8], "face": "up"}]},
+    {"from_p": 4, "location": "vel-arcadia/plaza", "time": "dusk", "weather": "clear", "caption": "The dry fountain",
+     "cast": [{"id": "tobin", "kind": "elder", "at": [9, 5], "face": "down"}, {"id": "ren", "at": [5, 8], "face": "up"},
+              {"id": "n1", "kind": "citizen", "at": [7, 8], "face": "up"}, {"id": "n2", "kind": "worker", "at": [11, 8], "face": "up"}, {"id": "n3", "kind": "citizen", "at": [13, 7], "face": "up"}]},
+    {"from_p": 5, "location": "vel-arcadia/plaza", "time": "night", "weather": "clear", "caption": "The night watch",
+     "cast": [{"id": "ren", "at": [1, 8], "face": "right"}, {"id": "tobin", "kind": "elder", "at": [0, 8], "face": "right"}, {"id": "ollie", "kind": "citizen", "at": [2, 9], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "sparks", "at": [2, 5]}, {"cmd": "move", "who": "ren", "to": [5, 6]}, {"cmd": "emote", "who": "ren", "icon": "!"},
+          {"cmd": "say", "who": "juno", "text": "They came in the night. I thought it was the cook's cat."}, {"cmd": "say", "who": "juno", "text": "Nobody has ever come in at night. Not once."}, {"cmd": "emote", "who": "juno", "icon": "sweat"}],
+    "2": [{"cmd": "move", "who": "juno", "to": [10, 6]}, {"cmd": "move", "who": "ren", "to": [9, 6]}, {"cmd": "fx", "type": "sparks", "at": [12, 2]}, {"cmd": "move", "who": "juno", "to": [16, 5]},
+          {"cmd": "move", "who": "ren", "to": [15, 5]}, {"cmd": "say", "who": "juno", "text": "They didn't go in Dax's room. I checked first."}, {"cmd": "emote", "who": "juno", "icon": "..."}, {"cmd": "emote", "who": "ren", "icon": "heart"}],
+    "3": [{"cmd": "move", "who": "ren", "to": [10, 7]}, {"cmd": "say", "who": "lockq1", "text": "Lantern Street lost its silver."}, {"cmd": "say", "who": "lockq3", "text": "A child knocked down for shoes."},
+          {"cmd": "fx", "type": "sparks", "at": [15, 3]}, {"cmd": "emote", "who": "nailer", "icon": "sweat"}, {"cmd": "emote", "who": "gawker", "icon": "..."}, {"cmd": "face", "who": "ren", "dir": "up"}],
+    "4": [{"cmd": "say", "who": "tobin", "text": "My father carried a lamp in the bad years."}, {"cmd": "say", "who": "tobin", "text": "Twelve men a street, a whistle. Nobody got robbed."},
+          {"cmd": "emote", "who": "n1", "icon": "!", "async": true}, {"cmd": "emote", "who": "n2", "icon": "!"}, {"cmd": "spawn", "id": "juno", "at": [17, 9], "face": "left"}, {"cmd": "move", "who": "juno", "to": [12, 9]},
+          {"cmd": "say", "who": "juno", "text": "You'll need feeding. I know Isla's stew. Ren's mother's recipe."}, {"cmd": "emote", "who": "ren", "icon": "heart"}],
+    "5": [{"cmd": "move", "who": "ren", "to": [8, 8], "async": true}, {"cmd": "move", "who": "tobin", "to": [7, 8], "async": true}, {"cmd": "move", "who": "ollie", "to": [9, 9]},
+          {"cmd": "say", "who": "tobin", "text": "The number nine tram ran late exactly once in forty years."}, {"cmd": "emote", "who": "ollie", "icon": "sweat"}, {"cmd": "emote", "who": "ren", "icon": "?"}],
+    "6": [{"cmd": "emote", "who": "ollie", "icon": "!"}, {"cmd": "spawn", "id": "pim", "kind": "citizen", "at": [17, 4], "face": "left"}, {"cmd": "move", "who": "pim", "to": [17, 9], "async": true},
+          {"cmd": "move", "who": "ren", "to": [16, 8]}, {"cmd": "move", "who": "pim", "to": [10, 9], "async": true}, {"cmd": "move", "who": "ren", "to": [11, 9]}, {"cmd": "shake", "power": 1}, {"cmd": "fx", "type": "smoke", "at": [10, 8]}],
+    "7": [{"cmd": "say", "who": "ren", "text": "Calder. Pim Calder."}, {"cmd": "emote", "who": "pim", "icon": "sweat"}, {"cmd": "move", "who": "tobin", "to": [9, 8], "async": true}, {"cmd": "move", "who": "ollie", "to": [12, 8]},
+          {"cmd": "say", "who": "ollie", "text": "Two loaves, a clock, and a child's coat."}],
+    "8": [{"cmd": "say", "who": "pim", "text": "The coat's for my sister."}, {"cmd": "say", "who": "pim", "text": "I wasn't even a Warden. I wanted to keep people safe."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "9": [{"cmd": "spawn", "id": "juno", "at": [0, 7], "face": "right"}, {"cmd": "move", "who": "juno", "to": [9, 7]}, {"cmd": "emote", "who": "pim", "icon": "heart"},
+          {"cmd": "say", "who": "ollie", "text": "Tie him to the fountain till morning."}, {"cmd": "say", "who": "tobin", "text": "Let him go with the bread. Keep the clock."}, {"cmd": "face", "who": "tobin", "dir": "right"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "10": [{"cmd": "face", "who": "pim", "dir": "right"}, {"cmd": "say", "who": "pim", "text": "A man came to the barracks. Grain for any Warden who obeys."},
+           {"cmd": "say", "who": "pim", "text": "He said a lady was paying. She remembers your father."}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "emote", "who": "juno", "icon": "?"}]
+  }
+}

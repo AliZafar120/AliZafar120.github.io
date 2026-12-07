@@ -1,0 +1,36 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/barracks", "time": "day", "weather": "clear", "caption": "The long room, after drill",
+     "cast": [{"id": "ren", "at": [0, 7], "face": "right"}, {"id": "linen-bot", "kind": "robot", "at": [5, 5], "face": "down"}, {"id": "tomas", "at": [0, 8], "face": "right"}]},
+    {"from_p": 3, "location": "vel-arcadia/academy", "time": "day", "weather": "clear", "caption": "The cloister registry panel",
+     "cast": [{"id": "ren", "at": [8, 7], "face": "up"}]},
+    {"from_p": 6, "location": "vel-arcadia/street", "time": "day", "weather": "clear", "caption": "The western terraces",
+     "cast": [{"id": "ren", "at": [3, 7], "face": "right"}, {"id": "tomas", "at": [3, 8], "face": "right"},
+              {"id": "neighbour", "kind": "citizen", "at": [12, 5], "face": "down"}, {"id": "mover1", "kind": "robot", "at": [9, 5], "face": "down"}]},
+    {"from_p": 8, "location": "vel-arcadia/barracks", "time": "dusk", "weather": "clear", "caption": "The cadet workshop",
+     "cast": [{"id": "ren", "at": [8, 6], "face": "right"}, {"id": "sefa", "at": [11, 6], "face": "left"}, {"id": "pell", "at": [11, 7], "face": "left"}, {"id": "dax", "at": [15, 4], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "ren", "to": [4, 7]}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "move", "who": "linen-bot", "to": [19, 5]}, {"cmd": "despawn", "who": "linen-bot"},
+          {"cmd": "move", "who": "ren", "to": [5, 5], "face": "up"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "2": [{"cmd": "spawn", "id": "squad12", "kind": "citizen", "at": [12, 8], "face": "left"}, {"cmd": "say", "who": "squad12", "text": "He got a place at a college in Saltreach."},
+          {"cmd": "move", "who": "tomas", "to": [11, 8]}, {"cmd": "face", "who": "tomas", "dir": "right"}, {"cmd": "emote", "who": "tomas", "icon": "..."}, {"cmd": "emote", "who": "ren", "icon": "heart"}],
+    "3": [{"cmd": "fx", "type": "hologram", "at": [8, 5], "ms": 3000}, {"cmd": "say", "who": "ren", "text": "Ada Fenn. Schoolteacher. Western terraces."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "4": [{"cmd": "fx", "type": "flash", "at": [8, 5]}, {"cmd": "caption", "text": "Fenn, Ada · 196 · reassigned"}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "5": [{"cmd": "fx", "type": "hologram", "at": [8, 5], "ms": 4000}, {"cmd": "caption", "text": "Unscheduled public address: -18"}, {"cmd": "caption", "text": "Petition without registration: -40"},
+          {"cmd": "caption", "text": "Encouraging non-compliance in minors: -65"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "6": [{"cmd": "move", "who": "ren", "to": [10, 7], "async": true}, {"cmd": "move", "who": "tomas", "to": [10, 8]}, {"cmd": "move", "who": "mover1", "to": [9, 9]},
+          {"cmd": "say", "who": "neighbour", "text": "Lovely woman. But she would not let it go."}, {"cmd": "say", "who": "neighbour", "text": "You cannot argue with the numbers."}, {"cmd": "emote", "who": "tomas", "icon": "..."}],
+    "7": [{"cmd": "move", "who": "ren", "to": [17, 7], "async": true}, {"cmd": "move", "who": "tomas", "to": [17, 8]}, {"cmd": "face", "who": "tomas", "dir": "up"},
+          {"cmd": "say", "who": "tomas", "text": "You can't be late for shift by having a meeting. Can you?"}, {"cmd": "say", "who": "ren", "text": "I don't know."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "8": [{"cmd": "say", "who": "sefa", "text": "Standing is a statistical instrument. It is right more often than not."},
+          {"cmd": "say", "who": "sefa", "text": "My grandmother sentenced people on whether she'd slept well."}, {"cmd": "say", "who": "sefa", "text": "But who decided a petition counts against you?"}, {"cmd": "emote", "who": "sefa", "icon": "?"}],
+    "9": [{"cmd": "say", "who": "dax", "text": "That school merger went to the Council first."}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "say", "who": "dax", "text": "Father spoke for it. He was very funny about it."},
+          {"cmd": "say", "who": "dax", "text": "In case you wanted to be angry with a person."}, {"cmd": "emote", "who": "ren", "icon": "anger"}],
+    "10": [{"cmd": "time", "time": "night"}, {"cmd": "despawn", "who": "sefa"}, {"cmd": "move", "who": "ren", "to": [6, 8]}, {"cmd": "spawn", "id": "concord", "at": [6, 5], "fx": "hologram"},
+           {"cmd": "say", "who": "ren", "text": "Where has the Fenn family been reassigned?"}, {"cmd": "say", "who": "concord", "text": "A northern placement, suited to their needs. All four together."},
+           {"cmd": "say", "who": "ren", "text": "Will they be happy there?"}],
+    "11": [{"cmd": "wait", "ms": 1000}, {"cmd": "say", "who": "concord", "text": "They will be calm."}, {"cmd": "despawn", "who": "concord"},
+           {"cmd": "emote", "who": "dax", "icon": "zzz"}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "wait", "ms": 800}, {"cmd": "emote", "who": "ren", "icon": "sweat"}]
+  }
+}

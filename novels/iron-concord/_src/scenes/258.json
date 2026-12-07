@@ -1,0 +1,524 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "vel-arcadia/academy",
+   "time": "day",
+   "weather": "clear",
+   "caption": "The Academy drill yard",
+   "cast": [
+    {
+     "id": "juno",
+     "at": [
+      9,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "dax-augmented",
+     "at": [
+      3,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "teodor",
+     "kind": "child",
+     "at": [
+      10,
+      8
+     ],
+     "face": "left"
+    },
+    {
+     "id": "pia",
+     "kind": "child",
+     "at": [
+      11,
+      8
+     ],
+     "face": "left"
+    },
+    {
+     "id": "crowd1",
+     "kind": "citizen",
+     "at": [
+      13,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "crowd2",
+     "kind": "elder",
+     "at": [
+      14,
+      8
+     ],
+     "face": "left"
+    },
+    {
+     "id": "crowd3",
+     "kind": "citizen",
+     "at": [
+      16,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "crowd4",
+     "kind": "child",
+     "at": [
+      15,
+      9
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 9,
+   "location": "vel-arcadia/street",
+   "time": "day",
+   "weather": "clear",
+   "caption": "Academy Avenue \u00b7 the main gate",
+   "cast": [
+    {
+     "id": "juno",
+     "at": [
+      9,
+      7
+     ],
+     "face": "down"
+    },
+    {
+     "id": "teodor",
+     "kind": "child",
+     "at": [
+      8,
+      7
+     ],
+     "face": "down"
+    },
+    {
+     "id": "pia",
+     "kind": "child",
+     "at": [
+      10,
+      7
+     ],
+     "face": "down"
+    },
+    {
+     "id": "dax-augmented",
+     "at": [
+      9,
+      4
+     ],
+     "face": "right"
+    },
+    {
+     "id": "old-gun",
+     "kind": "robot",
+     "at": [
+      10,
+      4
+     ],
+     "face": "right"
+    },
+    {
+     "id": "line1",
+     "kind": "citizen",
+     "at": [
+      9,
+      9
+     ],
+     "face": "down"
+    },
+    {
+     "id": "line2",
+     "kind": "elder",
+     "at": [
+      8,
+      9
+     ],
+     "face": "down"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "juno",
+    "to": [
+     4,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "juno",
+    "icon": "heart"
+   },
+   {
+    "cmd": "emote",
+    "who": "dax-augmented",
+    "icon": "heart"
+   },
+   {
+    "cmd": "wait",
+    "ms": 900
+   }
+  ],
+  "2": [
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "You grew. You grew and I missed it."
+   },
+   {
+    "cmd": "say",
+    "who": "juno",
+    "text": "Are you still theirs?"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "No. I picked. About an hour ago. On top of the hill."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Ren is coming. But not before the column."
+   },
+   {
+    "cmd": "emote",
+    "who": "juno",
+    "icon": "sweat"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "spawn",
+    "id": "hale",
+    "kind": "warden",
+    "at": [
+     8,
+     10
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "hale",
+    "to": [
+     6,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "hale",
+    "text": "Champion."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Not any more. Shoot me later. First help me move them."
+   },
+   {
+    "cmd": "say",
+    "who": "hale",
+    "text": "They will not move. They do not believe it."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "They will believe a Warden in white. They have been taught to."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "move",
+    "who": "dax-augmented",
+    "to": [
+     9,
+     5
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "dax-augmented",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Lines of ten. Families together. Children and elderly to the front."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Out of the main gate, south, until someone in red says stop. Move now."
+   },
+   {
+    "cmd": "move",
+    "who": "crowd1",
+    "to": [
+     12,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "crowd3",
+    "to": [
+     13,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "juno",
+    "icon": "!"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "move",
+    "who": "hale",
+    "to": [
+     19,
+     7
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "hale"
+   },
+   {
+    "cmd": "move",
+    "who": "crowd1",
+    "to": [
+     19,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "crowd2",
+    "to": [
+     19,
+     8
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "crowd1"
+   },
+   {
+    "cmd": "despawn",
+    "who": "crowd2"
+   },
+   {
+    "cmd": "move",
+    "who": "juno",
+    "to": [
+     12,
+     8
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "teodor",
+    "to": [
+     12,
+     9
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pia",
+    "to": [
+     13,
+     9
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "dax-augmented",
+    "dir": "up"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "move",
+    "who": "dax-augmented",
+    "to": [
+     6,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "juno",
+    "to": [
+     7,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Go with the next line. Take those two. Find Noor, or Isla."
+   },
+   {
+    "cmd": "say",
+    "who": "juno",
+    "text": "No. I am not going to lose you twice."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Somebody brave has to take them. I am asking you. Please."
+   },
+   {
+    "cmd": "emote",
+    "who": "juno",
+    "icon": "anger"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "emote",
+    "who": "juno",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "They took everything else. I kept the soldier."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Give it back to me later. Down there."
+   },
+   {
+    "cmd": "emote",
+    "who": "juno",
+    "icon": "heart"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "spawn",
+    "id": "hale",
+    "kind": "warden",
+    "at": [
+     2,
+     9
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "spawn",
+    "id": "old-gun",
+    "kind": "robot",
+    "at": [
+     1,
+     9
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "hale",
+    "to": [
+     5,
+     9
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "old-gun",
+    "to": [
+     4,
+     9
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "hale",
+    "text": "This is all there is. Nobody has fired it in sixty years."
+   },
+   {
+    "cmd": "emote",
+    "who": "dax-augmented",
+    "icon": "music"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Of course that is all there is. Juno. Go now. Please."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "move",
+    "who": "line1",
+    "to": [
+     9,
+     10
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "juno",
+    "to": [
+     9,
+     9
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "juno",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "dax-augmented",
+    "icon": "heart"
+   },
+   {
+    "cmd": "shake",
+    "power": 3
+   },
+   {
+    "cmd": "face",
+    "who": "dax-augmented",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "juno",
+    "icon": "!"
+   },
+   {
+    "cmd": "shake",
+    "power": 4
+   }
+  ]
+ }
+}

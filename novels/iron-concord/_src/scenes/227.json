@@ -1,0 +1,772 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "saltreach/harbor",
+   "time": "day",
+   "weather": "rain",
+   "caption": "Off Cobble Strand \u00b7 noon, in a gale",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      14,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      13,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "deck1",
+     "kind": "rebel-mech",
+     "at": [
+      6,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "deck2",
+     "kind": "rebel-mech",
+     "at": [
+      9,
+      5
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 2,
+   "location": "saltreach/battlefield",
+   "time": "day",
+   "weather": "rain",
+   "caption": "Saltreach \u00b7 the siege lines",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      1,
+      9
+     ],
+     "face": "right"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      2,
+      10
+     ],
+     "face": "right"
+    },
+    {
+     "id": "lw1",
+     "kind": "rebel-mech",
+     "at": [
+      0,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "lw2",
+     "kind": "rebel-mech",
+     "at": [
+      0,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "post1",
+     "kind": "warden",
+     "at": [
+      5,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "post2",
+     "kind": "warden",
+     "at": [
+      6,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "ww1",
+     "kind": "concord-mech",
+     "at": [
+      12,
+      4
+     ],
+     "face": "right"
+    },
+    {
+     "id": "ww2",
+     "kind": "concord-mech",
+     "at": [
+      13,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "enf1",
+     "kind": "enforcer",
+     "at": [
+      11,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "enf2",
+     "kind": "enforcer",
+     "at": [
+      11,
+      8
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 9,
+   "location": "saltreach/battlefield",
+   "time": "dusk",
+   "weather": "rain",
+   "caption": "The empty trenches",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      6,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      5,
+      7
+     ],
+     "face": "right"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "shake",
+    "power": 2
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "Cobble Strand in twenty minutes. If the pilot's right about the sandbar."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "And if he's wrong?"
+   },
+   {
+    "cmd": "shake",
+    "power": 2
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "Then we swim very badly in very heavy armour."
+   }
+  ],
+  "2": [
+   {
+    "cmd": "shake",
+    "power": 3
+   },
+   {
+    "cmd": "move",
+    "who": "lw1",
+    "to": [
+     3,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "lw2",
+    "to": [
+     3,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "post1",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "post2",
+    "icon": "!"
+   },
+   {
+    "cmd": "move",
+    "who": "post1",
+    "to": [
+     9,
+     5
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "post2",
+    "to": [
+     9,
+     8
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "post1"
+   },
+   {
+    "cmd": "despawn",
+    "who": "post2"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "spawn",
+    "id": "cinder",
+    "kind": "rebel-mech",
+    "at": [
+     19,
+     5
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "lw3",
+    "kind": "rebel-mech",
+    "at": [
+     19,
+     8
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     19,
+     5
+    ],
+    "to": [
+     13,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     13,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     11,
+     6
+    ],
+    "to": [
+     19,
+     8
+    ]
+   },
+   {
+    "cmd": "shake",
+    "power": 2
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     4,
+     8
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "pell",
+    "at": [
+     3,
+     8
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "!"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "move",
+    "who": "lw1",
+    "to": [
+     8,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "lw2",
+    "to": [
+     8,
+     5
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     8,
+     5
+    ],
+    "to": [
+     12,
+     4
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     12,
+     4
+    ],
+    "big": true
+   },
+   {
+    "cmd": "shake",
+    "power": 4
+   },
+   {
+    "cmd": "emote",
+    "who": "ww1",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     11,
+     8
+    ],
+    "to": [
+     4,
+     8
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "petra",
+    "kind": "citizen",
+    "at": [
+     5,
+     9
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     5,
+     9
+    ],
+    "to": [
+     11,
+     8
+    ]
+   }
+  ],
+  "5": [
+   {
+    "cmd": "spawn",
+    "id": "dax-augmented",
+    "at": [
+     15,
+     3
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "dax-augmented",
+    "to": [
+     15,
+     6
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "ww2",
+    "to": [
+     11,
+     9
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "enf1",
+    "to": [
+     13,
+     5
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     11,
+     9
+    ],
+    "to": [
+     8,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     8,
+     7
+    ],
+    "big": true
+   },
+   {
+    "cmd": "despawn",
+    "who": "lw1",
+    "fx": "explode"
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     8,
+     7
+    ],
+    "persist": true
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "spawn",
+    "id": "kade",
+    "at": [
+     19,
+     10
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "raider1",
+    "kind": "rebel",
+    "at": [
+     18,
+     9
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "raider2",
+    "kind": "rebel",
+    "at": [
+     18,
+     11
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     18,
+     9
+    ],
+    "to": [
+     13,
+     5
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     16,
+     10
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Warehouses first, boys. The war will keep."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "anger"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "emote",
+    "who": "dax-augmented",
+    "icon": "..."
+   },
+   {
+    "cmd": "wait",
+    "ms": 900
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Withdraw. Coast road north. Cover the wounded."
+   },
+   {
+    "cmd": "move",
+    "who": "enf1",
+    "to": [
+     19,
+     3
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "enf2",
+    "to": [
+     19,
+     4
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "ww2",
+    "to": [
+     19,
+     2
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "ww1",
+    "to": [
+     18,
+     2
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "dax-augmented",
+    "to": [
+     17,
+     3
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "enf1"
+   },
+   {
+    "cmd": "despawn",
+    "who": "enf2"
+   },
+   {
+    "cmd": "despawn",
+    "who": "ww2"
+   },
+   {
+    "cmd": "despawn",
+    "who": "ww1"
+   },
+   {
+    "cmd": "caption",
+    "text": "After eleven weeks, Saltreach is free"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "caption",
+    "text": "SALTREACH \u00b7 LANTERN CONTROL"
+   },
+   {
+    "cmd": "emote",
+    "who": "petra",
+    "icon": "music"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "music"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "spawn",
+    "id": "sefa",
+    "at": [
+     0,
+     6
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     5,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "We can catch them at the Ferris bridge. We can take him, Ren."
+   },
+   {
+    "cmd": "spawn",
+    "id": "dax-augmented",
+    "at": [
+     17,
+     2
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "No. Let them go."
+   },
+   {
+    "cmd": "despawn",
+    "who": "dax-augmented"
+   },
+   {
+    "cmd": "emote",
+    "who": "sefa",
+    "icon": "?"
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     0,
+     6
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "sefa"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "time",
+    "time": "night"
+   },
+   {
+    "cmd": "spawn",
+    "id": "isla",
+    "at": [
+     0,
+     7
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     5,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "You could have had him. So why?"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "He pulled back to save his people. Somebody in there made that choice."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "That isn't strategy."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "No."
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     6,
+     5
+    ],
+    "ms": 2000
+   },
+   {
+    "cmd": "caption",
+    "text": "Hollowmarch Annex"
+   }
+  ]
+ }
+}

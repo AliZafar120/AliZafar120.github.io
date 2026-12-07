@@ -1,0 +1,476 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "ironmere/barracks",
+   "time": "day",
+   "weather": "snow",
+   "caption": "Gate Barracks \u00b7 the board",
+   "cast": [
+    {
+     "id": "ren-warden",
+     "at": [
+      3,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "w1",
+     "kind": "warden",
+     "at": [
+      10,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "w2",
+     "kind": "warden",
+     "at": [
+      12,
+      7
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 3,
+   "location": "ironmere/slum",
+   "time": "day",
+   "weather": "snow",
+   "caption": "The empty yard",
+   "cast": [
+    {
+     "id": "ren-warden",
+     "at": [
+      2,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "gatewarden",
+     "kind": "warden",
+     "at": [
+      15,
+      6
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 4,
+   "location": "ironmere/battlefield",
+   "time": "day",
+   "weather": "snow",
+   "caption": "The mech yards",
+   "cast": [
+    {
+     "id": "hessa",
+     "kind": "elder",
+     "at": [
+      10,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "kid1",
+     "kind": "child",
+     "at": [
+      8,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "kid2",
+     "kind": "child",
+     "at": [
+      11,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "kid3",
+     "kind": "child",
+     "at": [
+      13,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "mother",
+     "kind": "rebel",
+     "at": [
+      7,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "armless",
+     "kind": "mech",
+     "at": [
+      16,
+      3
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 5,
+   "location": "ironmere/barracks",
+   "time": "day",
+   "weather": "snow",
+   "caption": "Gate Barracks",
+   "cast": [
+    {
+     "id": "ren-warden",
+     "at": [
+      3,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "venn",
+     "kind": "warden",
+     "at": [
+      6,
+      7
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 6,
+   "location": "ironmere/barracks",
+   "time": "dusk",
+   "weather": "snow",
+   "caption": "The wash bay",
+   "cast": [
+    {
+     "id": "ren-warden",
+     "at": [
+      8,
+      5
+     ],
+     "face": "down"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "caption",
+    "text": "Ashline Containment. Fatalities: three."
+   },
+   {
+    "cmd": "emote",
+    "who": "w1",
+    "icon": "music"
+   },
+   {
+    "cmd": "caption",
+    "text": "Completed with minimal casualties. Thank you to the Wardens of Ironmere."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "..."
+   }
+  ],
+  "2": [
+   {
+    "cmd": "move",
+    "who": "ren-warden",
+    "to": [
+     8,
+     7
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-warden",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "skull"
+   },
+   {
+    "cmd": "emote",
+    "who": "w2",
+    "icon": "..."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "move",
+    "who": "ren-warden",
+    "to": [
+     9,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-warden",
+    "dir": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "?"
+   },
+   {
+    "cmd": "move",
+    "who": "gatewarden",
+    "to": [
+     11,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "gatewarden",
+    "text": "She didn't stop. Didn't even look at us. The boy was crying."
+   },
+   {
+    "cmd": "say",
+    "who": "gatewarden",
+    "text": "The crawlers could drive themselves out. Your order, Warden."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "say",
+    "who": "hessa",
+    "text": "Porridge first. Questions never."
+   },
+   {
+    "cmd": "emote",
+    "who": "kid1",
+    "icon": "heart"
+   },
+   {
+    "cmd": "spawn",
+    "id": "patrol",
+    "kind": "warden",
+    "at": [
+     0,
+     6
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "hessa",
+    "text": "Seen nothing but snow, Warden."
+   },
+   {
+    "cmd": "move",
+    "who": "patrol",
+    "to": [
+     0,
+     9
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "patrol"
+   },
+   {
+    "cmd": "move",
+    "who": "mother",
+    "to": [
+     10,
+     10
+    ]
+   }
+  ],
+  "5": [
+   {
+    "cmd": "say",
+    "who": "venn",
+    "text": "Kask says the cellars had been warned."
+   },
+   {
+    "cmd": "say",
+    "who": "venn",
+    "text": "Your implant says you weren't at the drain wire. I'm not going to ask."
+   },
+   {
+    "cmd": "say",
+    "who": "venn",
+    "text": "Concord already knows. It will ask you itself."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "move",
+    "who": "venn",
+    "to": [
+     19,
+     7
+    ]
+   }
+  ],
+  "6": [
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     8,
+     3
+    ],
+    "ms": 2000
+   },
+   {
+    "cmd": "face",
+    "who": "ren-warden",
+    "dir": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "..."
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     8,
+     6
+    ],
+    "ms": 1200
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     8,
+     6
+    ],
+    "ms": 2000
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "sweat"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "spawn",
+    "id": "dax-warden",
+    "at": [
+     15,
+     8
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "dax-warden",
+    "icon": "..."
+   },
+   {
+    "cmd": "move",
+    "who": "dax-warden",
+    "to": [
+     9,
+     5
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "dax-warden",
+    "dir": "down"
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     9,
+     6
+    ],
+    "ms": 1000
+   }
+  ],
+  "8": [
+   {
+    "cmd": "caption",
+    "text": "A brass lantern, its little door open"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "She made it. My mother. Out of a cartridge case."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "He wore it twenty-two years. Over his heart."
+   },
+   {
+    "cmd": "face",
+    "who": "dax-warden",
+    "dir": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "dax-warden",
+    "icon": "..."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "He told me not to let it count him."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "He was right. It did. Before he was cold."
+   },
+   {
+    "cmd": "spawn",
+    "id": "concord",
+    "at": [
+     10,
+     3
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Ren Halden. Tomorrow will be soon enough."
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "I would like to talk to you about the fifth bell."
+   },
+   {
+    "cmd": "despawn",
+    "who": "concord"
+   }
+  ]
+ }
+}

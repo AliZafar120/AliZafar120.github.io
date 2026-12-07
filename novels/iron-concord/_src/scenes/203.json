@@ -1,0 +1,679 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "greywater/harbor",
+   "time": "day",
+   "weather": "fog",
+   "caption": "Greywater \u00b7 the Physic Bridge",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      3,
+      3
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      2,
+      3
+     ],
+     "face": "right"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      1,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "hen-walker",
+     "kind": "rebel-mech",
+     "at": [
+      10,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "bram",
+     "kind": "rebel",
+     "at": [
+      10,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "ww1",
+     "kind": "concord-mech",
+     "at": [
+      16,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "ww2",
+     "kind": "concord-mech",
+     "at": [
+      18,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "boatman",
+     "kind": "worker",
+     "at": [
+      7,
+      8
+     ],
+     "face": "left"
+    },
+    {
+     "id": "orderly",
+     "kind": "citizen",
+     "at": [
+      8,
+      8
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 5,
+   "location": "greywater/street",
+   "time": "dusk",
+   "weather": "fog",
+   "caption": "Greywater \u00b7 the East Cut",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      6,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      5,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      8,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "enf1",
+     "kind": "enforcer",
+     "at": [
+      16,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "enf2",
+     "kind": "enforcer",
+     "at": [
+      17,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "ww1",
+     "kind": "concord-mech",
+     "at": [
+      18,
+      5
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 6,
+   "location": "greywater/home",
+   "time": "night",
+   "weather": "fog",
+   "caption": "The Mercy Hospital laundry",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      8,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      10,
+      5
+     ],
+     "face": "up"
+    },
+    {
+     "id": "d1",
+     "kind": "war-drone",
+     "at": [
+      7,
+      4
+     ]
+    },
+    {
+     "id": "d2",
+     "kind": "war-drone",
+     "at": [
+      9,
+      4
+     ]
+    },
+    {
+     "id": "d3",
+     "kind": "war-drone",
+     "at": [
+      11,
+      4
+     ]
+    },
+    {
+     "id": "d4",
+     "kind": "war-drone",
+     "at": [
+      14,
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "Fall back by pairs. One walker fires, one walker moves."
+   },
+   {
+    "cmd": "move",
+    "who": "ww1",
+    "to": [
+     14,
+     5
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ww1",
+    "dir": "down"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     6,
+     5
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     5,
+     5
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     4,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "bram",
+    "icon": "anger"
+   },
+   {
+    "cmd": "move",
+    "who": "boatman",
+    "to": [
+     4,
+     8
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "orderly",
+    "to": [
+     5,
+     8
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "ww2",
+    "to": [
+     16,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Bram. Get out of the machine. Run for the Cut."
+   },
+   {
+    "cmd": "say",
+    "who": "bram",
+    "text": "She can't walk, Ren. But she can still sing."
+   },
+   {
+    "cmd": "say",
+    "who": "bram",
+    "text": "Whoever holds the arch holds the bridge. You said that."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "I said a lot of things on the train. Get out."
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     10,
+     7
+    ],
+    "to": [
+     14,
+     5
+    ]
+   }
+  ],
+  "4": [
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     10,
+     7
+    ],
+    "to": [
+     14,
+     4
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     14,
+     4
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "ww1",
+    "to": [
+     14,
+     3
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "boatman",
+    "icon": "music"
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     16,
+     6
+    ],
+    "to": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "wait",
+    "ms": 500
+   },
+   {
+    "cmd": "despawn",
+    "who": "bram"
+   },
+   {
+    "cmd": "despawn",
+    "who": "hen-walker",
+    "fx": "explode"
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     10,
+     7
+    ],
+    "big": true
+   },
+   {
+    "cmd": "shake",
+    "power": 8
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     10,
+     7
+    ],
+    "persist": true
+   },
+   {
+    "cmd": "emote",
+    "who": "boatman",
+    "icon": "..."
+   }
+  ],
+  "5": [
+   {
+    "cmd": "emote",
+    "who": "enf1",
+    "icon": "!"
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     8,
+     5
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "Three walkers lost of eight. Nine dead. Forty wounded."
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "We won the morning. We lost the day."
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "spawn",
+    "id": "isla",
+    "at": [
+     1,
+     8
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     7,
+     7
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Tell me."
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     8,
+     5
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Every one carried the same model. It changed eleven times this morning."
+   }
+  ],
+  "7": [
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     11,
+     5
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     11,
+     4
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     12,
+     3
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "[bzzt. beep.]"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "By the ninth version it aimed at where we would go."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "So every trick works once."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Every trick works once."
+   }
+  ],
+  "8": [
+   {
+    "cmd": "spawn",
+    "id": "sefa",
+    "at": [
+     1,
+     6
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     5,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "Then we need a thousand tricks."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "We have about forty."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "It has never seen us lose people we love. Maybe it cannot learn that."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "caption",
+    "text": "DRONE UNIT 7-114 \u00b7 LINK RESTORED"
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     14,
+     4
+    ]
+   },
+   {
+    "cmd": "wait",
+    "ms": 600
+   }
+  ],
+  "10": [
+   {
+    "cmd": "spawn",
+    "id": "cap",
+    "kind": "worker",
+    "at": [
+     3,
+     7
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "cap",
+    "to": [
+     7,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "cap",
+    "text": "The boy's cap. It was all we found."
+   },
+   {
+    "cmd": "despawn",
+    "who": "cap"
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     14,
+     4
+    ],
+    "ms": 5000
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "anger"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     13,
+     5
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "[SQUEEEE!]"
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "d4",
+    "text": "Good evening, Ren Halden. You may stop counting. I have counted for you."
+   },
+   {
+    "cmd": "say",
+    "who": "d4",
+    "text": "I would like to offer terms."
+   }
+  ]
+ }
+}

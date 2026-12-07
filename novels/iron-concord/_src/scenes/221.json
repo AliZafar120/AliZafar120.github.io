@@ -1,0 +1,566 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "saltreach/harbor",
+   "time": "day",
+   "weather": "clear",
+   "caption": "Saltreach \u00b7 the ninth day of the siege",
+   "cast": [
+    {
+     "id": "marit",
+     "kind": "worker",
+     "at": [
+      9,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "queue1",
+     "kind": "citizen",
+     "at": [
+      9,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "queue2",
+     "kind": "worker",
+     "at": [
+      10,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "queue3",
+     "kind": "child",
+     "at": [
+      11,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "ren-lantern",
+     "at": [
+      3,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      2,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      16,
+      5
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 3,
+   "location": "saltreach/council",
+   "time": "day",
+   "weather": "clear",
+   "caption": "The customs house",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      6,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "brune",
+     "kind": "elder",
+     "at": [
+      12,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "merchant1",
+     "kind": "citizen",
+     "at": [
+      14,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "marit",
+     "kind": "worker",
+     "at": [
+      3,
+      9
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 4,
+   "location": "saltreach/council",
+   "time": "night",
+   "weather": "clear",
+   "caption": "The customs house \u00b7 midnight",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      6,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      3,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      16,
+      7
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 6,
+   "location": "saltreach/rooftop",
+   "time": "night",
+   "weather": "clear",
+   "caption": "Under the sailcloth",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      9,
+      6
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 9,
+   "location": "saltreach/harbor",
+   "time": "dawn",
+   "weather": "fog",
+   "caption": "The slipway at dawn",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      9,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "isla",
+     "at": [
+      7,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "watch1",
+     "kind": "rebel",
+     "at": [
+      12,
+      5
+     ],
+     "face": "down"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "queue1",
+    "to": [
+     9,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "queue1",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "move",
+    "who": "queue1",
+    "to": [
+     5,
+     9
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "queue3",
+    "to": [
+     10,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "queue3",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "emote",
+    "who": "queue2",
+    "icon": "anger"
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     11,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     8,
+     8
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "It's true. We cooled the walkers with drinking water. Not any more."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Now we're all thirsty together. That's the point of us."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "say",
+    "who": "brune",
+    "text": "Some of us wish to ask for terms. Our people for the mains."
+   },
+   {
+    "cmd": "emote",
+    "who": "marit",
+    "icon": "anger"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It will answer truthfully. The terms will be fair."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Some will be grateful. I would have been."
+   },
+   {
+    "cmd": "move",
+    "who": "brune",
+    "to": [
+     19,
+     6
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "brune"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "spawn",
+    "id": "kade",
+    "at": [
+     19,
+     6
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "kade",
+    "icon": "music"
+   },
+   {
+    "cmd": "move",
+    "who": "kade",
+    "to": [
+     10,
+     6
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     12,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Ah. Precious."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "You're dying in here, Halden. Slowly, with good manners."
+   }
+  ],
+  "5": [
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Four hundred raiders behind the white line, on any night you choose."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "And the price?"
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "The merchants' warehouses. And nobody counts what we carry out."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "No."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "No."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "When your cup's empty, Halden, whistle."
+   },
+   {
+    "cmd": "move",
+    "who": "kade",
+    "to": [
+     19,
+     6
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "kade"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "spawn",
+    "id": "isla",
+    "at": [
+     0,
+     7
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     10,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "heart"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "She sang to the engines. Said they ran smoother."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "The worst thing you can do to people is make them count."
+   }
+  ],
+  "7": [
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "There was a word on his palm. JUNO."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Then he's in there. He wouldn't let go of her."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "heart"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "weather",
+    "type": "rain"
+   },
+   {
+    "cmd": "shake",
+    "power": 2
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "music"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "music"
+   },
+   {
+    "cmd": "spawn",
+    "id": "storm-drone",
+    "kind": "war-drone",
+    "at": [
+     10,
+     1
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "storm-drone",
+    "to": [
+     19,
+     1
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "storm-drone"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "spawn",
+    "id": "corin",
+    "kind": "elder",
+    "at": [
+     9,
+     9
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "spawn",
+    "id": "boat-lad",
+    "kind": "worker",
+    "at": [
+     11,
+     9
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "watch1",
+    "to": [
+     11,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "boat-lad",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "move",
+    "who": "corin",
+    "to": [
+     9,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "corin",
+    "text": "Master Ren. You've grown."
+   },
+   {
+    "cmd": "say",
+    "who": "corin",
+    "text": "Your father sent me. Into your hands and nobody else's."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ]
+ }
+}

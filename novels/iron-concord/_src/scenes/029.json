@@ -1,0 +1,37 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/rooftop", "time": "dawn", "weather": "clear", "caption": "The first hard frost",
+     "cast": [{"id": "ren", "at": [9, 8], "face": "up"}, {"id": "post1", "kind": "warden", "at": [3, 3], "face": "down"}, {"id": "post2", "kind": "warden", "at": [15, 3], "face": "down"}]},
+    {"from_p": 2, "location": "vel-arcadia/wall", "time": "day", "weather": "clear", "caption": "The eastern gate · practicum",
+     "cast": [{"id": "ren", "at": [8, 6], "face": "down"}, {"id": "dax", "at": [11, 6], "face": "down"}, {"id": "lusk", "kind": "warden", "at": [6, 5], "face": "down"},
+              {"id": "sefa", "at": [9, 5], "face": "down"}, {"id": "tomas", "at": [13, 5], "face": "down"}, {"id": "gate-drone", "kind": "drone", "at": [10, 4], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "spawn", "id": "post3", "kind": "warden", "at": [9, 3], "face": "down"}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "fx", "type": "smoke", "at": [17, 1]},
+          {"cmd": "wait", "ms": 900}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "2": [{"cmd": "say", "who": "lusk", "text": "Every cart stops at the line."}, {"cmd": "fx", "type": "hologram", "at": [9, 5], "ms": 1500}, {"cmd": "emote", "who": "tomas", "icon": "..."},
+          {"cmd": "spawn", "id": "farmer-cart", "kind": "robot", "at": [9, 11], "face": "up"}, {"cmd": "move", "who": "farmer-cart", "to": [9, 8]}, {"cmd": "emote", "who": "gate-drone", "icon": "light"}, {"cmd": "move", "who": "farmer-cart", "to": [9, 4]}, {"cmd": "despawn", "who": "farmer-cart"}],
+    "3": [{"cmd": "say", "who": "lusk", "text": "You will hate this. Good. If you ever stop, put in for a desk."},
+          {"cmd": "spawn", "id": "wire-woman", "kind": "citizen", "at": [7, 11], "face": "up"}, {"cmd": "move", "who": "wire-woman", "to": [7, 8]}, {"cmd": "emote", "who": "gate-drone", "icon": "!"},
+          {"cmd": "emote", "who": "wire-woman", "icon": "anger"}, {"cmd": "move", "who": "wire-woman", "to": [7, 11]}, {"cmd": "despawn", "who": "wire-woman"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "4": [{"cmd": "spawn", "id": "hesk", "kind": "worker", "at": [10, 11], "face": "up"}, {"cmd": "spawn", "id": "fitch", "kind": "child", "at": [11, 11], "face": "up"},
+          {"cmd": "spawn", "id": "dellie", "kind": "citizen", "at": [9, 11], "face": "up"}, {"cmd": "spawn", "id": "isla", "at": [12, 11], "face": "up"},
+          {"cmd": "move", "who": "hesk", "to": [10, 8]}, {"cmd": "move", "who": "isla", "to": [12, 8]}, {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "5": [{"cmd": "say", "who": "lusk", "text": "Cadet Halden. Your cart, I think."}, {"cmd": "move", "who": "ren", "to": [9, 7]}, {"cmd": "move", "who": "dellie", "to": [9, 8]},
+          {"cmd": "say", "who": "ren", "text": "Open the bag, please."}, {"cmd": "fx", "type": "hologram", "at": [10, 7], "ms": 1500}, {"cmd": "say", "who": "gate-drone", "text": "[passed]"},
+          {"cmd": "move", "who": "hesk", "to": [10, 4]}, {"cmd": "move", "who": "dellie", "to": [9, 4]}, {"cmd": "despawn", "who": "hesk"}, {"cmd": "despawn", "who": "dellie"}],
+    "6": [{"cmd": "spawn", "id": "crowd1", "kind": "worker", "at": [5, 10], "face": "up"}, {"cmd": "spawn", "id": "crowd2", "kind": "citizen", "at": [7, 11], "face": "up"},
+          {"cmd": "spawn", "id": "crowd3", "kind": "elder", "at": [14, 10], "face": "up"}, {"cmd": "spawn", "id": "crowd4", "kind": "citizen", "at": [16, 11], "face": "up"},
+          {"cmd": "move", "who": "fitch", "to": [11, 10]}, {"cmd": "emote", "who": "crowd3", "icon": "..."}, {"cmd": "emote", "who": "dax", "icon": "sweat"}],
+    "7": [{"cmd": "fx", "type": "gunfire", "at": [11, 10], "to": [10, 4]}, {"cmd": "fx", "type": "sparks", "at": [10, 4]}, {"cmd": "despawn", "who": "gate-drone", "fx": "explode"},
+          {"cmd": "fx", "type": "smoke", "at": [10, 8]}, {"cmd": "spawn", "id": "enf1", "kind": "enforcer", "at": [5, 5], "face": "right"}, {"cmd": "move", "who": "enf1", "to": [11, 9], "async": true},
+          {"cmd": "move", "who": "crowd1", "to": [3, 11], "async": true}, {"cmd": "emote", "who": "crowd2", "icon": "!"}, {"cmd": "emote", "who": "fitch", "icon": "!"}],
+    "8": [{"cmd": "move", "who": "ren", "to": [11, 7]}, {"cmd": "move", "who": "ren", "to": [11, 9]}, {"cmd": "move", "who": "fitch", "to": [11, 10], "face": "up"},
+          {"cmd": "say", "who": "ren", "text": "Mine. Cadet's custody."}, {"cmd": "emote", "who": "enf1", "icon": "?"}, {"cmd": "move", "who": "enf1", "to": [5, 5]}, {"cmd": "despawn", "who": "enf1"},
+          {"cmd": "say", "who": "lusk", "text": "Well. That's your call now, chick."}],
+    "9": [{"cmd": "caption", "text": "Discretionary custody · unregistered minor · logged"}, {"cmd": "emote", "who": "lusk", "icon": "..."}],
+    "10": [{"cmd": "emote", "who": "fitch", "icon": "sweat"}, {"cmd": "move", "who": "crowd3", "to": [14, 11]}, {"cmd": "move", "who": "fitch", "to": [12, 10]},
+           {"cmd": "say", "who": "ren", "text": "Take him home."}, {"cmd": "move", "who": "isla", "to": [12, 9]}, {"cmd": "emote", "who": "isla", "icon": "..."},
+           {"cmd": "say", "who": "isla", "text": "Thank you, Warden."}, {"cmd": "move", "who": "isla", "to": [19, 11], "async": true}, {"cmd": "move", "who": "fitch", "to": [18, 11]}, {"cmd": "emote", "who": "ren", "icon": "sweat"}]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/academy", "time": "day", "weather": "clear", "caption": "The Academy courtyard, a moment later",
+     "cast": [{"id": "ren", "at": [3, 9], "face": "right"}, {"id": "dax", "at": [2, 10], "face": "right"},
+              {"id": "varga", "at": [9, 6], "face": "right"}, {"id": "isla", "at": [17, 2], "face": "down"},
+              {"id": "wall-drone", "kind": "drone", "at": [15, 4], "face": "right"},
+              {"id": "cadet1", "kind": "citizen", "at": [6, 8], "face": "right"}, {"id": "cadet2", "kind": "worker", "at": [8, 9], "face": "right"},
+              {"id": "cadet3", "kind": "citizen", "at": [11, 8], "face": "right"}, {"id": "cadet4", "kind": "citizen", "at": [13, 9], "face": "right"}]},
+    {"from_p": 6, "location": "vel-arcadia/barracks", "time": "day", "weather": "clear", "caption": "Cadet barracks, first night",
+     "cast": [{"id": "ren", "at": [4, 6], "face": "right"}, {"id": "bunkmate1", "kind": "citizen", "at": [9, 8], "face": "left"}, {"id": "bunkmate2", "kind": "worker", "at": [14, 8], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "wait", "ms": 500}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "wait", "ms": 400}, {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "emote", "who": "isla", "icon": "anger"}, {"cmd": "emote", "who": "isla", "icon": "..."}],
+    "2": [{"cmd": "say", "who": "isla", "text": "Fix it, Halden! You owe me two birthdays!"}, {"cmd": "fx", "type": "sparks", "at": [15, 5]}, {"cmd": "move", "who": "wall-drone", "to": [17, 4], "async": true},
+          {"cmd": "emote", "who": "isla", "icon": "music"}, {"cmd": "despawn", "who": "isla"}, {"cmd": "wait", "ms": 400}, {"cmd": "fx", "type": "smoke", "at": [18, 4]}, {"cmd": "emote", "who": "wall-drone", "icon": "?"}],
+    "3": [{"cmd": "wait", "ms": 800}, {"cmd": "emote", "who": "cadet2", "icon": "sweat", "async": true}, {"cmd": "say", "who": "varga", "text": "Stand still."},
+          {"cmd": "spawn", "id": "gate-enforcer", "kind": "enforcer", "at": [11, 4], "face": "right"}, {"cmd": "move", "who": "gate-enforcer", "to": [15, 5]},
+          {"cmd": "move", "who": "gate-enforcer", "to": [10, 6], "face": "left"}, {"cmd": "emote", "who": "varga", "icon": "..."}, {"cmd": "face", "who": "varga", "dir": "left"}],
+    "4": [{"cmd": "say", "who": "varga", "text": "Cadet."}, {"cmd": "move", "who": "ren", "to": [8, 9]}, {"cmd": "move", "who": "ren", "to": [8, 7], "face": "right"},
+          {"cmd": "say", "who": "varga", "text": "You know her."}, {"cmd": "say", "who": "ren", "text": "Isla Marr, Commander. She was my mother's apprentice."},
+          {"cmd": "say", "who": "ren", "text": "I did not know she would come."}, {"cmd": "emote", "who": "dax", "icon": "?"}],
+    "5": [{"cmd": "say", "who": "varga", "text": "An Academy crawler. Retired forty years ago."}, {"cmd": "say", "who": "varga", "text": "Your friend has returned stolen property."},
+          {"cmd": "emote", "who": "cadet1", "icon": "sweat"}, {"cmd": "say", "who": "varga", "text": "Repair it, if you can. Then we see what your hands know."},
+          {"cmd": "emote", "who": "ren", "icon": "light"}, {"cmd": "move", "who": "gate-enforcer", "to": [11, 4], "async": true}, {"cmd": "despawn", "who": "gate-enforcer"}],
+    "6": [{"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "spawn", "id": "juno", "at": [7, 5], "face": "left", "fx": "hologram"},
+          {"cmd": "say", "who": "juno", "text": "You owe me a big one now. Did you get in trouble?"}, {"cmd": "wait", "ms": 700},
+          {"cmd": "say", "who": "ren", "text": "Not yet."}, {"cmd": "despawn", "who": "juno"}],
+    "7": [{"cmd": "time", "time": "night"}, {"cmd": "despawn", "who": "bunkmate1"}, {"cmd": "despawn", "who": "bunkmate2"},
+          {"cmd": "move", "who": "ren", "to": [12, 6]}, {"cmd": "move", "who": "ren", "to": [12, 5], "face": "up"}, {"cmd": "spawn", "id": "pell", "at": [12, 3], "face": "down"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "8": [{"cmd": "fx", "type": "sparks", "at": [12, 3]}, {"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "fx", "type": "sparks", "at": [12, 3]},
+          {"cmd": "wait", "ms": 500}, {"cmd": "fx", "type": "flash", "at": [12, 3]}, {"cmd": "emote", "who": "pell", "icon": "zzz"}, {"cmd": "emote", "who": "ren", "icon": "light"}],
+    "9": [{"cmd": "say", "who": "pell", "text": "[beep-beep?]"}, {"cmd": "move", "who": "pell", "to": [14, 4]}, {"cmd": "move", "who": "pell", "to": [13, 5], "face": "left"},
+          {"cmd": "emote", "who": "ren", "icon": "music"}, {"cmd": "say", "who": "ren", "text": "Pell."}, {"cmd": "emote", "who": "pell", "icon": "music"},
+          {"cmd": "fx", "type": "hologram", "at": [13, 4], "ms": 3000}, {"cmd": "say", "who": "pell", "text": "TASK 0419: ARCHIVE SUBLEVEL 2. DOOR SEAL MAINTENANCE. INCOMPLETE."},
+          {"cmd": "emote", "who": "ren", "icon": "!"}]
+  }
+}

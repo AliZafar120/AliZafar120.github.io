@@ -1,0 +1,39 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/wall", "time": "day", "weather": "clear", "caption": "The eastern terraces · Granary One",
+     "cast": [{"id": "noor", "at": [9, 9], "face": "up"}, {"id": "sefa", "at": [9, 5], "face": "up"},
+              {"id": "eng1", "kind": "worker", "at": [7, 4], "face": "up"}, {"id": "eng2", "kind": "worker", "at": [11, 4], "face": "up"},
+              {"id": "eng3", "kind": "worker", "at": [12, 5], "face": "up"},
+              {"id": "watcher1", "kind": "citizen", "at": [3, 10], "face": "up"}, {"id": "watcher2", "kind": "citizen", "at": [15, 10], "face": "up"}, {"id": "watcher3", "kind": "elder", "at": [17, 9], "face": "up"}]},
+    {"from_p": 3, "location": "vel-arcadia/control", "time": "night", "weather": "clear", "caption": "Inside the granary",
+     "cast": [{"id": "noor", "at": [2, 8], "face": "right"}, {"id": "sefa", "at": [3, 7], "face": "right"}, {"id": "clerk", "kind": "citizen", "at": [0, 9], "face": "right"}]},
+    {"from_p": 7, "location": "vel-arcadia/council", "time": "dusk", "weather": "clear", "caption": "The old ration hall, Founders' Row",
+     "cast": [{"id": "noor", "at": [9, 4], "face": "down"}, {"id": "juno", "at": [4, 6], "face": "right"},
+              {"id": "vol1", "kind": "worker", "at": [6, 6], "face": "left"}, {"id": "vol2", "kind": "citizen", "at": [12, 6], "face": "down"},
+              {"id": "coat-man", "kind": "citizen", "at": [10, 9], "face": "up"}, {"id": "crowd1", "kind": "citizen", "at": [8, 10], "face": "up"}, {"id": "crowd2", "kind": "worker", "at": [13, 10], "face": "up"}]},
+    {"from_p": 8, "location": "vel-arcadia/train", "time": "dusk", "weather": "clear", "caption": "Central station · the seventh bell",
+     "cast": [{"id": "noor", "at": [3, 6], "face": "right"}, {"id": "stationmaster", "kind": "elder", "at": [9, 5], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "sparks", "at": [8, 3], "async": true}, {"cmd": "fx", "type": "sparks", "at": [11, 3]}, {"cmd": "emote", "who": "noor", "icon": "..."},
+          {"cmd": "fx", "type": "sparks", "at": [9, 3]}, {"cmd": "emote", "who": "watcher1", "icon": "?"}, {"cmd": "move", "who": "watcher2", "to": [13, 9]}],
+    "2": [{"cmd": "fx", "type": "fire", "at": [9, 3]}, {"cmd": "shake", "power": 2}, {"cmd": "fx", "type": "smoke", "at": [9, 3]}, {"cmd": "emote", "who": "watcher3", "icon": "!"},
+          {"cmd": "move", "who": "noor", "to": [10, 6]}, {"cmd": "face", "who": "sefa", "dir": "down"}, {"cmd": "emote", "who": "noor", "icon": "light"}, {"cmd": "move", "who": "sefa", "to": [9, 4], "async": true}, {"cmd": "move", "who": "noor", "to": [10, 4]}],
+    "3": [{"cmd": "move", "who": "sefa", "to": [6, 4]}, {"cmd": "say", "who": "sefa", "text": "Silo four. A hand's width of grain. Dark above."}, {"cmd": "move", "who": "noor", "to": [8, 5]},
+          {"cmd": "move", "who": "sefa", "to": [12, 4]}, {"cmd": "say", "who": "sefa", "text": "Silo nine. The same."}, {"cmd": "emote", "who": "noor", "icon": "..."}],
+    "4": [{"cmd": "fx", "type": "hologram", "at": [12, 3], "ms": 2500}, {"cmd": "emote", "who": "noor", "icon": "!"}, {"cmd": "face", "who": "sefa", "dir": "left"}],
+    "5": [{"cmd": "move", "who": "clerk", "to": [8, 7]}, {"cmd": "move", "who": "sefa", "to": [10, 7]}, {"cmd": "move", "who": "noor", "to": [9, 6]},
+          {"cmd": "say", "who": "clerk", "text": "Once more, from the top."}, {"cmd": "wait", "ms": 500}, {"cmd": "say", "who": "noor", "text": "Seventeen days. Every time."}, {"cmd": "emote", "who": "sefa", "icon": "sweat"}],
+    "6": [{"cmd": "face", "who": "noor", "dir": "down"}, {"cmd": "emote", "who": "noor", "icon": "..."}, {"cmd": "say", "who": "noor", "text": "Paper. Tickets. One loaf a day, the same for everyone."},
+          {"cmd": "say", "who": "clerk", "text": "How will we know who everyone is?"}, {"cmd": "emote", "who": "noor", "icon": "sweat"}],
+    "7": [{"cmd": "emote", "who": "vol1", "icon": "music", "async": true}, {"cmd": "emote", "who": "juno", "icon": "light"}, {"cmd": "move", "who": "vol2", "to": [5, 5]}, {"cmd": "move", "who": "coat-man", "to": [9, 6]},
+          {"cmd": "say", "who": "coat-man", "text": "A large house should get the same as two rooms?"}, {"cmd": "say", "who": "noor", "text": "They eat the same."}, {"cmd": "face", "who": "coat-man", "dir": "down"}, {"cmd": "emote", "who": "coat-man", "icon": "sweat"}],
+    "8": [{"cmd": "move", "who": "noor", "to": [7, 6]}, {"cmd": "face", "who": "stationmaster", "dir": "right"}, {"cmd": "time", "time": "night"}, {"cmd": "wait", "ms": 800}, {"cmd": "emote", "who": "stationmaster", "icon": "?"},
+          {"cmd": "say", "who": "stationmaster", "text": "Late. In forty years it has never been late."}],
+    "9": [{"cmd": "spawn", "id": "handcar1", "kind": "worker", "at": [19, 8], "face": "left"}, {"cmd": "spawn", "id": "handcar2", "kind": "worker", "at": [19, 7], "face": "left"},
+          {"cmd": "move", "who": "handcar1", "to": [13, 8], "async": true}, {"cmd": "move", "who": "handcar2", "to": [13, 7]}, {"cmd": "move", "who": "noor", "to": [12, 6]},
+          {"cmd": "say", "who": "handcar2", "text": "Riders took the junction. They knew which signal box to hold."}, {"cmd": "emote", "who": "noor", "icon": "!"}, {"cmd": "say", "who": "handcar1", "text": "Kade Mercer's red cloth."}],
+    "10": [{"cmd": "emote", "who": "noor", "icon": "..."}, {"cmd": "say", "who": "noor", "text": "Sunder belongs to its Protector now. Come and ask nicely."}, {"cmd": "face", "who": "noor", "dir": "left"},
+           {"cmd": "emote", "who": "stationmaster", "icon": "..."}, {"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "noor", "icon": "anger"}]
+  }
+}

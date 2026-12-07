@@ -1,0 +1,41 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "sunder/train", "time": "day", "weather": "clear", "caption": "The southern line",
+     "cast": [{"id": "ren", "at": [8, 7], "face": "right"}, {"id": "pell", "at": [9, 7], "face": "right"},
+              {"id": "isla", "at": [5, 7], "face": "right"}, {"id": "sefa", "at": [11, 6], "face": "left"}, {"id": "driver", "kind": "elder", "at": [16, 6], "face": "right"}]},
+    {"from_p": 3, "location": "sunder/plaza", "time": "day", "weather": "clear", "caption": "Sunder · the pump house",
+     "cast": [{"id": "ren", "at": [2, 8], "face": "right"}, {"id": "isla", "at": [1, 9], "face": "right"}, {"id": "sefa", "at": [3, 9], "face": "right"},
+              {"id": "kade", "at": [10, 4], "face": "down"},
+              {"id": "dree", "kind": "warden", "at": [8, 5], "face": "down"}, {"id": "exw2", "kind": "warden", "at": [12, 5], "face": "down"},
+              {"id": "raider1", "kind": "rebel", "at": [5, 4], "face": "down"}, {"id": "raider2", "kind": "rebel", "at": [15, 4], "face": "down"},
+              {"id": "miner", "kind": "worker", "at": [13, 8], "face": "up"}, {"id": "miner2", "kind": "worker", "at": [15, 8], "face": "up"}, {"id": "miner3", "kind": "child", "at": [17, 8], "face": "up"}]},
+    {"from_p": 9, "location": "sunder/train", "time": "dusk", "weather": "clear", "caption": "The siding · a gift of flour",
+     "cast": [{"id": "ren", "at": [6, 7], "face": "right"}, {"id": "isla", "at": [4, 7], "face": "right"}, {"id": "sefa", "at": [10, 7], "face": "right"},
+              {"id": "dree", "kind": "warden", "at": [17, 5], "face": "left"}, {"id": "raider1", "kind": "rebel", "at": [14, 6], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "spawn", "id": "spire", "kind": "robot", "at": [18, 4], "face": "left"}, {"cmd": "move", "who": "spire", "to": [1, 4]},
+          {"cmd": "emote", "who": "pell", "icon": "light"}, {"cmd": "despawn", "who": "spire"}, {"cmd": "face", "who": "ren", "dir": "down"}, {"cmd": "emote", "who": "pell", "icon": "zzz"}],
+    "2": [{"cmd": "say", "who": "isla", "text": "I once stole a whole mech leg from a Warden yard."}, {"cmd": "emote", "who": "isla", "icon": "sweat"},
+          {"cmd": "spawn", "id": "signal-raider", "kind": "rebel", "at": [16, 4], "face": "down"}, {"cmd": "emote", "who": "signal-raider", "icon": "..."},
+          {"cmd": "fx", "type": "flash", "at": [16, 4]}, {"cmd": "say", "who": "sefa", "text": "He knew we were coming. He wanted us to see that."}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "3": [{"cmd": "move", "who": "ren", "to": [6, 8], "async": true}, {"cmd": "move", "who": "isla", "to": [5, 9], "async": true}, {"cmd": "move", "who": "sefa", "to": [7, 9]},
+          {"cmd": "move", "who": "raider1", "to": [5, 6]}, {"cmd": "emote", "who": "miner2", "icon": "sweat"},
+          {"cmd": "say", "who": "sefa", "text": "That one was in my company. Callum Dree."}, {"cmd": "face", "who": "dree", "dir": "right"}],
+    "4": [{"cmd": "emote", "who": "kade", "icon": "music"}, {"cmd": "say", "who": "kade", "text": "Halden. Commander Marr. Captain Okoro."}, {"cmd": "face", "who": "ren", "dir": "up"},
+          {"cmd": "say", "who": "kade", "text": "You came to ask nicely. You were always the polite one."}, {"cmd": "emote", "who": "isla", "icon": "anger"}],
+    "5": [{"cmd": "say", "who": "ren", "text": "The grain in that siding belongs to everyone."}, {"cmd": "say", "who": "kade", "text": "Where was everyone when the miners choked on red dust?"},
+          {"cmd": "face", "who": "kade", "dir": "right"}, {"cmd": "emote", "who": "miner", "icon": "..."}, {"cmd": "say", "who": "kade", "text": "I fixed the pumps. Every family gets water every day."},
+          {"cmd": "face", "who": "kade", "dir": "down"}],
+    "6": [{"cmd": "say", "who": "kade", "text": "A seat for Sunder, with my name in it. Tools. Medicine."}, {"cmd": "say", "who": "kade", "text": "The trains run when your new government kneels."},
+          {"cmd": "move", "who": "isla", "to": [7, 8]}, {"cmd": "say", "who": "isla", "text": "We broke Concord so you could be a smaller one?"}, {"cmd": "say", "who": "kade", "text": "I'm a man. That's the difference you fought for."}],
+    "7": [{"cmd": "move", "who": "miner", "to": [10, 8]}, {"cmd": "face", "who": "isla", "dir": "right"}, {"cmd": "say", "who": "miner", "text": "His water comes every day. Your promises came once."},
+          {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "emote", "who": "ren", "icon": "light"}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "emote", "who": "dree", "icon": "!"}],
+    "8": [{"cmd": "say", "who": "ren", "text": "I'll carry your message. I won't promise anything."}, {"cmd": "emote", "who": "isla", "icon": "anger"}, {"cmd": "move", "who": "kade", "to": [10, 6]},
+          {"cmd": "say", "who": "kade", "text": "There's no Concord now. There's just men like me."}, {"cmd": "say", "who": "kade", "text": "And men like you, who don't know yet what else to be."}, {"cmd": "move", "who": "kade", "to": [10, 3]}, {"cmd": "despawn", "who": "kade"}],
+    "9": [{"cmd": "fx", "type": "flash", "at": [15, 5]}, {"cmd": "emote", "who": "raider1", "icon": "..."}, {"cmd": "emote", "who": "sefa", "icon": "..."}],
+    "10": [{"cmd": "move", "who": "raider1", "to": [12, 6]}, {"cmd": "move", "who": "dree", "to": [11, 7]}, {"cmd": "face", "who": "sefa", "dir": "right"},
+           {"cmd": "say", "who": "dree", "text": "We don't wear white for him, Captain. Ask who pays for it."}, {"cmd": "emote", "who": "sefa", "icon": "!"},
+           {"cmd": "move", "who": "dree", "to": [19, 7]}, {"cmd": "despawn", "who": "dree"}, {"cmd": "emote", "who": "ren", "icon": "?"}]
+  }
+}

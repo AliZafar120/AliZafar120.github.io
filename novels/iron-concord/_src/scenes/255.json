@@ -1,0 +1,25 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/wall", "time": "night", "weather": "clear", "caption": "The postern by the Halden Steps · midnight",
+     "cast": [{"id": "dax-augmented", "at": [9, 11], "face": "up"}]},
+    {"from_p": 3, "location": "vel-arcadia/garden", "time": "day", "weather": "clear", "caption": "The forty-first terrace",
+     "cast": [{"id": "dax-augmented", "at": [10, 3], "face": "down"}, {"id": "cmech1", "kind": "concord-mech", "at": [8, 3], "face": "down"},
+              {"id": "cmech2", "kind": "concord-mech", "at": [15, 2], "face": "down"}, {"id": "cmech3", "kind": "concord-mech", "at": [4, 2], "face": "down"},
+              {"id": "cadet", "kind": "warden", "at": [11, 3], "face": "down"}, {"id": "col1", "kind": "warden", "at": [13, 3], "face": "down"},
+              {"id": "ren-lantern", "at": [8, 6], "face": "up"}, {"id": "pell", "at": [7, 6], "face": "up"}, {"id": "isla", "at": [9, 6], "face": "up"},
+              {"id": "medic", "kind": "rebel", "at": [13, 8], "face": "left"}, {"id": "patient1", "kind": "elder", "at": [14, 9], "face": "left"}, {"id": "patient2", "kind": "child", "at": [15, 8], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "dax-augmented", "to": [9, 5]}, {"cmd": "fx", "type": "flash", "at": [9, 2]}, {"cmd": "spawn", "id": "concord", "at": [10, 4], "fx": "hologram"}, {"cmd": "say", "who": "dax-augmented", "text": "I want to see Juno."}, {"cmd": "say", "who": "concord", "text": "After the battle. She is safe and asleep. I am sorry."}, {"cmd": "despawn", "who": "concord"}],
+    "2": [{"cmd": "spawn", "id": "varga", "at": [9, 2], "face": "down"}, {"cmd": "move", "who": "varga", "to": [9, 4]}, {"cmd": "say", "who": "varga", "text": "I am not going to ask you what you know, Dax Halden."}, {"cmd": "say", "who": "varga", "text": "I am going to ask you to stand where I put you."}, {"cmd": "emote", "who": "dax-augmented", "icon": "..."}, {"cmd": "move", "who": "varga", "to": [9, 2]}, {"cmd": "despawn", "who": "varga"}],
+    "3": [{"cmd": "fx", "type": "smoke", "at": [6, 8]}, {"cmd": "fx", "type": "fire", "at": [3, 9], "persist": true}, {"cmd": "emote", "who": "ren-lantern", "icon": "?"}, {"cmd": "emote", "who": "isla", "icon": "sweat"}, {"cmd": "emote", "who": "dax-augmented", "icon": "..."}],
+    "4": [{"cmd": "spawn", "id": "concord", "at": [10, 2], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "Aid post, thirtieth terrace. Sixty-two persons. Half are civilians."}, {"cmd": "face", "who": "cmech1", "dir": "right"}, {"cmd": "say", "who": "concord", "text": "Its destruction breaks the assault. Firing in thirty seconds."}, {"cmd": "emote", "who": "dax-augmented", "icon": "sweat"}],
+    "5": [{"cmd": "caption", "text": "Firing in 0:30"}, {"cmd": "fx", "type": "hologram", "at": [14, 8], "ms": 2000}, {"cmd": "emote", "who": "medic", "icon": "!"}],
+    "6": [{"cmd": "emote", "who": "patient2", "icon": "heart"}, {"cmd": "say", "who": "dax-augmented", "text": "Cancel it."}, {"cmd": "say", "who": "concord", "text": "Twenty seconds. Cancellation needs a reason that saves more lives."}, {"cmd": "emote", "who": "dax-augmented", "icon": "anger"}],
+    "7": [{"cmd": "fx", "type": "hologram", "at": [10, 4], "ms": 1500}, {"cmd": "say", "who": "concord", "text": "Fifteen seconds."}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}, {"cmd": "emote", "who": "dax-augmented", "icon": "light"}, {"cmd": "say", "who": "dax-augmented", "text": "You would do it for one."}],
+    "8": [{"cmd": "say", "who": "concord", "text": "Ten seconds."}, {"cmd": "say", "who": "dax-augmented", "text": "Here is your reason."}, {"cmd": "face", "who": "dax-augmented", "dir": "left"}, {"cmd": "fx", "type": "laser", "at": [10, 3], "to": [8, 3]}, {"cmd": "fx", "type": "sparks", "at": [8, 3]}, {"cmd": "fx", "type": "explosion", "at": [14, 0], "big": true}, {"cmd": "fx", "type": "laser", "at": [10, 3], "to": [8, 3]}, {"cmd": "despawn", "who": "cmech1", "fx": "explode"}, {"cmd": "shake", "power": 7}, {"cmd": "despawn", "who": "concord"}],
+    "9": [{"cmd": "caption", "text": "Champion link severed"}, {"cmd": "emote", "who": "dax-augmented", "icon": "music"}, {"cmd": "emote", "who": "isla", "icon": "!"}],
+    "10": [{"cmd": "face", "who": "col1", "dir": "left"}, {"cmd": "face", "who": "cmech2", "dir": "left"}, {"cmd": "face", "who": "cmech3", "dir": "right"}, {"cmd": "spawn", "id": "top-drone", "kind": "war-drone", "at": [10, 0], "face": "down"}, {"cmd": "emote", "who": "cadet", "icon": "!"}, {"cmd": "emote", "who": "ren-lantern", "icon": "!"}],
+    "11": [{"cmd": "face", "who": "dax-augmented", "dir": "right"}, {"cmd": "say", "who": "dax-augmented", "text": "Helmet off, hands up, run down to the man with the robot."}, {"cmd": "say", "who": "cadet", "text": "Tell him what, sir?"}, {"cmd": "fx", "type": "laser", "at": [10, 0], "to": [10, 2]}, {"cmd": "move", "who": "cadet", "to": [11, 6], "async": true}, {"cmd": "face", "who": "dax-augmented", "dir": "right"}, {"cmd": "say", "who": "dax-augmented", "text": "Tell Ren that I picked!"}, {"cmd": "emote", "who": "dax-augmented", "icon": "light"}]
+  }
+}

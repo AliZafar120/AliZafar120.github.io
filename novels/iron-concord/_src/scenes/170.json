@@ -1,0 +1,39 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/rooftop", "time": "day", "weather": "clear", "caption": "Vel Arcadia · the Warden tower",
+     "cast": [{"id": "sefa-warden", "at": [9, 8], "face": "up"}, {"id": "lift1", "kind": "warden", "at": [6, 9], "face": "up"}, {"id": "lift2", "kind": "warden", "at": [12, 9], "face": "up"}]},
+    {"from_p": 2, "location": "vel-arcadia/control", "time": "day", "caption": "The Warden-General's office",
+     "cast": [{"id": "varga", "at": [9, 4], "face": "up"}, {"id": "sefa-warden", "at": [9, 10], "face": "up"}]},
+    {"from_p": 8, "location": "vel-arcadia/street", "time": "day", "weather": "clear", "caption": "The foot of the Warden tower",
+     "cast": [{"id": "sefa-warden", "at": [3, 7], "face": "right"}, {"id": "corin", "kind": "warden", "at": [8, 5], "face": "left"}]},
+    {"from_p": 9, "location": "vel-arcadia/plaza", "time": "dusk", "weather": "clear", "caption": "The Founders' Plaza",
+     "cast": [{"id": "sefa-warden", "at": [2, 8], "face": "right"}, {"id": "kid1", "kind": "child", "at": [8, 6], "face": "right"},
+              {"id": "kid2", "kind": "child", "at": [10, 7], "face": "left"}, {"id": "juno", "at": [13, 6], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "emote", "who": "sefa-warden", "icon": "..."}, {"cmd": "spawn", "id": "pigeon", "kind": "drone", "at": [3, 3], "face": "right"},
+          {"cmd": "move", "who": "pigeon", "to": [16, 3]}, {"cmd": "despawn", "who": "pigeon"}, {"cmd": "emote", "who": "lift1", "icon": "zzz"}, {"cmd": "face", "who": "sefa-warden", "dir": "down"}],
+    "2": [{"cmd": "move", "who": "sefa-warden", "to": [9, 8]}, {"cmd": "fx", "type": "hologram", "at": [4, 3], "ms": 3000}, {"cmd": "fx", "type": "hologram", "at": [14, 3], "ms": 3000},
+          {"cmd": "emote", "who": "sefa-warden", "icon": "!"}, {"cmd": "face", "who": "varga", "dir": "down"}],
+    "3": [{"cmd": "say", "who": "varga", "text": "Sit, Captain. You have read the Ironmere reports."}, {"cmd": "spawn", "id": "concord", "at": [12, 5], "fx": "hologram"},
+          {"cmd": "say", "who": "varga", "text": "Decoy implants. Steam. The gate. Two frames lost."}, {"cmd": "emote", "who": "sefa-warden", "icon": "sweat"}],
+    "4": [{"cmd": "say", "who": "concord", "text": "Without Ren Halden, the Lantern fails within thirty days."}, {"cmd": "say", "who": "concord", "text": "With him, I cannot project at all."},
+          {"cmd": "say", "who": "concord", "text": "Captain Sefa Okoro. My models were built on his work. Yours on him."}, {"cmd": "emote", "who": "sefa-warden", "icon": "..."}],
+    "5": [{"cmd": "fx", "type": "hologram", "at": [6, 7], "ms": 2000}, {"cmd": "emote", "who": "sefa-warden", "icon": "heart"}, {"cmd": "wait", "ms": 500},
+          {"cmd": "say", "who": "sefa-warden", "text": "Did Concord recommend the volley that killed Tomas Reyes?"}],
+    "6": [{"cmd": "emote", "who": "varga", "icon": "..."}, {"cmd": "say", "who": "concord", "text": "I offered six options. Halden chose the fourth and adjusted the line."},
+          {"cmd": "say", "who": "concord", "text": "Tomas Reyes had moved forward four minutes before. I did not predict that."}, {"cmd": "emote", "who": "sefa-warden", "icon": "?"}],
+    "7": [{"cmd": "say", "who": "sefa-warden", "text": "My own unit. Abele as my second. And we bring him in alive."}, {"cmd": "move", "who": "varga", "to": [9, 7]},
+          {"cmd": "say", "who": "varga", "text": "If he can be taken alive, take him. If not, Concord will decide."},
+          {"cmd": "say", "who": "sefa-warden", "text": "With respect, ma'am, that is a weather forecast."}, {"cmd": "say", "who": "varga", "text": "He was the best I ever trained. That is why it has to be you."}],
+    "8": [{"cmd": "move", "who": "sefa-warden", "to": [7, 6]}, {"cmd": "say", "who": "corin", "text": "Well?"}, {"cmd": "say", "who": "sefa-warden", "text": "Transport W-17, wheels up at dawn. We are going to find Ren Halden."},
+          {"cmd": "say", "who": "corin", "text": "Margin Halden? The one who corrected the instructors?"}, {"cmd": "emote", "who": "corin", "icon": "music"},
+          {"cmd": "say", "who": "sefa-warden", "text": "We bring him home."}],
+    "9": [{"cmd": "move", "who": "sefa-warden", "to": [7, 8]}, {"cmd": "emote", "who": "kid1", "icon": "music", "async": true}, {"cmd": "move", "who": "kid2", "to": [5, 7]},
+          {"cmd": "move", "who": "juno", "to": [16, 6]}, {"cmd": "emote", "who": "sefa-warden", "icon": "!"}, {"cmd": "face", "who": "sefa-warden", "dir": "right"}],
+    "10": [{"cmd": "spawn", "id": "shadow1", "kind": "drone", "at": [14, 3], "face": "right"}, {"cmd": "spawn", "id": "shadow2", "kind": "drone", "at": [12, 2], "face": "right"},
+           {"cmd": "move", "who": "juno", "to": [19, 6], "async": true}, {"cmd": "move", "who": "shadow1", "to": [18, 3], "async": true}, {"cmd": "move", "who": "shadow2", "to": [16, 2]},
+           {"cmd": "say", "who": "sefa-warden", "text": "Concord. Why are two drones following Juno Halden?"},
+           {"cmd": "caption", "text": "\"For her safety, Captain Okoro.\""}, {"cmd": "emote", "who": "sefa-warden", "icon": "?"}]
+  }
+}

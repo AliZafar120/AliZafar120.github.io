@@ -1,0 +1,33 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/council", "time": "day", "weather": "snow", "caption": "The Assembly · Councillor Osric's hour",
+     "cast": [{"id": "noor", "at": [9, 4], "face": "down"}, {"id": "osric", "at": [12, 4], "face": "down"},
+              {"id": "thale", "kind": "citizen", "at": [4, 6], "face": "up"}, {"id": "brand", "kind": "rebel", "at": [15, 6], "face": "up"},
+              {"id": "senn", "kind": "citizen", "at": [6, 8], "face": "up"}, {"id": "haddo", "kind": "rebel", "at": [13, 9], "face": "up"},
+              {"id": "salt-del", "kind": "citizen", "at": [9, 8], "face": "up"}, {"id": "gallery1", "kind": "citizen", "at": [2, 10], "face": "up"},
+              {"id": "gallery2", "kind": "worker", "at": [17, 10], "face": "up"}]},
+    {"from_p": 9, "location": "vel-arcadia/council", "time": "dusk", "weather": "snow", "caption": "After the hour",
+     "cast": [{"id": "noor", "at": [9, 4], "face": "down"}, {"id": "osric", "at": [16, 8], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "noor", "to": [8, 4]}, {"cmd": "fx", "type": "sparks", "at": [8, 5]}, {"cmd": "emote", "who": "noor", "icon": "..."}, {"cmd": "move", "who": "noor", "to": [9, 4]}, {"cmd": "emote", "who": "noor", "icon": "anger"}],
+    "2": [{"cmd": "fx", "type": "hologram", "at": [9, 3], "ms": 1800}, {"cmd": "emote", "who": "salt-del", "icon": "!"}, {"cmd": "emote", "who": "noor", "icon": "sweat"}],
+    "3": [{"cmd": "emote", "who": "thale", "icon": "..."}, {"cmd": "emote", "who": "brand", "icon": "anger"}, {"cmd": "emote", "who": "gallery1", "icon": "music", "async": true},
+          {"cmd": "emote", "who": "gallery2", "icon": "music"}, {"cmd": "fx", "type": "hologram", "at": [9, 6], "ms": 1500}, {"cmd": "emote", "who": "osric", "icon": "..."}],
+    "4": [{"cmd": "say", "who": "noor", "text": "The chair recognises Councillor Osric, for one hour."}, {"cmd": "move", "who": "osric", "to": [11, 5]}, {"cmd": "fx", "type": "sparks", "at": [10, 4]},
+          {"cmd": "say", "who": "osric", "text": "I will not need all of it. Hungry people have no time for speeches."}, {"cmd": "emote", "who": "noor", "icon": "?"}],
+    "5": [{"cmd": "move", "who": "osric", "to": [9, 6]}, {"cmd": "say", "who": "osric", "text": "I honour the Lantern. The dead and the living."}, {"cmd": "emote", "who": "haddo", "icon": "..."},
+          {"cmd": "say", "who": "osric", "text": "Ren Halden had the courage to switch it off. Here is what it cost."}, {"cmd": "emote", "who": "noor", "icon": "sweat"}],
+    "6": [{"cmd": "say", "who": "osric", "text": "One: grain. The forty-three ships are only the first."}, {"cmd": "say", "who": "osric", "text": "Two: order. A Civic Watch, without the white, under this Assembly."},
+          {"cmd": "say", "who": "osric", "text": "Three: a Council of the Houses. Not instead of you. Beside you."}, {"cmd": "emote", "who": "thale", "icon": "light"}, {"cmd": "emote", "who": "brand", "icon": "anger"}],
+    "7": [{"cmd": "wait", "ms": 900}, {"cmd": "say", "who": "osric", "text": "In time, a Concord that serves. Smaller. Answerable."}, {"cmd": "emote", "who": "senn", "icon": "?"},
+          {"cmd": "say", "who": "osric", "text": "We did not abolish fire because a house burned. We built chimneys."}, {"cmd": "move", "who": "osric", "to": [12, 4]}],
+    "8": [{"cmd": "emote", "who": "gallery1", "icon": "heart"}, {"cmd": "emote", "who": "gallery2", "icon": "heart", "async": true}, {"cmd": "move", "who": "thale", "to": [4, 5]},
+          {"cmd": "emote", "who": "salt-del", "icon": "heart"}, {"cmd": "emote", "who": "haddo", "icon": "..."}, {"cmd": "face", "who": "haddo", "dir": "up"}, {"cmd": "emote", "who": "noor", "icon": "sweat"}, {"cmd": "shake", "power": 1}],
+    "9": [{"cmd": "time", "time": "dusk"}, {"cmd": "emote", "who": "noor", "icon": "..."}, {"cmd": "fx", "type": "sparks", "at": [9, 5]}, {"cmd": "move", "who": "osric", "to": [10, 5]}],
+    "10": [{"cmd": "move", "who": "osric", "to": [10, 4]}, {"cmd": "face", "who": "osric", "dir": "left"}, {"cmd": "say", "who": "osric", "text": "You did that well. You kept a city honest with paper."},
+           {"cmd": "face", "who": "noor", "dir": "right"}, {"cmd": "say", "who": "noor", "text": "What do you want, Councillor? Truly. After the hour."}, {"cmd": "emote", "who": "osric", "icon": "..."}],
+    "11": [{"cmd": "say", "who": "osric", "text": "I want it never to be this cold again."}, {"cmd": "say", "who": "osric", "text": "Edric Halden never built a machine without leaving a seed."},
+           {"cmd": "emote", "who": "noor", "icon": "!"}, {"cmd": "move", "who": "osric", "to": [16, 8]}, {"cmd": "say", "who": "osric", "text": "Ask Halden's boy what he carried up those stairs."}, {"cmd": "emote", "who": "noor", "icon": "sweat"}]
+  }
+}

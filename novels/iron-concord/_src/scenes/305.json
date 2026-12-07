@@ -1,0 +1,38 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "fringe/camp", "time": "night", "weather": "snow", "caption": "The Fringe camp",
+     "cast": [{"id": "isla", "at": [9, 5], "face": "down"}, {"id": "crew1", "kind": "rebel", "at": [5, 6], "face": "right"},
+              {"id": "crew2", "kind": "rebel", "at": [13, 6], "face": "left"}]},
+    {"from_p": 2, "location": "vel-arcadia/prison", "time": "night", "weather": "snow", "caption": "The Watch post on Tallow Lane",
+     "cast": [{"id": "hesk", "kind": "elder", "at": [10, 4], "face": "down"}, {"id": "isla", "at": [2, 9], "face": "right"},
+              {"id": "crew1", "kind": "rebel", "at": [1, 10], "face": "right"}]},
+    {"from_p": 8, "location": "vel-arcadia/wall", "time": "night", "weather": "snow", "caption": "The small door in the great gate",
+     "cast": [{"id": "isla", "at": [9, 7], "face": "up"}, {"id": "ren", "at": [10, 9], "face": "up"}, {"id": "hesk", "kind": "elder", "at": [8, 8], "face": "up"},
+              {"id": "crew1", "kind": "rebel", "at": [11, 8], "face": "up"}, {"id": "gateguard", "kind": "rebel", "at": [12, 5], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "spawn", "id": "tansy", "kind": "child", "at": [0, 8], "face": "right"}, {"cmd": "move", "who": "tansy", "to": [8, 8]}, {"cmd": "emote", "who": "tansy", "icon": "sweat"},
+          {"cmd": "face", "who": "isla", "dir": "down"}, {"cmd": "emote", "who": "isla", "icon": "anger"}, {"cmd": "move", "who": "isla", "to": [9, 3]}, {"cmd": "fx", "type": "sparks", "at": [9, 2]},
+          {"cmd": "move", "who": "crew1", "to": [8, 4], "async": true}, {"cmd": "move", "who": "crew2", "to": [10, 4]}],
+    "2": [{"cmd": "move", "who": "isla", "to": [8, 9]}, {"cmd": "move", "who": "crew1", "to": [7, 10]}, {"cmd": "move", "who": "isla", "to": [9, 5]},
+          {"cmd": "face", "who": "hesk", "dir": "left"}, {"cmd": "say", "who": "hesk", "text": "Took you long enough."}, {"cmd": "emote", "who": "isla", "icon": "music"}],
+    "3": [{"cmd": "fx", "type": "sparks", "at": [10, 5]}, {"cmd": "fx", "type": "fire", "at": [10, 5], "ms": 1200}, {"cmd": "fx", "type": "sparks", "at": [11, 5]},
+          {"cmd": "spawn", "id": "watch1", "kind": "soldier", "at": [17, 9], "face": "left"}, {"cmd": "spawn", "id": "watch2", "kind": "soldier", "at": [18, 8], "face": "left"},
+          {"cmd": "spawn", "id": "dree", "kind": "soldier", "at": [16, 7], "face": "left"}, {"cmd": "face", "who": "isla", "dir": "right"}, {"cmd": "emote", "who": "isla", "icon": "!"}],
+    "4": [{"cmd": "fx", "type": "hologram", "at": [12, 3], "ms": 1500}, {"cmd": "emote", "who": "watch1", "icon": "!"}, {"cmd": "emote", "who": "crew1", "icon": "sweat"}],
+    "5": [{"cmd": "move", "who": "dree", "to": [13, 6]}, {"cmd": "say", "who": "dree", "text": "Put it down, Miss Marr. Nobody wants to shoot the Lantern's commander."},
+          {"cmd": "say", "who": "isla", "text": "Then don't. He's sixty and he sells wire. Open the cage."}, {"cmd": "say", "who": "dree", "text": "There are rules now. You know how it goes."},
+          {"cmd": "say", "who": "isla", "text": "I know exactly how it goes. That's the trouble."}],
+    "6": [{"cmd": "spawn", "id": "ren", "at": [19, 6], "face": "left"}, {"cmd": "move", "who": "ren", "to": [10, 6]}, {"cmd": "face", "who": "ren", "dir": "right"},
+          {"cmd": "emote", "who": "isla", "icon": "heart"}, {"cmd": "say", "who": "ren", "text": "I'm his voucher. And hers. Write my name in your book."}, {"cmd": "emote", "who": "dree", "icon": "?"}],
+    "7": [{"cmd": "say", "who": "dree", "text": "You're not on the list, sir."}, {"cmd": "say", "who": "ren", "text": "Then shoot me, and write that in your book instead."}, {"cmd": "wait", "ms": 900},
+          {"cmd": "emote", "who": "dree", "icon": "sweat"}, {"cmd": "say", "who": "dree", "text": "Not for wire. I didn't come back for this. Go on."}, {"cmd": "move", "who": "dree", "to": [16, 7]}],
+    "8": [{"cmd": "move", "who": "hesk", "to": [7, 8], "async": true}, {"cmd": "move", "who": "crew1", "to": [8, 4]}, {"cmd": "move", "who": "crew1", "to": [8, 0]}, {"cmd": "despawn", "who": "crew1"},
+          {"cmd": "move", "who": "hesk", "to": [9, 4]}, {"cmd": "move", "who": "hesk", "to": [9, 0]}, {"cmd": "despawn", "who": "hesk"}, {"cmd": "move", "who": "isla", "to": [9, 4]}, {"cmd": "face", "who": "isla", "dir": "down"}],
+    "9": [{"cmd": "move", "who": "ren", "to": [9, 6]}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "emote", "who": "isla", "icon": "heart"}, {"cmd": "wait", "ms": 800},
+          {"cmd": "say", "who": "isla", "text": "That ledger on the desk. All those names. Very neat."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "10": [{"cmd": "say", "who": "ren", "text": "I saw it."}, {"cmd": "say", "who": "isla", "text": "They'll want a better one. One that doesn't need a pencil."},
+           {"cmd": "say", "who": "isla", "text": "When your helper is running, who will it say has papers?"}, {"cmd": "emote", "who": "ren", "icon": "!"},
+           {"cmd": "move", "who": "isla", "to": [9, 0]}, {"cmd": "despawn", "who": "isla"}, {"cmd": "emote", "who": "gateguard", "icon": "..."}, {"cmd": "emote", "who": "ren", "icon": "..."}]
+  }
+}

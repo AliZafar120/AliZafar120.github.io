@@ -1,0 +1,25 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/wall", "time": "night", "weather": "snow", "caption": "The east gate command post · the fifth bell",
+     "cast": [{"id": "venn", "kind": "warden", "at": [8, 5], "face": "down"}, {"id": "ren-warden", "at": [10, 5], "face": "down"},
+              {"id": "w1", "kind": "warden", "at": [4, 8], "face": "up"}, {"id": "w2", "kind": "warden", "at": [5, 8], "face": "up"}, {"id": "dax-warden", "at": [6, 8], "face": "up"},
+              {"id": "transport", "kind": "robot", "at": [10, 10], "face": "up"}]},
+    {"from_p": 2, "location": "ironmere/slum", "time": "night", "weather": "snow", "caption": "Ashline",
+     "cast": [{"id": "ren-warden", "at": [0, 6], "face": "right"}]},
+    {"from_p": 3, "location": "ironmere/slum", "time": "night", "weather": "snow", "caption": "The yard behind the chandlery",
+     "cast": [{"id": "ren-warden", "at": [2, 7], "face": "right"}, {"id": "isla", "at": [9, 6], "face": "down"}, {"id": "star", "kind": "robot", "at": [14, 4], "face": "left"},
+              {"id": "tam", "kind": "child", "at": [13, 5], "face": "down"}, {"id": "jory", "kind": "rebel", "at": [15, 6], "face": "left"}, {"id": "old-crane", "at": [16, 8], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "hologram", "at": [9, 6], "ms": 3000}, {"cmd": "emote", "who": "dax-warden", "icon": "..."}, {"cmd": "say", "who": "ren-warden", "text": "I want to check the drain wire at the yard end."}, {"cmd": "emote", "who": "venn", "icon": "..."}, {"cmd": "move", "who": "ren-warden", "to": [19, 5]}],
+    "2": [{"cmd": "move", "who": "ren-warden", "to": [6, 6]}, {"cmd": "fx", "type": "smoke", "at": [10, 3], "ms": 2000}, {"cmd": "move", "who": "ren-warden", "to": [19, 6]}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}],
+    "3": [{"cmd": "fx", "type": "fire", "at": [9, 8], "persist": true}, {"cmd": "move", "who": "ren-warden", "to": [6, 7]}, {"cmd": "emote", "who": "isla", "icon": "!"}, {"cmd": "say", "who": "isla", "text": "What are you doing here? Like that?"}, {"cmd": "say", "who": "ren-warden", "text": "Listen. Please. I have about fifty minutes."}],
+    "4": [{"cmd": "say", "who": "ren-warden", "text": "Directive 4. The cellars. The line at dawn. The plan is mine."}, {"cmd": "say", "who": "ren-warden", "text": "Zero point four. It will be gentle."}, {"cmd": "say", "who": "isla", "text": "And you'll still come. In an hour. In that."}, {"cmd": "say", "who": "ren-warden", "text": "I will still come. I can't stop it."}],
+    "5": [{"cmd": "say", "who": "ren-warden", "text": "That drain runs under the wall to the mech yards. It's dry."}, {"cmd": "say", "who": "ren-warden", "text": "Take the children out now, before the line closes."}, {"cmd": "say", "who": "ren-warden", "text": "I'm not telling you to. I'm asking. You said I never asked."}, {"cmd": "emote", "who": "isla", "icon": "..."}],
+    "6": [{"cmd": "say", "who": "isla", "text": "You stupid, stupid Halden. You know what they'll do to you?"}, {"cmd": "say", "who": "ren-warden", "text": "I came anyway."}, {"cmd": "move", "who": "isla", "to": [13, 4]}, {"cmd": "fx", "type": "sparks", "at": [14, 4], "ms": 400}, {"cmd": "say", "who": "isla", "text": "Up. Up, now, quiet, all of you."}, {"cmd": "emote", "who": "tam", "icon": "!"}],
+    "7": [{"cmd": "emote", "who": "old-crane", "icon": "..."}, {"cmd": "say", "who": "old-crane", "text": "Ah. It is today, then."}, {"cmd": "move", "who": "ren-warden", "to": [15, 8]}, {"cmd": "say", "who": "ren-warden", "text": "Go with them, Crane. Tam and Jory can carry you."}, {"cmd": "emote", "who": "old-crane", "icon": "heart"}],
+    "8": [{"cmd": "say", "who": "old-crane", "text": "No. I made a promise in this street."}, {"cmd": "say", "who": "old-crane", "text": "I'll help wake the families. They know my voice."}, {"cmd": "move", "who": "jory", "to": [16, 7]}, {"cmd": "say", "who": "old-crane", "text": "Then I'll walk to your gate with my hands empty. That's my answer."}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}],
+    "9": [{"cmd": "fx", "type": "hologram", "at": [14, 8], "ms": 1200}, {"cmd": "say", "who": "ren-warden", "text": "I have to go back. Before they miss me."}, {"cmd": "move", "who": "isla", "to": [11, 6]}, {"cmd": "say", "who": "isla", "text": "Ren. Wait. Who is going in for your crates?"}, {"cmd": "say", "who": "isla", "text": "Then you have to call him back."}],
+    "10": [{"cmd": "say", "who": "isla", "text": "Wick's people sleep in the slag stores. Nine, with the crates."}, {"cmd": "say", "who": "isla", "text": "Kade is here, Ren. He came in last night."}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}, {"cmd": "fx", "type": "hologram", "at": [14, 7], "ms": 2000}, {"cmd": "caption", "text": "Kask team: no signal."}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}]
+  }
+}

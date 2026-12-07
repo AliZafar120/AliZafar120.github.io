@@ -1,0 +1,23 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/barracks", "time": "night", "weather": "ash", "caption": "The locked storeroom · four days",
+     "cast": [{"id": "ren-warden", "at": [9, 7], "face": "down"}, {"id": "pell", "at": [11, 8], "face": "left"}]},
+    {"from_p": 3, "location": "ironmere/control", "time": "dusk", "weather": "clear", "caption": "Beneath the spire",
+     "cast": [{"id": "ren-warden", "at": [8, 8], "face": "up"}, {"id": "venn", "kind": "warden", "at": [12, 7], "face": "left"}]},
+    {"from_p": 6, "location": "ironmere/barracks", "time": "night", "weather": "ash", "caption": "The storeroom",
+     "cast": [{"id": "ren-warden", "at": [8, 7], "face": "right"}, {"id": "kask", "kind": "warden", "at": [11, 7], "face": "left"}]},
+    {"from_p": 7, "location": "ironmere/wall", "time": "night", "weather": "ash", "caption": "The north wall, midnight",
+     "cast": [{"id": "ren-warden", "at": [9, 5], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "hologram", "at": [9, 9], "ms": 5000}, {"cmd": "move", "who": "ren-warden", "to": [12, 7]}, {"cmd": "move", "who": "ren-warden", "to": [7, 8]}, {"cmd": "emote", "who": "ren-warden", "icon": "zzz"}, {"cmd": "emote", "who": "pell", "icon": "?"}],
+    "2": [{"cmd": "fx", "type": "hologram", "at": [12, 9], "ms": 3000}, {"cmd": "caption", "text": "Wardens only. Batons, no rifles. A clerk and a medic per team."}, {"cmd": "emote", "who": "ren-warden", "icon": "light"}, {"cmd": "caption", "text": "Families kept together. Soup and blankets at the gate."}],
+    "3": [{"cmd": "fx", "type": "hologram", "at": [15, 9], "ms": 2500}, {"cmd": "say", "who": "ren-warden", "text": "Kask goes first, through the drain. The cellars, before dawn."}, {"cmd": "say", "who": "ren-warden", "text": "Nobody gets hurt over guns that are not there."}, {"cmd": "say", "who": "venn", "text": "This is good. This is very good, Halden."}, {"cmd": "emote", "who": "venn", "icon": "..."}],
+    "4": [{"cmd": "spawn", "id": "concord", "at": [10, 4], "fx": "hologram"}, {"cmd": "say", "who": "ren-warden", "text": "A warning at midnight. Time to wake the children."}, {"cmd": "say", "who": "concord", "text": "With warning, armed resistance rises from nine to forty-four percent."}, {"cmd": "say", "who": "concord", "text": "Four to twenty-two dead. Without warning: zero point four."}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}],
+    "5": [{"cmd": "fx", "type": "hologram", "at": [10, 9], "ms": 4000}, {"cmd": "say", "who": "concord", "text": "This is the best plan I have seen for an operation of this kind."}, {"cmd": "say", "who": "concord", "text": "It is kinder to them than any plan I would have made without you."}, {"cmd": "despawn", "who": "concord"}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "6": [{"cmd": "say", "who": "kask", "text": "It's a better plan than mine was. Mine had fire in it."}, {"cmd": "say", "who": "kask", "text": "Plans are for the first five minutes. After that, it's people."}, {"cmd": "say", "who": "kask", "text": "When it goes wrong, they'll remember you. Not the plan."}, {"cmd": "move", "who": "kask", "to": [16, 7]}, {"cmd": "say", "who": "kask", "text": "I'll get you your guns. I owe that old man that much."}],
+    "7": [{"cmd": "spawn", "id": "dax-warden", "at": [0, 5], "face": "right"}, {"cmd": "move", "who": "dax-warden", "to": [10, 5]}, {"cmd": "say", "who": "dax-warden", "text": "I'll be on the line. But I won't carry a rifle."}, {"cmd": "say", "who": "dax-warden", "text": "A blanket, a lamp. If somebody needs carrying, I'll carry them."}, {"cmd": "say", "who": "dax-warden", "text": "You made the plan. Don't tell me it's all right."}, {"cmd": "move", "who": "dax-warden", "to": [0, 5]}, {"cmd": "despawn", "who": "dax-warden"}],
+    "8": [{"cmd": "face", "who": "ren-warden", "dir": "right"}, {"cmd": "fx", "type": "fire", "at": [15, 10], "ms": 3000}, {"cmd": "fx", "type": "fire", "at": [17, 9], "ms": 3000}, {"cmd": "fx", "type": "hologram", "at": [9, 6], "ms": 1500}, {"cmd": "caption", "text": "Zero point four"}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "9": [{"cmd": "emote", "who": "ren-warden", "icon": "?"}, {"cmd": "move", "who": "ren-warden", "to": [12, 5]}, {"cmd": "emote", "who": "ren-warden", "icon": "light"}, {"cmd": "face", "who": "ren-warden", "dir": "down"}, {"cmd": "caption", "text": "This time, I will ask them."}]
+  }
+}

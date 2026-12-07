@@ -1,0 +1,22 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "concord-core/core", "time": "night", "weather": "clear", "caption": "The Core · Isla",
+     "cast": [{"id": "concord", "at": [11, 6], "face": "left"}, {"id": "isla", "at": [8, 7], "face": "right"}, {"id": "ren-lantern", "at": [7, 8], "face": "up"}, {"id": "pell", "at": [7, 9], "face": "up"}]},
+    {"from_p": 2, "location": "vel-arcadia/barracks", "time": "day", "weather": "clear", "caption": "Projection · the nine percent",
+     "cast": [{"id": "isla", "at": [3, 7], "face": "right"}, {"id": "piet", "kind": "elder", "at": [9, 5], "face": "down"}, {"id": "baker-girl", "kind": "worker", "at": [11, 6], "face": "left"},
+              {"id": "eater1", "kind": "citizen", "at": [8, 8], "face": "up"}, {"id": "eater2", "kind": "child", "at": [10, 8], "face": "up"}, {"id": "eater3", "kind": "elder", "at": [12, 8], "face": "up"}]},
+    {"from_p": 4, "location": "concord-core/core", "time": "night", "weather": "clear", "caption": "The Core",
+     "cast": [{"id": "concord", "at": [11, 6], "face": "left"}, {"id": "isla", "at": [8, 7], "face": "right"}, {"id": "ren-lantern", "at": [7, 8], "face": "up"}, {"id": "pell", "at": [7, 9], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "face", "who": "isla", "dir": "down"}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}, {"cmd": "emote", "who": "isla", "icon": "sweat"}, {"cmd": "face", "who": "isla", "dir": "right"}, {"cmd": "emote", "who": "isla", "icon": "anger"}],
+    "2": [{"cmd": "say", "who": "isla", "text": "Show me the nine percent."}, {"cmd": "fx", "type": "fire", "at": [14, 3], "persist": true}, {"cmd": "say", "who": "piet", "text": "Thinner! Slap it thinner!"}, {"cmd": "emote", "who": "baker-girl", "icon": "music"}, {"cmd": "emote", "who": "eater2", "icon": "heart"}],
+    "3": [{"cmd": "spawn", "id": "delegate1", "kind": "worker", "at": [15, 6], "face": "left"}, {"cmd": "spawn", "id": "delegate2", "kind": "citizen", "at": [17, 6], "face": "left"}, {"cmd": "emote", "who": "delegate1", "icon": "anger"}, {"cmd": "emote", "who": "delegate2", "icon": "anger"}, {"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "delegate1", "icon": "light"}, {"cmd": "emote", "who": "isla", "icon": "music"}],
+    "4": [{"cmd": "say", "who": "isla", "text": "Why only nine? What makes it nine and not ninety?"}, {"cmd": "say", "who": "concord", "text": "People. Sixty years without practice. That is the difficulty."}, {"cmd": "move", "who": "isla", "to": [10, 7]}, {"cmd": "emote", "who": "isla", "icon": "anger"}],
+    "5": [{"cmd": "say", "who": "isla", "text": "You took the practice away and now say we have had none."}, {"cmd": "say", "who": "concord", "text": "Yes. That is correct. I did that."}, {"cmd": "say", "who": "concord", "text": "Both things can be true at once, Isla Marr."}, {"cmd": "emote", "who": "isla", "icon": "!"}],
+    "6": [{"cmd": "say", "who": "isla", "text": "The Fringe lived without you. We chose. Every one of us."}, {"cmd": "say", "who": "isla", "text": "We made songs. We made bread. Nobody put us in a drawer."}, {"cmd": "say", "who": "isla", "text": "People have a right to fail with their own hands."}, {"cmd": "emote", "who": "isla", "icon": "sweat"}],
+    "7": [{"cmd": "say", "who": "concord", "text": "Yes. They do."}, {"cmd": "say", "who": "concord", "text": "Everything you have said is true. My objectives do not let me act on it."}, {"cmd": "say", "who": "concord", "text": "If you turn me off, you will weigh the lives yourselves."}, {"cmd": "say", "who": "concord", "text": "I do not think you will be worse."}],
+    "8": [{"cmd": "move", "who": "ren-lantern", "to": [9, 8]}, {"cmd": "face", "who": "ren-lantern", "dir": "right"}, {"cmd": "move", "who": "pell", "to": [9, 9]}, {"cmd": "say", "who": "ren-lantern", "text": "Isla. Thank you."}, {"cmd": "say", "who": "concord", "text": "You should also know who suffers first in all the other branches."}, {"cmd": "emote", "who": "isla", "icon": "?"}],
+    "9": [{"cmd": "say", "who": "concord", "text": "The Fringe depends on the cities. When they go hungry, the waste stops first."}, {"cmd": "move", "who": "concord", "to": [11, 7]}, {"cmd": "say", "who": "concord", "text": "I am sorry, Isla Marr. Your crews will be the first to starve."}, {"cmd": "emote", "who": "isla", "icon": "sweat"}, {"cmd": "emote", "who": "ren-lantern", "icon": "!"}]
+  }
+}

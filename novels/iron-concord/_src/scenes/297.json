@@ -1,0 +1,30 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/garden", "time": "dawn", "weather": "snow", "caption": "The Halden garden · Juno's kitchen",
+     "cast": [{"id": "juno", "at": [8, 5], "face": "down"}, {"id": "tad", "kind": "child", "at": [11, 5], "face": "down"},
+              {"id": "fenn", "kind": "child", "at": [5, 5], "face": "down"}, {"id": "hesper", "kind": "elder", "at": [14, 4], "face": "down"},
+              {"id": "q1", "kind": "citizen", "at": [8, 8], "face": "up"}, {"id": "q2", "kind": "worker", "at": [10, 9], "face": "up"},
+              {"id": "q3", "kind": "citizen", "at": [12, 9], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "fire", "at": [6, 4], "persist": true}, {"cmd": "fx", "type": "fire", "at": [10, 4], "persist": true}, {"cmd": "fx", "type": "smoke", "at": [8, 3]},
+          {"cmd": "move", "who": "juno", "to": [9, 5]}, {"cmd": "emote", "who": "fenn", "icon": "music"}, {"cmd": "emote", "who": "juno", "icon": "light"}],
+    "2": [{"cmd": "face", "who": "juno", "dir": "up"}, {"cmd": "emote", "who": "juno", "icon": "..."}, {"cmd": "fx", "type": "smoke", "at": [10, 3]},
+          {"cmd": "say", "who": "juno", "text": "Toast the pepper first. Salt late. Never let it stop moving."}, {"cmd": "face", "who": "juno", "dir": "down"}],
+    "3": [{"cmd": "spawn", "id": "q4", "kind": "citizen", "at": [19, 9], "face": "left"}, {"cmd": "spawn", "id": "q5", "kind": "worker", "at": [19, 10], "face": "left"}, {"cmd": "move", "who": "q4", "to": [14, 9]},
+          {"cmd": "move", "who": "tad", "to": [12, 7]}, {"cmd": "say", "who": "tad", "text": "There's more today."}, {"cmd": "say", "who": "juno", "text": "There's always more today."}, {"cmd": "emote", "who": "juno", "icon": "sweat"}],
+    "4": [{"cmd": "move", "who": "juno", "to": [9, 6]}, {"cmd": "emote", "who": "juno", "icon": "?"}, {"cmd": "wait", "ms": 500}, {"cmd": "emote", "who": "juno", "icon": "..."}, {"cmd": "emote", "who": "juno", "icon": "sweat"}],
+    "5": [{"cmd": "spawn", "id": "woman", "kind": "citizen", "at": [9, 10], "face": "up"}, {"cmd": "move", "who": "woman", "to": [9, 8]}, {"cmd": "say", "who": "woman", "text": "My mother. Top floor on Tallow Lane. She can't do the stairs."},
+          {"cmd": "move", "who": "q2", "to": [10, 8]}, {"cmd": "say", "who": "q2", "text": "She's lying! I saw her sell a bowl in the market!"}, {"cmd": "emote", "who": "woman", "icon": "anger"},
+          {"cmd": "emote", "who": "fenn", "icon": "!"}, {"cmd": "emote", "who": "juno", "icon": "sweat"}],
+    "6": [{"cmd": "emote", "who": "juno", "icon": "?"}, {"cmd": "wait", "ms": 500}, {"cmd": "emote", "who": "juno", "icon": "..."}],
+    "7": [{"cmd": "move", "who": "woman", "to": [0, 10]}, {"cmd": "despawn", "who": "woman"}, {"cmd": "move", "who": "q2", "to": [10, 9]},
+          {"cmd": "face", "who": "juno", "dir": "up"}, {"cmd": "move", "who": "juno", "to": [10, 5]}, {"cmd": "emote", "who": "juno", "icon": "..."}],
+    "8": [{"cmd": "spawn", "id": "clerk", "kind": "citizen", "at": [19, 6], "face": "left"}, {"cmd": "move", "who": "clerk", "to": [12, 6]}, {"cmd": "emote", "who": "clerk", "icon": "sweat"},
+          {"cmd": "say", "who": "clerk", "text": "A limited system. Logistics only. Food, fuel and medicine."}, {"cmd": "say", "who": "clerk", "text": "No standing. No wardens. Just knowing where things are."}, {"cmd": "face", "who": "juno", "dir": "right"}],
+    "9": [{"cmd": "face", "who": "juno", "dir": "down"}, {"cmd": "emote", "who": "juno", "icon": "..."}, {"cmd": "move", "who": "juno", "to": [11, 6]}, {"cmd": "emote", "who": "juno", "icon": "light"},
+          {"cmd": "move", "who": "clerk", "to": [19, 3]}, {"cmd": "despawn", "who": "clerk"}, {"cmd": "emote", "who": "tad", "icon": "..."}],
+    "10": [{"cmd": "spawn", "id": "ren", "at": [0, 6], "face": "right"}, {"cmd": "move", "who": "ren", "to": [8, 6]}, {"cmd": "say", "who": "ren", "text": "How many today?"},
+           {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "wait", "ms": 700}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "emote", "who": "juno", "icon": "sweat"}]
+  }
+}

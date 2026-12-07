@@ -1,0 +1,672 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "hollowmarch/prison",
+   "time": "day",
+   "weather": "clear",
+   "caption": "The Quiet Wards \u00b7 the first ward",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      0,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      0,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "sleeper1",
+     "kind": "citizen",
+     "at": [
+      6,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "sleeper2",
+     "kind": "worker",
+     "at": [
+      9,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "sleeper3",
+     "kind": "elder",
+     "at": [
+      12,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "sleeper4",
+     "kind": "citizen",
+     "at": [
+      15,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "sleeper5",
+     "kind": "worker",
+     "at": [
+      7,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "sleeper6",
+     "kind": "child",
+     "at": [
+      13,
+      9
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 5,
+   "location": "hollowmarch/prison",
+   "time": "day",
+   "weather": "clear",
+   "caption": "The waking",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      3,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      2,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "castell",
+     "kind": "citizen",
+     "at": [
+      6,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "old-sleeper",
+     "kind": "elder",
+     "at": [
+      8,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "spring-woman",
+     "kind": "citizen",
+     "at": [
+      12,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "boy-sleeper",
+     "kind": "child",
+     "at": [
+      15,
+      8
+     ],
+     "face": "left"
+    },
+    {
+     "id": "midwife",
+     "kind": "elder",
+     "at": [
+      17,
+      8
+     ],
+     "face": "left"
+    },
+    {
+     "id": "davi",
+     "kind": "worker",
+     "at": [
+      10,
+      9
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 9,
+   "location": "hollowmarch/prison",
+   "time": "dusk",
+   "weather": "clear",
+   "caption": "The long room \u00b7 the third bench",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      1,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      0,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "woken1",
+     "kind": "citizen",
+     "at": [
+      4,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "woken2",
+     "kind": "elder",
+     "at": [
+      6,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "woken3",
+     "kind": "worker",
+     "at": [
+      8,
+      5
+     ],
+     "face": "down"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     3,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     3,
+     8
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     5,
+     6
+    ],
+    "ms": 2000
+   },
+   {
+    "cmd": "spawn",
+    "id": "team1",
+    "kind": "rebel",
+    "at": [
+     0,
+     6
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "spawn",
+    "id": "team2",
+    "kind": "worker",
+    "at": [
+     0,
+     9
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "2": [
+   {
+    "cmd": "emote",
+    "who": "sleeper1",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "emote",
+    "who": "sleeper3",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "emote",
+    "who": "sleeper6",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "move",
+    "who": "team2",
+    "to": [
+     1,
+     10
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "team2",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     18,
+     6
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     17,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     18,
+     3
+    ],
+    "ms": 5000
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Can you slow it? Not stop. Slow. Four hours."
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     18,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "light"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "caption",
+    "text": "SEDATION: REDUCING \u00b7 WARDS 1 TO 6"
+   },
+   {
+    "cmd": "emote",
+    "who": "sleeper2",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "sleeper4",
+    "icon": "?"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     3,
+     3
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "anger"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Locked?"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "light"
+   },
+   {
+    "cmd": "caption",
+    "text": "CANDIDATE HOLDING"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "move",
+    "who": "castell",
+    "to": [
+     8,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "old-sleeper",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "old-sleeper",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "spring-woman",
+    "text": "But it was spring."
+   },
+   {
+    "cmd": "emote",
+    "who": "boy-sleeper",
+    "icon": "anger"
+   },
+   {
+    "cmd": "move",
+    "who": "midwife",
+    "to": [
+     16,
+     8
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "midwife",
+    "icon": "music"
+   },
+   {
+    "cmd": "emote",
+    "who": "boy-sleeper",
+    "icon": "zzz"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "spawn",
+    "id": "marit",
+    "kind": "elder",
+    "at": [
+     0,
+     9
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "marit",
+    "icon": "!"
+   },
+   {
+    "cmd": "move",
+    "who": "marit",
+    "to": [
+     9,
+     9
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "marit",
+    "text": "Davi. Davi. It is me. Marit."
+   },
+   {
+    "cmd": "wait",
+    "ms": 900
+   },
+   {
+    "cmd": "face",
+    "who": "davi",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "davi",
+    "text": "You cut your hair."
+   },
+   {
+    "cmd": "emote",
+    "who": "marit",
+    "icon": "heart"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "spawn",
+    "id": "isla",
+    "at": [
+     0,
+     7
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     4,
+     7
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "They pulled back. All of them. Inwards."
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     4,
+     6
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "You go to the front. I'll take the crews round the back."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Just don't get killed while I am walking."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "heart"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     5,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "woken1",
+    "to": [
+     5,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "woken1",
+    "icon": "?"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     12,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     11,
+     8
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     12,
+     5
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "10": [
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "!"
+   },
+   {
+    "cmd": "spawn",
+    "id": "ward-enf1",
+    "kind": "enforcer",
+    "at": [
+     18,
+     5
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "ward-enf2",
+    "kind": "enforcer",
+    "at": [
+     18,
+     9
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "ward-warden",
+    "kind": "warden",
+    "at": [
+     19,
+     7
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "dax-augmented",
+    "at": [
+     17,
+     7
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "dax-augmented",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ]
+ }
+}

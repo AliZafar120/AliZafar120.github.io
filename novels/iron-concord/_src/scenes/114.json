@@ -1,0 +1,17 @@
+{"scenes":[
+{"from_p":1,"location":"hollowmarch/prison","time":"day","weather":"clear","caption":"Hollowmarch Care · the east linen room",
+ "cast":[{"id":"ren-warden","at":[2,3],"face":"down"},{"id":"pell","at":[1,3],"face":"down"},{"id":"dax","at":[15,7],"face":"down"},{"id":"carer-young","kind":"citizen","at":[18,5],"face":"left"},
+  {"id":"folder-1","kind":"citizen","at":[6,6],"face":"down"},{"id":"folder-2","kind":"worker","at":[9,6],"face":"down"},{"id":"folder-3","kind":"elder","at":[12,6],"face":"down"},{"id":"folder-4","kind":"citizen","at":[6,9],"face":"down"},{"id":"folder-5","kind":"worker","at":[11,9],"face":"down"}]}
+],
+"beats":{
+"1":[{"cmd":"caption","text":"Sunlight through tall windows onto the pines"},{"cmd":"emote","who":"carer-young","icon":"!"},{"cmd":"move","who":"carer-young","to":[19,5]},{"cmd":"despawn","who":"carer-young"},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"2":[{"cmd":"move","who":"ren-warden","to":[2,5],"async":true},{"cmd":"move","who":"pell","to":[1,5]},{"cmd":"emote","who":"folder-1","icon":"..."},{"cmd":"emote","who":"ren-warden","icon":"?"},{"cmd":"wait","ms":800}],
+"3":[{"cmd":"fx","type":"flash","at":[10,4]},{"cmd":"caption","text":"EAST LINEN ROOM · WARD FOUR"}],
+"4":[{"cmd":"emote","who":"ren-warden","icon":"!"},{"cmd":"fx","type":"sparks","at":[15,8]},{"cmd":"move","who":"ren-warden","to":[13,5]},{"cmd":"move","who":"ren-warden","to":[13,7]},{"cmd":"face","who":"ren-warden","dir":"right"}],
+"5":[{"cmd":"say","who":"ren-warden","text":"Dax."},{"cmd":"face","who":"dax","dir":"left"},{"cmd":"wait","ms":900},{"cmd":"say","who":"dax","text":"Good morning."},{"cmd":"face","who":"dax","dir":"down"}],
+"6":[{"cmd":"say","who":"ren-warden","text":"It is me. It is Ren. Your brother. Stray."},{"cmd":"say","who":"ren-warden","text":"You said I was standing on your side of the line."},{"cmd":"fx","type":"sparks","at":[15,8]},{"cmd":"move","who":"ren-warden","to":[14,7]},{"cmd":"face","who":"dax","dir":"left"},{"cmd":"wait","ms":900}],
+"7":[{"cmd":"fx","type":"flash","at":[14,6]},{"cmd":"say","who":"ren-warden","text":"Your badge. You told me to keep it with Old Crane's pin."},{"cmd":"wait","ms":700},{"cmd":"say","who":"dax","text":"It is pretty."},{"cmd":"face","who":"dax","dir":"down"}],
+"8":[{"cmd":"spawn","id":"carer-young","kind":"citizen","at":[19,5],"face":"left"},{"cmd":"emote","who":"carer-young","icon":"!"},{"cmd":"move","who":"carer-young","to":[16,6]},{"cmd":"face","who":"dax","dir":"right"},{"cmd":"emote","who":"dax","icon":"heart"},{"cmd":"say","who":"dax","text":"Thank you."},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"9":[{"cmd":"say","who":"carer-young","text":"Warden, you cannot be here. Please."},{"cmd":"emote","who":"ren-warden","icon":"sweat"},{"cmd":"say","who":"ren-warden","text":"Juno got your letter. She asked me where you were."},{"cmd":"say","who":"ren-warden","text":"She is twelve now, Dax. She asked me where you were."}],
+"10":[{"cmd":"face","who":"dax","dir":"left"},{"cmd":"wait","ms":1500},{"cmd":"emote","who":"dax","icon":"light"},{"cmd":"say","who":"dax","text":"Juno."},{"cmd":"wait","ms":900},{"cmd":"face","who":"dax","dir":"down"},{"cmd":"say","who":"carer-young","text":"Garrison. There is a Warden in ward four. Please come quickly."},{"cmd":"emote","who":"ren-warden","icon":"..."}]
+}}

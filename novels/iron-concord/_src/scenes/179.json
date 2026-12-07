@@ -1,0 +1,36 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "sunder/foundry", "time": "night", "weather": "clear", "caption": "Sunder · the old smelter",
+     "cast": [{"id": "kade", "at": [9, 6], "face": "down"},
+              {"id": "pw1", "kind": "warden", "at": [3, 4], "face": "right"}, {"id": "pw2", "kind": "warden", "at": [3, 6], "face": "right"},
+              {"id": "pw3", "kind": "warden", "at": [3, 8], "face": "right"}, {"id": "pw4", "kind": "warden", "at": [16, 4], "face": "left"},
+              {"id": "pw5", "kind": "warden", "at": [16, 6], "face": "left"}, {"id": "crying-girl", "kind": "warden", "at": [16, 8], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "fire", "at": [9, 7], "ms": 3000}, {"cmd": "face", "who": "kade", "dir": "left"}, {"cmd": "emote", "who": "pw2", "icon": "sweat"},
+          {"cmd": "face", "who": "kade", "dir": "right"}, {"cmd": "emote", "who": "pw5", "icon": "..."}, {"cmd": "face", "who": "kade", "dir": "down"}],
+    "2": [{"cmd": "emote", "who": "kade", "icon": "..."}, {"cmd": "say", "who": "kade", "text": "Ama Mercer. Ashfall. The night of the long fire."}, {"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "kade", "icon": "skull"}],
+    "3": [{"cmd": "face", "who": "kade", "dir": "right"}, {"cmd": "emote", "who": "crying-girl", "icon": "sweat"}, {"cmd": "emote", "who": "kade", "icon": "?"}, {"cmd": "face", "who": "kade", "dir": "down"}],
+    "4": [{"cmd": "fx", "type": "flash", "at": [9, 5]}, {"cmd": "emote", "who": "pw1", "icon": "..."}, {"cmd": "emote", "who": "kade", "icon": "music"}],
+    "5": [{"cmd": "spawn", "id": "vosk", "kind": "rebel", "at": [19, 7], "face": "left"}, {"cmd": "move", "who": "vosk", "to": [10, 7]},
+          {"cmd": "say", "who": "vosk", "text": "The miners are asking. And the turncoat's on his way up."}, {"cmd": "say", "who": "kade", "text": "Of course he is."},
+          {"cmd": "say", "who": "kade", "text": "How many of these were at Ashline?"}, {"cmd": "say", "who": "vosk", "text": "None. Most weren't Wardens two years ago."},
+          {"cmd": "say", "who": "kade", "text": "They never are. That's the trick of it."}],
+    "6": [{"cmd": "move", "who": "kade", "to": [12, 6]}, {"cmd": "face", "who": "kade", "dir": "right"}, {"cmd": "emote", "who": "crying-girl", "icon": "anger"},
+          {"cmd": "emote", "who": "kade", "icon": "sweat"}, {"cmd": "face", "who": "kade", "dir": "left"}, {"cmd": "move", "who": "kade", "to": [9, 6]}],
+    "7": [{"cmd": "spawn", "id": "ren-lantern", "at": [9, 10], "face": "up"}, {"cmd": "spawn", "id": "pell", "at": [10, 10], "face": "up"}, {"cmd": "move", "who": "ren-lantern", "to": [9, 8]},
+          {"cmd": "face", "who": "ren-lantern", "dir": "left"}, {"cmd": "face", "who": "ren-lantern", "dir": "right"}, {"cmd": "say", "who": "ren-lantern", "text": "They're unharmed."},
+          {"cmd": "say", "who": "kade", "text": "I said they were worth more alive. I didn't say to whom."}],
+    "8": [{"cmd": "face", "who": "ren-lantern", "dir": "up"}, {"cmd": "say", "who": "ren-lantern", "text": "They belong to the Lantern. Noor will want them held."},
+          {"cmd": "say", "who": "kade", "text": "Noor isn't here."}, {"cmd": "say", "who": "ren-lantern", "text": "I am."}, {"cmd": "move", "who": "kade", "to": [9, 7]},
+          {"cmd": "say", "who": "kade", "text": "It's not a ledger. It's a bill."}, {"cmd": "say", "who": "kade", "text": "Otherwise it's not peace. It's theft with good manners."}],
+    "9": [{"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "say", "who": "ren-lantern", "text": "Tomas Reyes. Old Crane. Brann Tolley. I keep my own."},
+          {"cmd": "say", "who": "ren-lantern", "text": "Kill these thirty and some kid writes their names in a book."}, {"cmd": "emote", "who": "kade", "icon": "anger"},
+          {"cmd": "say", "who": "kade", "text": "Pretty. You should give speeches."}, {"cmd": "say", "who": "kade", "text": "Hessa Tarren! You've just been promoted to jailer."},
+          {"cmd": "spawn", "id": "hessa", "kind": "worker", "at": [8, 10], "face": "up"}, {"cmd": "emote", "who": "hessa", "icon": "!"},
+          {"cmd": "move", "who": "crying-girl", "to": [9, 10]}, {"cmd": "despawn", "who": "crying-girl"}],
+    "10": [{"cmd": "despawn", "who": "ren-lantern"}, {"cmd": "despawn", "who": "pell"}, {"cmd": "despawn", "who": "hessa"},
+           {"cmd": "say", "who": "vosk", "text": "You gave them up."}, {"cmd": "say", "who": "kade", "text": "Here. Sunder's his town now. He fed it."},
+           {"cmd": "face", "who": "kade", "dir": "up"}, {"cmd": "say", "who": "kade", "text": "The bill keeps. Till we find a place he can't stand in the way."}, {"cmd": "emote", "who": "kade", "icon": "skull"}]
+  }
+}

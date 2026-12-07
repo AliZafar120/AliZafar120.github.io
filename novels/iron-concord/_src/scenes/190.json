@@ -1,0 +1,520 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "greywater/street",
+   "time": "dawn",
+   "weather": "fog",
+   "caption": "Greywater \u00b7 the eastern quay at dawn",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      0,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      0,
+      8
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 2,
+   "location": "greywater/harbor",
+   "time": "dawn",
+   "weather": "fog",
+   "caption": "The Archive Quay",
+   "cast": [
+    {
+     "id": "dead1",
+     "kind": "warden",
+     "at": [
+      15,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "dead2",
+     "kind": "warden",
+     "at": [
+      17,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "boy",
+     "kind": "warden",
+     "at": [
+      13,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "pris2",
+     "kind": "warden",
+     "at": [
+      11,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "pris3",
+     "kind": "warden",
+     "at": [
+      9,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "r1",
+     "kind": "rebel",
+     "at": [
+      9,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "r2",
+     "kind": "rebel",
+     "at": [
+      11,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "r3",
+     "kind": "rebel",
+     "at": [
+      13,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "vosk",
+     "kind": "rebel",
+     "at": [
+      15,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "kade",
+     "at": [
+      5,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "ren-lantern",
+     "at": [
+      0,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      0,
+      8
+     ],
+     "face": "right"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     19,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     19,
+     8
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "isla",
+    "at": [
+     0,
+     7
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Crews! The Archive Quay! Anyone!"
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     8,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "sweat"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     6,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "skull"
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     16,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "boy",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "vosk",
+    "text": "Next names. Read them out."
+   },
+   {
+    "cmd": "emote",
+    "who": "pris2",
+    "icon": "sweat"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "face",
+    "who": "kade",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Six. For the bridge. One for every eight, near enough."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Your assembly was never going to sit. Somebody keeps the count."
+   },
+   {
+    "cmd": "emote",
+    "who": "kade",
+    "icon": "..."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     11,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     11,
+     4
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "boy",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "r2",
+    "icon": "?"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "say",
+    "who": "vosk",
+    "text": "Move, Halden."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "No."
+   },
+   {
+    "cmd": "move",
+    "who": "kade",
+    "to": [
+     11,
+     5
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Volleys. Ironmere. Tomas Reyes. I wrote him down myself."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Yes. That's why I know what it looks like from here."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "spawn",
+    "id": "isla",
+    "at": [
+     0,
+     7
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "spawn",
+    "id": "crew1",
+    "kind": "rebel",
+    "at": [
+     0,
+     8
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "spawn",
+    "id": "crew2",
+    "kind": "rebel",
+    "at": [
+     0,
+     6
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     7,
+     8
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "crew1",
+    "to": [
+     5,
+     8
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "crew2",
+    "to": [
+     5,
+     6
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "sefa",
+    "at": [
+     0,
+     4
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     10,
+     4
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "kmech",
+    "kind": "rebel-mech",
+    "at": [
+     18,
+     7
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "shake",
+    "power": 2
+   }
+  ],
+  "7": [
+   {
+    "cmd": "spawn",
+    "id": "noor",
+    "at": [
+     0,
+     7
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "noor",
+    "to": [
+     3,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Stop! All of you, stop this!"
+   },
+   {
+    "cmd": "spawn",
+    "id": "fenn",
+    "kind": "elder",
+    "at": [
+     0,
+     5
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "fenn",
+    "to": [
+     15,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "fenn",
+    "icon": "..."
+   },
+   {
+    "cmd": "move",
+    "who": "fenn",
+    "to": [
+     8,
+     4
+    ]
+   }
+  ],
+  "8": [
+   {
+    "cmd": "face",
+    "who": "kade",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "So this is your Lantern, Isla Marr. Guns on the Fringe for the white."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "No. For the sake of us. You don't get to make us into this."
+   },
+   {
+    "cmd": "emote",
+    "who": "kade",
+    "icon": "..."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "face",
+    "who": "kade",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "crew1",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "This is what you're good at. Deciding who's worth less."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Shoot me, Warden. Or don't, and I walk away with half your army."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Go on. Do the sum."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ]
+ }
+}

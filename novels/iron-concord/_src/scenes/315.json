@@ -1,0 +1,37 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/council", "time": "night", "weather": "rain", "caption": "Noor's office · the fourth bell",
+     "cast": [{"id": "noor", "at": [9, 5], "face": "up"}]},
+    {"from_p": 2, "location": "vel-arcadia/council", "time": "day", "weather": "rain", "caption": "The Assembly · the vote on the Accord",
+     "cast": [{"id": "noor", "at": [9, 3], "face": "down"}, {"id": "ren", "at": [18, 5], "face": "left"},
+              {"id": "brand", "kind": "rebel", "at": [4, 6], "face": "up"}, {"id": "senn", "kind": "citizen", "at": [7, 7], "face": "up"},
+              {"id": "rook", "kind": "citizen", "at": [12, 6], "face": "up"}, {"id": "thale", "kind": "citizen", "at": [14, 7], "face": "up"},
+              {"id": "krell", "kind": "rebel", "at": [11, 8], "face": "up"}, {"id": "steward", "kind": "worker", "at": [3, 8], "face": "up"},
+              {"id": "isla", "at": [9, 10], "face": "up"}, {"id": "tansy", "kind": "child", "at": [10, 10], "face": "up"},
+              {"id": "juno", "at": [16, 10], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "fire", "at": [9, 3]}, {"cmd": "emote", "who": "noor", "icon": "..."}, {"cmd": "move", "who": "noor", "to": [9, 4]},
+          {"cmd": "fx", "type": "flash", "at": [9, 3]}, {"cmd": "emote", "who": "noor", "icon": "sweat"}, {"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "noor", "icon": "..."}],
+    "2": [{"cmd": "spawn", "id": "sefa", "at": [7, 10], "face": "up"}, {"cmd": "spawn", "id": "varga", "at": [2, 10], "face": "up"},
+          {"cmd": "emote", "who": "thale", "icon": "...", "async": true}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "face", "who": "isla", "dir": "right"}, {"cmd": "emote", "who": "tansy", "icon": "?"}],
+    "3": [{"cmd": "say", "who": "noor", "text": "Every one of us will do it with our own face."}, {"cmd": "say", "who": "noor", "text": "Ironmere."},
+          {"cmd": "move", "who": "steward", "to": [3, 7]}, {"cmd": "say", "who": "steward", "text": "Aye."}, {"cmd": "emote", "who": "noor", "icon": "?"}, {"cmd": "say", "who": "steward", "text": "Aye!"}],
+    "4": [{"cmd": "say", "who": "noor", "text": "Hollis Brand."}, {"cmd": "move", "who": "brand", "to": [4, 5]}, {"cmd": "say", "who": "brand", "text": "My city boiled glue this winter. I have no better idea."},
+          {"cmd": "face", "who": "brand", "dir": "down"}, {"cmd": "say", "who": "brand", "text": "Aye."}, {"cmd": "emote", "who": "noor", "icon": "!"}],
+    "5": [{"cmd": "say", "who": "rook", "text": "Aye."}, {"cmd": "move", "who": "senn", "to": [7, 6]}, {"cmd": "emote", "who": "senn", "icon": "sweat"}, {"cmd": "wait", "ms": 900},
+          {"cmd": "say", "who": "senn", "text": "Aye."}, {"cmd": "say", "who": "thale", "text": "No. A machine with no standing does not know who matters."},
+          {"cmd": "face", "who": "ren", "dir": "down"}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "6": [{"cmd": "say", "who": "noor", "text": "Sunder."}, {"cmd": "move", "who": "krell", "to": [11, 7]}, {"cmd": "emote", "who": "krell", "icon": "music"},
+          {"cmd": "say", "who": "krell", "text": "The Protector of Sunder says aye."}, {"cmd": "say", "who": "krell", "text": "A man who runs things likes the trains on time."},
+          {"cmd": "emote", "who": "brand", "icon": "anger", "async": true}, {"cmd": "emote", "who": "isla", "icon": "..."}],
+    "7": [{"cmd": "emote", "who": "noor", "icon": "..."}, {"cmd": "wait", "ms": 800}, {"cmd": "move", "who": "noor", "to": [9, 4]},
+          {"cmd": "say", "who": "noor", "text": "Noor Sayed, chair."}, {"cmd": "wait", "ms": 600}, {"cmd": "say", "who": "noor", "text": "Aye."}],
+    "8": [{"cmd": "fx", "type": "hologram", "at": [9, 2], "ms": 2500}, {"cmd": "caption", "text": "41 aye · 23 no · carried"}, {"cmd": "emote", "who": "senn", "icon": "!"}],
+    "9": [{"cmd": "shake", "power": 1}, {"cmd": "emote", "who": "senn", "icon": "sweat", "async": true}, {"cmd": "emote", "who": "juno", "icon": "heart", "async": true},
+          {"cmd": "emote", "who": "brand", "icon": "...", "async": true}, {"cmd": "emote", "who": "rook", "icon": "music"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "10": [{"cmd": "face", "who": "isla", "dir": "down"}, {"cmd": "say", "who": "tansy", "text": "Is it finished? Are we going?"}, {"cmd": "move", "who": "isla", "to": [9, 11]},
+           {"cmd": "face", "who": "isla", "dir": "up"}, {"cmd": "wait", "ms": 1200}, {"cmd": "face", "who": "ren", "dir": "down"}, {"cmd": "despawn", "who": "isla"}, {"cmd": "despawn", "who": "tansy"},
+           {"cmd": "emote", "who": "noor", "icon": "..."}]
+  }
+}

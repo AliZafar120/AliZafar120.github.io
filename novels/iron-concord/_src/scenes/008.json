@@ -1,0 +1,37 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/control", "time": "day", "weather": "clear", "caption": "The simulation hall",
+     "cast": [{"id": "varga", "at": [9, 3], "face": "down"}, {"id": "ren", "at": [4, 8], "face": "up"}, {"id": "sefa", "at": [6, 8], "face": "up"},
+              {"id": "dax", "at": [8, 9], "face": "up"}, {"id": "tomas", "at": [10, 8], "face": "up"},
+              {"id": "cadet1", "kind": "citizen", "at": [13, 8], "face": "up"}, {"id": "cadet2", "kind": "worker", "at": [15, 9], "face": "up"}]},
+    {"from_p": 8, "location": "vel-arcadia/control", "time": "night", "weather": "clear", "caption": "The Commander's office, west tower",
+     "cast": [{"id": "varga", "at": [9, 5], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "hologram", "at": [9, 5], "ms": 8000}, {"cmd": "emote", "who": "cadet1", "icon": "!"}, {"cmd": "emote", "who": "tomas", "icon": "!", "async": true},
+          {"cmd": "emote", "who": "sefa", "icon": "light"}, {"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "varga", "icon": "..."}],
+    "2": [{"cmd": "say", "who": "varga", "text": "A real plaza in Saltreach. Nineteen years ago."}, {"cmd": "say", "who": "varga", "text": "Tell me where and when the trouble starts. Not whether."},
+          {"cmd": "say", "who": "varga", "text": "Concord answers in three minutes. Beat it, if you can."}, {"cmd": "emote", "who": "cadet2", "icon": "sweat"}],
+    "3": [{"cmd": "spawn", "id": "sim-depot", "kind": "citizen", "at": [12, 5], "face": "down", "fx": "hologram"}, {"cmd": "spawn", "id": "sim-crowd", "kind": "worker", "at": [13, 5], "face": "down", "fx": "hologram"},
+          {"cmd": "say", "who": "dax", "text": "The depot doors. Obviously."}, {"cmd": "emote", "who": "sefa", "icon": "..."}, {"cmd": "emote", "who": "tomas", "icon": "sweat"}, {"cmd": "face", "who": "ren", "dir": "left"}],
+    "4": [{"cmd": "spawn", "id": "sim-father", "kind": "citizen", "at": [3, 5], "face": "right", "fx": "hologram"}, {"cmd": "emote", "who": "ren", "icon": "..."},
+          {"cmd": "wait", "ms": 700}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "say", "who": "ren", "text": "The fountain, Commander. In about a minute."},
+          {"cmd": "emote", "who": "cadet1", "icon": "music"}, {"cmd": "say", "who": "varga", "text": "Why?"}],
+    "5": [{"cmd": "say", "who": "ren", "text": "By the depot they still think there'll be food."}, {"cmd": "say", "who": "ren", "text": "By the fountain they've turned to face each other."},
+          {"cmd": "say", "who": "ren", "text": "When people move towards each other, it's not a queue. It's a crowd."},
+          {"cmd": "spawn", "id": "sim-woman", "kind": "citizen", "at": [4, 5], "face": "left", "fx": "hologram"}, {"cmd": "emote", "who": "sim-woman", "icon": "anger"}, {"cmd": "fx", "type": "flash", "at": [3, 5]}],
+    "6": [{"cmd": "fx", "type": "hologram", "at": [3, 4], "ms": 2500}, {"cmd": "caption", "text": "Concord model · flashpoint: the fountain · T+61s"}, {"cmd": "emote", "who": "varga", "icon": "!"}],
+    "7": [{"cmd": "move", "who": "tomas", "to": [5, 8]}, {"cmd": "emote", "who": "tomas", "icon": "heart"}, {"cmd": "emote", "who": "sefa", "icon": "light"},
+          {"cmd": "emote", "who": "dax", "icon": "..."}, {"cmd": "spawn", "id": "concord", "at": [11, 3], "fx": "hologram"},
+          {"cmd": "say", "who": "concord", "text": "Well observed, Commander. He has not been taught that."}, {"cmd": "despawn", "who": "concord"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "8": [{"cmd": "move", "who": "varga", "to": [9, 7]}, {"cmd": "fx", "type": "hologram", "at": [9, 5], "ms": 6000},
+          {"cmd": "caption", "text": "Ren Halden · 17 · Ward of House Halden · 636"}, {"cmd": "emote", "who": "varga", "icon": "..."}],
+    "9": [{"cmd": "caption", "text": "Mara Ashe · Free Lantern auxiliary · amnesty granted"}, {"cmd": "emote", "who": "varga", "icon": "!"}, {"cmd": "face", "who": "varga", "dir": "up"},
+          {"cmd": "wait", "ms": 900}, {"cmd": "emote", "who": "varga", "icon": "..."}],
+    "10": [{"cmd": "face", "who": "varga", "dir": "right"}, {"cmd": "say", "who": "varga", "text": "Concord. Are you there?"}, {"cmd": "spawn", "id": "concord", "at": [12, 4], "fx": "hologram"},
+           {"cmd": "say", "who": "concord", "text": "I am here, Commander."}],
+    "11": [{"cmd": "say", "who": "varga", "text": "I want this cadet taught. Personally. By me."}, {"cmd": "say", "who": "concord", "text": "His file carries a Pacification flag. Shall I schedule a review?"},
+           {"cmd": "say", "who": "varga", "text": "No."}, {"cmd": "wait", "ms": 800}, {"cmd": "say", "who": "concord", "text": "Noted. I will also note that you declined."},
+           {"cmd": "despawn", "who": "concord"}, {"cmd": "emote", "who": "varga", "icon": "..."}]
+  }
+}

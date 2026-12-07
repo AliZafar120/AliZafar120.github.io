@@ -1,0 +1,23 @@
+{"scenes":[
+{"from_p":1,"location":"saltreach/harbor","time":"dusk","weather":"clear","caption":"Saltreach · the foot of the lighthouse",
+ "cast":[{"id":"ren-warden","at":[10,4],"face":"down"},{"id":"pell","at":[9,4],"face":"down"}]},
+{"from_p":2,"location":"saltreach/harbor","time":"dusk","weather":"clear","caption":"The rock shelf below the light",
+ "cast":[{"id":"ren-warden","at":[8,3],"face":"down"},{"id":"pell","at":[7,3],"face":"down"},{"id":"isla","at":[11,7],"face":"up"}]},
+{"from_p":9,"location":"saltreach/harbor","time":"night","weather":"clear","caption":"The breakwater, dusk",
+ "cast":[{"id":"ren-warden","at":[17,5],"face":"left"},{"id":"pell","at":[18,5],"face":"left"}]},
+{"from_p":10,"location":"saltreach/control","time":"night","weather":"clear","caption":"The customs house stairs",
+ "cast":[{"id":"ren-warden","at":[2,7],"face":"right"},{"id":"pell","at":[1,7],"face":"right"}]}
+],
+"beats":{
+"1":[{"cmd":"emote","who":"ren-warden","icon":"..."},{"cmd":"fx","type":"hologram","at":[11,3],"ms":1500},{"cmd":"face","who":"ren-warden","dir":"right"},{"cmd":"emote","who":"pell","icon":"?"},{"cmd":"say","who":"ren-warden","text":"Shh."},{"cmd":"move","who":"ren-warden","to":[14,4]}],
+"2":[{"cmd":"move","who":"ren-warden","to":[8,5]},{"cmd":"emote","who":"isla","icon":"music"},{"cmd":"say","who":"isla","text":"Took you long enough."},{"cmd":"say","who":"isla","text":"I thought the great pattern reader would see it in a minute."}],
+"3":[{"cmd":"move","who":"ren-warden","to":[9,6]},{"cmd":"face","who":"isla","dir":"left"},{"cmd":"emote","who":"isla","icon":"!"},{"cmd":"say","who":"isla","text":"You still have it."},{"cmd":"emote","who":"ren-warden","icon":"heart"}],
+"4":[{"cmd":"say","who":"ren-warden","text":"I still have it. What are you doing here, Isla?"},{"cmd":"move","who":"pell","to":[8,6]},{"cmd":"say","who":"isla","text":"Salvage. And hands. The islands are short of hands."},{"cmd":"say","who":"isla","text":"Some would rather be hungry out there than fed in Greywater."}],
+"5":[{"cmd":"say","who":"ren-warden","text":"You are taking them."},{"cmd":"say","who":"isla","text":"Tonight. Eleven. They asked. I said yes."},{"cmd":"say","who":"isla","text":"Report me, if you like. But do it to my face. Not with a list."},{"cmd":"emote","who":"ren-warden","icon":"sweat"}],
+"6":[{"cmd":"say","who":"ren-warden","text":"If the fleet does not sail, a hundred and forty a day die."},{"cmd":"say","who":"isla","text":"I believe you. That is never the problem with you, Ren."},{"cmd":"say","who":"isla","text":"Does it count Coby Teague's father, going north without his boy?"},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"7":[{"cmd":"emote","who":"isla","icon":"music"},{"cmd":"wait","ms":600},{"cmd":"emote","who":"ren-warden","icon":"music"},{"cmd":"emote","who":"pell","icon":"heart"}],
+"8":[{"cmd":"face","who":"isla","dir":"right"},{"cmd":"say","who":"isla","text":"Your brother was on the Kittiwake today, laughing with Odile."},{"cmd":"say","who":"isla","text":"This harbour likes him. I do not think it will end well for him."},{"cmd":"face","who":"isla","dir":"left"},{"cmd":"say","who":"isla","text":"Look after him. It will not be the machine."}],
+"9":[{"cmd":"move","who":"ren-warden","to":[2,5],"async":true},{"cmd":"move","who":"pell","to":[3,5]},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"10":[{"cmd":"fx","type":"flash","at":[9,4]},{"cmd":"caption","text":"BANNED SYMBOL OBSERVED · NOT REPORTED"}],
+"11":[{"cmd":"move","who":"ren-warden","to":[8,7]},{"cmd":"spawn","id":"concord","at":[11,5],"fx":"hologram"},{"cmd":"say","who":"concord","text":"Isla Marr will carry eleven people tonight. I chose not to stop them."},{"cmd":"say","who":"ren-warden","text":"Why?"},{"cmd":"say","who":"concord","text":"Stopping them would have cost more than it saved."},{"cmd":"say","who":"concord","text":"Your mercy was already inside my numbers. It usually is."},{"cmd":"emote","who":"ren-warden","icon":"!"}]
+}}

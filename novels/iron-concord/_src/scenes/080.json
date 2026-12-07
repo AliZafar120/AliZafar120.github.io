@@ -1,0 +1,23 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/plaza", "time": "day", "weather": "ash", "caption": "Ironmere · the foot of the spire, midwinter",
+     "cast": [{"id": "varga", "at": [9, 4], "face": "down"}, {"id": "venn", "kind": "warden", "at": [11, 4], "face": "down"},
+              {"id": "ren-warden", "at": [9, 7], "face": "up"}, {"id": "dax-warden", "at": [7, 8], "face": "up"}, {"id": "kask", "kind": "warden", "at": [13, 7], "face": "up"},
+              {"id": "w1", "kind": "warden", "at": [5, 7], "face": "up"}, {"id": "w2", "kind": "warden", "at": [11, 8], "face": "up"},
+              {"id": "ines", "kind": "worker", "at": [4, 10], "face": "up"}, {"id": "lucia", "kind": "child", "at": [8, 10], "face": "up"}, {"id": "noor", "at": [9, 10], "face": "up"},
+              {"id": "hessa", "kind": "elder", "at": [15, 10], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "shake", "power": 1}, {"cmd": "caption", "text": "Twenty-three years to the day since Ashline burned"}, {"cmd": "emote", "who": "kask", "icon": "..."}, {"cmd": "emote", "who": "hessa", "icon": "..."}],
+    "2": [{"cmd": "face", "who": "ren-warden", "dir": "down"}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}, {"cmd": "caption", "text": "Inside the left glove: a brass lantern, its door open"}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "3": [{"cmd": "say", "who": "varga", "text": "For exceptional judgement in the Directive 4 operation in Ashline."}, {"cmd": "say", "who": "varga", "text": "For a containment plan of unprecedented care."}, {"cmd": "say", "who": "varga", "text": "With minimal casualties."}, {"cmd": "emote", "who": "noor", "icon": "..."}],
+    "4": [{"cmd": "say", "who": "varga", "text": "Warden Ren Halden. Step forward."}, {"cmd": "move", "who": "ren-warden", "to": [9, 5]}, {"cmd": "say", "who": "varga", "text": "You flinched, and you did not look away. That is all I asked."}, {"cmd": "say", "who": "varga", "text": "Senior Warden Ren Halden."}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "5": [{"cmd": "spawn", "id": "concord", "at": [9, 2], "fx": "hologram"}, {"cmd": "fx", "type": "hologram", "at": [9, 5], "ms": 2000}, {"cmd": "emote", "who": "lucia", "icon": "!"}, {"cmd": "face", "who": "ren-warden", "dir": "down"}],
+    "6": [{"cmd": "caption", "text": "CIVIC STANDING: 880 · SENIOR WARDEN REN HALDEN"}, {"cmd": "emote", "who": "w1", "icon": "light"}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "7": [{"cmd": "face", "who": "ren-warden", "dir": "left"}, {"cmd": "emote", "who": "dax-warden", "icon": "..."}, {"cmd": "face", "who": "ren-warden", "dir": "right"}, {"cmd": "emote", "who": "kask", "icon": "..."}, {"cmd": "face", "who": "ren-warden", "dir": "down"}],
+    "8": [{"cmd": "emote", "who": "ines", "icon": "..."}, {"cmd": "caption", "text": "On Lucía's red armband, in ink: names. The first is Crane."}, {"cmd": "emote", "who": "lucia", "icon": "anger"}, {"cmd": "emote", "who": "noor", "icon": "..."}],
+    "9": [{"cmd": "spawn", "id": "isla", "at": [18, 11], "fx": "hologram"}, {"cmd": "wait", "ms": 900}, {"cmd": "despawn", "who": "isla"}, {"cmd": "caption", "text": "WHICH OF US?"}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}],
+    "10": [{"cmd": "say", "who": "concord", "text": "Congratulations, Senior Warden Ren Halden."}, {"cmd": "say", "who": "concord", "text": "You saved many lives this year."}, {"cmd": "say", "who": "concord", "text": "Your mother would have been proud."}, {"cmd": "face", "who": "ren-warden", "dir": "up"}, {"cmd": "emote", "who": "ren-warden", "icon": "?"}],
+    "11": [{"cmd": "say", "who": "ren-warden", "text": "How do you know?"}, {"cmd": "wait", "ms": 1200}, {"cmd": "say", "who": "concord", "text": "I do not know, Ren Halden. I never met your mother."}, {"cmd": "say", "who": "concord", "text": "Lord Aldric asked me to say it, once. I kept saying it. It steadies you."}, {"cmd": "say", "who": "concord", "text": "I am sorry. You have never asked before."}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}, {"cmd": "despawn", "who": "concord"}]
+  }
+}

@@ -1,0 +1,20 @@
+{"scenes":[
+{"from_p":1,"location":"hollowmarch/wall","time":"dusk","weather":"snow","caption":"Hollowmarch · inside the gate",
+ "cast":[{"id":"ren-warden","at":[3,6],"face":"right"},{"id":"pell","at":[2,7],"face":"right"},{"id":"rudd","kind":"warden","at":[12,6],"face":"left"},{"id":"gw-1","kind":"warden","at":[6,4],"face":"down"},{"id":"gw-2","kind":"warden","at":[15,4],"face":"down"}]},
+{"from_p":4,"location":"hollowmarch/snowfield","time":"dusk","weather":"snow","caption":"The courtyard",
+ "cast":[{"id":"ren-warden","at":[2,8],"face":"up"},{"id":"rudd","kind":"warden","at":[4,8],"face":"left"},{"id":"carer","kind":"citizen","at":[6,5],"face":"right"},{"id":"imelda","kind":"elder","at":[5,5],"face":"right"},{"id":"res-girl","kind":"child","at":[3,5],"face":"right"},{"id":"res-a","kind":"worker","at":[4,5],"face":"right"}]},
+{"from_p":6,"location":"hollowmarch/barracks","time":"night","weather":"snow","caption":"The officers' barracks, southern tower",
+ "cast":[{"id":"ren-warden","at":[9,4],"face":"up"},{"id":"pell","at":[8,5],"face":"up"}]}
+],
+"beats":{
+"1":[{"cmd":"caption","text":"The gate opened without a sound"},{"cmd":"emote","who":"gw-1","icon":"..."},{"cmd":"emote","who":"ren-warden","icon":"?"},{"cmd":"wait","ms":700}],
+"2":[{"cmd":"move","who":"rudd","to":[5,6]},{"cmd":"say","who":"rudd","text":"Anselm Rudd, commanding. Welcome to Hollowmarch."},{"cmd":"say","who":"rudd","text":"Your escort duty ends at the inner gate. You will want to rest."},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"3":[{"cmd":"fx","type":"flash","at":[9,4]},{"cmd":"caption","text":"HOLLOWMARCH · ESCORT DUTY COMPLETE"}],
+"4":[{"cmd":"move","who":"carer","to":[16,5],"async":true},{"cmd":"move","who":"imelda","to":[15,5],"async":true},{"cmd":"move","who":"res-a","to":[14,5],"async":true},{"cmd":"move","who":"res-girl","to":[13,5]},{"cmd":"move","who":"carer","to":[16,2],"async":true},{"cmd":"move","who":"imelda","to":[15,2],"async":true},{"cmd":"move","who":"res-a","to":[14,2],"async":true},{"cmd":"move","who":"res-girl","to":[13,2]},{"cmd":"despawn","who":"carer"},{"cmd":"despawn","who":"imelda"},{"cmd":"despawn","who":"res-a"},{"cmd":"despawn","who":"res-girl"}],
+"5":[{"cmd":"say","who":"ren-warden","text":"My brother is a resident. Dax Halden. I would like to see him."},{"cmd":"emote","who":"rudd","icon":"..."},{"cmd":"say","who":"rudd","text":"Family contact is not advised. I cannot overrule it."},{"cmd":"say","who":"rudd","text":"Perhaps in a year or two. When he is more settled."}],
+"6":[{"cmd":"face","who":"ren-warden","dir":"up"},{"cmd":"caption","text":"Glasshouses along the south wall, glowing green"},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"7":[{"cmd":"spawn","id":"walker-a","kind":"citizen","at":[2,3],"face":"right"},{"cmd":"spawn","id":"walker-b","kind":"worker","at":[1,3],"face":"right"},{"cmd":"spawn","id":"walker-c","kind":"elder","at":[0,3],"face":"right"},{"cmd":"move","who":"walker-a","to":[17,3],"async":true},{"cmd":"move","who":"walker-b","to":[16,3],"async":true},{"cmd":"move","who":"walker-c","to":[15,3]},{"cmd":"emote","who":"ren-warden","icon":"sweat"}],
+"8":[{"cmd":"despawn","who":"walker-a"},{"cmd":"despawn","who":"walker-b"},{"cmd":"despawn","who":"walker-c"},{"cmd":"move","who":"ren-warden","to":[9,7]},{"cmd":"emote","who":"ren-warden","icon":"zzz"},{"cmd":"caption","text":"A low hum, below hearing"},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"9":[{"cmd":"move","who":"pell","to":[14,5]},{"cmd":"move","who":"pell","to":[4,5]},{"cmd":"move","who":"pell","to":[3,8]},{"cmd":"say","who":"pell","text":"[beep. beep-beep.]"},{"cmd":"say","who":"ren-warden","text":"What is it?"},{"cmd":"fx","type":"sparks","at":[2,8]}],
+"10":[{"cmd":"move","who":"ren-warden","to":[4,8]},{"cmd":"face","who":"ren-warden","dir":"left"},{"cmd":"fx","type":"smoke","at":[2,8],"ms":2000},{"cmd":"emote","who":"ren-warden","icon":"!"},{"cmd":"move","who":"pell","to":[2,8]},{"cmd":"say","who":"pell","text":"[beep?]"}]
+}}

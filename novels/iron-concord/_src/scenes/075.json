@@ -1,0 +1,20 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/slum", "time": "dawn", "weather": "fog", "caption": "The yard gate",
+     "cast": [{"id": "old-crane", "at": [14, 6], "face": "left"}, {"id": "enf1", "kind": "enforcer", "at": [11, 6], "face": "right"},
+              {"id": "ren-warden", "at": [4, 6], "face": "right"}, {"id": "isla", "at": [17, 4], "face": "left"},
+              {"id": "child-a", "kind": "child", "at": [18, 5], "face": "left"}, {"id": "child-b", "kind": "child", "at": [18, 4], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "emote", "who": "enf1", "icon": "!"}, {"cmd": "fx", "type": "smoke", "at": [12, 7], "ms": 3000}, {"cmd": "say", "who": "enf1", "text": "Unregistered person. You are obstructing. Step aside."}, {"cmd": "emote", "who": "old-crane", "icon": "..."}],
+    "2": [{"cmd": "say", "who": "enf1", "text": "Step aside."}, {"cmd": "move", "who": "ren-warden", "to": [7, 6]}, {"cmd": "say", "who": "ren-warden", "text": "Crane! Stop!"}, {"cmd": "despawn", "who": "child-a"}, {"cmd": "say", "who": "enf1", "text": "Step aside."}, {"cmd": "say", "who": "old-crane", "text": "No."}],
+    "3": [{"cmd": "fx", "type": "flash", "at": [12, 6]}, {"cmd": "fx", "type": "emp", "at": [14, 6]}, {"cmd": "shake", "power": 4}, {"cmd": "emote", "who": "old-crane", "icon": "skull"}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}],
+    "4": [{"cmd": "spawn", "id": "concord", "at": [10, 3], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "Weighing complete. No weapons observed. Enforcer, stand down."}, {"cmd": "despawn", "who": "concord"}, {"cmd": "move", "who": "enf1", "to": [0, 7]}, {"cmd": "despawn", "who": "enf1"}, {"cmd": "move", "who": "ren-warden", "to": [13, 6]}],
+    "5": [{"cmd": "say", "who": "old-crane", "text": "There you are, boy. Did they get down?"}, {"cmd": "despawn", "who": "child-b"}, {"cmd": "say", "who": "ren-warden", "text": "They got down. All of them. All twelve."}, {"cmd": "say", "who": "old-crane", "text": "Good. That is the bill paid, then."}, {"cmd": "say", "who": "old-crane", "text": "Inside my coat. The left side. Get it."}],
+    "6": [{"cmd": "emote", "who": "ren-warden", "icon": "light"}, {"cmd": "caption", "text": "A brass lantern, its little door open"}, {"cmd": "say", "who": "old-crane", "text": "Your mother made it. One for every one of us. Mine is the last."}, {"cmd": "say", "who": "old-crane", "text": "Keep it. Not for the Lantern. For her."}],
+    "7": [{"cmd": "say", "who": "old-crane", "text": "Don't let it count me, boy. It'll call the number good."}, {"cmd": "say", "who": "old-crane", "text": "You count me. As a man who stood in a street."}, {"cmd": "wait", "ms": 1500}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
+    "8": [{"cmd": "spawn", "id": "concord", "at": [11, 4], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "Kade Mercer escaped through the Ninth Cutting."}, {"cmd": "say", "who": "concord", "text": "Three dead. Two armed men. And the person known as Crane."}, {"cmd": "say", "who": "concord", "text": "I am sorry, Ren Halden. I know that you knew him."}, {"cmd": "despawn", "who": "concord"}],
+    "9": [{"cmd": "move", "who": "isla", "to": [15, 5]}, {"cmd": "face", "who": "isla", "dir": "down"}, {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "face", "who": "ren-warden", "dir": "up"}],
+    "10": [{"cmd": "spawn", "id": "dax-warden", "at": [4, 7], "face": "right"}, {"cmd": "move", "who": "dax-warden", "to": [10, 7]}, {"cmd": "move", "who": "isla", "to": [18, 4]}, {"cmd": "despawn", "who": "isla"}, {"cmd": "weather", "type": "snow"}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}]
+  }
+}

@@ -1,0 +1,504 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "vel-arcadia/plaza",
+   "time": "dawn",
+   "weather": "snow",
+   "caption": "Vel Arcadia \u00b7 deep winter",
+   "cast": [
+    {
+     "id": "ren",
+     "at": [
+      0,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "q1",
+     "kind": "citizen",
+     "at": [
+      14,
+      5
+     ],
+     "face": "up"
+    },
+    {
+     "id": "q2",
+     "kind": "elder",
+     "at": [
+      15,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "q3",
+     "kind": "worker",
+     "at": [
+      16,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "q4",
+     "kind": "child",
+     "at": [
+      17,
+      7
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 2,
+   "location": "vel-arcadia/council",
+   "time": "dawn",
+   "weather": "snow",
+   "caption": "Noor's office \u00b7 the room with the stove",
+   "cast": [
+    {
+     "id": "noor",
+     "at": [
+      14,
+      4
+     ],
+     "face": "up"
+    },
+    {
+     "id": "ren",
+     "at": [
+      6,
+      7
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 4,
+   "location": "vel-arcadia/council",
+   "time": "day",
+   "weather": "snow",
+   "caption": "The Assembly chamber",
+   "cast": [
+    {
+     "id": "noor",
+     "at": [
+      9,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "brand",
+     "kind": "rebel",
+     "at": [
+      5,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "ren",
+     "at": [
+      17,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "d1",
+     "kind": "citizen",
+     "at": [
+      8,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "d2",
+     "kind": "citizen",
+     "at": [
+      11,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "d3",
+     "kind": "worker",
+     "at": [
+      13,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "d4",
+     "kind": "citizen",
+     "at": [
+      3,
+      9
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 7,
+   "location": "vel-arcadia/council",
+   "time": "day",
+   "weather": "snow",
+   "caption": "Noon \u00b7 the office again",
+   "cast": [
+    {
+     "id": "noor",
+     "at": [
+      12,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "ren",
+     "at": [
+      3,
+      6
+     ],
+     "face": "right"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     8,
+     8
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "q2",
+    "icon": "sweat",
+    "async": true
+   },
+   {
+    "cmd": "emote",
+    "who": "q4",
+    "icon": "..."
+   },
+   {
+    "cmd": "wait",
+    "ms": 500
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     8,
+     4
+    ]
+   }
+  ],
+  "2": [
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     11,
+     5
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "noor",
+    "dir": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "noor",
+    "icon": "..."
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     12,
+     3
+    ],
+    "ms": 1500
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "Governor of Sunder. Under a Council that does not exist."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Kade blew the points at Red Fork at midnight."
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "And this came on the Ironmere wire."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "Kitchen closed. Pot empty. Tell Ren."
+   },
+   {
+    "cmd": "face",
+    "who": "ren",
+    "dir": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "By the authority of the restored Civic Council..."
+   },
+   {
+    "cmd": "move",
+    "who": "brand",
+    "to": [
+     6,
+     5
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "brand",
+    "text": "We march. We hang Kade Mercer from his own water tower."
+   },
+   {
+    "cmd": "emote",
+    "who": "d4",
+    "icon": "!",
+    "async": true
+   },
+   {
+    "cmd": "emote",
+    "who": "d2",
+    "icon": "?"
+   },
+   {
+    "cmd": "say",
+    "who": "d2",
+    "text": "With what?"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "With what, Captain. We lost four mechs and a convoy in autumn."
+   },
+   {
+    "cmd": "face",
+    "who": "brand",
+    "dir": "up"
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Kade has the pumps. Osric has the grain and the old Wardens."
+   },
+   {
+    "cmd": "emote",
+    "who": "brand",
+    "icon": "anger"
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "We have paper tickets. I will not spend them on a march."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     15,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "She is not winning an argument. She is waiting."
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "Hunger does the arguing for her."
+   },
+   {
+    "cmd": "face",
+    "who": "d1",
+    "dir": "right",
+    "async": true
+   },
+   {
+    "cmd": "face",
+    "who": "d2",
+    "dir": "left",
+    "async": true
+   },
+   {
+    "cmd": "emote",
+    "who": "d3",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "sweat"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     9,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "noor",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     12,
+     4
+    ],
+    "ms": 1500
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Everyone who remembers the Pacification from the inside."
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "One name left. She has eaten our bread for eight months."
+   }
+  ],
+  "8": [
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "Brand will call it treason."
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Brand has not got a better idea. Neither have I."
+   },
+   {
+    "cmd": "emote",
+    "who": "noor",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Do you think she would help us?"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "She will help. Not for us."
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "She cannot watch people go hungry when she knows how to stop it."
+   },
+   {
+    "cmd": "emote",
+    "who": "noor",
+    "icon": "..."
+   },
+   {
+    "cmd": "move",
+    "who": "noor",
+    "to": [
+     10,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Ilse Varga is released to advise."
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "You took her in. You can let her out."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "!"
+   },
+   {
+    "cmd": "face",
+    "who": "ren",
+    "dir": "left"
+   }
+  ]
+ }
+}

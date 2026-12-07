@@ -1,0 +1,37 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/street", "time": "day", "weather": "clear", "caption": "The lower city",
+     "cast": [{"id": "isla", "at": [0, 7], "face": "right"}, {"id": "washer", "kind": "citizen", "at": [12, 4], "face": "down"}]},
+    {"from_p": 2, "location": "vel-arcadia/market", "time": "day", "weather": "clear", "caption": "Cistern Street market",
+     "cast": [{"id": "isla", "at": [1, 8], "face": "right"},
+              {"id": "piet", "kind": "worker", "at": [4, 4], "face": "down"},
+              {"id": "looter1", "kind": "citizen", "at": [6, 5], "face": "up"}, {"id": "looter2", "kind": "worker", "at": [8, 7], "face": "up"},
+              {"id": "crowd1", "kind": "citizen", "at": [7, 9], "face": "right"}, {"id": "crowd2", "kind": "citizen", "at": [10, 6], "face": "right"}, {"id": "crowd3", "kind": "worker", "at": [11, 9], "face": "right"},
+              {"id": "patrol-lead", "kind": "rebel", "at": [16, 7], "face": "left"}, {"id": "patrol2", "kind": "rebel", "at": [17, 6], "face": "left"}, {"id": "patrol3", "kind": "rebel", "at": [17, 8], "face": "left"}, {"id": "patrol4", "kind": "rebel", "at": [18, 7], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "move", "who": "isla", "to": [8, 7]}, {"cmd": "emote", "who": "washer", "icon": "?"}, {"cmd": "fx", "type": "flash", "at": [18, 6]}, {"cmd": "emote", "who": "isla", "icon": "!"},
+          {"cmd": "move", "who": "isla", "to": [19, 7]}, {"cmd": "despawn", "who": "isla"}],
+    "2": [{"cmd": "fx", "type": "sparks", "at": [4, 3]}, {"cmd": "move", "who": "looter1", "to": [6, 8], "async": true}, {"cmd": "emote", "who": "looter2", "icon": "anger"},
+          {"cmd": "say", "who": "patrol-lead", "text": "Disperse! Disperse!"}, {"cmd": "emote", "who": "patrol2", "icon": "sweat", "async": true}, {"cmd": "emote", "who": "patrol3", "icon": "sweat"}],
+    "3": [{"cmd": "move", "who": "isla", "to": [9, 8]}, {"cmd": "say", "who": "isla", "text": "Hey! You know me!"}, {"cmd": "emote", "who": "crowd2", "icon": "!"},
+          {"cmd": "say", "who": "isla", "text": "There's grain. Tickets tomorrow, for everyone, the same."}, {"cmd": "say", "who": "isla", "text": "Nobody here has to break anything."}, {"cmd": "move", "who": "looter1", "to": [6, 7]}],
+    "4": [{"cmd": "fx", "type": "flash", "at": [16, 6]}, {"cmd": "emote", "who": "patrol2", "icon": "anger"}, {"cmd": "fx", "type": "gunfire", "at": [16, 7], "to": [6, 5]},
+          {"cmd": "fx", "type": "gunfire", "at": [17, 8], "to": [8, 7]}, {"cmd": "shake", "power": 2}, {"cmd": "move", "who": "crowd1", "to": [0, 9], "async": true}, {"cmd": "move", "who": "crowd3", "to": [10, 11], "async": true},
+          {"cmd": "move", "who": "isla", "to": [12, 7]}, {"cmd": "say", "who": "isla", "text": "Stop! Stop!"}],
+    "5": [{"cmd": "despawn", "who": "crowd1"}, {"cmd": "move", "who": "isla", "to": [4, 5]}, {"cmd": "face", "who": "isla", "dir": "up"}, {"cmd": "emote", "who": "piet", "icon": "sweat"},
+          {"cmd": "say", "who": "piet", "text": "Tell them I was giving it away."}, {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "emote", "who": "piet", "icon": "skull"}],
+    "6": [{"cmd": "move", "who": "isla", "to": [15, 7]}, {"cmd": "emote", "who": "isla", "icon": "anger"}, {"cmd": "emote", "who": "patrol-lead", "icon": "sweat"},
+          {"cmd": "say", "who": "patrol-lead", "text": "Orders, Commander. The Captain said keep the peace."}, {"cmd": "move", "who": "isla", "to": [13, 7]}, {"cmd": "emote", "who": "isla", "icon": "..."}],
+    "7": [{"cmd": "move", "who": "looter1", "to": [0, 7], "async": true}, {"cmd": "move", "who": "crowd2", "to": [19, 4], "async": true}, {"cmd": "move", "who": "looter2", "to": [0, 9]},
+          {"cmd": "move", "who": "isla", "to": [8, 9]}, {"cmd": "spawn", "id": "tansy", "kind": "child", "at": [8, 10], "face": "up"}, {"cmd": "emote", "who": "tansy", "icon": "anger"}, {"cmd": "emote", "who": "isla", "icon": "sweat"}],
+    "8": [{"cmd": "say", "who": "isla", "text": "Fair enough."}, {"cmd": "wait", "ms": 800}, {"cmd": "emote", "who": "tansy", "icon": "?"},
+          {"cmd": "say", "who": "tansy", "text": "You're the lantern lady. From the songs."}, {"cmd": "say", "who": "isla", "text": "Something like that. Come on. I know where there's soup."}, {"cmd": "emote", "who": "tansy", "icon": "heart"}],
+    "9": [{"cmd": "spawn", "id": "ren", "at": [0, 6], "face": "right"}, {"cmd": "spawn", "id": "sefa", "at": [0, 7], "face": "right"}, {"cmd": "move", "who": "ren", "to": [7, 8]},
+          {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "say", "who": "isla", "text": "They were keeping the peace. That's what he said."}, {"cmd": "move", "who": "sefa", "to": [4, 7]}],
+    "10": [{"cmd": "fx", "type": "smoke", "at": [4, 4]}, {"cmd": "emote", "who": "sefa", "icon": "..."}, {"cmd": "emote", "who": "isla", "icon": "..."}],
+    "11": [{"cmd": "move", "who": "patrol2", "to": [17, 5], "async": true}, {"cmd": "move", "who": "patrol3", "to": [18, 5]}, {"cmd": "emote", "who": "isla", "icon": "?"},
+           {"cmd": "say", "who": "patrol4", "text": "So people know we're the city guard. So they know who's in charge."}, {"cmd": "emote", "who": "tansy", "icon": "sweat"},
+           {"cmd": "move", "who": "patrol-lead", "to": [19, 5]}, {"cmd": "emote", "who": "isla", "icon": "!"}]
+  }
+}

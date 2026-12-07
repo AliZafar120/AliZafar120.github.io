@@ -1,0 +1,30 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/slum", "time": "dawn", "weather": "snow", "caption": "Ashline · the cordon",
+     "cast": [{"id": "ren-warden", "at": [3, 6], "face": "right"}, {"id": "dax-warden", "at": [3, 7], "face": "right"}, {"id": "w1", "kind": "warden", "at": [3, 5], "face": "right"},
+              {"id": "w2", "kind": "warden", "at": [3, 8], "face": "right"}, {"id": "venn", "kind": "warden", "at": [1, 7], "face": "right"},
+              {"id": "enf1", "kind": "enforcer", "at": [0, 5], "face": "right"}, {"id": "enf2", "kind": "enforcer", "at": [0, 9], "face": "right"},
+              {"id": "isla", "at": [11, 6], "face": "left"}, {"id": "old-crane", "at": [10, 6], "face": "right"}]},
+    {"from_p": 5, "location": "ironmere/slum", "time": "dawn", "weather": "fog", "caption": "The main street of Ashline",
+     "cast": [{"id": "ren-warden", "at": [4, 6], "face": "right"}, {"id": "dax-warden", "at": [4, 7], "face": "right"}, {"id": "w1", "kind": "warden", "at": [5, 5], "face": "right"},
+              {"id": "enf1", "kind": "enforcer", "at": [1, 5], "face": "right"}, {"id": "enf2", "kind": "enforcer", "at": [1, 9], "face": "right"},
+              {"id": "kade", "at": [17, 2], "face": "down"}, {"id": "roof-rifle", "kind": "rebel", "at": [15, 2], "face": "down"},
+              {"id": "winterer", "kind": "rebel", "at": [12, 7], "face": "left"}]},
+    {"from_p": 7, "location": "ironmere/slum", "time": "dawn", "weather": "fog", "caption": "The chandlery row",
+     "cast": [{"id": "ren-warden", "at": [2, 6], "face": "right"}, {"id": "enf1", "kind": "enforcer", "at": [5, 6], "face": "right"},
+              {"id": "isla", "at": [9, 8], "face": "right"}, {"id": "tam", "kind": "child", "at": [15, 7], "face": "left"}, {"id": "old-crane", "at": [11, 6], "face": "left"},
+              {"id": "child1", "kind": "child", "at": [8, 9], "face": "right"}, {"id": "child2", "kind": "child", "at": [7, 8], "face": "right"}, {"id": "parent1", "kind": "rebel", "at": [6, 9], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "gunfire", "at": [18, 3], "to": [19, 4]}, {"cmd": "fx", "type": "gunfire", "at": [19, 4], "to": [18, 3]}, {"cmd": "shake", "power": 2}, {"cmd": "fx", "type": "hologram", "at": [3, 5], "ms": 1500}, {"cmd": "caption", "text": "Kask: Contact. Cellars occupied. They knew."}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}],
+    "2": [{"cmd": "emote", "who": "ren-warden", "icon": "sweat"}, {"cmd": "face", "who": "old-crane", "dir": "right"}, {"cmd": "face", "who": "isla", "dir": "left"}, {"cmd": "emote", "who": "isla", "icon": "..."}],
+    "3": [{"cmd": "spawn", "id": "concord", "at": [4, 4], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "Armed resistance confirmed. Releasing the enforcers."}, {"cmd": "fx", "type": "flash", "at": [0, 5]}, {"cmd": "say", "who": "ren-warden", "text": "No. Hold them. There are children in the long house."}, {"cmd": "say", "who": "concord", "text": "Holding them raises deaths from three to seventeen. I am sorry."}, {"cmd": "despawn", "who": "concord"}],
+    "4": [{"cmd": "say", "who": "ren-warden", "text": "Line, forward! Get the families out ahead of them!"}, {"cmd": "emote", "who": "venn", "icon": "!"}, {"cmd": "move", "who": "dax-warden", "to": [8, 7], "async": true}, {"cmd": "move", "who": "w1", "to": [7, 5], "async": true}, {"cmd": "move", "who": "w2", "to": [7, 8], "async": true}, {"cmd": "move", "who": "ren-warden", "to": [7, 6]}, {"cmd": "move", "who": "enf1", "to": [3, 5]}],
+    "5": [{"cmd": "fx", "type": "gunfire", "at": [15, 2], "to": [5, 5]}, {"cmd": "emote", "who": "w1", "icon": "sweat"}, {"cmd": "move", "who": "dax-warden", "to": [5, 5]}, {"cmd": "fx", "type": "gunfire", "at": [12, 7], "to": [4, 6]}, {"cmd": "emote", "who": "kade", "icon": "music"}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}],
+    "6": [{"cmd": "move", "who": "enf1", "to": [8, 5]}, {"cmd": "fx", "type": "laser", "at": [8, 5], "to": [12, 7]}, {"cmd": "despawn", "who": "winterer"}, {"cmd": "fx", "type": "gunfire", "at": [8, 5], "to": [15, 2]}, {"cmd": "despawn", "who": "roof-rifle"}, {"cmd": "fx", "type": "smoke", "at": [10, 6], "ms": 5000}, {"cmd": "fx", "type": "fire", "at": [12, 9], "persist": true}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}],
+    "7": [{"cmd": "move", "who": "child1", "to": [12, 8], "async": true}, {"cmd": "move", "who": "child2", "to": [11, 8], "async": true}, {"cmd": "move", "who": "isla", "to": [14, 8]}, {"cmd": "say", "who": "isla", "text": "This way! Follow me! To the yard!"}, {"cmd": "emote", "who": "tam", "icon": "!"}],
+    "8": [{"cmd": "fx", "type": "hologram", "at": [2, 5], "ms": 2000}, {"cmd": "caption", "text": "Armed association. Dispersal. Route north."}, {"cmd": "move", "who": "enf1", "to": [7, 6]}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}],
+    "9": [{"cmd": "say", "who": "ren-warden", "text": "They're children! The group going to the yard is not armed!"}, {"cmd": "spawn", "id": "concord", "at": [3, 4], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "I cannot see them. I can only see where they are going."}, {"cmd": "say", "who": "ren-warden", "text": "I can see none!"}, {"cmd": "say", "who": "concord", "text": "Weighing."}, {"cmd": "despawn", "who": "concord"}, {"cmd": "move", "who": "ren-warden", "to": [5, 6]}],
+    "10": [{"cmd": "move", "who": "child1", "to": [16, 7]}, {"cmd": "despawn", "who": "child1"}, {"cmd": "move", "who": "enf1", "to": [9, 6]}, {"cmd": "move", "who": "old-crane", "to": [14, 6]}, {"cmd": "face", "who": "old-crane", "dir": "left"}, {"cmd": "emote", "who": "old-crane", "icon": "light"}, {"cmd": "emote", "who": "isla", "icon": "!"}]
+  }
+}

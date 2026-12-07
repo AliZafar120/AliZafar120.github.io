@@ -1,0 +1,784 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "hollowmarch/camp",
+   "time": "dawn",
+   "weather": "clear",
+   "caption": "The Lantern camp \u00b7 the last roll",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      7,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      6,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      10,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      13,
+      8
+     ],
+     "face": "left"
+    },
+    {
+     "id": "old-man",
+     "kind": "rebel-mech",
+     "at": [
+      16,
+      4
+     ],
+     "face": "left"
+    },
+    {
+     "id": "joss",
+     "kind": "elder",
+     "at": [
+      15,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "miner1",
+     "kind": "worker",
+     "at": [
+      17,
+      6
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 3,
+   "location": "hollowmarch/wall",
+   "time": "dawn",
+   "weather": "clear",
+   "caption": "The walls of Hollowmarch",
+   "cast": [
+    {
+     "id": "old-man",
+     "kind": "rebel-mech",
+     "at": [
+      9,
+      11
+     ],
+     "face": "up"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      10,
+      11
+     ],
+     "face": "up"
+    },
+    {
+     "id": "wmech1",
+     "kind": "concord-mech",
+     "at": [
+      5,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "wmech2",
+     "kind": "concord-mech",
+     "at": [
+      14,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "wmech3",
+     "kind": "concord-mech",
+     "at": [
+      2,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "tower-drone",
+     "kind": "war-drone",
+     "at": [
+      12,
+      2
+     ],
+     "face": "down"
+    },
+    {
+     "id": "ren-lantern",
+     "at": [
+      1,
+      11
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      0,
+      11
+     ],
+     "face": "up"
+    },
+    {
+     "id": "cinder",
+     "kind": "rebel-mech",
+     "at": [
+      3,
+      11
+     ],
+     "face": "up"
+    },
+    {
+     "id": "isla",
+     "at": [
+      4,
+      11
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 11,
+   "location": "hollowmarch/plaza",
+   "time": "day",
+   "weather": "snow",
+   "caption": "Inside Hollowmarch \u00b7 the courtyard",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      9,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      10,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      7,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "cinder",
+     "kind": "rebel-mech",
+     "at": [
+      4,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "down-enf1",
+     "kind": "enforcer",
+     "at": [
+      13,
+      6
+     ],
+     "face": "down"
+    },
+    {
+     "id": "down-enf2",
+     "kind": "enforcer",
+     "at": [
+      15,
+      6
+     ],
+     "face": "down"
+    },
+    {
+     "id": "rebel1",
+     "kind": "rebel",
+     "at": [
+      12,
+      10
+     ],
+     "face": "up"
+    },
+    {
+     "id": "isla",
+     "at": [
+      5,
+      9
+     ],
+     "face": "up"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "light"
+   },
+   {
+    "cmd": "caption",
+    "text": "Three and five. Odd."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "It will draw everything."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "That is what it was always for."
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     15,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "heart"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "emote",
+    "who": "joss",
+    "icon": "music"
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     10,
+     8
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "If I don't come back, don't make a speech about me. I'd hate it."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Then come back."
+   },
+   {
+    "cmd": "emote",
+    "who": "sefa",
+    "icon": "..."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "caption",
+    "text": "HOLLOWMARCH DEFENCE PRIORITY: ABSOLUTE"
+   },
+   {
+    "cmd": "time",
+    "time": "day"
+   },
+   {
+    "cmd": "emote",
+    "who": "wmech1",
+    "icon": "!"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "move",
+    "who": "old-man",
+    "to": [
+     9,
+     8
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     10,
+     8
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     5,
+     3
+    ],
+    "to": [
+     9,
+     8
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     14,
+     3
+    ],
+    "to": [
+     9,
+     8
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "swarm1",
+    "kind": "war-drone",
+    "at": [
+     7,
+     3
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "move",
+    "who": "swarm1",
+    "to": [
+     8,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     9,
+     8
+    ],
+    "to": [
+     2,
+     3
+    ],
+    "count": 6
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     2,
+     3
+    ],
+    "big": true
+   },
+   {
+    "cmd": "despawn",
+    "who": "wmech3",
+    "fx": "explode"
+   },
+   {
+    "cmd": "shake",
+    "power": 5
+   }
+  ],
+  "5": [
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     5,
+     3
+    ],
+    "to": [
+     9,
+     8
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     8,
+     8
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     9,
+     8
+    ],
+    "persist": true
+   },
+   {
+    "cmd": "move",
+    "who": "old-man",
+    "to": [
+     9,
+     6
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     10,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Come on. Come on, come on."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "sweat"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     9,
+     5
+    ],
+    "big": true
+   },
+   {
+    "cmd": "shake",
+    "power": 9
+   },
+   {
+    "cmd": "despawn",
+    "who": "old-man",
+    "fx": "explode"
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     9,
+     5
+    ],
+    "persist": true
+   },
+   {
+    "cmd": "spawn",
+    "id": "joss",
+    "kind": "elder",
+    "at": [
+     7,
+     6
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "joss",
+    "icon": "anger"
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     10,
+     4
+    ]
+   }
+  ],
+  "7": [
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     10,
+     3
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "tower-drone",
+    "to": [
+     11,
+     4
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "emp",
+    "at": [
+     10,
+     3
+    ],
+    "big": true
+   },
+   {
+    "cmd": "shake",
+    "power": 4
+   },
+   {
+    "cmd": "despawn",
+    "who": "tower-drone",
+    "fx": "explode"
+   },
+   {
+    "cmd": "emote",
+    "who": "wmech1",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "emote",
+    "who": "wmech2",
+    "icon": "zzz"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "caption",
+    "text": "GATE \u00b7 HOLLOWMARCH: OPEN"
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     10,
+     2
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Now!"
+   },
+   {
+    "cmd": "move",
+    "who": "cinder",
+    "to": [
+     9,
+     9
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     8,
+     10
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     8,
+     9
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     16,
+     3
+    ],
+    "to": [
+     12,
+     9
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "rebel1",
+    "kind": "rebel",
+    "at": [
+     12,
+     10
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     10,
+     8
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "Do not make a speech!"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "heart"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "spawn",
+    "id": "gate-mech",
+    "kind": "concord-mech",
+    "at": [
+     9,
+     4
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "move",
+    "who": "cinder",
+    "to": [
+     9,
+     5
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     9,
+     4
+    ]
+   },
+   {
+    "cmd": "shake",
+    "power": 6
+   },
+   {
+    "cmd": "spawn",
+    "id": "gate-enf",
+    "kind": "enforcer",
+    "at": [
+     12,
+     5
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "fx",
+    "type": "emp",
+    "at": [
+     12,
+     5
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "gate-enf",
+    "fx": "explode"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "?"
+   },
+   {
+    "cmd": "despawn",
+    "who": "gate-mech",
+    "fx": "explode"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Through! We are through!"
+   }
+  ],
+  "11": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     9,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "down-enf1",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "wait",
+    "ms": 800
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     9,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ]
+ }
+}

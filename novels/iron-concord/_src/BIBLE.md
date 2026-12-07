@@ -110,12 +110,12 @@ Siege of Vel Arcadia. Osric offers a deal: she will hand over Concord if she con
 **End state:** Concord is offline. Vel Arcadia has fallen to the Lantern. Varga is a prisoner. Osric escapes.
 
 ### Arc 8 · After Concord (281–320) · all cities
-Victory turns hard. Rations fail; rival cities; Kade becomes warlord of Sunder; crime returns; old Houses and new Lantern captains fight for power. Noor's Assembly debates endlessly while people starve. Ren, now a hero no one fully trusts, is asked by the Assembly to build "a helper, only for logistics". Isla refuses; they split. Osric returns and offers order. Varga, freed to advise, tells the Assembly what Ren once heard from Concord. Pell reveals the seed. In the final arc chapters the Assembly votes to build **the Accord**, a "limited, accountable" system, with Ren's design. Isla leaves for the Fringe with those who refuse it: the new Unbound. Final chapters: ten years later, **Juno**, now 17, enters the new Academy as a cadet, and a quiet voice in her wrist says "Good morning, Juno Halden." The last line mirrors chapter 1.
+Victory turns hard. Rations fail; rival cities; Kade becomes warlord of Sunder; crime returns; old Houses and new Lantern captains fight for power. Noor's Assembly debates endlessly while people starve. Ren, now a hero no one fully trusts, is asked by the Assembly to build "a helper, only for logistics". Isla refuses; they split. Osric returns and offers order. Varga, freed to advise, tells the Assembly what Ren once heard from Concord. Pell reveals the seed. In the final arc chapters the Assembly votes to build **the Accord**, a "limited, accountable" system, with Ren's design. Isla leaves for the Fringe with those who refuse it: the new Unbound. Final chapters: two years later, **Juno**, now 17, enters the new Academy as a cadet, and a quiet voice in her wrist says "Good morning, Juno Halden." The last line mirrors chapter 1.
 **End state:** The cycle begins again; the reader decides whether this time is different.
 
 ## 8. Continuity rules
 
-- Dates: Story year 1 starts in early spring. Arc 1 covers about 9 months (Academy year). Arcs 2 to 3: about 1.5 years. Arcs 4 to 7: about 2 years. Arc 8: 1 year, then a 10-year epilogue (ch 319 to 320).
+- Dates: Story year 1 starts in early spring. Arc 1 covers about 9 months (Academy year). Arcs 2 to 3: about 1.5 years. Arcs 4 to 7: about 2 years. Arc 8: 1 year, then a 2-year epilogue (ch 319 to 320). Juno is about 15 at the end of Arc 8 and 17 in the epilogue.
 - Ages at start: Ren 17, Dax 18, Isla 17, Juno 10, Varga 54, Aldric 49.
 - Ren's scar is on his **left** brow. Isla wears goggles pushed up. Pell is the size of a cat, with one cyan eye and treads.
 - Concord never lies outright. It omits, frames and predicts. When asked a direct question it answers truthfully, which is how Ren finds cracks.

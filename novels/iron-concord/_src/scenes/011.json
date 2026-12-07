@@ -1,0 +1,36 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/street", "time": "dusk", "weather": "rain", "caption": "The old pump house, Cistern Lane",
+     "cast": [{"id": "varga", "at": [9, 5], "face": "down"}, {"id": "ren", "at": [4, 8], "face": "up"}, {"id": "dax", "at": [12, 8], "face": "up"},
+              {"id": "tomas", "at": [6, 8], "face": "up"}, {"id": "sefa", "at": [8, 8], "face": "up"}, {"id": "cadet1", "kind": "citizen", "at": [10, 8], "face": "up"},
+              {"id": "cadet2", "kind": "worker", "at": [14, 8], "face": "up"}]},
+    {"from_p": 3, "location": "vel-arcadia/tunnel", "time": "night", "weather": "rain", "caption": "The storm tunnels",
+     "cast": [{"id": "ren", "at": [1, 4], "face": "right"}, {"id": "dax", "at": [2, 4], "face": "right"}]},
+    {"from_p": 8, "location": "vel-arcadia/tunnel", "time": "night", "weather": "clear", "caption": "A side tunnel under Tanners' Steps",
+     "cast": [{"id": "ren", "at": [1, 5], "face": "right"}, {"id": "dax", "at": [1, 6], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "say", "who": "varga", "text": "Good. Real conditions."}, {"cmd": "emote", "who": "cadet1", "icon": "sweat"},
+          {"cmd": "say", "who": "varga", "text": "Find your beacon. Back before the second bell after midnight."}, {"cmd": "say", "who": "varga", "text": "Stay together."}],
+    "2": [{"cmd": "say", "who": "varga", "text": "Pairs, not squads. Halden and Halden."}, {"cmd": "emote", "who": "cadet2", "icon": "music"}, {"cmd": "move", "who": "dax", "to": [12, 7]},
+          {"cmd": "emote", "who": "tomas", "icon": "sweat"}, {"cmd": "say", "who": "varga", "text": "Open the envelope and you fail. Need it, open it anyway."},
+          {"cmd": "say", "who": "varga", "text": "I'd rather a failed cadet than a drowned one."}],
+    "3": [{"cmd": "move", "who": "dax", "to": [8, 4]}, {"cmd": "move", "who": "ren", "to": [7, 4]}, {"cmd": "say", "who": "dax", "text": "Section Eleven. Overflow culvert. Twenty minutes."},
+          {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "say", "who": "ren", "text": "That's a sluice. It floods when the rain is heavy. Like now."}],
+    "4": [{"cmd": "say", "who": "dax", "text": "Are you coming or reading the weather?"}, {"cmd": "move", "who": "dax", "to": [13, 4]}, {"cmd": "move", "who": "dax", "to": [13, 8]},
+          {"cmd": "move", "who": "ren", "to": [12, 4]}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "fx", "type": "smoke", "at": [16, 8]}],
+    "5": [{"cmd": "say", "who": "ren", "text": "Dax. Come back."}, {"cmd": "fx", "type": "flash", "at": [17, 8]}, {"cmd": "shake", "power": 3}, {"cmd": "move", "who": "dax", "to": [16, 8]},
+          {"cmd": "emote", "who": "dax", "icon": "sweat"}, {"cmd": "move", "who": "ren", "to": [12, 8]}, {"cmd": "move", "who": "ren", "to": [15, 8]}, {"cmd": "emote", "who": "dax", "icon": "skull"}],
+    "6": [{"cmd": "shake", "power": 2}, {"cmd": "say", "who": "dax", "text": "Ankle. It's fine. Give me a minute."}, {"cmd": "emote", "who": "ren", "icon": "..."},
+          {"cmd": "say", "who": "ren", "text": "Get on."}, {"cmd": "say", "who": "dax", "text": "You are joking."}, {"cmd": "say", "who": "ren", "text": "The sluice cycles again in ten minutes. Get on."}],
+    "7": [{"cmd": "move", "who": "dax", "to": [15, 7]}, {"cmd": "move", "who": "ren", "to": [15, 4], "async": true}, {"cmd": "move", "who": "dax", "to": [15, 4]},
+          {"cmd": "say", "who": "dax", "text": "Why are you doing this?"}, {"cmd": "say", "who": "ren", "text": "Juno would kill me."}, {"cmd": "emote", "who": "dax", "icon": "music"},
+          {"cmd": "say", "who": "dax", "text": "She would actually kill you."}, {"cmd": "emote", "who": "dax", "icon": "zzz"}],
+    "8": [{"cmd": "move", "who": "ren", "to": [6, 5], "async": true}, {"cmd": "move", "who": "dax", "to": [6, 6]}, {"cmd": "emote", "who": "ren", "icon": "sweat"},
+          {"cmd": "move", "who": "ren", "to": [11, 5], "async": true}, {"cmd": "move", "who": "dax", "to": [11, 6]}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "9": [{"cmd": "fx", "type": "hologram", "at": [11, 3], "ms": 3500}, {"cmd": "caption", "text": "A chalk lantern, its door standing open"}, {"cmd": "emote", "who": "ren", "icon": "light"},
+          {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "10": [{"cmd": "say", "who": "dax", "text": "The plum tree..."}, {"cmd": "emote", "who": "dax", "icon": "zzz"}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "wait", "ms": 900},
+           {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "move", "who": "ren", "to": [19, 5], "async": true}, {"cmd": "move", "who": "dax", "to": [19, 6]}]
+  }
+}

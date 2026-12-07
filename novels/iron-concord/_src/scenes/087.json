@@ -1,0 +1,21 @@
+{"scenes":[
+{"from_p":1,"location":"saltreach/train","time":"day","weather":"clear","caption":"Saltreach · arriving from the hills",
+ "cast":[{"id":"ren-warden","at":[8,6],"face":"down"},{"id":"dax-warden","at":[10,6],"face":"down"},{"id":"pell","at":[9,7],"face":"down"},{"id":"sefa-warden","at":[17,5],"face":"left"}]},
+{"from_p":4,"location":"saltreach/street","time":"day","weather":"clear","caption":"The stair streets",
+ "cast":[{"id":"ren-warden","at":[1,7],"face":"right"},{"id":"dax-warden","at":[1,8],"face":"right"},{"id":"sefa-warden","at":[3,7],"face":"right"},{"id":"pell","at":[0,8],"face":"right"},{"id":"crabman","kind":"citizen","at":[12,4],"face":"down"}]},
+{"from_p":5,"location":"saltreach/harbor","time":"day","weather":"clear","caption":"Above Lowquay",
+ "cast":[{"id":"ren-warden","at":[6,4],"face":"down"},{"id":"dax-warden","at":[8,4],"face":"down"},{"id":"sefa-warden","at":[4,4],"face":"right"},{"id":"pell","at":[6,5],"face":"down"},
+  {"id":"odile","kind":"elder","at":[13,7],"face":"left"},{"id":"kid1","kind":"child","at":[16,8],"face":"left"},{"id":"kid2","kind":"child","at":[18,8],"face":"left"}]}
+],
+"beats":{
+"1":[{"cmd":"wait","ms":500},{"cmd":"emote","who":"ren-warden","icon":"!"},{"cmd":"caption","text":"Grey stone, blue roofs, and gulls"},{"cmd":"face","who":"ren-warden","dir":"up"},{"cmd":"emote","who":"pell","icon":"music"}],
+"2":[{"cmd":"face","who":"dax-warden","dir":"up"},{"cmd":"emote","who":"dax-warden","icon":"light"},{"cmd":"say","who":"dax-warden","text":"Look at the boats."},{"cmd":"say","who":"ren-warden","text":"Lowquay. Four thousand people. Eighty-seven boats."},{"cmd":"fx","type":"hologram","at":[8,5],"ms":1500}],
+"3":[{"cmd":"move","who":"sefa-warden","to":[12,5]},{"cmd":"face","who":"ren-warden","dir":"right"},{"cmd":"face","who":"dax-warden","dir":"right"},{"cmd":"say","who":"sefa-warden","text":"Halden. Halden."},{"cmd":"say","who":"sefa-warden","text":"I will call you Halden and Other Halden. Decide which is which."},{"cmd":"emote","who":"dax-warden","icon":"music"}],
+"4":[{"cmd":"move","who":"sefa-warden","to":[10,7],"async":true},{"cmd":"move","who":"ren-warden","to":[8,7],"async":true},{"cmd":"move","who":"dax-warden","to":[8,8],"async":true},{"cmd":"move","who":"pell","to":[7,8]},{"cmd":"face","who":"crabman","dir":"down"},{"cmd":"emote","who":"crabman","icon":"..."},{"cmd":"face","who":"ren-warden","dir":"up"}],
+"5":[{"cmd":"say","who":"sefa-warden","text":"They are not hostile. Not yet. They like Concord. That is the problem."},{"cmd":"face","who":"ren-warden","dir":"left"},{"cmd":"fx","type":"hologram","at":[5,3],"ms":2500},{"cmd":"say","who":"sefa-warden","text":"This is what it wants from them."}],
+"6":[{"cmd":"say","who":"sefa-warden","text":"All eighty-seven boats, north to the ice fisheries."},{"cmd":"say","who":"sefa-warden","text":"Everyone not crewed goes inland. Emptied by the first frost."},{"cmd":"say","who":"sefa-warden","text":"I wrote the berth tables. I know how many do not fit."},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"7":[{"cmd":"move","who":"kid1","to":[11,8],"async":true},{"cmd":"move","who":"kid2","to":[15,8]},{"cmd":"emote","who":"odile","icon":"music"},{"cmd":"say","who":"dax-warden","text":"How many do not?"},{"cmd":"say","who":"sefa-warden","text":"Two thousand nine hundred. Every child under fourteen."},{"cmd":"say","who":"dax-warden","text":"It sends them to Sunder instead."}],
+"8":[{"cmd":"fx","type":"hologram","at":[6,3],"ms":1500},{"cmd":"caption","text":"MARGIN · LOWQUAY REFUSAL PROBABILITY: 88%"}],
+"9":[{"cmd":"face","who":"ren-warden","dir":"down"},{"cmd":"emote","who":"ren-warden","icon":"..."},{"cmd":"fx","type":"hologram","at":[6,3],"ms":2000},{"cmd":"move","who":"pell","to":[6,6]},{"cmd":"emote","who":"pell","icon":"?"}],
+"10":[{"cmd":"caption","text":"The fleet bell rings"},{"cmd":"shake","power":2},{"cmd":"move","who":"kid1","to":[19,8],"async":true},{"cmd":"move","who":"kid2","to":[19,7],"async":true},{"cmd":"emote","who":"odile","icon":"!"},{"cmd":"face","who":"odile","dir":"right"},{"cmd":"say","who":"sefa-warden","text":"They ring it for storms and drownings. And for meetings."},{"cmd":"say","who":"sefa-warden","text":"Somebody has told them."}]
+}}

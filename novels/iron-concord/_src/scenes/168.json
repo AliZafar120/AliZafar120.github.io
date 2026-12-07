@@ -1,0 +1,39 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/foundry", "time": "day", "weather": "ash", "caption": "Number Four Foundry, the morning after",
+     "cast": [{"id": "isla", "at": [4, 6], "face": "right"}, {"id": "cinder", "kind": "rebel-mech", "at": [3, 3], "face": "down"},
+              {"id": "ren-lantern", "at": [14, 7], "face": "left"}, {"id": "pim", "kind": "warden", "at": [16, 6], "face": "left"},
+              {"id": "pw2", "kind": "warden", "at": [17, 8], "face": "left"}, {"id": "guard1", "kind": "rebel", "at": [15, 9], "face": "up"}]},
+    {"from_p": 2, "location": "ironmere/council", "time": "day", "caption": "The casting hall · what to do with twelve Wardens",
+     "cast": [{"id": "noor", "at": [9, 4], "face": "down"}, {"id": "kade", "at": [13, 6], "face": "left"}, {"id": "vosk", "kind": "rebel", "at": [15, 6], "face": "left"},
+              {"id": "gerd", "kind": "worker", "at": [6, 6], "face": "right"}, {"id": "ren-lantern", "at": [8, 8], "face": "up"}, {"id": "isla", "at": [3, 9], "face": "right"}]},
+    {"from_p": 5, "location": "ironmere/rooftop", "time": "night", "weather": "ash", "caption": "The roof of Number Four",
+     "cast": [{"id": "ren-lantern", "at": [11, 5], "face": "up"}, {"id": "pell", "at": [12, 5], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "sparks", "at": [3, 4]}, {"cmd": "emote", "who": "isla", "icon": "sweat"}, {"cmd": "face", "who": "isla", "dir": "right"},
+          {"cmd": "emote", "who": "pim", "icon": "?"}, {"cmd": "face", "who": "pim", "dir": "down"}, {"cmd": "emote", "who": "isla", "icon": "..."}],
+    "2": [{"cmd": "move", "who": "kade", "to": [11, 6]}, {"cmd": "say", "who": "kade", "text": "Concord wants its people back. Trade them for food."},
+          {"cmd": "say", "who": "kade", "text": "Or let the city that buried Tomas Reyes decide."}, {"cmd": "emote", "who": "gerd", "icon": "..."}, {"cmd": "emote", "who": "vosk", "icon": "music"}],
+    "3": [{"cmd": "say", "who": "ren-lantern", "text": "If we punish people for their armour, Concord just keeps better records."},
+          {"cmd": "say", "who": "kade", "text": "Warden law, in a Lantern coat."}, {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "wait", "ms": 600}],
+    "4": [{"cmd": "move", "who": "noor", "to": [9, 5]}, {"cmd": "say", "who": "noor", "text": "They will be held under Lantern law. They eat what we eat."},
+          {"cmd": "say", "who": "noor", "text": "Not for the uniform. Not for anybody's ledger."}, {"cmd": "emote", "who": "kade", "icon": "music"},
+          {"cmd": "emote", "who": "vosk", "icon": "anger"}, {"cmd": "emote", "who": "isla", "icon": "!"}],
+    "5": [{"cmd": "spawn", "id": "isla", "at": [2, 10], "face": "up"}, {"cmd": "move", "who": "isla", "to": [8, 6]}, {"cmd": "emote", "who": "isla", "icon": "sweat"},
+          {"cmd": "face", "who": "isla", "dir": "left"}, {"cmd": "wait", "ms": 500}, {"cmd": "move", "who": "isla", "to": [9, 5]}, {"cmd": "face", "who": "isla", "dir": "up"}],
+    "6": [{"cmd": "say", "who": "isla", "text": "You warned us an hour early. Do you know what we did with it?"},
+          {"cmd": "say", "who": "isla", "text": "Crane wouldn't go without his drum and his songs."}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."},
+          {"cmd": "say", "who": "isla", "text": "You gave us exactly enough time to make the wrong choice."}],
+    "7": [{"cmd": "face", "who": "ren-lantern", "dir": "left"}, {"cmd": "say", "who": "ren-lantern", "text": "They promoted me for it. I let them pin it on."},
+          {"cmd": "say", "who": "isla", "text": "I kept hating you because you were the only Warden I could reach."}, {"cmd": "emote", "who": "isla", "icon": "sweat"}],
+    "8": [{"cmd": "emote", "who": "ren-lantern", "icon": "light"}, {"cmd": "move", "who": "isla", "to": [10, 5]}, {"cmd": "emote", "who": "isla", "icon": "heart"},
+          {"cmd": "say", "who": "isla", "text": "Leave the door open, the dark is long..."}, {"cmd": "emote", "who": "isla", "icon": "music"}],
+    "9": [{"cmd": "emote", "who": "ren-lantern", "icon": "zzz"}, {"cmd": "emote", "who": "pell", "icon": "zzz"}, {"cmd": "face", "who": "isla", "dir": "up"},
+          {"cmd": "wait", "ms": 800}, {"cmd": "emote", "who": "isla", "icon": "..."}],
+    "10": [{"cmd": "time", "time": "dawn"}, {"cmd": "fx", "type": "smoke", "at": [6, 9]}, {"cmd": "emote", "who": "isla", "icon": "!"},
+           {"cmd": "spawn", "id": "bucket-man", "kind": "worker", "at": [3, 10], "face": "up"}, {"cmd": "emote", "who": "bucket-man", "icon": "?"},
+           {"cmd": "face", "who": "isla", "dir": "right"}, {"cmd": "emote", "who": "ren-lantern", "icon": "!"},
+           {"cmd": "say", "who": "isla", "text": "Ren. The water's gone. The whole city's dry."}]
+  }
+}

@@ -1,0 +1,690 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "saltreach/harbor",
+   "time": "night",
+   "weather": "rain",
+   "caption": "Saltreach \u00b7 the inner basin, five nights before the new moon",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      3,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "marit",
+     "kind": "worker",
+     "at": [
+      10,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      14,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "fisher1",
+     "kind": "worker",
+     "at": [
+      6,
+      7
+     ],
+     "face": "down"
+    },
+    {
+     "id": "isla",
+     "at": [
+      8,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "pell",
+     "at": [
+      4,
+      6
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 3,
+   "location": "saltreach/harbor",
+   "time": "night",
+   "weather": "clear",
+   "caption": "The new moon \u00b7 second bell",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      9,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "cinder",
+     "kind": "rebel-mech",
+     "at": [
+      2,
+      3
+     ],
+     "face": "left"
+    },
+    {
+     "id": "walker1",
+     "kind": "concord-mech",
+     "at": [
+      0,
+      4
+     ],
+     "face": "right"
+    },
+    {
+     "id": "roof1",
+     "kind": "worker",
+     "at": [
+      5,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "roof2",
+     "kind": "worker",
+     "at": [
+      14,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "docker",
+     "kind": "worker",
+     "at": [
+      11,
+      3
+     ],
+     "face": "down"
+    }
+   ]
+  },
+  {
+   "from_p": 10,
+   "location": "saltreach/harbor",
+   "time": "dawn",
+   "weather": "fog",
+   "caption": "Saltreach \u00b7 the quays at dawn",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      4,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      5,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "sergeant",
+     "kind": "warden",
+     "at": [
+      10,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "pris1",
+     "kind": "warden",
+     "at": [
+      12,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pris2",
+     "kind": "warden",
+     "at": [
+      14,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "fishwife",
+     "kind": "citizen",
+     "at": [
+      16,
+      5
+     ],
+     "face": "left"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "fisher1",
+    "to": [
+     6,
+     4
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     10,
+     3
+    ],
+    "count": 4
+   },
+   {
+    "cmd": "say",
+    "who": "marit",
+    "text": "Grease the winches. Twice as fast as before."
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     12,
+     4
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     12,
+     3
+    ],
+    "count": 3
+   },
+   {
+    "cmd": "weather",
+    "type": "rain"
+   },
+   {
+    "cmd": "say",
+    "who": "marit",
+    "text": "Let the chain lie slack. Let them think the storm broke it."
+   }
+  ],
+  "2": [
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "They will see it's open."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "That's the point. A frightened garrison closes every door."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "music"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "The dice came up high. That settles it."
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     12,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "fx",
+    "type": "emp",
+    "at": [
+     10,
+     5
+    ],
+    "big": true
+   },
+   {
+    "cmd": "fx",
+    "type": "flash"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Stay with me."
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     0,
+     4
+    ],
+    "to": [
+     2,
+     3
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     2,
+     3
+    ]
+   },
+   {
+    "cmd": "shake",
+    "power": 3
+   }
+  ],
+  "4": [
+   {
+    "cmd": "caption",
+    "text": "JAMMING PULSE \u00b7 ALL BANDS"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     2,
+     3
+    ],
+    "to": [
+     0,
+     4
+    ]
+   },
+   {
+    "cmd": "wait",
+    "ms": 600
+   }
+  ],
+  "5": [
+   {
+    "cmd": "spawn",
+    "id": "boat1",
+    "kind": "warden",
+    "at": [
+     19,
+     10
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "boat2",
+    "kind": "warden",
+    "at": [
+     19,
+     9
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "boat3",
+    "kind": "warden",
+    "at": [
+     19,
+     11
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "boat1",
+    "to": [
+     10,
+     10
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "boat2",
+    "to": [
+     12,
+     9
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "boat3",
+    "to": [
+     8,
+     11
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "music"
+   },
+   {
+    "cmd": "caption",
+    "text": "A tin whistle: the first bar of the lantern song"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     16,
+     9
+    ],
+    "count": 6
+   },
+   {
+    "cmd": "shake",
+    "power": 2
+   },
+   {
+    "cmd": "emote",
+    "who": "boat2",
+    "icon": "!"
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     9,
+     9
+    ],
+    "count": 5
+   },
+   {
+    "cmd": "move",
+    "who": "roof1",
+    "to": [
+     5,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "roof2",
+    "to": [
+     14,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     5,
+     5
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     14,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "boat1",
+    "icon": "sweat"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "You are inside the chain. Put down your rifles!"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     12,
+     9
+    ],
+    "to": [
+     11,
+     3
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "docker"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     14,
+     6
+    ],
+    "to": [
+     12,
+     9
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     12,
+     9
+    ],
+    "big": true
+   },
+   {
+    "cmd": "shake",
+    "power": 4
+   },
+   {
+    "cmd": "despawn",
+    "who": "boat2",
+    "fx": "explode"
+   },
+   {
+    "cmd": "emote",
+    "who": "boat1",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "boat3",
+    "icon": "..."
+   }
+  ],
+  "8": [
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     18,
+     10
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     18,
+     9
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     17,
+     11
+    ]
+   },
+   {
+    "cmd": "caption",
+    "text": "Beyond the breakwaters: the Lowhook fleet"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "walker1",
+    "to": [
+     0,
+     2
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "dax-augmented",
+    "at": [
+     1,
+     2
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "dax-augmented",
+    "icon": "..."
+   },
+   {
+    "cmd": "wait",
+    "ms": 900
+   },
+   {
+    "cmd": "despawn",
+    "who": "dax-augmented"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "emote",
+    "who": "fishwife",
+    "icon": "anger"
+   },
+   {
+    "cmd": "caption",
+    "text": "380 prisoners \u00b7 41 Lantern dead"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "music"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     9,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     10,
+     5
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "emote",
+    "who": "sergeant",
+    "icon": "!"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     9,
+     5
+    ]
+   }
+  ],
+  "11": [
+   {
+    "cmd": "caption",
+    "text": "SOURCE OF DISCLOSURE IDENTIFIED: HALDEN, ALDRIC"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "skull"
+   }
+  ]
+ }
+}

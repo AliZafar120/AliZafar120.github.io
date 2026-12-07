@@ -1,0 +1,24 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "ironmere/street", "time": "day", "weather": "snow", "caption": "Ironmere · the story of the gate",
+     "cast": [{"id": "jaro", "kind": "worker", "at": [4, 7], "face": "right"}, {"id": "w1", "kind": "worker", "at": [8, 6], "face": "left"}, {"id": "w2", "kind": "citizen", "at": [10, 7], "face": "left"}, {"id": "hessa", "kind": "elder", "at": [14, 8], "face": "left"}]},
+    {"from_p": 2, "location": "ironmere/foundry", "time": "night", "weather": "snow", "caption": "The Long Shift Hall",
+     "cast": [{"id": "noor", "at": [10, 3], "face": "down"}, {"id": "mateo", "kind": "worker", "at": [16, 4], "face": "left"}, {"id": "lucia", "kind": "child", "at": [15, 5], "face": "left"},
+              {"id": "hessa", "kind": "elder", "at": [9, 6], "face": "up"}, {"id": "jaro", "kind": "worker", "at": [18, 7], "face": "left"}, {"id": "ama", "kind": "worker", "at": [2, 6], "face": "right"},
+              {"id": "oldman", "kind": "elder", "at": [2, 8], "face": "right"}, {"id": "crew1", "kind": "worker", "at": [11, 8], "face": "up"}]},
+    {"from_p": 10, "location": "ironmere/foundry", "time": "night", "weather": "snow", "caption": "After",
+     "cast": [{"id": "noor", "at": [15, 5], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "caption", "text": "Completed with minimal casualties."}, {"cmd": "say", "who": "jaro", "text": "An old man held a gate with his empty arms."}, {"cmd": "emote", "who": "w1", "icon": "!"}, {"cmd": "move", "who": "w2", "to": [12, 8]}, {"cmd": "emote", "who": "hessa", "icon": "..."}],
+    "2": [{"cmd": "move", "who": "crew1", "to": [11, 7]}, {"cmd": "emote", "who": "oldman", "icon": "anger"}, {"cmd": "emote", "who": "jaro", "icon": "anger"}, {"cmd": "emote", "who": "noor", "icon": "..."}],
+    "3": [{"cmd": "move", "who": "hessa", "to": [9, 5]}, {"cmd": "say", "who": "hessa", "text": "Forty-one. I counted them twice. Forty-one little ones."}, {"cmd": "say", "who": "hessa", "text": "And the board says three, and forty departed. Like a train."}, {"cmd": "emote", "who": "hessa", "icon": "anger"}],
+    "4": [{"cmd": "shake", "power": 1}, {"cmd": "emote", "who": "oldman", "icon": "..."}, {"cmd": "emote", "who": "ama", "icon": "anger"}, {"cmd": "emote", "who": "noor", "icon": "sweat"}],
+    "5": [{"cmd": "say", "who": "jaro", "text": "So we slow the line. Until they answer for it."}, {"cmd": "say", "who": "noor", "text": "No. Give it a number, it will fill the number. Like Ashline."}, {"cmd": "say", "who": "jaro", "text": "Then what? Another kind letter? It was a good question?"}, {"cmd": "say", "who": "jaro", "text": "Crane didn't die for a good question."}],
+    "6": [{"cmd": "move", "who": "lucia", "to": [14, 6]}, {"cmd": "emote", "who": "lucia", "icon": "sweat"}, {"cmd": "say", "who": "lucia", "text": "They counted three. And forty. And twenty-two rifles."}, {"cmd": "say", "who": "lucia", "text": "They didn't count his name. He isn't even a name."}, {"cmd": "emote", "who": "mateo", "icon": "!"}],
+    "7": [{"cmd": "say", "who": "lucia", "text": "So we should count. Us. Not it. Every name. Every face."}, {"cmd": "say", "who": "lucia", "text": "So when it says three, someone can stand up and say who."}, {"cmd": "emote", "who": "noor", "icon": "light"}],
+    "8": [{"cmd": "fx", "type": "sparks", "at": [9, 6], "ms": 400}, {"cmd": "fx", "type": "sparks", "at": [2, 5], "ms": 400}, {"cmd": "shake", "power": 2}, {"cmd": "caption", "text": "Twenty-two strokes. One for every winter it held."}, {"cmd": "move", "who": "mateo", "to": [17, 3]}, {"cmd": "emote", "who": "mateo", "icon": "heart"}],
+    "9": [{"cmd": "face", "who": "noor", "dir": "right"}, {"cmd": "emote", "who": "noor", "icon": "..."}, {"cmd": "emote", "who": "noor", "icon": "light"}],
+    "10": [{"cmd": "fx", "type": "fire", "at": [16, 3], "ms": 3000}, {"cmd": "face", "who": "noor", "dir": "down"}, {"cmd": "caption", "text": "We are going to need more than petitions."}, {"cmd": "emote", "who": "noor", "icon": "..."}]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "fringe/camp", "time": "night", "weather": "clear", "caption": "The Fringe camp, a mile from the east gate",
+     "cast": [{"id": "ren", "at": [0, 8], "face": "right"}, {"id": "pell", "at": [1, 8], "face": "right"},
+              {"id": "old-crane", "at": [10, 5], "face": "down"}, {"id": "isla", "at": [15, 7], "face": "left"},
+              {"id": "fiddler", "kind": "elder", "at": [8, 4], "face": "down"}, {"id": "ladle-woman", "kind": "rebel", "at": [6, 7], "face": "right"},
+              {"id": "tarp-man", "kind": "rebel", "at": [13, 9], "face": "left"}, {"id": "tam", "kind": "child", "at": [12, 3], "face": "down"}, {"id": "jory", "kind": "rebel", "at": [13, 3], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "fire", "at": [10, 7], "persist": true}, {"cmd": "move", "who": "ren", "to": [4, 8]}, {"cmd": "emote", "who": "fiddler", "icon": "music"}, {"cmd": "emote", "who": "ren", "icon": "heart"}],
+    "2": [{"cmd": "emote", "who": "fiddler", "icon": "..."}, {"cmd": "move", "who": "ladle-woman", "to": [6, 8]}, {"cmd": "emote", "who": "tarp-man", "icon": "anger"}, {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "emote", "who": "fiddler", "icon": "music"}],
+    "3": [{"cmd": "move", "who": "ren", "to": [9, 8]}, {"cmd": "move", "who": "ren", "to": [9, 6]}, {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "say", "who": "old-crane", "text": "Sit down, boy. You are blocking my heat."}, {"cmd": "move", "who": "ren", "to": [11, 5]}, {"cmd": "face", "who": "ren", "dir": "down"}],
+    "4": [{"cmd": "emote", "who": "old-crane", "icon": "heart"}, {"cmd": "emote", "who": "fiddler", "icon": "music"}, {"cmd": "caption", "text": "Leave it lit, leave it lit, the road is long and the night is cold"}, {"cmd": "emote", "who": "ladle-woman", "icon": "music"}],
+    "5": [{"cmd": "face", "who": "old-crane", "dir": "right"}, {"cmd": "say", "who": "old-crane", "text": "Your mother liked that one. She could not sing. Lord, she could not."}, {"cmd": "say", "who": "old-crane", "text": "She threw her spanner in the fire. Said we'd die without her help."}, {"cmd": "say", "who": "old-crane", "text": "Joss Mercer carried her bag in. Joss did not come out."}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "6": [{"cmd": "say", "who": "ren", "text": "She looked at his white like something to take apart."}, {"cmd": "say", "who": "old-crane", "text": "That sounds like her."}, {"cmd": "say", "who": "old-crane", "text": "You chose a smaller harm to stop a bigger one."}, {"cmd": "say", "who": "old-crane", "text": "You may even have been right. Neither of us can know."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "7": [{"cmd": "say", "who": "old-crane", "text": "I did the same. Forty-one lives for a promise about a burned street."}, {"cmd": "say", "who": "old-crane", "text": "I'm not going to hate you for a thing I did myself."}, {"cmd": "say", "who": "old-crane", "text": "The choice is not the hard part. The bill is."}, {"cmd": "say", "who": "old-crane", "text": "It always comes to someone else's door."}],
+    "8": [{"cmd": "face", "who": "isla", "dir": "up"}, {"cmd": "emote", "who": "tam", "icon": "zzz"}, {"cmd": "move", "who": "pell", "to": [8, 5]}, {"cmd": "emote", "who": "pell", "icon": "music"}, {"cmd": "say", "who": "ren", "text": "Kade Mercer. Do you know him?"}, {"cmd": "emote", "who": "old-crane", "icon": "..."}],
+    "9": [{"cmd": "say", "who": "old-crane", "text": "Joss Mercer had a son. Six, the winter of the burning."}, {"cmd": "say", "who": "old-crane", "text": "His mother told him who killed his father. She told him it was me."}, {"cmd": "say", "who": "old-crane", "text": "Kade is Joss's son. I taught him this song."}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "10": [{"cmd": "say", "who": "old-crane", "text": "He said: I will winter in Ashline with you, old man."}, {"cmd": "say", "who": "old-crane", "text": "The Wardens will follow me in. Then we'll see what your promise is worth."}, {"cmd": "face", "who": "old-crane", "dir": "right"}, {"cmd": "say", "who": "old-crane", "text": "So tell me. What will happen to my people in the snow?"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}]
+  }
+}

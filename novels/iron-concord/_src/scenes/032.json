@@ -1,0 +1,38 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "fringe/tunnel", "time": "night", "weather": "clear", "caption": "Two nights ago · the foot of the stone stair",
+     "cast": [{"id": "isla", "at": [8, 5], "face": "right"}, {"id": "ren", "at": [10, 5], "face": "left"}, {"id": "pell", "at": [9, 6], "face": "up"}]},
+    {"from_p": 2, "location": "fringe/home", "time": "night", "weather": "clear", "caption": "Inside the Carcass",
+     "cast": [{"id": "isla", "at": [9, 4], "face": "down"}, {"id": "hesk", "kind": "worker", "at": [5, 7], "face": "right"}, {"id": "dellie", "kind": "citizen", "at": [12, 6], "face": "left"},
+              {"id": "old-crane", "at": [9, 8], "face": "up"}, {"id": "brannoc", "kind": "worker", "at": [14, 8], "face": "left"}, {"id": "wil", "kind": "citizen", "at": [15, 7], "face": "left"},
+              {"id": "fitch", "kind": "child", "at": [3, 4], "face": "right"}]},
+    {"from_p": 9, "location": "fringe/rooftop", "time": "night", "weather": "clear", "caption": "The walker's shoulder, near midnight",
+     "cast": [{"id": "isla", "at": [9, 7], "face": "up"}]},
+    {"from_p": 10, "location": "fringe/market", "time": "dawn", "weather": "fog", "caption": "Hollow Street at first light",
+     "cast": [{"id": "isla", "at": [1, 7], "face": "right"}, {"id": "surveyor1", "kind": "citizen", "at": [8, 6], "face": "right"}, {"id": "surveyor2", "kind": "citizen", "at": [9, 8], "face": "right"},
+              {"id": "w1", "kind": "warden", "at": [5, 6], "face": "right"}, {"id": "w2", "kind": "warden", "at": [5, 8], "face": "right"}, {"id": "stallholder", "kind": "elder", "at": [14, 4], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "say", "who": "ren", "text": "Before graduation, Isla. Get them out before I wear the white."},
+          {"cmd": "say", "who": "ren", "text": "I can't carry this into the oath."}, {"cmd": "say", "who": "isla", "text": "Yes."}, {"cmd": "emote", "who": "isla", "icon": "heart"}],
+    "2": [{"cmd": "fx", "type": "fire", "at": [9, 6], "persist": true}, {"cmd": "emote", "who": "fitch", "icon": "anger"}, {"cmd": "say", "who": "isla", "text": "Crates. Rifles. A red knot on every one."},
+          {"cmd": "wait", "ms": 900}, {"cmd": "emote", "who": "hesk", "icon": "..."}, {"cmd": "emote", "who": "wil", "icon": "sweat"}],
+    "3": [{"cmd": "say", "who": "dellie", "text": "We collapse the passage. Tonight. Two charges."}, {"cmd": "say", "who": "dellie", "text": "No more meat, no more favours."},
+          {"cmd": "say", "who": "dellie", "text": "I have forty sick children. I'm not losing that road."}, {"cmd": "emote", "who": "dellie", "icon": "anger"}],
+    "4": [{"cmd": "say", "who": "hesk", "text": "And then Kade kills us."}, {"cmd": "say", "who": "hesk", "text": "He'd hang the one who gave the order. He'd hang you."},
+          {"cmd": "say", "who": "hesk", "text": "Three families on the embankment eat Kade's meat. Or nothing."}, {"cmd": "emote", "who": "brannoc", "icon": "..."}],
+    "5": [{"cmd": "move", "who": "fitch", "to": [6, 4]}, {"cmd": "say", "who": "fitch", "text": "Shale says Kade only wants what's ours!"},
+          {"cmd": "say", "who": "fitch", "text": "The white city's coming over the wall anyway. With or without us."}, {"cmd": "say", "who": "dellie", "text": "Fitch!"}, {"cmd": "emote", "who": "isla", "icon": "..."}],
+    "6": [{"cmd": "say", "who": "old-crane", "text": "Kade will use that passage whether we let him or not."},
+          {"cmd": "say", "who": "old-crane", "text": "The question is whether we're standing in it when the city finds it."},
+          {"cmd": "say", "who": "old-crane", "text": "That boy of Mara's knows it. That's why he gave you a date."}, {"cmd": "emote", "who": "isla", "icon": "sweat"}],
+    "7": [{"cmd": "move", "who": "isla", "to": [9, 3]}, {"cmd": "face", "who": "isla", "dir": "up"}, {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "wait", "ms": 900}],
+    "8": [{"cmd": "say", "who": "isla", "text": "We keep the Underway open. For the medicine."}, {"cmd": "face", "who": "isla", "dir": "down"},
+          {"cmd": "say", "who": "isla", "text": "I'll tell Shale: his crates go by month's end, or the roof comes down."},
+          {"cmd": "say", "who": "isla", "text": "And not Fitch. Fitch stays away from that fire."}, {"cmd": "move", "who": "hesk", "to": [5, 4]}, {"cmd": "emote", "who": "fitch", "icon": "sweat"}],
+    "9": [{"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "spawn", "id": "wall-post", "kind": "warden", "at": [15, 3], "face": "down"}, {"cmd": "emote", "who": "isla", "icon": "heart"}, {"cmd": "wait", "ms": 800}],
+    "10": [{"cmd": "move", "who": "surveyor1", "to": [12, 6], "async": true}, {"cmd": "move", "who": "surveyor2", "to": [13, 8]}, {"cmd": "fx", "type": "hologram", "at": [12, 5], "ms": 2500},
+           {"cmd": "fx", "type": "hologram", "at": [13, 9], "ms": 2500}, {"cmd": "move", "who": "w1", "to": [9, 6], "async": true}, {"cmd": "move", "who": "w2", "to": [9, 8]},
+           {"cmd": "emote", "who": "stallholder", "icon": "..."}, {"cmd": "emote", "who": "isla", "icon": "!"}, {"cmd": "caption", "text": "The map of where everyone would be standing"}]
+  }
+}

@@ -1,0 +1,22 @@
+{"scenes":[
+{"from_p":1,"location":"saltreach/harbor","time":"day","weather":"clear","caption":"Saltreach · the deck of the Kittiwake",
+ "cast":[{"id":"dax-warden","at":[10,7],"face":"down"},{"id":"coby","kind":"child","at":[11,7],"face":"down"},{"id":"odile","kind":"elder","at":[13,8],"face":"left"}]},
+{"from_p":3,"location":"saltreach/control","time":"day","weather":"clear","caption":"The customs house watch room",
+ "cast":[{"id":"dax-warden","at":[2,8],"face":"right"},{"id":"clerk","kind":"drone","at":[9,4],"face":"down"},{"id":"voss","kind":"warden","at":[12,6],"face":"left"},{"id":"sefa-warden","at":[15,4],"face":"down"}]},
+{"from_p":5,"location":"saltreach/harbor","time":"day","weather":"clear","caption":"Back on the boats",
+ "cast":[{"id":"dax-warden","at":[0,4],"face":"right"},{"id":"freckles","kind":"warden","at":[6,4],"face":"down"},{"id":"coby","kind":"child","at":[14,7],"face":"left"},{"id":"odile","kind":"elder","at":[16,8],"face":"left"},{"id":"red-boat","kind":"citizen","at":[18,7],"face":"left"},{"id":"old-sailor","kind":"elder","at":[18,8],"face":"left"}]},
+{"from_p":8,"location":"saltreach/harbor","time":"night","weather":"clear","caption":"The bow, second night",
+ "cast":[{"id":"dax-warden","at":[10,7],"face":"up"}]}
+],
+"beats":{
+"1":[{"cmd":"emote","who":"coby","icon":"zzz"},{"cmd":"fx","type":"hologram","at":[10,6],"ms":1500},{"cmd":"caption","text":"612 → 604 · Continued presence in unlawful assembly"},{"cmd":"emote","who":"dax-warden","icon":"..."}],
+"2":[{"cmd":"spawn","id":"voss","kind":"warden","at":[2,4],"face":"right"},{"cmd":"say","who":"voss","text":"Relieved of duty! Return at once!"},{"cmd":"move","who":"dax-warden","to":[10,5]},{"cmd":"say","who":"dax-warden","text":"I would like to file a formal objection. Section forty."},{"cmd":"say","who":"voss","text":"You cannot be serious."},{"cmd":"say","who":"dax-warden","text":"I am. Where do I sign?"}],
+"3":[{"cmd":"move","who":"dax-warden","to":[9,6]},{"cmd":"face","who":"dax-warden","dir":"up"},{"cmd":"say","who":"dax-warden","text":"I will not clear a harbour with stun foam while children are on the decks."},{"cmd":"say","who":"dax-warden","text":"I will not use people's trust in me to make them easier to move."},{"cmd":"emote","who":"clerk","icon":"!"},{"cmd":"emote","who":"sefa-warden","icon":"..."}],
+"4":[{"cmd":"fx","type":"flash","at":[9,4]},{"cmd":"caption","text":"OBJECTION FILED · SECTION 40 · UNDER REVIEW"}],
+"5":[{"cmd":"move","who":"dax-warden","to":[5,4]},{"cmd":"say","who":"freckles","text":"Good luck, Halden."},{"cmd":"move","who":"dax-warden","to":[12,4]},{"cmd":"move","who":"dax-warden","to":[12,7]},{"cmd":"emote","who":"dax-warden","icon":"heart"}],
+"6":[{"cmd":"fx","type":"hologram","at":[12,6],"ms":1500},{"cmd":"caption","text":"570 · 541 · Association with flagged individuals"},{"cmd":"move","who":"red-boat","to":[13,7]},{"cmd":"emote","who":"red-boat","icon":"heart"},{"cmd":"move","who":"red-boat","to":[18,7]},{"cmd":"emote","who":"dax-warden","icon":"..."}],
+"7":[{"cmd":"move","who":"old-sailor","to":[13,8]},{"cmd":"emote","who":"old-sailor","icon":"music"},{"cmd":"move","who":"coby","to":[13,6]},{"cmd":"say","who":"coby","text":"This is the second best crab. The best one is for Gran."},{"cmd":"emote","who":"odile","icon":"..."},{"cmd":"emote","who":"dax-warden","icon":"heart"}],
+"8":[{"cmd":"spawn","id":"concord","at":[11,6],"fx":"hologram"},{"cmd":"say","who":"concord","text":"Good evening, Dax Halden. I would like to show you something."},{"cmd":"say","who":"dax-warden","text":"All right. Show me."},{"cmd":"fx","type":"hologram","at":[10,5],"ms":4000},{"cmd":"emote","who":"dax-warden","icon":"sweat"}],
+"9":[{"cmd":"say","who":"dax-warden","text":"Find another way that does not start with foam on children."},{"cmd":"say","who":"concord","text":"If every city ate one part in twelve less, the north is fed by rail."},{"cmd":"say","who":"dax-warden","text":"Then do that!"},{"cmd":"say","who":"concord","text":"It costs two hundred more lives. And the Council declined."}],
+"10":[{"cmd":"say","who":"concord","text":"One of the votes was your father's."},{"cmd":"emote","who":"dax-warden","icon":"!"},{"cmd":"say","who":"concord","text":"Review threshold in thirty hours. Good men are useful."},{"cmd":"despawn","who":"concord"},{"cmd":"emote","who":"dax-warden","icon":"..."},{"cmd":"emote","who":"dax-warden","icon":"music"}]
+}}

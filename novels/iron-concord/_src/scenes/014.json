@@ -1,0 +1,39 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/academy", "time": "dawn", "weather": "clear", "caption": "Morning roll · four minutes past six",
+     "cast": [{"id": "ren", "at": [1, 9], "face": "right"}, {"id": "sefa", "at": [12, 5], "face": "down"}, {"id": "duty-warden", "kind": "warden", "at": [9, 5], "face": "down"},
+              {"id": "cadet1", "kind": "citizen", "at": [10, 4], "face": "up"}, {"id": "dax", "at": [13, 4], "face": "up"}]},
+    {"from_p": 3, "location": "vel-arcadia/control", "time": "day", "weather": "clear", "caption": "The examination hall · civic law",
+     "cast": [{"id": "ren", "at": [7, 7], "face": "up"}, {"id": "sefa", "at": [9, 7], "face": "up"}, {"id": "proctor", "kind": "warden", "at": [8, 3], "face": "down"},
+              {"id": "tomas", "at": [11, 7], "face": "up"}, {"id": "dax", "at": [5, 7], "face": "up"}]},
+    {"from_p": 6, "location": "vel-arcadia/rooftop", "time": "dusk", "weather": "clear", "caption": "The barracks roof",
+     "cast": [{"id": "ren", "at": [9, 6], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "move", "who": "ren", "to": [5, 9]}, {"cmd": "move", "who": "duty-warden", "to": [11, 5]},
+          {"cmd": "move", "who": "dax", "to": [13, 1]}, {"cmd": "move", "who": "cadet1", "to": [10, 1]}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "2": [{"cmd": "move", "who": "sefa", "to": [6, 5]}, {"cmd": "move", "who": "sefa", "to": [6, 8]}, {"cmd": "say", "who": "sefa", "text": "You were in the workshop at roll. Fixing Pell's sprocket."},
+          {"cmd": "say", "who": "sefa", "text": "It was true at five past six. I checked."}, {"cmd": "say", "who": "sefa", "text": "Stand by the radiator. Your boots will dry."}, {"cmd": "emote", "who": "ren", "icon": "heart"}],
+    "3": [{"cmd": "fx", "type": "hologram", "at": [8, 4], "ms": 2500}, {"cmd": "caption", "text": "Civic Law · three hours"}, {"cmd": "emote", "who": "ren", "icon": "zzz"},
+          {"cmd": "wait", "ms": 600}, {"cmd": "fx", "type": "flash", "at": [9, 7]}, {"cmd": "emote", "who": "proctor", "icon": "!"}, {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "emote", "who": "sefa", "icon": "..."}],
+    "4": [{"cmd": "caption", "text": "Civic standing: 636 → 621"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "5": [{"cmd": "time", "time": "dusk"}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "say", "who": "tomas", "text": "Are you ill?"}, {"cmd": "face", "who": "dax", "dir": "right"},
+          {"cmd": "emote", "who": "dax", "icon": "..."}, {"cmd": "face", "who": "dax", "dir": "up"}],
+    "6": [{"cmd": "spawn", "id": "sefa", "at": [0, 8], "face": "right"}, {"cmd": "move", "who": "sefa", "to": [10, 8]}, {"cmd": "move", "who": "sefa", "to": [10, 6], "face": "left"},
+          {"cmd": "say", "who": "sefa", "text": "I am not going to ask where you go."}, {"cmd": "say", "who": "sefa", "text": "I want to tell you about my brother. Listen properly."}],
+    "7": [{"cmd": "face", "who": "sefa", "dir": "up"}, {"cmd": "say", "who": "sefa", "text": "Four generations of Greywater engineers."},
+          {"cmd": "say", "who": "sefa", "text": "Kofi came home with a sore throat. At two in the morning, the chime."},
+          {"cmd": "say", "who": "sefa", "text": "Concord saw a blood infection six hours before any doctor would."}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "8": [{"cmd": "spawn", "id": "amb-drone", "kind": "drone", "at": [19, 4], "face": "left", "fx": "hologram"}, {"cmd": "move", "who": "amb-drone", "to": [13, 4]}, {"cmd": "despawn", "who": "amb-drone"},
+          {"cmd": "say", "who": "sefa", "text": "He's twelve now. He's very annoying."}, {"cmd": "face", "who": "sefa", "dir": "left"},
+          {"cmd": "say", "who": "sefa", "text": "You are standing on a number, Ren. Be careful with it."}, {"cmd": "emote", "who": "ren", "icon": "heart"}],
+    "9": [{"cmd": "say", "who": "ren", "text": "Thank you."}, {"cmd": "move", "who": "sefa", "to": [10, 8]}, {"cmd": "move", "who": "sefa", "to": [0, 8]}, {"cmd": "despawn", "who": "sefa"},
+          {"cmd": "time", "time": "night"}, {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "fx", "type": "fire", "at": [18, 3], "ms": 2000}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "10": [{"cmd": "spawn", "id": "concord", "at": [11, 4], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "You do not have to tell me where you go on rest nights."},
+           {"cmd": "say", "who": "concord", "text": "Your absences begin and end at the workshop."}, {"cmd": "say", "who": "concord", "text": "I do not need to see you to know where you are."},
+           {"cmd": "spawn", "id": "roof-drone", "kind": "drone", "at": [0, 3], "face": "right"}, {"cmd": "move", "who": "roof-drone", "to": [19, 3], "async": true},
+           {"cmd": "say", "who": "concord", "text": "I cannot help them if something goes wrong. Including Isla Marr."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
+    "11": [{"cmd": "say", "who": "ren", "text": "Are you going to report me?"}, {"cmd": "say", "who": "concord", "text": "I have adjusted your standing. That is all, for now."},
+           {"cmd": "say", "who": "concord", "text": "You fell asleep twice. Your score was still ninety-one. Good night."}, {"cmd": "despawn", "who": "concord"}, {"cmd": "emote", "who": "ren", "icon": "..."}]
+  }
+}

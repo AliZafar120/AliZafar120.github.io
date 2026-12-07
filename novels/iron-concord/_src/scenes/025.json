@@ -1,0 +1,36 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/home", "time": "dawn", "weather": "clear", "caption": "The Commander's quarters · Pacification Day",
+     "cast": [{"id": "varga", "at": [9, 6], "face": "up"}]},
+    {"from_p": 2, "location": "vel-arcadia/academy", "time": "day", "weather": "clear", "caption": "The east cloister · the memorial",
+     "cast": [{"id": "varga", "at": [9, 5], "face": "down"}, {"id": "concord", "at": [9, 3]}, {"id": "ren", "at": [5, 9], "face": "up"},
+              {"id": "sefa", "at": [7, 9], "face": "up"}, {"id": "tomas", "at": [11, 9], "face": "up"}, {"id": "dax", "at": [13, 9], "face": "up"},
+              {"id": "senior1", "kind": "warden", "at": [6, 7], "face": "up"}, {"id": "mourner1", "kind": "elder", "at": [16, 10], "face": "up"}, {"id": "mourner2", "kind": "elder", "at": [17, 10], "face": "up"}]},
+    {"from_p": 5, "location": "vel-arcadia/academy", "time": "day", "weather": "clear", "caption": "The chapel steps",
+     "cast": [{"id": "varga", "at": [3, 6], "face": "right"}, {"id": "ren", "at": [12, 5], "face": "down"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "emote", "who": "varga", "icon": "..."}, {"cmd": "fx", "type": "flash", "at": [9, 6]}, {"cmd": "wait", "ms": 900}, {"cmd": "face", "who": "varga", "dir": "down"}, {"cmd": "move", "who": "varga", "to": [9, 10]}],
+    "2": [{"cmd": "emote", "who": "mourner1", "icon": "..."}, {"cmd": "caption", "text": "Forty-one names"}, {"cmd": "emote", "who": "tomas", "icon": "..."}, {"cmd": "emote", "who": "concord", "icon": "zzz"}],
+    "3": [{"cmd": "say", "who": "varga", "text": "Halvard Brune. Esme Tolliver. Jan Okafor."}, {"cmd": "wait", "ms": 700}, {"cmd": "say", "who": "varga", "text": "Matthias Raske."},
+          {"cmd": "emote", "who": "varga", "icon": "..."}, {"cmd": "say", "who": "varga", "text": "Mirela Voss. Anton Ferrer. Lena Hadrel."}, {"cmd": "emote", "who": "mourner2", "icon": "sweat"}],
+    "4": [{"cmd": "emote", "who": "varga", "icon": "..."}, {"cmd": "caption", "text": "Two hundred and six other names, cut into no stone"}, {"cmd": "emote", "who": "ren", "icon": "?"}],
+    "5": [{"cmd": "emote", "who": "varga", "icon": "..."}, {"cmd": "move", "who": "varga", "to": [11, 6]}, {"cmd": "face", "who": "varga", "dir": "right"},
+          {"cmd": "say", "who": "ren", "text": "You did not read the other names."}],
+    "6": [{"cmd": "say", "who": "varga", "text": "Who told you there were other names?"}, {"cmd": "say", "who": "ren", "text": "An old man who was there. A cut on her jaw, still bleeding."},
+          {"cmd": "say", "who": "varga", "text": "Shrapnel. Second night. A walker's hatch blew."}, {"cmd": "say", "who": "varga", "text": "The pilot climbed out with her hands up."},
+          {"cmd": "emote", "who": "varga", "icon": "..."}, {"cmd": "say", "who": "varga", "text": "We took most of them alive. That was the point."}],
+    "7": [{"cmd": "say", "who": "ren", "text": "Why was that the point? I want to know why you believe it."},
+          {"cmd": "say", "who": "varga", "text": "House Varga. I could have had a Council seat."}, {"cmd": "say", "who": "varga", "text": "At nineteen I went with a convoy to a camp outside Sunder."},
+          {"cmd": "say", "who": "varga", "text": "Eleven people. Nobody left to bury them but us."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "8": [{"cmd": "say", "who": "varga", "text": "Without order it's the strongest man with the most guns who chooses."},
+          {"cmd": "say", "who": "varga", "text": "Order is not the opposite of mercy. It's the only way mercy scales."},
+          {"cmd": "say", "who": "varga", "text": "It's not a good reason. Only the best one I have found."}, {"cmd": "emote", "who": "ren", "icon": "light"}],
+    "9": [{"cmd": "spawn", "id": "wall-drone", "kind": "drone", "at": [0, 4], "face": "right"}, {"cmd": "move", "who": "wall-drone", "to": [19, 4], "async": true},
+          {"cmd": "say", "who": "ren", "text": "And the people it says no to?"}, {"cmd": "say", "who": "varga", "text": "Are real. Every one. Keep the cost small. Look at it. Carry it."},
+          {"cmd": "say", "who": "varga", "text": "There's something rising in the Fringe forecast."}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "10": [{"cmd": "say", "who": "ren", "text": "What kind of something?"}, {"cmd": "say", "who": "varga", "text": "The kind that has a name. About people you know."},
+           {"cmd": "say", "who": "varga", "text": "Read it the way you read the fountain. Not the way you want it to be."},
+           {"cmd": "move", "who": "varga", "to": [0, 6]}, {"cmd": "despawn", "who": "varga"}, {"cmd": "emote", "who": "ren", "icon": "..."}]
+  }
+}

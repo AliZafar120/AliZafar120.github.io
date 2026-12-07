@@ -1,0 +1,16 @@
+{"scenes":[
+{"from_p":1,"location":"hollowmarch/control","time":"day","weather":"clear","caption":"Hollowmarch Care · the supervisor's booth",
+ "cast":[{"id":"ren-warden","at":[3,6],"face":"right"},{"id":"pell","at":[2,7],"face":"right"}]}
+],
+"beats":{
+"1":[{"cmd":"move","who":"ren-warden","to":[8,6],"async":true},{"cmd":"move","who":"pell","to":[7,7]},{"cmd":"emote","who":"ren-warden","icon":"sweat"},{"cmd":"face","who":"ren-warden","dir":"up"},{"cmd":"fx","type":"flash","at":[10,4]}],
+"2":[{"cmd":"move","who":"pell","to":[12,4]},{"cmd":"fx","type":"sparks","at":[12,3]},{"cmd":"shake","power":1},{"cmd":"emote","who":"ren-warden","icon":"!"},{"cmd":"wait","ms":900},{"cmd":"move","who":"ren-warden","to":[11,5]}],
+"3":[{"cmd":"fx","type":"hologram","at":[11,3],"ms":1500},{"cmd":"caption","text":"RESIDENT ROSTERS · PAPER COPY"}],
+"4":[{"cmd":"face","who":"ren-warden","dir":"down"},{"cmd":"caption","text":"Likes the window. Eats slowly."},{"cmd":"caption","text":"Asked about the sea, week two. Not since."},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"5":[{"cmd":"caption","text":"Halden, Dax. Bed thirty-one, window. Labour grade two."},{"cmd":"emote","who":"ren-warden","icon":"!"},{"cmd":"wait","ms":800},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"6":[{"cmd":"caption","text":"Week one. Asks for Ren. Asks for Juno. Asks for Coby."},{"cmd":"caption","text":"Day four. Sang. Some kind of sea song."},{"cmd":"caption","text":"Day seven. Protocol deepened."},{"cmd":"caption","text":"Folds well."},{"cmd":"emote","who":"ren-warden","icon":"sweat"}],
+"7":[{"cmd":"face","who":"ren-warden","dir":"up"},{"cmd":"emote","who":"ren-warden","icon":"..."},{"cmd":"wait","ms":1200},{"cmd":"face","who":"ren-warden","dir":"down"}],
+"8":[{"cmd":"caption","text":"Review date: none scheduled. Release date: blank."},{"cmd":"move","who":"pell","to":[12,5]},{"cmd":"emote","who":"pell","icon":"sweat"},{"cmd":"emote","who":"ren-warden","icon":"..."}],
+"9":[{"cmd":"move","who":"ren-warden","to":[12,4]},{"cmd":"fx","type":"hologram","at":[12,3],"ms":1500},{"cmd":"caption","text":"Candidates: evaluation pending. Halden, D."},{"cmd":"emote","who":"ren-warden","icon":"?"},{"cmd":"shake","power":1}],
+"10":[{"cmd":"move","who":"ren-warden","to":[9,8]},{"cmd":"spawn","id":"carer-shoes","kind":"citizen","at":[0,4],"face":"right"},{"cmd":"move","who":"carer-shoes","to":[6,4]},{"cmd":"say","who":"carer-shoes","text":"Ward four to the east linen room."},{"cmd":"say","who":"carer-shoes","text":"Bed thirty-one is in the east linen room. He is doing very well."},{"cmd":"move","who":"carer-shoes","to":[19,4]},{"cmd":"despawn","who":"carer-shoes"},{"cmd":"face","who":"ren-warden","dir":"right"},{"cmd":"emote","who":"ren-warden","icon":"!"}]
+}}

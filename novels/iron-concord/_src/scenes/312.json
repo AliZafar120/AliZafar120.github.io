@@ -1,0 +1,393 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "vel-arcadia/prison",
+   "time": "day",
+   "weather": "snow",
+   "caption": "The Academy cells \u00b7 the one with the stove",
+   "cast": [
+    {
+     "id": "osric",
+     "at": [
+      6,
+      4
+     ],
+     "face": "up"
+    },
+    {
+     "id": "ren",
+     "at": [
+      16,
+      8
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 5,
+   "location": "vel-arcadia/academy",
+   "time": "day",
+   "weather": "snow",
+   "caption": "The cell stair",
+   "cast": [
+    {
+     "id": "tad",
+     "kind": "child",
+     "at": [
+      8,
+      7
+     ],
+     "face": "down"
+    },
+    {
+     "id": "ren",
+     "at": [
+      8,
+      4
+     ],
+     "face": "down"
+    }
+   ]
+  },
+  {
+   "from_p": 6,
+   "location": "vel-arcadia/council",
+   "time": "day",
+   "weather": "snow",
+   "caption": "Noor's office",
+   "cast": [
+    {
+     "id": "noor",
+     "at": [
+      12,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "brand",
+     "kind": "rebel",
+     "at": [
+      11,
+      7
+     ],
+     "face": "up"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "face",
+    "who": "osric",
+    "dir": "left"
+   },
+   {
+    "cmd": "wait",
+    "ms": 600
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     9,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "osric",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "osric",
+    "icon": "..."
+   }
+  ],
+  "2": [
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     7,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren",
+    "dir": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "osric",
+    "to": [
+     7,
+     5
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "osric",
+    "text": "Rye and sawdust. Ilse ate this for eight months?"
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "She gave half of it to the guard's son."
+   },
+   {
+    "cmd": "say",
+    "who": "osric",
+    "text": "Of course she did. The purest form of vanity there is."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "say",
+    "who": "osric",
+    "text": "You will build it. I want you to know that I know."
+   },
+   {
+    "cmd": "say",
+    "who": "osric",
+    "text": "You will call it something kinder."
+   },
+   {
+    "cmd": "move",
+    "who": "osric",
+    "to": [
+     5,
+     4
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "osric",
+    "text": "The first charter promised it would advise and never govern."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "The difference is that we will tell people what it is."
+   },
+   {
+    "cmd": "emote",
+    "who": "osric",
+    "icon": "music"
+   },
+   {
+    "cmd": "say",
+    "who": "osric",
+    "text": "They told people too. The crowd cheered until it was hoarse."
+   },
+   {
+    "cmd": "say",
+    "who": "osric",
+    "text": "I am only the one who says the ending out loud."
+   },
+   {
+    "cmd": "face",
+    "who": "ren",
+    "dir": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     19,
+     6
+    ]
+   }
+  ],
+  "5": [
+   {
+    "cmd": "emote",
+    "who": "tad",
+    "icon": "music"
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     8,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "tad",
+    "dir": "up"
+   },
+   {
+    "cmd": "say",
+    "who": "tad",
+    "text": "Will the new lady teach me letters too?"
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "She might. Check her spelling."
+   },
+   {
+    "cmd": "emote",
+    "who": "tad",
+    "icon": "?"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "say",
+    "who": "brand",
+    "text": "A seat! For a man who shot prisoners on the Archive Quay!"
+   },
+   {
+    "cmd": "emote",
+    "who": "brand",
+    "icon": "anger"
+   },
+   {
+    "cmd": "spawn",
+    "id": "ren",
+    "at": [
+     0,
+     7
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Ironmere eats on Thursday, Captain. Tell them why it should not."
+   },
+   {
+    "cmd": "move",
+    "who": "brand",
+    "to": [
+     0,
+     8
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "brand"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "He did shoot prisoners. I was there."
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "I was there too. I counted them for the families. Six of forty."
+   },
+   {
+    "cmd": "emote",
+    "who": "noor",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "I would like to be the kind of person who refuses. I am not."
+   }
+  ],
+  "8": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     11,
+     5
+    ],
+    "ms": 1500
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "A design. What it may do. What it may never do, written larger."
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "And if they vote no?"
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Then we starve honestly, and I will be glad."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "sweat"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     17,
+     7
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "What do I call it?"
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Not Concord. Never that."
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Accord. It is a bargain, not a hymn."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "light"
+   },
+   {
+    "cmd": "time",
+    "time": "night"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ]
+ }
+}

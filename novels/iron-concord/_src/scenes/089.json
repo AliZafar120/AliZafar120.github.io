@@ -1,0 +1,22 @@
+{"scenes":[
+{"from_p":1,"location":"saltreach/harbor","time":"day","weather":"clear","caption":"Saltreach · the harbour mouth",
+ "cast":[{"id":"boat1","kind":"citizen","at":[4,7],"face":"right"},{"id":"boat2","kind":"worker","at":[8,7],"face":"right"},{"id":"boat3","kind":"worker","at":[12,7],"face":"left"},{"id":"boat4","kind":"citizen","at":[16,7],"face":"left"}]},
+{"from_p":2,"location":"saltreach/control","time":"day","weather":"clear","caption":"Garrison watch room, old customs house",
+ "cast":[{"id":"ren-warden","at":[9,4],"face":"up"},{"id":"voss","kind":"warden","at":[4,7],"face":"right"},{"id":"pell","at":[10,5],"face":"up"}]},
+{"from_p":6,"location":"saltreach/harbor","time":"day","weather":"clear","caption":"The breakwater",
+ "cast":[{"id":"ren-warden","at":[0,4],"face":"right"},{"id":"pell","at":[0,5],"face":"right"},{"id":"young1","kind":"warden","at":[13,4],"face":"right"},{"id":"young2","kind":"warden","at":[14,5],"face":"right"},
+  {"id":"silas","kind":"worker","at":[11,8],"face":"up"},{"id":"coby","kind":"child","at":[12,8],"face":"up"},{"id":"washer","kind":"citizen","at":[6,8],"face":"up"}]}
+],
+"beats":{
+"1":[{"cmd":"move","who":"boat1","to":[6,7],"async":true},{"cmd":"move","who":"boat4","to":[14,7]},{"cmd":"emote","who":"boat2","icon":"!"},{"cmd":"fx","type":"sparks","at":[10,8]},{"cmd":"emote","who":"boat3","icon":"music"},{"cmd":"caption","text":"By noon the harbour was closed"}],
+"2":[{"cmd":"move","who":"voss","to":[12,7]},{"cmd":"move","who":"voss","to":[5,7]},{"cmd":"say","who":"voss","text":"Three transports due on the evening tide. And they cannot get in."},{"cmd":"face","who":"ren-warden","dir":"left"},{"cmd":"say","who":"voss","text":"Halden. What does your machine say?"}],
+"3":[{"cmd":"fx","type":"hologram","at":[9,3],"ms":3000},{"cmd":"say","who":"ren-warden","text":"Twenty-two percent. Mostly from our side, sir. Not theirs."},{"cmd":"say","who":"voss","text":"Our side?"},{"cmd":"say","who":"ren-warden","text":"They are frightened, not angry. If we stay back, the number falls."}],
+"4":[{"cmd":"fx","type":"flash","at":[9,3]},{"cmd":"caption","text":"MARGIN · HARBOUR MOUTH · PROBABILITY OF VIOLENCE: 22%"}],
+"5":[{"cmd":"face","who":"ren-warden","dir":"up"},{"cmd":"caption","text":"A transport on the horizon"},{"cmd":"emote","who":"pell","icon":"!"},{"cmd":"fx","type":"hologram","at":[9,3],"ms":1500},{"cmd":"emote","who":"ren-warden","icon":"sweat"},{"cmd":"move","who":"ren-warden","to":[19,4]}],
+"6":[{"cmd":"move","who":"ren-warden","to":[12,4],"async":true},{"cmd":"move","who":"pell","to":[11,5]},{"cmd":"face","who":"young1","dir":"left"},{"cmd":"say","who":"ren-warden","text":"What are you doing?"},{"cmd":"say","who":"young1","text":"I thought we could signal them. So they know we mean it."},{"cmd":"emote","who":"young1","icon":"sweat"},{"cmd":"move","who":"young1","to":[0,4],"async":true},{"cmd":"move","who":"young2","to":[0,5]}],
+"7":[{"cmd":"move","who":"ren-warden","to":[12,6]},{"cmd":"face","who":"ren-warden","dir":"down"},{"cmd":"emote","who":"washer","icon":"music"},{"cmd":"emote","who":"coby","icon":"heart"},{"cmd":"emote","who":"silas","icon":"..."},{"cmd":"emote","who":"ren-warden","icon":"?"}],
+"8":[{"cmd":"spawn","id":"concord","at":[13,5],"fx":"hologram"},{"cmd":"say","who":"concord","text":"That was well done. You lowered the probability of harm by nine points."},{"cmd":"say","who":"ren-warden","text":"How long can it wait?"},{"cmd":"say","who":"concord","text":"The north cannot. Would you like to see the figure?"}],
+"9":[{"cmd":"say","who":"ren-warden","text":"Yes."},{"cmd":"fx","type":"hologram","at":[12,4],"ms":3000},{"cmd":"caption","text":"Additional deaths per day of fleet delay: 140"},{"cmd":"emote","who":"ren-warden","icon":"sweat"}],
+"10":[{"cmd":"say","who":"concord","text":"They do not know this number. They have chosen not to look at it."},{"cmd":"despawn","who":"concord"},{"cmd":"face","who":"ren-warden","dir":"left"},{"cmd":"move","who":"ren-warden","to":[15,4]},{"cmd":"face","who":"ren-warden","dir":"up"}],
+"11":[{"cmd":"fx","type":"hologram","at":[16,3],"ms":2000},{"cmd":"emote","who":"ren-warden","icon":"!"},{"cmd":"caption","text":"A lantern with an open door, in wet chalk"},{"cmd":"emote","who":"pell","icon":"?"},{"cmd":"face","who":"ren-warden","dir":"left"}]
+}}

@@ -1,0 +1,520 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "fringe/camp",
+   "time": "night",
+   "weather": "clear",
+   "caption": "The fire outside the Carcass",
+   "cast": [
+    {
+     "id": "ren",
+     "at": [
+      6,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "old-crane",
+     "at": [
+      11,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "pell",
+     "at": [
+      5,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      3,
+      4
+     ],
+     "face": "right"
+    },
+    {
+     "id": "dellie",
+     "kind": "citizen",
+     "at": [
+      9,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "fitch",
+     "kind": "child",
+     "at": [
+      12,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "fiddler",
+     "kind": "citizen",
+     "at": [
+      13,
+      5
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 8,
+   "location": "fringe/slum",
+   "time": "night",
+   "weather": "clear",
+   "caption": "The ditch by the grille",
+   "cast": [
+    {
+     "id": "ren",
+     "at": [
+      4,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      3,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      6,
+      6
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 9,
+   "location": "vel-arcadia/barracks",
+   "time": "night",
+   "weather": "clear",
+   "caption": "The Academy workshop, a quarter to midnight",
+   "cast": [
+    {
+     "id": "snoring-cadet",
+     "kind": "worker",
+     "at": [
+      3,
+      9
+     ],
+     "face": "up"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     9,
+     6
+    ],
+    "persist": true
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "She was my mother."
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "I know whose you are. I carried you round this fire."
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "They call me Crane. Old Crane, these days."
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     10,
+     8
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren",
+    "dir": "right"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "face",
+    "who": "old-crane",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "She turned that screw just the same way."
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "Seventeen when I met her. A skinny thing with a big wrench."
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "Our machines. You mean the Free Lantern."
+   },
+   {
+    "cmd": "emote",
+    "who": "fitch",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "fiddler",
+    "icon": "sweat"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "I mean the Free Lantern. Eleven years. Your mother, three."
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "People ought to be allowed to choose badly."
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "It was a good idea. We were not always good people."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "?"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     9,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "We burned a depot outside Saltreach. The medicine was in it."
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "Three children died. It was our fault. I've carried it since."
+   },
+   {
+    "cmd": "face",
+    "who": "dellie",
+    "dir": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ],
+  "5": [
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "Twenty-two years ago. They came over the dunes at night."
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "They were so careful. That was the worst of it."
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "A woman led the first column. A cut on her jaw, still bleeding."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "sweat"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     10,
+     4
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     10,
+     7
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "You want to know how your mother died."
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "The coughing winter. In the city, a cure in a week. Out here, none."
+   },
+   {
+    "cmd": "face",
+    "who": "dellie",
+    "dir": "up"
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "A Halden car came for you the next morning."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ],
+  "7": [
+   {
+    "cmd": "emote",
+    "who": "fiddler",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "old-crane",
+    "icon": "music"
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "Hang a lantern on the door, leave the door undone."
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "If you come home in the dark, you will not come home alone."
+   },
+   {
+    "cmd": "emote",
+    "who": "dellie",
+    "icon": "music",
+    "async": true
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "music"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "heart"
+   },
+   {
+    "cmd": "wait",
+    "ms": 400
+   }
+  ],
+  "8": [
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     12,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     11,
+     6
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     11,
+     7
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "He's wanted to tell you that for nine years."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "I told him they were kind to you. Mostly."
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     12,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "heart"
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     19,
+     6
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "isla"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "spawn",
+    "id": "ren",
+    "at": [
+     12,
+     3
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "spawn",
+    "id": "pell",
+    "at": [
+     13,
+     3
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "snoring-cadet",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     12,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ],
+  "10": [
+   {
+    "cmd": "spawn",
+    "id": "concord",
+    "at": [
+     10,
+     5
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Good evening, Ren Halden. I could not locate you for two hours and eleven minutes."
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "That is unusual. I hope you are well."
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "I am well. Thank you."
+   },
+   {
+    "cmd": "wait",
+    "ms": 900
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Good. Sleep well. You have a drill at dawn."
+   },
+   {
+    "cmd": "despawn",
+    "who": "concord"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "?"
+   }
+  ]
+ }
+}

@@ -1,0 +1,621 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "greywater/harbor",
+   "time": "day",
+   "weather": "rain",
+   "caption": "The Lesser Bridge",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      5,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      7,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "cinder",
+     "kind": "rebel-mech",
+     "at": [
+      8,
+      6
+     ],
+     "face": "down"
+    },
+    {
+     "id": "isla",
+     "at": [
+      8,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "dax-augmented",
+     "at": [
+      12,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "enf1",
+     "kind": "enforcer",
+     "at": [
+      17,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "enf2",
+     "kind": "enforcer",
+     "at": [
+      17,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "enf3",
+     "kind": "enforcer",
+     "at": [
+      18,
+      6
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 7,
+   "location": "greywater/rooftop",
+   "time": "night",
+   "weather": "rain",
+   "caption": "A canal tower on the new line",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      9,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      10,
+      9
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 9,
+   "location": "greywater/control",
+   "time": "night",
+   "weather": "rain",
+   "caption": "The tower room \u00b7 midnight",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      9,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "isla",
+     "at": [
+      15,
+      4
+     ],
+     "face": "left"
+    },
+    {
+     "id": "pell",
+     "at": [
+      10,
+      5
+     ],
+     "face": "down"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It's me. Dax. It's me."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Ren Halden. Born in the Fringe to Mara Ashe. Defected. Registry zero."
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     12,
+     5
+    ],
+    "ms": 1500
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Surrender, and Isla Marr is treated within the hour."
+   }
+  ],
+  "2": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "You know Juno. She waited for you on the stairs."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Juno Halden. Thirteen. Civic standing eight hundred and two."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "I put you in the Wards, Dax. I put the cuffs on you myself."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Correct. The arrest was lawful. You performed it well."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "anger"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     12,
+     6
+    ],
+    "to": [
+     8,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     8,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Do not do that again, Isla Marr. I prefer you whole."
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     7,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "[SQUEE!]"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Concord estimates you will not fire. Point zero four."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Then let it be wrong."
+   },
+   {
+    "cmd": "move",
+    "who": "dax-augmented",
+    "to": [
+     10,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "It is not wrong."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "5": [
+   {
+    "cmd": "spawn",
+    "id": "sefa-walker",
+    "kind": "rebel-mech",
+    "at": [
+     14,
+     11
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "spawn",
+    "id": "sefa",
+    "at": [
+     15,
+     11
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "shake",
+    "power": 4
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     14,
+     10
+    ],
+    "to": [
+     17,
+     7
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "enf2",
+    "fx": "explode"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     14,
+     10
+    ],
+    "to": [
+     17,
+     5
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "enf1",
+    "fx": "explode"
+   },
+   {
+    "cmd": "face",
+    "who": "dax-augmented",
+    "dir": "down"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     10,
+     6
+    ],
+    "to": [
+     14,
+     10
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     14,
+     10
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "Pell, get her out. Ren, move!"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     8,
+     6
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     5,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     5,
+     5
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "Move, Halden. You can stare at him later."
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     0,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     0,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     0,
+     5
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     0,
+     8
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "dax-augmented",
+    "dir": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "dax-augmented",
+    "icon": "..."
+   }
+  ],
+  "7": [
+   {
+    "cmd": "caption",
+    "text": "GREYWATER HOLDINGS: 48% \u2192 19%"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "wait",
+    "ms": 500
+   }
+  ],
+  "8": [
+   {
+    "cmd": "spawn",
+    "id": "med1",
+    "kind": "drone",
+    "at": [
+     3,
+     1
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "med2",
+    "kind": "drone",
+    "at": [
+     15,
+     1
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "med1",
+    "to": [
+     7,
+     2
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "med2",
+    "to": [
+     12,
+     2
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     9,
+     1
+    ],
+    "ms": 4000
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "spawn",
+    "id": "sefa",
+    "at": [
+     0,
+     8
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     7,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "You had him. Ten paces. He killed thirty-two of ours today."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "He's my brother."
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "He's not anyone's brother now."
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "If you can't shoot, tell me now."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "..."
+   }
+  ],
+  "10": [
+   {
+    "cmd": "spawn",
+    "id": "sentry",
+    "kind": "rebel",
+    "at": [
+     0,
+     7
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "spawn",
+    "id": "castell",
+    "kind": "elder",
+    "at": [
+     0,
+     9
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "sentry",
+    "to": [
+     4,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "castell",
+    "to": [
+     8,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     9,
+     6
+    ],
+    "ms": 2000
+   },
+   {
+    "cmd": "say",
+    "who": "castell",
+    "text": "My name is Imre Castell. I was taken to Hollowmarch."
+   },
+   {
+    "cmd": "say",
+    "who": "castell",
+    "text": "I am the one who put the silver in your brother's head."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ]
+ }
+}

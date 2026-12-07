@@ -1,0 +1,24 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "fringe/wasteland", "time": "night", "weather": "clear", "caption": "The waste · the Wolf",
+     "cast": [{"id": "wolf", "kind": "mech", "at": [10, 3], "face": "down"}, {"id": "sentry", "kind": "rebel", "at": [6, 7], "face": "right"}]},
+    {"from_p": 2, "location": "fringe/camp", "time": "night", "weather": "clear", "caption": "Inside the Wolf · the reactor housing",
+     "cast": [{"id": "kade", "at": [10, 5], "face": "down"}, {"id": "coll", "kind": "rebel", "at": [6, 7], "face": "right"},
+              {"id": "sela", "kind": "rebel", "at": [5, 8], "face": "right"}, {"id": "fen", "kind": "rebel", "at": [14, 8], "face": "left"},
+              {"id": "kid1", "kind": "child", "at": [15, 7], "face": "left"}, {"id": "orrin", "kind": "rebel", "at": [13, 9], "face": "up"}]},
+    {"from_p": 8, "location": "fringe/wasteland", "time": "night", "weather": "clear", "caption": "The shoulder of the Wolf",
+     "cast": [{"id": "kade", "at": [9, 4], "face": "down"}, {"id": "wick", "kind": "rebel", "at": [11, 4], "face": "left"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "fx", "type": "fire", "at": [10, 5], "ms": 3000}, {"cmd": "emote", "who": "sentry", "icon": "..."}, {"cmd": "spawn", "id": "child-a", "kind": "child", "at": [12, 7], "face": "left"}, {"cmd": "emote", "who": "child-a", "icon": "music"}],
+    "2": [{"cmd": "fx", "type": "fire", "at": [10, 4], "persist": true}, {"cmd": "move", "who": "coll", "to": [9, 6]}, {"cmd": "say", "who": "kade", "text": "Coll. Extra for you."}, {"cmd": "emote", "who": "coll", "icon": "heart"}, {"cmd": "move", "who": "coll", "to": [6, 7]}],
+    "3": [{"cmd": "say", "who": "kade", "text": "Sela. Big Orrin. Little Orrin. Fen and her twins."}, {"cmd": "emote", "who": "fen", "icon": "heart"}, {"cmd": "caption", "text": "Ten names, every night. Not a prayer. A ledger."}, {"cmd": "emote", "who": "kade", "icon": "..."}],
+    "4": [{"cmd": "move", "who": "kade", "to": [10, 3]}, {"cmd": "face", "who": "kade", "dir": "up"}, {"cmd": "emote", "who": "kade", "icon": "..."}, {"cmd": "emote", "who": "kade", "icon": "light"}],
+    "5": [{"cmd": "spawn", "id": "wick", "kind": "rebel", "at": [0, 7], "face": "right"}, {"cmd": "spawn", "id": "henk", "kind": "rebel", "at": [1, 8], "face": "right"}, {"cmd": "move", "who": "wick", "to": [8, 7]}, {"cmd": "move", "who": "henk", "to": [9, 8]}, {"cmd": "say", "who": "wick", "text": "He went to the north gate. Offered them the way here for a wrist."}, {"cmd": "emote", "who": "henk", "icon": "sweat"}],
+    "6": [{"cmd": "move", "who": "kade", "to": [10, 7]}, {"cmd": "say", "who": "kade", "text": "Henk. Why?"}, {"cmd": "say", "who": "henk", "text": "I want bread that comes to the door. Is that so terrible?"}, {"cmd": "say", "who": "kade", "text": "No. I want it too. I just don't want it from them."}],
+    "7": [{"cmd": "say", "who": "kade", "text": "You drew them a map to sixty people. I'm sorry. I will carry you."}, {"cmd": "fx", "type": "gunfire", "at": [10, 7], "to": [9, 8]}, {"cmd": "emote", "who": "henk", "icon": "skull"}, {"cmd": "despawn", "who": "henk"}, {"cmd": "move", "who": "kade", "to": [10, 10]}, {"cmd": "emote", "who": "kid1", "icon": "..."}, {"cmd": "move", "who": "kade", "to": [10, 5]}],
+    "8": [{"cmd": "fx", "type": "fire", "at": [16, 9], "ms": 3000}, {"cmd": "say", "who": "wick", "text": "The eight from the tunnel. They cut wrists into them."}, {"cmd": "say", "who": "wick", "text": "Put them on a train north. Reassigned. Sela's boy was fourteen."}, {"cmd": "emote", "who": "kade", "icon": "anger"}],
+    "9": [{"cmd": "say", "who": "wick", "text": "Crane's camp will be in Ashline by first frost. The girl too."}, {"cmd": "say", "who": "kade", "text": "Go in before them. The cellars under the old slag stores."}, {"cmd": "say", "who": "kade", "text": "Fill the bottom one. Rifles, cells, the charges."}, {"cmd": "say", "who": "wick", "text": "The machine will see the shape, Kade."}],
+    "10": [{"cmd": "say", "who": "kade", "text": "I know. I want it to."}, {"cmd": "face", "who": "kade", "dir": "up"}, {"cmd": "say", "who": "kade", "text": "When the Wardens come, the old man's people will need guns."}, {"cmd": "say", "who": "kade", "text": "And the only one who thought to bring them was me."}, {"cmd": "emote", "who": "wick", "icon": "..."}]
+  }
+}

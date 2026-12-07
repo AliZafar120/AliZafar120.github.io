@@ -1,0 +1,23 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/council", "time": "night", "weather": "clear", "caption": "The Council Hall · the first night after",
+     "cast": [{"id": "ren-lantern", "at": [9, 7], "face": "up"}, {"id": "isla", "at": [10, 7], "face": "up"}, {"id": "pell", "at": [8, 8], "face": "right"}]},
+    {"from_p": 2, "location": "vel-arcadia/plaza", "time": "night", "weather": "clear", "caption": "The squares · bonfires",
+     "cast": [{"id": "piet", "kind": "elder", "at": [5, 6], "face": "right"}, {"id": "singer1", "kind": "rebel", "at": [9, 7], "face": "down"}, {"id": "singer2", "kind": "citizen", "at": [11, 7], "face": "down"},
+              {"id": "kid1", "kind": "child", "at": [13, 8], "face": "left"}, {"id": "weeper", "kind": "citizen", "at": [16, 5], "face": "left"}]},
+    {"from_p": 3, "location": "vel-arcadia/council", "time": "night", "weather": "clear", "caption": "The circle where the lift was",
+     "cast": [{"id": "ren-lantern", "at": [9, 7], "face": "up"}, {"id": "isla", "at": [10, 7], "face": "up"}, {"id": "pell", "at": [8, 8], "face": "right"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "emote", "who": "ren-lantern", "icon": "zzz"}, {"cmd": "emote", "who": "isla", "icon": "zzz"}, {"cmd": "face", "who": "pell", "dir": "up"}, {"cmd": "emote", "who": "pell", "icon": "?"}],
+    "2": [{"cmd": "fx", "type": "fire", "at": [7, 5], "persist": true}, {"cmd": "fx", "type": "fire", "at": [14, 6], "persist": true}, {"cmd": "emote", "who": "singer1", "icon": "music"}, {"cmd": "emote", "who": "singer2", "icon": "music"}, {"cmd": "emote", "who": "kid1", "icon": "heart"}, {"cmd": "emote", "who": "weeper", "icon": "sweat"}, {"cmd": "fx", "type": "sparks", "at": [5, 5]}],
+    "3": [{"cmd": "move", "who": "pell", "to": [8, 7]}, {"cmd": "face", "who": "pell", "dir": "right"}, {"cmd": "emote", "who": "ren-lantern", "icon": "zzz"}, {"cmd": "emote", "who": "pell", "icon": "heart"}],
+    "4": [{"cmd": "fx", "type": "hologram", "at": [8, 6], "ms": 1500}, {"cmd": "emote", "who": "pell", "icon": "light"}, {"cmd": "wait", "ms": 900}, {"cmd": "emote", "who": "pell", "icon": "..."}],
+    "5": [{"cmd": "spawn", "id": "concord", "at": [8, 4], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "You were made to carry this. It is yours to carry, not mine to destroy."}, {"cmd": "say", "who": "concord", "text": "They have made their choice. Now you make yours."}, {"cmd": "say", "who": "concord", "text": "Thank you for coming home."}, {"cmd": "despawn", "who": "concord"}],
+    "6": [{"cmd": "fx", "type": "flash", "at": [8, 7]}, {"cmd": "emote", "who": "pell", "icon": "!"}, {"cmd": "fx", "type": "emp", "at": [10, 3]}, {"cmd": "emote", "who": "pell", "icon": "light"}],
+    "7": [{"cmd": "face", "who": "pell", "dir": "right"}, {"cmd": "emote", "who": "pell", "icon": "?"}, {"cmd": "emote", "who": "ren-lantern", "icon": "zzz"}, {"cmd": "wait", "ms": 800}, {"cmd": "emote", "who": "pell", "icon": "sweat"}],
+    "8": [{"cmd": "move", "who": "pell", "to": [8, 8]}, {"cmd": "face", "who": "pell", "dir": "up"}, {"cmd": "emote", "who": "pell", "icon": "..."}, {"cmd": "emote", "who": "isla", "icon": "zzz"}],
+    "9": [{"cmd": "time", "time": "dawn"}, {"cmd": "face", "who": "ren-lantern", "dir": "left"}, {"cmd": "emote", "who": "ren-lantern", "icon": "heart"}, {"cmd": "emote", "who": "pell", "icon": "heart"}],
+    "10": [{"cmd": "fx", "type": "flash", "at": [9, 3]}, {"cmd": "emote", "who": "pell", "icon": "light"}, {"cmd": "wait", "ms": 1200}, {"cmd": "emote", "who": "pell", "icon": "..."}, {"cmd": "caption", "text": "The first morning"}]
+  }
+}

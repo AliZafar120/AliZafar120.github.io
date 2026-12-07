@@ -1,0 +1,574 @@
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "greywater/harbor",
+   "time": "dawn",
+   "weather": "fog",
+   "caption": "Greywater \u00b7 the Archive Quay",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      9,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "kade",
+     "at": [
+      15,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "vosk",
+     "kind": "rebel",
+     "at": [
+      16,
+      4
+     ],
+     "face": "left"
+    },
+    {
+     "id": "raider1",
+     "kind": "rebel",
+     "at": [
+      17,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "raider2",
+     "kind": "rebel",
+     "at": [
+      18,
+      4
+     ],
+     "face": "left"
+    },
+    {
+     "id": "pris1",
+     "kind": "warden",
+     "at": [
+      6,
+      4
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pris2",
+     "kind": "warden",
+     "at": [
+      6,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pris3",
+     "kind": "warden",
+     "at": [
+      5,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "crew1",
+     "kind": "rebel",
+     "at": [
+      2,
+      3
+     ],
+     "face": "right"
+    },
+    {
+     "id": "crew2",
+     "kind": "rebel",
+     "at": [
+      2,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      1,
+      5
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 7,
+   "location": "greywater/street",
+   "time": "day",
+   "weather": "fog",
+   "caption": "The yard behind Lowbridge Infirmary",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      8,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "hallam",
+     "kind": "worker",
+     "at": [
+      11,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "leaver1",
+     "kind": "worker",
+     "at": [
+      14,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "leaver2",
+     "kind": "rebel",
+     "at": [
+      15,
+      8
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 9,
+   "location": "greywater/wasteland",
+   "time": "dusk",
+   "weather": "fog",
+   "caption": "The eastern causeway",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      2,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      1,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "kade",
+     "at": [
+      12,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "mule",
+     "kind": "rebel-mech",
+     "at": [
+      15,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "heron",
+     "kind": "rebel-mech",
+     "at": [
+      16,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "cart-raider",
+     "kind": "rebel",
+     "at": [
+      13,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "watch-drone",
+     "kind": "drone",
+     "at": [
+      3,
+      2
+     ],
+     "face": "down"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "wait",
+    "ms": 700
+   },
+   {
+    "cmd": "emote",
+    "who": "pris2",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "emote",
+    "who": "kade",
+    "icon": "..."
+   },
+   {
+    "cmd": "spawn",
+    "id": "gull",
+    "kind": "robot",
+    "at": [
+     12,
+     3
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "wait",
+    "ms": 500
+   },
+   {
+    "cmd": "despawn",
+    "who": "gull"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Then shoot me, Warden. I will even hold still."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "I am not a Warden. And they are not yours to kill."
+   },
+   {
+    "cmd": "emote",
+    "who": "kade",
+    "icon": "music"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     14,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "crew1",
+    "icon": "!",
+    "async": true
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Look at me, Kade. Not at him. Me."
+   },
+   {
+    "cmd": "face",
+    "who": "kade",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "I have as many names as your book has."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Old Crane sang at your sister's wedding. He would spit on this."
+   },
+   {
+    "cmd": "move",
+    "who": "vosk",
+    "to": [
+     16,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "vosk",
+    "icon": "anger"
+   },
+   {
+    "cmd": "emote",
+    "who": "crew2",
+    "icon": "anger"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "The ledger does not get lighter. It only gets longer."
+   }
+  ],
+  "5": [
+   {
+    "cmd": "emote",
+    "who": "kade",
+    "icon": "..."
+   },
+   {
+    "cmd": "face",
+    "who": "kade",
+    "dir": "down"
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "You would fire on me. For them."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "For us. For what we said we were."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Fine. Keep them. Feed them out of your own bowls."
+   },
+   {
+    "cmd": "emote",
+    "who": "pris1",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "face",
+    "who": "kade",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "We leave today. Walk with me if you want a real war."
+   },
+   {
+    "cmd": "move",
+    "who": "raider1",
+    "to": [
+     19,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "kade",
+    "to": [
+     19,
+     5
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "kade"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "7": [
+   {
+    "cmd": "say",
+    "who": "hallam",
+    "text": "A third of the rifles. Two mechs. Four hundred fighters."
+   },
+   {
+    "cmd": "move",
+    "who": "leaver1",
+    "to": [
+     19,
+     5
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "leaver2",
+    "to": [
+     19,
+     8
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "leaver1"
+   },
+   {
+    "cmd": "despawn",
+    "who": "leaver2"
+   },
+   {
+    "cmd": "say",
+    "who": "hallam",
+    "text": "He is not wrong. That is the worst of it."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "wait",
+    "ms": 600
+   },
+   {
+    "cmd": "emote",
+    "who": "hallam",
+    "icon": "..."
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "down"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     9,
+     6
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     8,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Come to talk me round?"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "No. I came to ask where you are going."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Somewhere with rail and rock. Somewhere nobody holds properly."
+   }
+  ],
+  "10": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Sunder is ours."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Sunder is the miners'. For now."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "When this breaks, Halden, I will be the one still standing."
+   },
+   {
+    "cmd": "move",
+    "who": "kade",
+    "to": [
+     19,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "heron",
+    "to": [
+     19,
+     8
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "mule",
+    "to": [
+     19,
+     4
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "kade"
+   },
+   {
+    "cmd": "despawn",
+    "who": "heron"
+   },
+   {
+    "cmd": "despawn",
+    "who": "mule"
+   },
+   {
+    "cmd": "move",
+    "who": "watch-drone",
+    "to": [
+     0,
+     2
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "watch-drone"
+   }
+  ]
+ }
+}
