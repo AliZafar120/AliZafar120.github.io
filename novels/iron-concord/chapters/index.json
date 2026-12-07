@@ -1,0 +1,87 @@
+{
+"chapters": [
+{
+"n": 1,
+"title": "The Quiet Hour",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1258,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/garden",
+"vel-arcadia/rooftop",
+"vel-arcadia/street"
+]
+},
+{
+"n": 2,
+"title": "The Gift Over the Wall",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1282,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/barracks"
+]
+},
+{
+"n": 3,
+"title": "Squad Nine",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1209,
+"locations": [
+"vel-arcadia/academy",
+"vel-arcadia/barracks"
+]
+},
+{
+"n": 4,
+"title": "Ration Day",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1184,
+"locations": [
+"vel-arcadia/plaza",
+"vel-arcadia/street"
+]
+},
+{
+"n": 5,
+"title": "Cake at the Halden House",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1274,
+"locations": [
+"vel-arcadia/garden",
+"vel-arcadia/home",
+"vel-arcadia/street"
+]
+},
+{
+"n": 6,
+"title": "The Scrap Road",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1427,
+"locations": [
+"fringe/camp",
+"fringe/slum",
+"vel-arcadia/barracks",
+"vel-arcadia/tunnel"
+]
+},
+{
+"n": 7,
+"title": "Old Crane's Song",
+"arc": "Arc 1 · The Peace",
+"pov": "Ren",
+"words": 1455,
+"locations": [
+"fringe/camp",
+"fringe/slum",
+"vel-arcadia/barracks"
+]
+}
+]
+}

@@ -7,3 +7,4 @@ leetgpu/sessions/
 # never commit paper PDFs: link to them instead
 conferences/**/*.pdf
 leetcode/**/*.pdf
+_playtest/

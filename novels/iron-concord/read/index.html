@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iron Concord · Reader</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--fg:#e6edf3;--muted:#9aa7b4;--border:#2a313c;--accent:#38c6c0;--hi:#1d2a2c;--link:#7fd8d3}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f1ea;--panel:#fffdf8;--fg:#1f2328;--muted:#6b7280;--border:#e2ddd3;--accent:#1f8a85;--hi:#e6f3f1;--link:#1f6f6a}}
+:root[data-theme="light"]{--bg:#f4f1ea;--panel:#fffdf8;--fg:#1f2328;--muted:#6b7280;--border:#e2ddd3;--accent:#1f8a85;--hi:#e6f3f1;--link:#1f6f6a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 Georgia,"Iowan Old Style",serif}
+a{color:var(--link)}
+.wrap{max-width:980px;margin:0 auto;padding:12px 16px 40px}
+.top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font:14px system-ui,sans-serif;margin-bottom:8px}
+.top .ttl{font:600 18px system-ui,sans-serif;margin-right:auto}
+.stagebox{position:relative;width:100%;aspect-ratio:320/192;background:#000;border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+#stage{width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.textonly .stagebox{display:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;font:14px system-ui,sans-serif}
+button,select{font:14px system-ui,sans-serif;color:var(--fg);background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:7px 12px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#04201e;font-weight:600}
+.prog{flex:1 1 160px;height:6px;background:var(--border);border-radius:99px;overflow:hidden;min-width:120px}.prog i{display:block;height:100%;width:0;background:var(--accent)}
+#text p{margin:0 0 14px;padding:10px 12px;border-radius:8px;border-left:3px solid transparent;cursor:pointer;transition:background .2s}
+#text p.on{background:var(--hi);border-left-color:var(--accent)}
+#text p:hover{background:var(--hi)}
+#text p.notice{font:600 14px ui-monospace,Menlo,Consolas,monospace;color:var(--accent);text-align:center;letter-spacing:.04em}
+h1{font:600 24px system-ui,sans-serif;margin:16px 0 4px}.sub{font:14px system-ui,sans-serif;color:var(--muted);margin-bottom:14px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;font:15px system-ui,sans-serif}
+.hint{font:13px system-ui,sans-serif;color:var(--muted)}
+.err{color:#e06a5a;font:15px system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="top"><span class="ttl"><a href="../" style="color:inherit;text-decoration:none">Iron Concord</a></span><a href="../">Chapters</a><a href="../../">All novels</a></div>
+  <div class="stagebox"><canvas id="stage" width="320" height="192"></canvas><canvas id="overlay"></canvas></div>
+  <div class="controls">
+    <button id="prev" title="Previous paragraph (←)">◀</button>
+    <button id="play" class="primary" title="Play or pause (space)">▶ Play</button>
+    <button id="next" title="Next paragraph (→)">▶▶</button>
+    <select id="speed" title="Scene speed"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+    <label class="hint"><input type="checkbox" id="auto" checked> auto-advance</label>
+    <label class="hint"><input type="checkbox" id="textonly"> text only</label>
+    <span class="prog"><i id="bar"></i></span>
+  </div>
+  <h1 id="title">Loading…</h1>
+  <div class="sub" id="sub"></div>
+  <div id="text"></div>
+  <div class="nav" id="nav"></div>
+  <p class="hint">Click any paragraph to play its scene. Keys: space play/pause, ← → paragraphs. Your place is remembered on this device.</p>
+</div>
+<script src="../assets/engine.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const LS = {get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}}, set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+  const params = new URLSearchParams(location.search);
+  const n = Math.max(1, Math.min(999, parseInt(params.get("c") || LS.get("ic:last", 1), 10) || 1));
+  const pad = x => String(x).padStart(3, "0");
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+  // paragraph html from the builder is escaped text plus <em>; allow nothing else
+  const safe = h => esc(h.replace(/<\/?em>/g, "\u0001")).replace(/\u0001/g, (() => { let open = false; return () => (open = !open) ? "<em>" : "</em>"; })());
+  let ch = null, stage = null, cur = 0, playing = false, sceneIdx = -1, runId = 0, total = 0, done = false, timer = null;
+
+  Promise.all([fetch(`../chapters/${pad(n)}.json`).then(r => { if (!r.ok) throw new Error("Chapter " + n + " is not published yet."); return r.json(); }), fetch("../assets/characters.json").then(r => r.json()), fetch("../chapters/index.json").then(r => r.json()).catch(() => null)])
+  .then(([c, chars, idx]) => {
+    ch = c; ch.n = parseInt(ch.n, 10) || n; total = idx ? idx.chapters.length : 0;
+    document.title = `Ch. ${ch.n}: ${ch.title} · Iron Concord`;
+    $("title").textContent = `Chapter ${ch.n}: ${ch.title}`;
+    $("sub").textContent = `${ch.arc}` + (ch.pov ? ` · ${ch.pov}` : "");
+    $("text").replaceChildren(...ch.paragraphs.map((t, i) => { const p = document.createElement("p"); if (ch.html && ch.html[i]) p.innerHTML = safe(ch.html[i]); else p.textContent = t; if ((ch.notices || []).includes(i)) p.className = "notice"; p.onclick = () => { clearTimer(); go(i, true); }; return p; }));
+    const nav = $("nav"); nav.replaceChildren();
+    const link = (k, label) => { const a = document.createElement("a"); a.href = "?c=" + k; a.textContent = label; return a; };
+    nav.appendChild(ch.n > 1 ? link(ch.n - 1, "← Chapter " + (ch.n - 1)) : document.createElement("span"));
+    if (!total || ch.n < total) nav.appendChild(link(ch.n + 1, "Chapter " + (ch.n + 1) + " →"));
+    stage = Stage.create($("stage"), $("overlay"), chars);
+    stage.setSpeed(parseFloat($("speed").value));
+    LS.set("ic:last", ch.n);
+    const pp = parseInt(params.get("p") || "0", 10);
+    const saved = pp ? pp - 1 : LS.get("ic:pos:" + ch.n, 0);
+    go(Math.max(0, Math.min(saved, ch.paragraphs.length - 1)), !!pp);
+  }).catch(e => { $("title").textContent = "Could not load chapter"; const p = document.createElement("p"); p.className = "err"; p.textContent = String(e && e.message || e); $("text").replaceChildren(p); });
+
+  function sceneFor(i) { let k = 0; ch.scenes.forEach((s, j) => { if (s.from_p - 1 <= i) k = j; }); return k; }
+  function beatsOf(i) { return (ch.beats && ch.beats[String(i + 1)]) || []; }
+  function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
+
+  async function go(i, animate) {
+    const my = ++runId; clearTimer(); stage.pause(false); stage.cancel();
+    const k = sceneFor(i);
+    // continue the live scene only if we are moving to the next paragraph and the previous one finished
+    const sequential = animate && done && k === sceneIdx && i === cur + 1;
+    done = false;
+    if (!sequential) {
+      stage.setScene(ch.scenes[k]); sceneIdx = k;
+      const start = ch.scenes[k].from_p - 1;
+      for (let j = start; j < i; j++) await stage.run(beatsOf(j), {instant: true});
+    }
+    cur = i; LS.set("ic:pos:" + ch.n, i);
+    document.querySelectorAll("#text p").forEach((p, j) => p.classList.toggle("on", j === i));
+    const el = document.querySelectorAll("#text p")[i]; if (el && animate) el.scrollIntoView({block: "nearest", behavior: "smooth"});
+    $("bar").style.width = ((i + 1) / ch.paragraphs.length * 100) + "%";
+    if (my !== runId) return;
+    const t0 = performance.now();
+    await stage.run(beatsOf(i));
+    if (my !== runId) return;
+    done = true;
+    scheduleNext(i, t0, my);
+  }
+  function scheduleNext(i, t0, my) {
+    if (!playing || !$("auto").checked) return;
+    // leave time to read the paragraph: about 230 words a minute, at least 2.5 s after the scene finishes
+    const words = ch.paragraphs[i].split(/\s+/).length; const readMs = words / 230 * 60000;
+    const left = Math.max(2500, readMs - (performance.now() - t0)) / parseFloat($("speed").value);
+    timer = setTimeout(() => { timer = null; if (my !== runId || !playing || !$("auto").checked) return; if (i + 1 < ch.paragraphs.length) go(i + 1, true); else setPlaying(false); }, left);
+  }
+  function setPlaying(v) {
+    playing = v; $("play").textContent = v ? "❚❚ Pause" : "▶ Play";
+    if (!stage) return;
+    if (!v) { clearTimer(); stage.pause(true); return; }
+    if (stage.paused) { stage.pause(false); if (done) scheduleNext(cur, performance.now(), runId); return; }
+    if (done) { if (cur + 1 < ch.paragraphs.length) go(cur + 1, true); else go(0, true); } else go(cur, true);
+  }
+  $("play").onclick = () => setPlaying(!playing);
+  $("next").onclick = () => { if (ch && cur + 1 < ch.paragraphs.length) go(cur + 1, true); };
+  $("prev").onclick = () => { if (ch && cur > 0) go(cur - 1, true); };
+  $("auto").onchange = () => { if (!$("auto").checked) clearTimer(); else if (playing && done) scheduleNext(cur, performance.now(), runId); };
+  $("speed").onchange = e => stage && stage.setSpeed(parseFloat(e.target.value));
+  $("textonly").onchange = e => { $("wrap").classList.toggle("textonly", e.target.checked); LS.set("ic:textonly", e.target.checked); };
+  if (LS.get("ic:textonly", false)) { $("textonly").checked = true; $("wrap").classList.add("textonly"); }
+  document.addEventListener("keydown", e => { if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return; if (e.key === " ") { e.preventDefault(); setPlaying(!playing); } if (e.key === "ArrowRight") $("next").click(); if (e.key === "ArrowLeft") $("prev").click(); });
+})();
+</script>
+</body>
+</html>

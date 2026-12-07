@@ -1,0 +1,37 @@
+{
+  "scenes": [
+    {"from_p": 1, "location": "vel-arcadia/rooftop", "time": "night", "weather": "clear", "caption": "Vel Arcadia · the Halden house, before dawn",
+     "cast": [{"id": "ren", "at": [9, 6], "face": "up"}]},
+    {"from_p": 4, "location": "vel-arcadia/garden", "time": "dawn", "weather": "clear", "caption": "The Halden garden",
+     "cast": [{"id": "ren", "at": [2, 6], "face": "right"}]},
+    {"from_p": 6, "location": "vel-arcadia/street", "time": "day", "weather": "clear", "caption": "The upper city wakes",
+     "cast": [{"id": "ren", "at": [0, 7], "face": "right"}, {"id": "pigeon-man", "kind": "elder", "at": [12, 4], "face": "down"}]},
+    {"from_p": 7, "location": "vel-arcadia/academy", "time": "day", "weather": "clear", "caption": "The Warden Academy",
+     "cast": [{"id": "ren", "at": [3, 9], "face": "up"},
+              {"id": "cadet1", "kind": "citizen", "at": [6, 8], "face": "up"}, {"id": "cadet2", "kind": "worker", "at": [8, 9], "face": "up"},
+              {"id": "cadet3", "kind": "citizen", "at": [11, 8], "face": "up"}, {"id": "cadet4", "kind": "citizen", "at": [13, 9], "face": "up"},
+              {"id": "cadet5", "kind": "worker", "at": [15, 8], "face": "up"}, {"id": "cadet6", "kind": "citizen", "at": [10, 10], "face": "up"}]}
+  ],
+  "beats": {
+    "1": [{"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "face", "who": "ren", "dir": "down"}, {"cmd": "wait", "ms": 500}, {"cmd": "move", "who": "ren", "to": [11, 6]}, {"cmd": "move", "who": "ren", "to": [9, 6], "face": "up"}],
+    "2": [{"cmd": "time", "time": "dawn"}, {"cmd": "spawn", "id": "concord", "at": [9, 4], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "Good morning, Ren Halden. Today is your entrance day."}, {"cmd": "say", "who": "concord", "text": "Your mother would have been proud."}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "despawn", "who": "concord"}],
+    "3": [{"cmd": "emote", "who": "ren", "icon": "light"}],
+    "4": [{"cmd": "move", "who": "ren", "to": [8, 7]}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "wait", "ms": 700}, {"cmd": "emote", "who": "ren", "icon": "..."}],
+    "5": [{"cmd": "spawn", "id": "juno", "at": [1, 7], "face": "right"}, {"cmd": "say", "who": "juno", "text": "You were going to leave without saying goodbye!"}, {"cmd": "face", "who": "ren", "dir": "left"},
+          {"cmd": "move", "who": "juno", "to": [7, 7]}, {"cmd": "say", "who": "ren", "text": "I'll come back at midday. With cake."}, {"cmd": "emote", "who": "juno", "icon": "heart"},
+          {"cmd": "spawn", "id": "dax", "at": [16, 1], "face": "down"}, {"cmd": "emote", "who": "dax", "icon": "..."}, {"cmd": "despawn", "who": "dax"}],
+    "6": [{"cmd": "spawn", "id": "sweeper", "kind": "drone", "at": [19, 5], "face": "left"}, {"cmd": "move", "who": "sweeper", "to": [2, 5], "async": true},
+          {"cmd": "move", "who": "ren", "to": [11, 7]}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "emote", "who": "pigeon-man", "icon": "music"}, {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "move", "who": "ren", "to": [19, 7]}],
+    "7": [{"cmd": "emote", "who": "cadet2", "icon": "sweat"}, {"cmd": "fx", "type": "hologram", "at": [10, 4], "ms": 9000}, {"cmd": "spawn", "id": "concord", "at": [10, 4]},
+          {"cmd": "emote", "who": "cadet3", "icon": "!", "async": true}, {"cmd": "say", "who": "concord", "text": "Welcome. Sixty years ago the League ended its last war."}, {"cmd": "say", "who": "concord", "text": "You are here so that it never has to fight another."}],
+    "8": [{"cmd": "spawn", "id": "varga", "at": [9, 3], "face": "down"}, {"cmd": "move", "who": "varga", "to": [9, 6]}, {"cmd": "say", "who": "varga", "text": "You are here to learn why the white matters."},
+          {"cmd": "say", "who": "varga", "text": "Nine months. Then we find out if you can carry it."}, {"cmd": "face", "who": "varga", "dir": "left"}, {"cmd": "emote", "who": "ren", "icon": "!"}],
+    "9": [{"cmd": "spawn", "id": "dax", "at": [0, 10], "face": "right"}, {"cmd": "move", "who": "dax", "to": [2, 9]}, {"cmd": "face", "who": "ren", "dir": "left"},
+          {"cmd": "say", "who": "dax", "text": "Stray. You're standing on my side of the line."}, {"cmd": "say", "who": "ren", "text": "There is no line, Dax."}, {"cmd": "say", "who": "dax", "text": "There is now."},
+          {"cmd": "emote", "who": "cadet1", "icon": "...", "async": true}, {"cmd": "emote", "who": "cadet6", "icon": "sweat"}],
+    "10": [{"cmd": "spawn", "id": "wall-drone", "kind": "drone", "at": [13, 4], "face": "right"}, {"cmd": "emote", "who": "wall-drone", "icon": "!"},
+           {"cmd": "spawn", "id": "isla", "at": [17, 2], "face": "down"}, {"cmd": "say", "who": "isla", "text": "Ren! Up here!"},
+           {"cmd": "face", "who": "ren", "dir": "right", "async": true}, {"cmd": "face", "who": "dax", "dir": "right", "async": true}, {"cmd": "face", "who": "varga", "dir": "right"},
+           {"cmd": "move", "who": "wall-drone", "to": [16, 4]}, {"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "emote", "who": "varga", "icon": "?"}]
+  }
+}
