@@ -57,6 +57,7 @@ h1{font:600 24px system-ui,sans-serif;margin:16px 0 4px}.sub{font:14px system-ui
         <button id="next" title="Next paragraph (→)">▶▶</button>
         <select id="speed" title="Scene speed"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
         <label class="hint"><input type="checkbox" id="auto" checked> auto-advance</label>
+        <label class="hint" title="Large illustrated characters when two people talk or fight up close"><input type="checkbox" id="closeups" checked> close-ups</label>
         <label class="hint"><input type="checkbox" id="textonly"> text only</label>
         <span class="prog"><i id="bar"></i></span>
       </div>
@@ -70,6 +71,7 @@ h1{font:600 24px system-ui,sans-serif;margin:16px 0 4px}.sub{font:14px system-ui
   </div>
   <p class="hint">Scroll and the scene follows the paragraph in the middle of the screen. Click a paragraph to replay it. Keys: space play/pause, ← → paragraphs. Your place is remembered on this device.</p>
 </div>
+<script src="../assets/busts.js"></script>
 <script src="../assets/engine.js"></script>
 <script>
 (function(){
@@ -98,6 +100,8 @@ h1{font:600 24px system-ui,sans-serif;margin:16px 0 4px}.sub{font:14px system-ui
     if (!total || ch.n < total) nav.appendChild(link(ch.n + 1, "Chapter " + (ch.n + 1) + " →"));
     stage = Stage.create($("stage"), $("overlay"), chars);
     stage.setSpeed(parseFloat($("speed").value));
+    const cu = LS.get("ic:closeups", true); $("closeups").checked = cu; stage.setCutins(cu);
+    $("closeups").onchange = e => { stage.setCutins(e.target.checked); LS.set("ic:closeups", e.target.checked); };
     LS.set("ic:last", ch.n);
     const pp = parseInt(params.get("p") || "0", 10);
     const saved = pp ? pp - 1 : LS.get("ic:pos:" + ch.n, 0);

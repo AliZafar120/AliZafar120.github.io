@@ -62,7 +62,7 @@ Paragraphs are numbered from 1 in the order they appear (notices included). A ne
 |---|---|---|
 | move | who, to, face? | walk there |
 | face | who, dir (up/down/left/right) | turn |
-| say | who, text (≤ 90 chars) | speech bubble with name; keep lines short and taken from or true to the prose |
+| say | who, text (≤ 90 chars), mood? | speech; keep lines short and true to the prose. `mood`: neutral, angry, sad, surprised or smile (sets the face in close-ups) |
 | emote | who, icon | `! ? ... heart anger sweat music zzz light skull` |
 | spawn | id, kind?, at, face?, fx? | add an actor (fx e.g. `hologram`, `explosion`) |
 | despawn | who, fx? (`explode`) | remove an actor |
@@ -72,9 +72,16 @@ Paragraphs are numbered from 1 in the order they appear (notices included). A ne
 | shake | power | camera shake |
 | caption | text | banner |
 | wait | ms | pause |
+| strike | who, target | melee hit: `who` lunges at `target`, impact sparks, target flinches |
+| hurt | who | flinch and flash, for being hit by something off-stage |
+| closeup | who, with?, ms? / off | force the illustrated close-up of two characters (normally automatic) |
 
 Concord speaks by spawning `concord` (its floating ring) near the listener, `say`, then `despawn`. Battles: combine `spawn` of mechs and drones, `gunfire`/`laser` between positions, `explosion` at the target, `despawn` with `fx: "explode"` for destroyed machines, `shake` for big hits.
 
 ## Check your work
 
 From `_src`: `python3 validate.py NNN [NNN ...]` must print PASS for every chapter you write. `python3 build.py` publishes the contiguous run from chapter 1.
+
+## Close-ups
+
+When a character speaks with another character within about 6 tiles, the reader automatically cuts to a close-up: the pixel scene dims and both appear as large illustrated busts facing each other, the speaker lit and the listener shaded, with the line in a dialogue box. `strike` does the same for melee fights with an impact burst. Big explosions return to the wide pixel view. Use `mood` on emotional lines and `strike`/`hurt` in close fights; use `closeup` only to force a pairing the automatic rule would not pick.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate chapters/NNN.md + scenes/NNN.json. Usage: validate.py [N ...] (default: all chapters present)."""
-import sys, os, json, glob, re
+import sys, os, json, glob, re, math
 from common import *
 
 def check(n):
@@ -61,12 +61,12 @@ def check(n):
             for ci, cmd in enumerate(beats.get(str(p), [])):
                 w = f"p{p} cmd{ci} {cmd.get('cmd')}"
                 c = cmd.get("cmd")
-                if c in ("move", "face", "say", "emote", "despawn"):
+                if c in ("move", "face", "say", "emote", "despawn", "strike", "hurt"):
                     if cmd.get("who") not in present: errs.append(f"{w}: {cmd.get('who')!r} is not on stage")
                 if "async" in cmd and not isinstance(cmd["async"], bool): errs.append(f"{w}: async must be true/false")
                 for f in ("ms", "power", "count"):
-                    if f in cmd and not (isint(cmd[f]) or isinstance(cmd[f], float)) : errs.append(f"{w}: {f} must be a number")
-                if isint(cmd.get("ms")) and not (0 <= cmd["ms"] <= 15000): errs.append(f"{w}: ms must be 0..15000")
+                    if f in cmd and not ((isint(cmd[f]) or isinstance(cmd[f], float)) and math.isfinite(cmd[f])): errs.append(f"{w}: {f} must be a finite number")
+                if isinstance(cmd.get("ms"), (int, float)) and not isinstance(cmd.get("ms"), bool) and not (0 <= cmd["ms"] <= 15000): errs.append(f"{w}: ms must be 0..15000")
                 if isint(cmd.get("count")) and not (1 <= cmd["count"] <= 12): errs.append(f"{w}: count must be 1..12")
                 if c == "move":
                     inb(cmd.get("to"), w)
@@ -77,6 +77,7 @@ def check(n):
                     t = cmd.get("text", "")
                     if not isinstance(t, str) or not t or len(t) > 90: errs.append(f"{w}: say text must be a string of 1..90 chars"); t = ""
                     elif any(len(x) > 24 for x in t.split()): warns.append(f"{w}: very long word in say text")
+                    if cmd.get("mood") not in (None, "neutral", "angry", "sad", "surprised", "smile"): errs.append(f"{w}: mood must be neutral, angry, sad, surprised or smile")
                     if "—" in t: errs.append(f"{w}: em dash")
                 elif c == "emote":
                     if cmd.get("icon") not in EMOTES: errs.append(f"{w}: bad icon {cmd.get('icon')!r}")
@@ -101,6 +102,15 @@ def check(n):
                     if cmd.get("type") not in WEATHER: errs.append(f"{w}: bad weather")
                 elif c == "time":
                     if cmd.get("time") not in TIMES: errs.append(f"{w}: bad time")
+                elif c == "strike":
+                    if cmd.get("target") not in present: errs.append(f"{w}: strike target {cmd.get('target')!r} is not on stage")
+                    if cmd.get("target") == cmd.get("who"): errs.append(f"{w}: a character cannot strike itself")
+                elif c == "hurt": pass
+                elif c == "closeup":
+                    if not cmd.get("off") and cmd.get("who") not in present: errs.append(f"{w}: closeup needs an on-stage 'who' (or off: true)")
+                    if cmd.get("with") is not None and cmd.get("with") not in present: errs.append(f"{w}: closeup 'with' is not on stage")
+                    if "off" in cmd and not isinstance(cmd["off"], bool): errs.append(f"{w}: off must be true/false")
+                    if cmd.get("with") is not None and cmd.get("with") == cmd.get("who"): errs.append(f"{w}: closeup needs two different characters")
                 elif c == "caption":
                     if not isinstance(cmd.get("text"), str) or not cmd.get("text"): errs.append(f"{w}: caption needs text")
                 elif c in ("wait", "shake"): pass
