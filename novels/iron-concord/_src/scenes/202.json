@@ -5,7 +5,7 @@
    "location": "greywater/train",
    "time": "dawn",
    "weather": "fog",
-   "caption": "Greywater \u00b7 the freight platform",
+   "caption": "Greywater · the freight platform",
    "cast": [
     {
      "id": "ren-lantern",
@@ -56,7 +56,7 @@
    "location": "greywater/harbor",
    "time": "dawn",
    "weather": "fog",
-   "caption": "Greywater \u00b7 the Great Canal bridges",
+   "caption": "Greywater · the Great Canal bridges",
    "cast": [
     {
      "id": "ren-lantern",
@@ -561,7 +561,7 @@
    {
     "cmd": "say",
     "who": "pell",
-    "text": "[beep?]"
+    "text": "beep?"
    },
    {
     "cmd": "say",

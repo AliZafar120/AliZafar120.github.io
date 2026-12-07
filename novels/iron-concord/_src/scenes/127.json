@@ -1,1 +1,514 @@
-{"scenes":[{"from_p":1,"location":"ironmere/control","time":"night","weather":"clear","caption":"The Margin console · the night shift","cast":[{"id":"ren-warden","at":[10,8],"face":"up"},{"id":"pell","at":[11,9],"face":"up"}]},{"from_p":6,"location":"ironmere/control","time":"dawn","weather":"clear","caption":"Nearly four thousand runs","cast":[{"id":"ren-warden","at":[10,8],"face":"up"},{"id":"pell","at":[11,7],"face":"up"}]}],"beats":{"1":[{"cmd":"fx","type":"hologram","at":[6,4],"ms":2500},{"cmd":"fx","type":"hologram","at":[10,4],"ms":2500},{"cmd":"fx","type":"hologram","at":[14,4],"ms":2500},{"cmd":"say","who":"ren-warden","text":"No. Not yet. There's a better one."},{"cmd":"emote","who":"pell","icon":"?"},{"cmd":"spawn","id":"concord","at":[10,3],"fx":"hologram"},{"cmd":"say","who":"concord","text":"The Margin is yours, Ren Halden. Take as long as you need."},{"cmd":"despawn","who":"concord"}],"2":[{"cmd":"move","who":"pell","to":[11,7]},{"cmd":"fx","type":"sparks","at":[11,6]},{"cmd":"fx","type":"hologram","at":[15,3],"ms":800},{"cmd":"emote","who":"pell","icon":"?"},{"cmd":"emote","who":"ren-warden","icon":"?"}],"3":[{"cmd":"spawn","id":"sim1","kind":"citizen","at":[3,5],"face":"right","fx":"hologram"},{"cmd":"spawn","id":"sim2","kind":"worker","at":[3,6],"face":"right","fx":"hologram"},{"cmd":"spawn","id":"sim3","kind":"worker","at":[3,4],"face":"right","fx":"hologram"},{"cmd":"move","who":"sim1","to":[14,5],"async":true},{"cmd":"move","who":"sim2","to":[15,6],"async":true},{"cmd":"move","who":"sim3","to":[14,4]},{"cmd":"fx","type":"fire","at":[16,4]},{"cmd":"despawn","who":"sim3","fx":"explode"},{"cmd":"emote","who":"ren-warden","icon":"sweat"}],"4":[{"cmd":"spawn","id":"simw","kind":"warden","at":[15,5],"face":"left","fx":"hologram"},{"cmd":"move","who":"sim1","to":[14,6],"async":true},{"cmd":"move","who":"sim2","to":[14,5]},{"cmd":"emote","who":"sim2","icon":"sweat"},{"cmd":"despawn","who":"sim2"},{"cmd":"emote","who":"ren-warden","icon":"..."},{"cmd":"move","who":"pell","to":[10,7]},{"cmd":"emote","who":"pell","icon":"heart"}],"5":[{"cmd":"despawn","who":"sim1"},{"cmd":"despawn","who":"simw"},{"cmd":"say","who":"ren-warden","text":"What if the carts come back?"},{"cmd":"weather","type":"snow"},{"cmd":"spawn","id":"concord","at":[10,3],"fx":"hologram"},{"cmd":"say","who":"concord","text":"Twenty-six dead, on average. None of them in Ironmere."},{"cmd":"say","who":"concord","text":"Those people have faces too, Ren Halden."},{"cmd":"despawn","who":"concord"},{"cmd":"weather","type":"clear"}],"6":[{"cmd":"fx","type":"hologram","at":[5,4],"ms":1200},{"cmd":"fx","type":"hologram","at":[8,4],"ms":1200},{"cmd":"fx","type":"hologram","at":[12,4],"ms":1200},{"cmd":"fx","type":"fire","at":[15,4]},{"cmd":"emote","who":"ren-warden","icon":"anger"},{"cmd":"emote","who":"pell","icon":"..."}],"7":[{"cmd":"fx","type":"hologram","at":[10,4],"ms":3000},{"cmd":"fx","type":"flash","at":[14,4]},{"cmd":"emote","who":"ren-warden","icon":"!"},{"cmd":"move","who":"ren-warden","to":[10,7]},{"cmd":"emote","who":"ren-warden","icon":"..."}],"8":[{"cmd":"say","who":"pell","text":"[beep. beep-beep. bip?]"},{"cmd":"face","who":"pell","dir":"left"},{"cmd":"face","who":"pell","dir":"up"},{"cmd":"say","who":"ren-warden","text":"Then we'd be blind, Pell. Blind people walk into walls."},{"cmd":"emote","who":"pell","icon":"..."}],"9":[{"cmd":"say","who":"ren-warden","text":"Is there a version where nobody dies?"},{"cmd":"spawn","id":"concord","at":[10,3],"fx":"hologram"},{"cmd":"say","who":"concord","text":"Yes. In three percent of all runs, no one dies."},{"cmd":"say","who":"ren-warden","text":"Which plan?"},{"cmd":"say","who":"concord","text":"None of them. A rainstorm. A child who sits down in the road."},{"cmd":"say","who":"concord","text":"I cannot plan for luck. I can only plan for people."},{"cmd":"despawn","who":"concord"}],"10":[{"cmd":"fx","type":"hologram","at":[14,4],"ms":4000},{"cmd":"emote","who":"ren-warden","icon":"sweat"},{"cmd":"say","who":"ren-warden","text":"Option C. Ninety-one percent."},{"cmd":"emote","who":"pell","icon":"!"},{"cmd":"face","who":"ren-warden","dir":"down"}]}}
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "ironmere/control",
+   "time": "night",
+   "weather": "clear",
+   "caption": "The Margin console · the night shift",
+   "cast": [
+    {
+     "id": "ren-warden",
+     "at": [
+      10,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      11,
+      9
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 6,
+   "location": "ironmere/control",
+   "time": "dawn",
+   "weather": "clear",
+   "caption": "Nearly four thousand runs",
+   "cast": [
+    {
+     "id": "ren-warden",
+     "at": [
+      10,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      11,
+      7
+     ],
+     "face": "up"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     6,
+     4
+    ],
+    "ms": 2500
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     10,
+     4
+    ],
+    "ms": 2500
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     14,
+     4
+    ],
+    "ms": 2500
+   },
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "No. Not yet. There's a better one."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "?"
+   },
+   {
+    "cmd": "spawn",
+    "id": "concord",
+    "at": [
+     10,
+     3
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "The Margin is yours, Ren Halden. Take as long as you need."
+   },
+   {
+    "cmd": "despawn",
+    "who": "concord"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     11,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     11,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     15,
+     3
+    ],
+    "ms": 800
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "?"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "?"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "spawn",
+    "id": "sim1",
+    "kind": "citizen",
+    "at": [
+     3,
+     5
+    ],
+    "face": "right",
+    "fx": "hologram"
+   },
+   {
+    "cmd": "spawn",
+    "id": "sim2",
+    "kind": "worker",
+    "at": [
+     3,
+     6
+    ],
+    "face": "right",
+    "fx": "hologram"
+   },
+   {
+    "cmd": "spawn",
+    "id": "sim3",
+    "kind": "worker",
+    "at": [
+     3,
+     4
+    ],
+    "face": "right",
+    "fx": "hologram"
+   },
+   {
+    "cmd": "move",
+    "who": "sim1",
+    "to": [
+     14,
+     5
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "sim2",
+    "to": [
+     15,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "sim3",
+    "to": [
+     14,
+     4
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     16,
+     4
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "sim3",
+    "fx": "explode"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "sweat"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "spawn",
+    "id": "simw",
+    "kind": "warden",
+    "at": [
+     15,
+     5
+    ],
+    "face": "left",
+    "fx": "hologram"
+   },
+   {
+    "cmd": "move",
+    "who": "sim1",
+    "to": [
+     14,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "sim2",
+    "to": [
+     14,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "sim2",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "despawn",
+    "who": "sim2"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "..."
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "heart"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "despawn",
+    "who": "sim1"
+   },
+   {
+    "cmd": "despawn",
+    "who": "simw"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "What if the carts come back?"
+   },
+   {
+    "cmd": "weather",
+    "type": "snow"
+   },
+   {
+    "cmd": "spawn",
+    "id": "concord",
+    "at": [
+     10,
+     3
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Twenty-six dead, on average. None of them in Ironmere."
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Those people have faces too, Ren Halden."
+   },
+   {
+    "cmd": "despawn",
+    "who": "concord"
+   },
+   {
+    "cmd": "weather",
+    "type": "clear"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     5,
+     4
+    ],
+    "ms": 1200
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     8,
+     4
+    ],
+    "ms": 1200
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     12,
+     4
+    ],
+    "ms": 1200
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     15,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "anger"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "..."
+   }
+  ],
+  "7": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     10,
+     4
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     14,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "!"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-warden",
+    "to": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "..."
+   }
+  ],
+  "8": [
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep. beep-beep. bip?"
+   },
+   {
+    "cmd": "face",
+    "who": "pell",
+    "dir": "left"
+   },
+   {
+    "cmd": "face",
+    "who": "pell",
+    "dir": "up"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "Then we'd be blind, Pell. Blind people walk into walls."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "..."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "Is there a version where nobody dies?"
+   },
+   {
+    "cmd": "spawn",
+    "id": "concord",
+    "at": [
+     10,
+     3
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Yes. In three percent of all runs, no one dies."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "Which plan?"
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "None of them. A rainstorm. A child who sits down in the road."
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "I cannot plan for luck. I can only plan for people."
+   },
+   {
+    "cmd": "despawn",
+    "who": "concord"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     14,
+     4
+    ],
+    "ms": 4000
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "Option C. Ninety-one percent."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "!"
+   },
+   {
+    "cmd": "face",
+    "who": "ren-warden",
+    "dir": "down"
+   }
+  ]
+ }
+}

@@ -1,32 +1,460 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "vel-arcadia/wall", "time": "dusk", "weather": "clear", "caption": "Two winters later · the north gate",
-     "cast": [{"id": "ren", "at": [9, 10], "face": "up"}, {"id": "steward", "kind": "warden", "at": [11, 5], "face": "down"}, {"id": "passer", "kind": "citizen", "at": [4, 8], "face": "right"}]},
-    {"from_p": 3, "location": "fringe/slum", "time": "dusk", "weather": "clear", "caption": "The Fringe · the Open Door",
-     "cast": [{"id": "ren", "at": [0, 7], "face": "right"}, {"id": "farmer", "kind": "worker", "at": [12, 4], "face": "down"},
-              {"id": "kid1", "kind": "child", "at": [8, 9], "face": "up"}, {"id": "kid2", "kind": "child", "at": [10, 9], "face": "up"}]},
-    {"from_p": 6, "location": "fringe/camp", "time": "night", "weather": "clear", "caption": "The forge behind the schoolhouse",
-     "cast": [{"id": "isla", "at": [10, 4], "face": "down"}, {"id": "ren", "at": [3, 7], "face": "right"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "move", "who": "ren", "to": [9, 6]}, {"cmd": "face", "who": "steward", "dir": "left"}, {"cmd": "emote", "who": "steward", "icon": "light"},
-          {"cmd": "emote", "who": "passer", "icon": "!"}, {"cmd": "face", "who": "passer", "dir": "up"}, {"cmd": "move", "who": "ren", "to": [9, 4]}],
-    "2": [{"cmd": "spawn", "id": "accord", "kind": "concord", "at": [10, 3], "fx": "hologram"}, {"cmd": "say", "who": "accord", "text": "You are leaving the city, Ren Halden."},
-          {"cmd": "say", "who": "accord", "text": "Shall I tell Isla Marr's settlement you are coming?"}, {"cmd": "say", "who": "ren", "text": "No. She'll know."},
-          {"cmd": "say", "who": "accord", "text": "Understood."}, {"cmd": "despawn", "who": "accord"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
-    "3": [{"cmd": "move", "who": "ren", "to": [6, 7]}, {"cmd": "spawn", "id": "supply-drone", "kind": "drone", "at": [19, 3], "face": "left"}, {"cmd": "move", "who": "supply-drone", "to": [11, 6]},
-          {"cmd": "emote", "who": "kid1", "icon": "music", "async": true}, {"cmd": "move", "who": "kid2", "to": [11, 7]}, {"cmd": "emote", "who": "farmer", "icon": "light"}],
-    "4": [{"cmd": "move", "who": "ren", "to": [9, 8]}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "fx", "type": "hologram", "at": [5, 4], "ms": 1500},
-          {"cmd": "move", "who": "supply-drone", "to": [19, 3]}, {"cmd": "despawn", "who": "supply-drone"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
-    "5": [{"cmd": "move", "who": "ren", "to": [14, 7]}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "face", "who": "kid1", "dir": "right"}, {"cmd": "move", "who": "ren", "to": [19, 7]}],
-    "6": [{"cmd": "fx", "type": "sparks", "at": [11, 3]}, {"cmd": "fx", "type": "fire", "at": [12, 3], "persist": true}, {"cmd": "move", "who": "ren", "to": [9, 6]},
-          {"cmd": "say", "who": "isla", "text": "You brought stew. Juno's?"}, {"cmd": "say", "who": "ren", "text": "Mara's. Juno's hands."}, {"cmd": "move", "who": "isla", "to": [10, 6]}, {"cmd": "emote", "who": "isla", "icon": "heart"}],
-    "7": [{"cmd": "say", "who": "isla", "text": "The drones counted us again. Two hundred and eleven."}, {"cmd": "say", "who": "isla", "text": "It left a bearing I didn't ask for. It was the right bearing."},
-          {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "say", "who": "isla", "text": "It knows where we are, all the time, very kindly."}],
-    "8": [{"cmd": "spawn", "id": "tansy", "kind": "rebel", "at": [19, 8], "face": "left"}, {"cmd": "move", "who": "tansy", "to": [12, 8]}, {"cmd": "face", "who": "ren", "dir": "right"},
-          {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "say", "who": "tansy", "text": "Architect. Is Juno nervous? She'd better be."}],
-    "9": [{"cmd": "spawn", "id": "pell", "at": [9, 7], "face": "right"}, {"cmd": "say", "who": "pell", "text": "[beep-beep!]"}, {"cmd": "move", "who": "tansy", "to": [19, 9], "async": true}, {"cmd": "move", "who": "pell", "to": [18, 9]},
-          {"cmd": "say", "who": "isla", "text": "She means to sit on the Academy wall and shout Juno's name."}, {"cmd": "emote", "who": "ren", "icon": "sweat"},
-          {"cmd": "say", "who": "isla", "text": "You never could stop me either."}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "vel-arcadia/wall",
+   "time": "dusk",
+   "weather": "clear",
+   "caption": "Two winters later · the north gate",
+   "cast": [
+    {
+     "id": "ren",
+     "at": [
+      9,
+      10
+     ],
+     "face": "up"
+    },
+    {
+     "id": "steward",
+     "kind": "warden",
+     "at": [
+      11,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "passer",
+     "kind": "citizen",
+     "at": [
+      4,
+      8
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 3,
+   "location": "fringe/slum",
+   "time": "dusk",
+   "weather": "clear",
+   "caption": "The Fringe · the Open Door",
+   "cast": [
+    {
+     "id": "ren",
+     "at": [
+      0,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "farmer",
+     "kind": "worker",
+     "at": [
+      12,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "kid1",
+     "kind": "child",
+     "at": [
+      8,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "kid2",
+     "kind": "child",
+     "at": [
+      10,
+      9
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 6,
+   "location": "fringe/camp",
+   "time": "night",
+   "weather": "clear",
+   "caption": "The forge behind the schoolhouse",
+   "cast": [
+    {
+     "id": "isla",
+     "at": [
+      10,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "ren",
+     "at": [
+      3,
+      7
+     ],
+     "face": "right"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     9,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "steward",
+    "dir": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "steward",
+    "icon": "light"
+   },
+   {
+    "cmd": "emote",
+    "who": "passer",
+    "icon": "!"
+   },
+   {
+    "cmd": "face",
+    "who": "passer",
+    "dir": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     9,
+     4
+    ]
+   }
+  ],
+  "2": [
+   {
+    "cmd": "spawn",
+    "id": "accord",
+    "kind": "concord",
+    "at": [
+     10,
+     3
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "say",
+    "who": "accord",
+    "text": "You are leaving the city, Ren Halden."
+   },
+   {
+    "cmd": "say",
+    "who": "accord",
+    "text": "Shall I tell Isla Marr's settlement you are coming?"
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "No. She'll know."
+   },
+   {
+    "cmd": "say",
+    "who": "accord",
+    "text": "Understood."
+   },
+   {
+    "cmd": "despawn",
+    "who": "accord"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     6,
+     7
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "supply-drone",
+    "kind": "drone",
+    "at": [
+     19,
+     3
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "supply-drone",
+    "to": [
+     11,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "kid1",
+    "icon": "music",
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "kid2",
+    "to": [
+     11,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "farmer",
+    "icon": "light"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     9,
+     8
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     5,
+     4
+    ],
+    "ms": 1500
+   },
+   {
+    "cmd": "move",
+    "who": "supply-drone",
+    "to": [
+     19,
+     3
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "supply-drone"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "sweat"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     14,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   },
+   {
+    "cmd": "face",
+    "who": "kid1",
+    "dir": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     19,
+     7
+    ]
+   }
+  ],
+  "6": [
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     11,
+     3
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     12,
+     3
+    ],
+    "persist": true
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     9,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "You brought stew. Juno's?"
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "Mara's. Juno's hands."
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     10,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "heart"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "The drones counted us again. Two hundred and eleven."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "It left a bearing I didn't ask for. It was the right bearing."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "It knows where we are, all the time, very kindly."
+   }
+  ],
+  "8": [
+   {
+    "cmd": "spawn",
+    "id": "tansy",
+    "kind": "rebel",
+    "at": [
+     19,
+     8
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "tansy",
+    "to": [
+     12,
+     8
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "tansy",
+    "text": "Architect. Is Juno nervous? She'd better be."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "spawn",
+    "id": "pell",
+    "at": [
+     9,
+     7
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep-beep!"
+   },
+   {
+    "cmd": "move",
+    "who": "tansy",
+    "to": [
+     19,
+     9
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     18,
+     9
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "She means to sit on the Academy wall and shout Juno's name."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "You never could stop me either."
+   }
+  ]
+ }
 }

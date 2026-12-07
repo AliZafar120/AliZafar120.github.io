@@ -1,43 +1,609 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "ironmere/control", "time": "night", "weather": "snow", "caption": "Ironmere · the pattern shop",
-     "cast": [{"id": "ren-lantern", "at": [8, 5], "face": "up"}, {"id": "pell", "at": [7, 6], "face": "up"}]},
-    {"from_p": 2, "location": "ironmere/train", "time": "night", "weather": "snow", "caption": "The Greywater supply convoy",
-     "cast": [{"id": "ren-lantern", "at": [4, 6], "face": "right"}, {"id": "pell", "at": [3, 6], "face": "right"}, {"id": "hallam", "kind": "worker", "at": [5, 5], "face": "right"},
-              {"id": "esc1", "kind": "rebel", "at": [9, 7], "face": "right"}, {"id": "esc2", "kind": "rebel", "at": [12, 6], "face": "right"}, {"id": "hanne", "kind": "worker", "at": [14, 7], "face": "right"}]},
-    {"from_p": 7, "location": "greywater/control", "time": "night", "weather": "fog", "caption": "Greywater · Lowbridge records room, four days later",
-     "cast": [{"id": "ren-lantern", "at": [8, 6], "face": "up"}, {"id": "isla", "at": [11, 6], "face": "up"}, {"id": "sefa", "at": [6, 7], "face": "right"},
-              {"id": "hallam", "kind": "worker", "at": [13, 7], "face": "left"}, {"id": "pell", "at": [10, 4], "face": "down"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "fx", "type": "hologram", "at": [8, 3], "ms": 2500}, {"cmd": "emote", "who": "ren-lantern", "icon": "light"},
-          {"cmd": "move", "who": "ren-lantern", "to": [12, 5], "face": "up"}, {"cmd": "fx", "type": "hologram", "at": [12, 3], "ms": 2000},
-          {"cmd": "say", "who": "ren-lantern", "text": "Concord will see the crowd and send its drones where the crowd is."}],
-    "2": [{"cmd": "emote", "who": "hallam", "icon": "music"}, {"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."},
-          {"cmd": "say", "who": "ren-lantern", "text": "It learns slowly where it is sure. And it is very sure about crowds."}],
-    "3": [{"cmd": "spawn", "id": "d1", "kind": "war-drone", "at": [19, 3], "face": "left"}, {"cmd": "move", "who": "d1", "to": [15, 3]},
-          {"cmd": "fx", "type": "laser", "at": [15, 3], "to": [10, 6]}, {"cmd": "fx", "type": "sparks", "at": [10, 6]}, {"cmd": "shake", "power": 4},
-          {"cmd": "spawn", "id": "d2", "kind": "war-drone", "at": [17, 10], "face": "left"}, {"cmd": "fx", "type": "gunfire", "at": [17, 10], "to": [5, 6]}, {"cmd": "emote", "who": "hallam", "icon": "!"}],
-    "4": [{"cmd": "say", "who": "ren-lantern", "text": "Out! Get to the wagons!"}, {"cmd": "fx", "type": "gunfire", "at": [12, 6], "to": [15, 3]},
-          {"cmd": "fx", "type": "explosion", "at": [15, 3]}, {"cmd": "despawn", "who": "d1", "fx": "explode"},
-          {"cmd": "fx", "type": "laser", "at": [17, 10], "to": [9, 9]}, {"cmd": "fx", "type": "smoke", "at": [9, 9], "big": true},
-          {"cmd": "move", "who": "ren-lantern", "to": [9, 7]}, {"cmd": "move", "who": "pell", "to": [8, 7]}, {"cmd": "emote", "who": "ren-lantern", "icon": "?"}],
-    "5": [{"cmd": "fx", "type": "gunfire", "at": [17, 10], "to": [14, 7]}, {"cmd": "emote", "who": "hanne", "icon": "skull"}, {"cmd": "despawn", "who": "hanne"},
-          {"cmd": "move", "who": "d2", "to": [19, 11]}, {"cmd": "despawn", "who": "d2"},
-          {"cmd": "move", "who": "ren-lantern", "to": [9, 4]}, {"cmd": "face", "who": "ren-lantern", "dir": "up"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
-    "6": [{"cmd": "caption", "text": "The next night, and the next"}, {"cmd": "spawn", "id": "d3", "kind": "war-drone", "at": [0, 3], "face": "right"},
-          {"cmd": "fx", "type": "laser", "at": [0, 3], "to": [12, 6]}, {"cmd": "fx", "type": "explosion", "at": [12, 6]},
-          {"cmd": "emote", "who": "esc2", "icon": "sweat"}, {"cmd": "despawn", "who": "d3"}, {"cmd": "emote", "who": "hallam", "icon": "..."}],
-    "7": [{"cmd": "wait", "ms": 500}, {"cmd": "emote", "who": "sefa", "icon": "..."}, {"cmd": "emote", "who": "hallam", "icon": "anger"}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}],
-    "8": [{"cmd": "say", "who": "sefa", "text": "If there were a traitor here, Concord would just ask them."},
-          {"cmd": "emote", "who": "isla", "icon": "sweat"}, {"cmd": "say", "who": "isla", "text": "It is like fighting someone who can hear you think."},
-          {"cmd": "emote", "who": "ren-lantern", "icon": "!"}],
-    "9": [{"cmd": "move", "who": "pell", "to": [10, 5]}, {"cmd": "emote", "who": "pell", "icon": "light"}, {"cmd": "fx", "type": "hologram", "at": [10, 4], "ms": 3000},
-          {"cmd": "say", "who": "pell", "text": "[beep. beep-beep.]"}, {"cmd": "say", "who": "pell", "text": "[HALDEN, REN]"}, {"cmd": "emote", "who": "ren-lantern", "icon": "!"}],
-    "10": [{"cmd": "say", "who": "ren-lantern", "text": "It stopped predicting us."}, {"cmd": "say", "who": "ren-lantern", "text": "It only needs to guess what I would tell the Lantern to do."},
-           {"cmd": "emote", "who": "sefa", "icon": "anger"}, {"cmd": "move", "who": "isla", "to": [10, 6]}, {"cmd": "emote", "who": "isla", "icon": "anger"}],
-    "11": [{"cmd": "say", "who": "ren-lantern", "text": "Then I have to stop thinking like me."}, {"cmd": "emote", "who": "pell", "icon": "sweat"},
-           {"cmd": "spawn", "id": "relay", "kind": "robot", "at": [16, 4], "face": "left"}, {"cmd": "fx", "type": "hologram", "at": [16, 3], "ms": 2000},
-           {"cmd": "face", "who": "ren-lantern", "dir": "right", "async": true}, {"cmd": "face", "who": "isla", "dir": "right"}, {"cmd": "emote", "who": "ren-lantern", "icon": "!"}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "ironmere/control",
+   "time": "night",
+   "weather": "snow",
+   "caption": "Ironmere · the pattern shop",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      8,
+      5
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      7,
+      6
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 2,
+   "location": "ironmere/train",
+   "time": "night",
+   "weather": "snow",
+   "caption": "The Greywater supply convoy",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      4,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      3,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "hallam",
+     "kind": "worker",
+     "at": [
+      5,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "esc1",
+     "kind": "rebel",
+     "at": [
+      9,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "esc2",
+     "kind": "rebel",
+     "at": [
+      12,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "hanne",
+     "kind": "worker",
+     "at": [
+      14,
+      7
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 7,
+   "location": "greywater/control",
+   "time": "night",
+   "weather": "fog",
+   "caption": "Greywater · Lowbridge records room, four days later",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      8,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "isla",
+     "at": [
+      11,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      6,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "hallam",
+     "kind": "worker",
+     "at": [
+      13,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "pell",
+     "at": [
+      10,
+      4
+     ],
+     "face": "down"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     8,
+     3
+    ],
+    "ms": 2500
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "light"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     12,
+     5
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     12,
+     3
+    ],
+    "ms": 2000
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Concord will see the crowd and send its drones where the crowd is."
+   }
+  ],
+  "2": [
+   {
+    "cmd": "emote",
+    "who": "hallam",
+    "icon": "music"
+   },
+   {
+    "cmd": "wait",
+    "ms": 600
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It learns slowly where it is sure. And it is very sure about crowds."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "spawn",
+    "id": "d1",
+    "kind": "war-drone",
+    "at": [
+     19,
+     3
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "d1",
+    "to": [
+     15,
+     3
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     15,
+     3
+    ],
+    "to": [
+     10,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     10,
+     6
+    ]
+   },
+   {
+    "cmd": "shake",
+    "power": 4
+   },
+   {
+    "cmd": "spawn",
+    "id": "d2",
+    "kind": "war-drone",
+    "at": [
+     17,
+     10
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     17,
+     10
+    ],
+    "to": [
+     5,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "hallam",
+    "icon": "!"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Out! Get to the wagons!"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     12,
+     6
+    ],
+    "to": [
+     15,
+     3
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     15,
+     3
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "d1",
+    "fx": "explode"
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     17,
+     10
+    ],
+    "to": [
+     9,
+     9
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     9,
+     9
+    ],
+    "big": true
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     9,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     8,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "?"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     17,
+     10
+    ],
+    "to": [
+     14,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "hanne",
+    "icon": "skull"
+   },
+   {
+    "cmd": "despawn",
+    "who": "hanne"
+   },
+   {
+    "cmd": "move",
+    "who": "d2",
+    "to": [
+     19,
+     11
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "d2"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     9,
+     4
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "caption",
+    "text": "The next night, and the next"
+   },
+   {
+    "cmd": "spawn",
+    "id": "d3",
+    "kind": "war-drone",
+    "at": [
+     0,
+     3
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     0,
+     3
+    ],
+    "to": [
+     12,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     12,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "esc2",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "despawn",
+    "who": "d3"
+   },
+   {
+    "cmd": "emote",
+    "who": "hallam",
+    "icon": "..."
+   }
+  ],
+  "7": [
+   {
+    "cmd": "wait",
+    "ms": 500
+   },
+   {
+    "cmd": "emote",
+    "who": "sefa",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "hallam",
+    "icon": "anger"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "If there were a traitor here, Concord would just ask them."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "It is like fighting someone who can hear you think."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     10,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "light"
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     10,
+     4
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep. beep-beep."
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "HALDEN, REN"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It stopped predicting us."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It only needs to guess what I would tell the Lantern to do."
+   },
+   {
+    "cmd": "emote",
+    "who": "sefa",
+    "icon": "anger"
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     10,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "anger"
+   }
+  ],
+  "11": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Then I have to stop thinking like me."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "spawn",
+    "id": "relay",
+    "kind": "robot",
+    "at": [
+     16,
+     4
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     16,
+     3
+    ],
+    "ms": 2000
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "right",
+    "async": true
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ]
+ }
 }

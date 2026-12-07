@@ -1,32 +1,439 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "vel-arcadia/rooftop", "time": "night", "weather": "clear", "caption": "The Halden roof · the night after the vote",
-     "cast": [{"id": "ren", "at": [9, 6], "face": "up"}]},
-    {"from_p": 10, "location": "vel-arcadia/garden", "time": "dawn", "weather": "clear", "caption": "The Halden garden · first grey",
-     "cast": [{"id": "ren", "at": [8, 3], "face": "down"}, {"id": "isla", "at": [10, 3], "face": "down"}, {"id": "pell", "at": [9, 3], "face": "down"},
-              {"id": "sefa", "at": [9, 8], "face": "up"}, {"id": "guard1", "kind": "soldier", "at": [7, 9], "face": "up"}, {"id": "guard2", "kind": "soldier", "at": [11, 9], "face": "up"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "fx", "type": "flash", "at": [4, 1]}, {"cmd": "fx", "type": "flash", "at": [15, 1]},
-          {"cmd": "spawn", "id": "fiddler", "kind": "citizen", "at": [17, 10], "face": "up"}, {"cmd": "emote", "who": "fiddler", "icon": "music"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
-    "2": [{"cmd": "spawn", "id": "isla", "at": [0, 11], "face": "up"}, {"cmd": "move", "who": "isla", "to": [0, 6]}, {"cmd": "move", "who": "isla", "to": [10, 6]},
-          {"cmd": "face", "who": "isla", "dir": "up"}, {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
-    "3": [{"cmd": "say", "who": "isla", "text": "I was thinking about the wall. Your first morning."}, {"cmd": "say", "who": "isla", "text": "I thought, good. Someone has to remind him."},
-          {"cmd": "face", "who": "isla", "dir": "left"}, {"cmd": "say", "who": "isla", "text": "I'm tired, Ren. I don't think it works any more."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
-    "4": [{"cmd": "say", "who": "ren", "text": "It always worked. I'm still not one of them."}, {"cmd": "say", "who": "isla", "text": "You wrote the limits. You'll wake it in the morning."},
-          {"cmd": "say", "who": "isla", "text": "That's what one of them is, love. That's all it ever was."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
-    "5": [{"cmd": "spawn", "id": "pell", "at": [9, 11], "face": "up"}, {"cmd": "move", "who": "pell", "to": [9, 7]}, {"cmd": "move", "who": "isla", "to": [10, 7]},
-          {"cmd": "say", "who": "isla", "text": "You little traitor."}, {"cmd": "say", "who": "pell", "text": "[sorry]"}, {"cmd": "say", "who": "isla", "text": "I know. So am I."}, {"cmd": "emote", "who": "pell", "icon": "heart"}],
-    "6": [{"cmd": "say", "who": "isla", "text": "Come with me. We'll need someone who can make a pump talk."}, {"cmd": "face", "who": "isla", "dir": "left"},
-          {"cmd": "say", "who": "isla", "text": "I'm asking Mara Ashe's boy, not the Architect."}, {"cmd": "emote", "who": "ren", "icon": "..."},
-          {"cmd": "say", "who": "ren", "text": "If I'm not there, someone else builds it. Someone who won't watch it."}],
-    "7": [{"cmd": "say", "who": "isla", "text": "That's what your grandfather said."}, {"cmd": "emote", "who": "isla", "icon": "music"}, {"cmd": "wait", "ms": 600}, {"cmd": "emote", "who": "ren", "icon": "music"},
-          {"cmd": "spawn", "id": "juno", "at": [3, 11], "face": "up"}, {"cmd": "emote", "who": "juno", "icon": "music"}, {"cmd": "emote", "who": "fiddler", "icon": "..."}, {"cmd": "despawn", "who": "fiddler"}],
-    "8": [{"cmd": "despawn", "who": "juno"}, {"cmd": "fx", "type": "flash", "at": [10, 1]}, {"cmd": "emote", "who": "pell", "icon": "zzz"}],
-    "9": [{"cmd": "move", "who": "ren", "to": [8, 8]}, {"cmd": "move", "who": "isla", "to": [10, 8]}, {"cmd": "emote", "who": "isla", "icon": "heart"}, {"cmd": "emote", "who": "ren", "icon": "heart"},
-          {"cmd": "fx", "type": "flash", "at": [6, 2]}, {"cmd": "fx", "type": "flash", "at": [13, 1]}],
-    "10": [{"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "say", "who": "sefa", "text": "It's time. The engineers are ready in the Core. They need Pell."},
-           {"cmd": "emote", "who": "pell", "icon": "light"}, {"cmd": "face", "who": "isla", "dir": "left"},
-           {"cmd": "say", "who": "isla", "text": "Go on. Go and wake it."}, {"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "say", "who": "isla", "text": "I'll be gone before it learns my name."}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "vel-arcadia/rooftop",
+   "time": "night",
+   "weather": "clear",
+   "caption": "The Halden roof · the night after the vote",
+   "cast": [
+    {
+     "id": "ren",
+     "at": [
+      9,
+      6
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 10,
+   "location": "vel-arcadia/garden",
+   "time": "dawn",
+   "weather": "clear",
+   "caption": "The Halden garden · first grey",
+   "cast": [
+    {
+     "id": "ren",
+     "at": [
+      8,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "isla",
+     "at": [
+      10,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "pell",
+     "at": [
+      9,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      9,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "guard1",
+     "kind": "soldier",
+     "at": [
+      7,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "guard2",
+     "kind": "soldier",
+     "at": [
+      11,
+      9
+     ],
+     "face": "up"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     4,
+     1
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     15,
+     1
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "fiddler",
+    "kind": "citizen",
+    "at": [
+     17,
+     10
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "fiddler",
+    "icon": "music"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "sweat"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "spawn",
+    "id": "isla",
+    "at": [
+     0,
+     11
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     0,
+     6
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     10,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "..."
+   },
+   {
+    "cmd": "face",
+    "who": "ren",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "sweat"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "I was thinking about the wall. Your first morning."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "I thought, good. Someone has to remind him."
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "I'm tired, Ren. I don't think it works any more."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "It always worked. I'm still not one of them."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "You wrote the limits. You'll wake it in the morning."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "That's what one of them is, love. That's all it ever was."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "sweat"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "spawn",
+    "id": "pell",
+    "at": [
+     9,
+     11
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     9,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "You little traitor."
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "sorry"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "I know. So am I."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "heart"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Come with me. We'll need someone who can make a pump talk."
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "I'm asking Mara Ashe's boy, not the Architect."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "If I'm not there, someone else builds it. Someone who won't watch it."
+   }
+  ],
+  "7": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "That's what your grandfather said."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "music"
+   },
+   {
+    "cmd": "wait",
+    "ms": 600
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "music"
+   },
+   {
+    "cmd": "spawn",
+    "id": "juno",
+    "at": [
+     3,
+     11
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "juno",
+    "icon": "music"
+   },
+   {
+    "cmd": "emote",
+    "who": "fiddler",
+    "icon": "..."
+   },
+   {
+    "cmd": "despawn",
+    "who": "fiddler"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "despawn",
+    "who": "juno"
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     10,
+     1
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "zzz"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     8,
+     8
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     10,
+     8
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "heart"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "heart"
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     6,
+     2
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     13,
+     1
+    ]
+   }
+  ],
+  "10": [
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "It's time. The engineers are ready in the Core. They need Pell."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "light"
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Go on. Go and wake it."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "I'll be gone before it learns my name."
+   }
+  ]
+ }
 }

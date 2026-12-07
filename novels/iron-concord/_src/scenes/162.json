@@ -1,36 +1,462 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "ironmere/foundry", "time": "day", "weather": "ash", "caption": "Number Four Foundry · the casting hall",
-     "cast": [{"id": "ren-lantern", "at": [2, 8], "face": "right"}, {"id": "guard1", "kind": "rebel", "at": [1, 7], "face": "right"}, {"id": "guard2", "kind": "rebel", "at": [1, 9], "face": "right"},
-              {"id": "noor", "at": [10, 4], "face": "down"}, {"id": "gerd", "kind": "worker", "at": [8, 5], "face": "right"}, {"id": "walnut", "kind": "elder", "at": [8, 7], "face": "right"},
-              {"id": "isla", "at": [12, 5], "face": "left"}, {"id": "kade", "at": [16, 6], "face": "left"}, {"id": "vosk", "kind": "rebel", "at": [17, 5], "face": "left"}, {"id": "wick", "kind": "rebel", "at": [17, 7], "face": "left"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "move", "who": "guard1", "to": [5, 7], "async": true}, {"cmd": "move", "who": "guard2", "to": [5, 9], "async": true}, {"cmd": "move", "who": "ren-lantern", "to": [6, 8]},
-          {"cmd": "emote", "who": "gerd", "icon": "anger"}, {"cmd": "emote", "who": "walnut", "icon": "..."}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}],
-    "2": [{"cmd": "face", "who": "ren-lantern", "dir": "right"}, {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "fx", "type": "sparks", "at": [17, 6]},
-          {"cmd": "emote", "who": "wick", "icon": "music"}, {"cmd": "emote", "who": "vosk", "icon": "anger"}, {"cmd": "say", "who": "kade", "text": "That is Vosk. One of my captains. She remembers you too."}],
-    "3": [{"cmd": "say", "who": "noor", "text": "You came to us with something. Show it."}, {"cmd": "spawn", "id": "pell", "at": [6, 9], "face": "right"},
-          {"cmd": "move", "who": "pell", "to": [10, 7]}, {"cmd": "say", "who": "pell", "text": "[beep-beep.]"}, {"cmd": "fx", "type": "hologram", "at": [11, 6], "ms": 6000},
-          {"cmd": "spawn", "id": "edric", "kind": "elder", "at": [11, 6], "fx": "hologram"}],
-    "4": [{"cmd": "say", "who": "ren-lantern", "text": "That is Edric Halden. My grandfather."}, {"cmd": "wait", "ms": 600},
-          {"cmd": "say", "who": "edric", "text": "We will build something that never has to make this choice again."},
-          {"cmd": "say", "who": "edric", "text": "That is the only way I can live with this."}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
-    "5": [{"cmd": "despawn", "who": "edric"}, {"cmd": "emote", "who": "walnut", "icon": "sweat"}, {"cmd": "emote", "who": "kade", "icon": "music"},
-          {"cmd": "say", "who": "kade", "text": "So the saints were butchers. My grandmother called them the Seven Knives."},
-          {"cmd": "move", "who": "kade", "to": [14, 6]}, {"cmd": "say", "who": "kade", "text": "That is not a defection. That is a delivery."}],
-    "6": [{"cmd": "say", "who": "noor", "text": "Say what you mean."}, {"cmd": "say", "who": "kade", "text": "Concord predicted him. It let him come."},
-          {"cmd": "say", "who": "kade", "text": "Hang him from the slag crane, and we never have to wonder."}, {"cmd": "emote", "who": "gerd", "icon": "!"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
-    "7": [{"cmd": "say", "who": "noor", "text": "I do not have to trust a lamp to read by it."}, {"cmd": "say", "who": "kade", "text": "Then put it to the vote."},
-          {"cmd": "face", "who": "isla", "dir": "down"}, {"cmd": "say", "who": "isla", "text": "I've known him since he was eight. He can't stand being wrong."}, {"cmd": "emote", "who": "ren-lantern", "icon": "!"}],
-    "8": [{"cmd": "move", "who": "ren-lantern", "to": [7, 8]}, {"cmd": "say", "who": "ren-lantern", "text": "Concord will attack Ironmere within nine days."},
-          {"cmd": "emote", "who": "noor", "icon": "?"}, {"cmd": "say", "who": "ren-lantern", "text": "It knows your coke stock. It will come up through Furnace Row."},
-          {"cmd": "fx", "type": "hologram", "at": [10, 6], "ms": 2500}],
-    "9": [{"cmd": "say", "who": "kade", "text": "And how would a disgraced Senior Warden know that?"}, {"cmd": "face", "who": "ren-lantern", "dir": "up"},
-          {"cmd": "say", "who": "ren-lantern", "text": "Because I wrote the plan for the last one."}, {"cmd": "say", "who": "ren-lantern", "text": "I signed the plan for the volley that killed Tomas Reyes."},
-          {"cmd": "emote", "who": "walnut", "icon": "anger"}, {"cmd": "emote", "who": "isla", "icon": "..."}],
-    "10": [{"cmd": "say", "who": "noor", "text": "He lives. Under guard, at my word, for nine days."}, {"cmd": "say", "who": "kade", "text": "On the tenth I will do it myself."},
-           {"cmd": "move", "who": "kade", "to": [19, 6], "async": true}, {"cmd": "move", "who": "vosk", "to": [19, 5]}, {"cmd": "despawn", "who": "kade"}, {"cmd": "despawn", "who": "vosk"},
-           {"cmd": "move", "who": "noor", "to": [9, 7]}, {"cmd": "say", "who": "noor", "text": "Tomas's sister Lucía has been asking if you have the nerve."}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "ironmere/foundry",
+   "time": "day",
+   "weather": "ash",
+   "caption": "Number Four Foundry · the casting hall",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      2,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "guard1",
+     "kind": "rebel",
+     "at": [
+      1,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "guard2",
+     "kind": "rebel",
+     "at": [
+      1,
+      9
+     ],
+     "face": "right"
+    },
+    {
+     "id": "noor",
+     "at": [
+      10,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "gerd",
+     "kind": "worker",
+     "at": [
+      8,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "walnut",
+     "kind": "elder",
+     "at": [
+      8,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      12,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "kade",
+     "at": [
+      16,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "vosk",
+     "kind": "rebel",
+     "at": [
+      17,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "wick",
+     "kind": "rebel",
+     "at": [
+      17,
+      7
+     ],
+     "face": "left"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "guard1",
+    "to": [
+     5,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "guard2",
+    "to": [
+     5,
+     9
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     6,
+     8
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "gerd",
+    "icon": "anger"
+   },
+   {
+    "cmd": "emote",
+    "who": "walnut",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "..."
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     17,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "wick",
+    "icon": "music"
+   },
+   {
+    "cmd": "emote",
+    "who": "vosk",
+    "icon": "anger"
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "That is Vosk. One of my captains. She remembers you too."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "You came to us with something. Show it."
+   },
+   {
+    "cmd": "spawn",
+    "id": "pell",
+    "at": [
+     6,
+     9
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep-beep."
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     11,
+     6
+    ],
+    "ms": 6000
+   },
+   {
+    "cmd": "spawn",
+    "id": "edric",
+    "kind": "elder",
+    "at": [
+     11,
+     6
+    ],
+    "fx": "hologram"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "That is Edric Halden. My grandfather."
+   },
+   {
+    "cmd": "wait",
+    "ms": 600
+   },
+   {
+    "cmd": "say",
+    "who": "edric",
+    "text": "We will build something that never has to make this choice again."
+   },
+   {
+    "cmd": "say",
+    "who": "edric",
+    "text": "That is the only way I can live with this."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "5": [
+   {
+    "cmd": "despawn",
+    "who": "edric"
+   },
+   {
+    "cmd": "emote",
+    "who": "walnut",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "emote",
+    "who": "kade",
+    "icon": "music"
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "So the saints were butchers. My grandmother called them the Seven Knives."
+   },
+   {
+    "cmd": "move",
+    "who": "kade",
+    "to": [
+     14,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "That is not a defection. That is a delivery."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Say what you mean."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Concord predicted him. It let him come."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Hang him from the slag crane, and we never have to wonder."
+   },
+   {
+    "cmd": "emote",
+    "who": "gerd",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "7": [
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "I do not have to trust a lamp to read by it."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Then put it to the vote."
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "down"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "I've known him since he was eight. He can't stand being wrong."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     7,
+     8
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Concord will attack Ironmere within nine days."
+   },
+   {
+    "cmd": "emote",
+    "who": "noor",
+    "icon": "?"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It knows your coke stock. It will come up through Furnace Row."
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     10,
+     6
+    ],
+    "ms": 2500
+   }
+  ],
+  "9": [
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "And how would a disgraced Senior Warden know that?"
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Because I wrote the plan for the last one."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "I signed the plan for the volley that killed Tomas Reyes."
+   },
+   {
+    "cmd": "emote",
+    "who": "walnut",
+    "icon": "anger"
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "..."
+   }
+  ],
+  "10": [
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "He lives. Under guard, at my word, for nine days."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "On the tenth I will do it myself."
+   },
+   {
+    "cmd": "move",
+    "who": "kade",
+    "to": [
+     19,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "vosk",
+    "to": [
+     19,
+     5
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "kade"
+   },
+   {
+    "cmd": "despawn",
+    "who": "vosk"
+   },
+   {
+    "cmd": "move",
+    "who": "noor",
+    "to": [
+     9,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Tomas's sister Lucía has been asking if you have the nerve."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ]
+ }
 }

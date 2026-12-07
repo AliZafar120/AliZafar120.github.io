@@ -5,7 +5,7 @@
    "location": "sunder/battlefield",
    "time": "day",
    "weather": "clear",
-   "caption": "Sunder \u00b7 the rail flats",
+   "caption": "Sunder · the rail flats",
    "cast": [
     {
      "id": "ren-lantern",
@@ -83,7 +83,7 @@
    "location": "sunder/battlefield",
    "time": "dusk",
    "weather": "clear",
-   "caption": "Sunder \u00b7 the wreck of the command walker",
+   "caption": "Sunder · the wreck of the command walker",
    "cast": [
     {
      "id": "ren-lantern",
@@ -141,7 +141,7 @@
    {
     "cmd": "say",
     "who": "pell",
-    "text": "[click.]"
+    "text": "click."
    },
    {
     "cmd": "spawn",
@@ -275,7 +275,7 @@
   "3": [
    {
     "cmd": "caption",
-    "text": "SURFACE TEMPERATURE: 61\u00b0C"
+    "text": "SURFACE TEMPERATURE: 61°C"
    },
    {
     "cmd": "emote",
@@ -673,7 +673,7 @@
    {
     "cmd": "say",
     "who": "pell",
-    "text": "[beep.]"
+    "text": "beep."
    },
    {
     "cmd": "emote",
@@ -684,7 +684,7 @@
   "10": [
    {
     "cmd": "caption",
-    "text": "CONCORD COLUMN WITHDRAWN \u00b7 LANTERN HOLDS"
+    "text": "CONCORD COLUMN WITHDRAWN · LANTERN HOLDS"
    },
    {
     "cmd": "emote",

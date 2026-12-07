@@ -1,33 +1,472 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "vel-arcadia/barracks", "time": "day", "weather": "clear", "caption": "The Academy infirmary",
-     "cast": [{"id": "dax", "at": [10, 4], "face": "down"}, {"id": "ren", "at": [7, 6], "face": "right"}]},
-    {"from_p": 2, "location": "fringe/camp", "time": "day", "weather": "clear", "caption": "The Carcass, rest day afternoon",
-     "cast": [{"id": "isla", "at": [12, 4], "face": "down"}, {"id": "ren", "at": [1, 8], "face": "right"}, {"id": "pell", "at": [0, 9], "face": "right"}]},
-    {"from_p": 4, "location": "fringe/tunnel", "time": "day", "weather": "clear", "caption": "The Underway",
-     "cast": [{"id": "isla", "at": [2, 4], "face": "right"}, {"id": "ren", "at": [1, 5], "face": "right"}, {"id": "pell", "at": [3, 5], "face": "right"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "say", "who": "dax", "text": "Slipped on a ladder. Broken rung."}, {"cmd": "emote", "who": "ren", "icon": "..."},
-          {"cmd": "spawn", "id": "varga", "at": [19, 6], "face": "left"}, {"cmd": "move", "who": "varga", "to": [12, 6]}, {"cmd": "wait", "ms": 1000},
-          {"cmd": "say", "who": "varga", "text": "Neither of you opened the envelope."}, {"cmd": "move", "who": "varga", "to": [19, 6]}, {"cmd": "despawn", "who": "varga"}, {"cmd": "emote", "who": "dax", "icon": "sweat"}],
-    "2": [{"cmd": "fx", "type": "sparks", "at": [12, 3]}, {"cmd": "move", "who": "pell", "to": [9, 8], "async": true}, {"cmd": "move", "who": "ren", "to": [10, 7]},
-          {"cmd": "move", "who": "isla", "to": [12, 6]}, {"cmd": "say", "who": "isla", "text": "Somebody died, or somebody told you something."}],
-    "3": [{"cmd": "say", "who": "ren", "text": "A lantern, an open door, an arrow east, three strokes."}, {"cmd": "emote", "who": "isla", "icon": "..."},
-          {"cmd": "say", "who": "isla", "text": "Three strokes means three turnings. It's a route sign. Ours."},
-          {"cmd": "say", "who": "isla", "text": "Are you here as Ren or as a cadet?"}, {"cmd": "say", "who": "ren", "text": "I don't know yet."}],
-    "4": [{"cmd": "fx", "type": "fire", "at": [2, 3], "ms": 1500}, {"cmd": "move", "who": "isla", "to": [7, 4], "async": true}, {"cmd": "move", "who": "ren", "to": [6, 5]},
-          {"cmd": "emote", "who": "ren", "icon": "!"}, {"cmd": "move", "who": "pell", "to": [9, 5]}],
-    "5": [{"cmd": "say", "who": "isla", "text": "The old aqueduct. It runs under the whole east side."}, {"cmd": "say", "who": "isla", "text": "The Founders built their wall across it and never knew."},
-          {"cmd": "fx", "type": "hologram", "at": [8, 3], "ms": 2500}, {"cmd": "say", "who": "isla", "text": "We call it the Underway."}, {"cmd": "move", "who": "pell", "to": [12, 5]}, {"cmd": "say", "who": "pell", "text": "[trrill?]"}],
-    "6": [{"cmd": "move", "who": "isla", "to": [11, 4], "async": true}, {"cmd": "move", "who": "ren", "to": [10, 5]}, {"cmd": "say", "who": "isla", "text": "Strokes for turnings. A dot for water. A cross, collapsed."},
-          {"cmd": "say", "who": "ren", "text": "This is smuggling."}, {"cmd": "say", "who": "isla", "text": "Yes. It is. Now come and see what we buy with it."}],
-    "7": [{"cmd": "move", "who": "isla", "to": [15, 4], "async": true}, {"cmd": "move", "who": "ren", "to": [14, 5]}, {"cmd": "spawn", "id": "crates", "kind": "robot", "at": [16, 3], "face": "down"},
-          {"cmd": "say", "who": "isla", "text": "Fever medicine. Inhalers. Clinic surplus."}, {"cmd": "say", "who": "isla", "text": "We swore we'd never lose anybody to a cough again."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
-    "8": [{"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "emote", "who": "ren", "icon": "sweat"}, {"cmd": "wait", "ms": 900}, {"cmd": "face", "who": "isla", "dir": "down"}, {"cmd": "emote", "who": "isla", "icon": "?"}],
-    "9": [{"cmd": "say", "who": "isla", "text": "I won't ask you to lie. Your ears go red."}, {"cmd": "say", "who": "isla", "text": "If they ask you straight, tell them. If not, don't."},
-          {"cmd": "say", "who": "isla", "text": "Please, Ren. Not for me. For the boxes."}, {"cmd": "move", "who": "pell", "to": [14, 6]}, {"cmd": "face", "who": "pell", "dir": "up"}],
-    "10": [{"cmd": "say", "who": "ren", "text": "I won't tell. Unless they ask me straight."}, {"cmd": "emote", "who": "isla", "icon": "heart"},
-           {"cmd": "move", "who": "isla", "to": [2, 4], "async": true}, {"cmd": "move", "who": "ren", "to": [3, 5]}, {"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "emote", "who": "ren", "icon": "..."}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "vel-arcadia/barracks",
+   "time": "day",
+   "weather": "clear",
+   "caption": "The Academy infirmary",
+   "cast": [
+    {
+     "id": "dax",
+     "at": [
+      10,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "ren",
+     "at": [
+      7,
+      6
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 2,
+   "location": "fringe/camp",
+   "time": "day",
+   "weather": "clear",
+   "caption": "The Carcass, rest day afternoon",
+   "cast": [
+    {
+     "id": "isla",
+     "at": [
+      12,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "ren",
+     "at": [
+      1,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      0,
+      9
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 4,
+   "location": "fringe/tunnel",
+   "time": "day",
+   "weather": "clear",
+   "caption": "The Underway",
+   "cast": [
+    {
+     "id": "isla",
+     "at": [
+      2,
+      4
+     ],
+     "face": "right"
+    },
+    {
+     "id": "ren",
+     "at": [
+      1,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      3,
+      5
+     ],
+     "face": "right"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "say",
+    "who": "dax",
+    "text": "Slipped on a ladder. Broken rung."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   },
+   {
+    "cmd": "spawn",
+    "id": "varga",
+    "at": [
+     19,
+     6
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "varga",
+    "to": [
+     12,
+     6
+    ]
+   },
+   {
+    "cmd": "wait",
+    "ms": 1000
+   },
+   {
+    "cmd": "say",
+    "who": "varga",
+    "text": "Neither of you opened the envelope."
+   },
+   {
+    "cmd": "move",
+    "who": "varga",
+    "to": [
+     19,
+     6
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "varga"
+   },
+   {
+    "cmd": "emote",
+    "who": "dax",
+    "icon": "sweat"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     12,
+     3
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     9,
+     8
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     12,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Somebody died, or somebody told you something."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "A lantern, an open door, an arrow east, three strokes."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Three strokes means three turnings. It's a route sign. Ours."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Are you here as Ren or as a cadet?"
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "I don't know yet."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     2,
+     3
+    ],
+    "ms": 1500
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     7,
+     4
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     6,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "!"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     9,
+     5
+    ]
+   }
+  ],
+  "5": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "The old aqueduct. It runs under the whole east side."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "The Founders built their wall across it and never knew."
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     8,
+     3
+    ],
+    "ms": 2500
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "We call it the Underway."
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     12,
+     5
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "trrill?"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     11,
+     4
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     10,
+     5
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Strokes for turnings. A dot for water. A cross, collapsed."
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "This is smuggling."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Yes. It is. Now come and see what we buy with it."
+   }
+  ],
+  "7": [
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     15,
+     4
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     14,
+     5
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "crates",
+    "kind": "robot",
+    "at": [
+     16,
+     3
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Fever medicine. Inhalers. Clinic surplus."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "We swore we'd never lose anybody to a cough again."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ],
+  "8": [
+   {
+    "cmd": "face",
+    "who": "ren",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "wait",
+    "ms": 900
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "?"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "I won't ask you to lie. Your ears go red."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "If they ask you straight, tell them. If not, don't."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Please, Ren. Not for me. For the boxes."
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     14,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "pell",
+    "dir": "up"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "I won't tell. Unless they ask me straight."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "heart"
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     2,
+     4
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     3,
+     5
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ]
+ }
 }

@@ -1,40 +1,581 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "vel-arcadia/street", "time": "day", "weather": "clear", "caption": "Rest day · the bakery on the hill",
-     "cast": [{"id": "ren", "at": [6, 7], "face": "up"}, {"id": "pell", "at": [5, 8], "face": "up"}, {"id": "baker", "kind": "citizen", "at": [7, 5], "face": "down"}]},
-    {"from_p": 3, "location": "vel-arcadia/garden", "time": "day", "weather": "clear", "caption": "The Halden garden",
-     "cast": [{"id": "ren", "at": [3, 6], "face": "right"}, {"id": "pell", "at": [4, 7], "face": "right"}, {"id": "juno", "at": [6, 6], "face": "left"}]},
-    {"from_p": 5, "location": "vel-arcadia/home", "time": "dusk", "weather": "clear", "caption": "The long room with the painted ceiling",
-     "cast": [{"id": "ren", "at": [6, 6], "face": "right"}, {"id": "juno", "at": [8, 7], "face": "up"}, {"id": "dax", "at": [12, 6], "face": "left"}, {"id": "pell", "at": [5, 8], "face": "right"}]},
-    {"from_p": 8, "location": "vel-arcadia/garden", "time": "night", "weather": "clear", "caption": "The terrace, after dinner",
-     "cast": [{"id": "ren", "at": [8, 3], "face": "down"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "emote", "who": "ren", "icon": "..."}, {"cmd": "say", "who": "baker", "text": "Who is it for?"}, {"cmd": "say", "who": "ren", "text": "My sister. She is ten. She's angry with me."},
-          {"cmd": "say", "who": "baker", "text": "Ten and angry wants purple."}, {"cmd": "emote", "who": "baker", "icon": "heart"}, {"cmd": "emote", "who": "ren", "icon": "light"}],
-    "2": [{"cmd": "move", "who": "ren", "to": [18, 7], "async": true}, {"cmd": "move", "who": "pell", "to": [17, 8]}, {"cmd": "spawn", "id": "passerby", "kind": "citizen", "at": [12, 5], "face": "down"},
-          {"cmd": "emote", "who": "passerby", "icon": "heart"}, {"cmd": "face", "who": "ren", "dir": "up"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
-    "3": [{"cmd": "emote", "who": "juno", "icon": "!"}, {"cmd": "move", "who": "pell", "to": [5, 6]}, {"cmd": "say", "who": "pell", "text": "[beep?]"},
-          {"cmd": "say", "who": "juno", "text": "It talks!"}, {"cmd": "say", "who": "ren", "text": "It beeps."}, {"cmd": "say", "who": "juno", "text": "That IS talking."},
-          {"cmd": "move", "who": "juno", "to": [10, 5], "async": true}, {"cmd": "move", "who": "pell", "to": [10, 6]}, {"cmd": "say", "who": "pell", "text": "[beep-beep-boop]"}],
-    "4": [{"cmd": "spawn", "id": "dax", "at": [18, 8], "face": "left"}, {"cmd": "move", "who": "dax", "to": [13, 8]}, {"cmd": "say", "who": "dax", "text": "That thing was meant to be scrap."},
-          {"cmd": "say", "who": "ren", "text": "Most things are, eventually."}, {"cmd": "say", "who": "juno", "text": "Play or go away, Dax!"}, {"cmd": "move", "who": "pell", "to": [12, 7]}, {"cmd": "emote", "who": "dax", "icon": "..."}, {"cmd": "emote", "who": "pell", "icon": "music"}],
-    "5": [{"cmd": "spawn", "id": "aldric", "at": [17, 4], "face": "left"}, {"cmd": "move", "who": "aldric", "to": [10, 4]}, {"cmd": "emote", "who": "juno", "icon": "heart"},
-          {"cmd": "say", "who": "aldric", "text": "A whole debate over the colour of the trams!"}, {"cmd": "emote", "who": "dax", "icon": "music"}, {"cmd": "emote", "who": "ren", "icon": "..."}],
-    "6": [{"cmd": "say", "who": "aldric", "text": "Squad Nine. Both my boys together."}, {"cmd": "emote", "who": "juno", "icon": "!"}, {"cmd": "face", "who": "dax", "dir": "down"},
-          {"cmd": "emote", "who": "ren", "icon": "heart"}, {"cmd": "say", "who": "aldric", "text": "Dax, tell me about the maze."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
-    "7": [{"cmd": "move", "who": "juno", "to": [7, 7]}, {"cmd": "emote", "who": "juno", "icon": "heart"}, {"cmd": "move", "who": "aldric", "to": [14, 4], "face": "up"},
-          {"cmd": "move", "who": "pell", "to": [14, 6]}, {"cmd": "face", "who": "aldric", "dir": "down"}, {"cmd": "say", "who": "aldric", "text": "Your mother could make a dead machine sing."},
-          {"cmd": "move", "who": "aldric", "to": [19, 4]}, {"cmd": "despawn", "who": "aldric"}],
-    "8": [{"cmd": "spawn", "id": "aldric", "at": [0, 3], "face": "right"}, {"cmd": "move", "who": "aldric", "to": [10, 3], "face": "down"}, {"cmd": "spawn", "id": "kids", "kind": "child", "at": [16, 9], "face": "left"},
-          {"cmd": "emote", "who": "kids", "icon": "music"}, {"cmd": "say", "who": "aldric", "text": "Ilse Varga called on me. About the girl on the wall."},
-          {"cmd": "say", "who": "aldric", "text": "I told her you would not see the girl again."}, {"cmd": "emote", "who": "ren", "icon": "..."}],
-    "9": [{"cmd": "face", "who": "ren", "dir": "right"}, {"cmd": "say", "who": "ren", "text": "She's my friend. She was my mother's apprentice."}, {"cmd": "face", "who": "aldric", "dir": "left"},
-          {"cmd": "say", "who": "aldric", "text": "I know who your mother was. That is rather the point."}, {"cmd": "say", "who": "aldric", "text": "The machine does not care whose son you are."},
-          {"cmd": "say", "who": "aldric", "text": "Whose ward you are."}, {"cmd": "emote", "who": "ren", "icon": "sweat"}],
-    "10": [{"cmd": "face", "who": "aldric", "dir": "down"}, {"cmd": "say", "who": "aldric", "text": "Varga asked if your mother was ever with the Lantern."},
-           {"cmd": "spawn", "id": "night-drone", "kind": "drone", "at": [19, 6], "face": "left"}, {"cmd": "move", "who": "night-drone", "to": [0, 6], "async": true},
-           {"cmd": "say", "who": "aldric", "text": "I told her I did not know. Let it stay true."}, {"cmd": "move", "who": "aldric", "to": [0, 3]}, {"cmd": "despawn", "who": "aldric"},
-           {"cmd": "emote", "who": "ren", "icon": "?"}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "vel-arcadia/street",
+   "time": "day",
+   "weather": "clear",
+   "caption": "Rest day · the bakery on the hill",
+   "cast": [
+    {
+     "id": "ren",
+     "at": [
+      6,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      5,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "baker",
+     "kind": "citizen",
+     "at": [
+      7,
+      5
+     ],
+     "face": "down"
+    }
+   ]
+  },
+  {
+   "from_p": 3,
+   "location": "vel-arcadia/garden",
+   "time": "day",
+   "weather": "clear",
+   "caption": "The Halden garden",
+   "cast": [
+    {
+     "id": "ren",
+     "at": [
+      3,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      4,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "juno",
+     "at": [
+      6,
+      6
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 5,
+   "location": "vel-arcadia/home",
+   "time": "dusk",
+   "weather": "clear",
+   "caption": "The long room with the painted ceiling",
+   "cast": [
+    {
+     "id": "ren",
+     "at": [
+      6,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "juno",
+     "at": [
+      8,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "dax",
+     "at": [
+      12,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "pell",
+     "at": [
+      5,
+      8
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 8,
+   "location": "vel-arcadia/garden",
+   "time": "night",
+   "weather": "clear",
+   "caption": "The terrace, after dinner",
+   "cast": [
+    {
+     "id": "ren",
+     "at": [
+      8,
+      3
+     ],
+     "face": "down"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "baker",
+    "text": "Who is it for?"
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "My sister. She is ten. She's angry with me."
+   },
+   {
+    "cmd": "say",
+    "who": "baker",
+    "text": "Ten and angry wants purple."
+   },
+   {
+    "cmd": "emote",
+    "who": "baker",
+    "icon": "heart"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "light"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "move",
+    "who": "ren",
+    "to": [
+     18,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     17,
+     8
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "passerby",
+    "kind": "citizen",
+    "at": [
+     12,
+     5
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "passerby",
+    "icon": "heart"
+   },
+   {
+    "cmd": "face",
+    "who": "ren",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "emote",
+    "who": "juno",
+    "icon": "!"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     5,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep?"
+   },
+   {
+    "cmd": "say",
+    "who": "juno",
+    "text": "It talks!"
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "It beeps."
+   },
+   {
+    "cmd": "say",
+    "who": "juno",
+    "text": "That IS talking."
+   },
+   {
+    "cmd": "move",
+    "who": "juno",
+    "to": [
+     10,
+     5
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     10,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep-beep-boop"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "spawn",
+    "id": "dax",
+    "at": [
+     18,
+     8
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "dax",
+    "to": [
+     13,
+     8
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "dax",
+    "text": "That thing was meant to be scrap."
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "Most things are, eventually."
+   },
+   {
+    "cmd": "say",
+    "who": "juno",
+    "text": "Play or go away, Dax!"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     12,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "dax",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "music"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "spawn",
+    "id": "aldric",
+    "at": [
+     17,
+     4
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "aldric",
+    "to": [
+     10,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "juno",
+    "icon": "heart"
+   },
+   {
+    "cmd": "say",
+    "who": "aldric",
+    "text": "A whole debate over the colour of the trams!"
+   },
+   {
+    "cmd": "emote",
+    "who": "dax",
+    "icon": "music"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "say",
+    "who": "aldric",
+    "text": "Squad Nine. Both my boys together."
+   },
+   {
+    "cmd": "emote",
+    "who": "juno",
+    "icon": "!"
+   },
+   {
+    "cmd": "face",
+    "who": "dax",
+    "dir": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "heart"
+   },
+   {
+    "cmd": "say",
+    "who": "aldric",
+    "text": "Dax, tell me about the maze."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ],
+  "7": [
+   {
+    "cmd": "move",
+    "who": "juno",
+    "to": [
+     7,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "juno",
+    "icon": "heart"
+   },
+   {
+    "cmd": "move",
+    "who": "aldric",
+    "to": [
+     14,
+     4
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     14,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "aldric",
+    "dir": "down"
+   },
+   {
+    "cmd": "say",
+    "who": "aldric",
+    "text": "Your mother could make a dead machine sing."
+   },
+   {
+    "cmd": "move",
+    "who": "aldric",
+    "to": [
+     19,
+     4
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "aldric"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "spawn",
+    "id": "aldric",
+    "at": [
+     0,
+     3
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "aldric",
+    "to": [
+     10,
+     3
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "spawn",
+    "id": "kids",
+    "kind": "child",
+    "at": [
+     16,
+     9
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "kids",
+    "icon": "music"
+   },
+   {
+    "cmd": "say",
+    "who": "aldric",
+    "text": "Ilse Varga called on me. About the girl on the wall."
+   },
+   {
+    "cmd": "say",
+    "who": "aldric",
+    "text": "I told her you would not see the girl again."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "..."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "face",
+    "who": "ren",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "ren",
+    "text": "She's my friend. She was my mother's apprentice."
+   },
+   {
+    "cmd": "face",
+    "who": "aldric",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "aldric",
+    "text": "I know who your mother was. That is rather the point."
+   },
+   {
+    "cmd": "say",
+    "who": "aldric",
+    "text": "The machine does not care whose son you are."
+   },
+   {
+    "cmd": "say",
+    "who": "aldric",
+    "text": "Whose ward you are."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "sweat"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "face",
+    "who": "aldric",
+    "dir": "down"
+   },
+   {
+    "cmd": "say",
+    "who": "aldric",
+    "text": "Varga asked if your mother was ever with the Lantern."
+   },
+   {
+    "cmd": "spawn",
+    "id": "night-drone",
+    "kind": "drone",
+    "at": [
+     19,
+     6
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "night-drone",
+    "to": [
+     0,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "say",
+    "who": "aldric",
+    "text": "I told her I did not know. Let it stay true."
+   },
+   {
+    "cmd": "move",
+    "who": "aldric",
+    "to": [
+     0,
+     3
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "aldric"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren",
+    "icon": "?"
+   }
+  ]
+ }
 }

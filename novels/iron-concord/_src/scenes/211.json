@@ -107,7 +107,7 @@
    "location": "greywater/control",
    "time": "night",
    "weather": "rain",
-   "caption": "The tower room \u00b7 midnight",
+   "caption": "The tower room · midnight",
    "cast": [
     {
      "id": "ren-lantern",
@@ -242,7 +242,7 @@
    {
     "cmd": "say",
     "who": "pell",
-    "text": "[SQUEE!]"
+    "text": "SQUEE!"
    }
   ],
   "4": [
@@ -443,7 +443,7 @@
   "7": [
    {
     "cmd": "caption",
-    "text": "GREYWATER HOLDINGS: 48% \u2192 19%"
+    "text": "GREYWATER HOLDINGS: 48% → 19%"
    },
    {
     "cmd": "emote",

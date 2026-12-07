@@ -1,47 +1,623 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "ironmere/wasteland", "time": "night", "weather": "ash", "caption": "The slag hills outside Ironmere",
-     "cast": [{"id": "ren-lantern", "at": [1, 8], "face": "right"}]},
-    {"from_p": 4, "location": "ironmere/wall", "time": "night", "weather": "ash", "caption": "Ironmere · the Slag Gate barricade",
-     "cast": [{"id": "ren-lantern", "at": [10, 11], "face": "up"},
-              {"id": "sentry1", "kind": "rebel", "at": [8, 4], "face": "down"}, {"id": "sentry2", "kind": "rebel", "at": [11, 4], "face": "down"}]},
-    {"from_p": 9, "location": "ironmere/street", "time": "night", "weather": "ash", "caption": "Furnace Row, held by the Lantern",
-     "cast": [{"id": "ren-lantern", "at": [1, 7], "face": "right"}, {"id": "isla", "at": [1, 6], "face": "right"}, {"id": "gerd", "kind": "worker", "at": [0, 8], "face": "right"},
-              {"id": "pell", "at": [0, 7], "face": "right"},
-              {"id": "old-mech", "kind": "rebel-mech", "at": [13, 4], "face": "down"}, {"id": "welder", "kind": "worker", "at": [12, 5], "face": "up"}]},
-    {"from_p": 10, "location": "ironmere/foundry", "time": "night", "caption": "Number Four Foundry · the storeroom",
-     "cast": [{"id": "ren-lantern", "at": [9, 6], "face": "down"}, {"id": "pell", "at": [10, 7], "face": "left"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "wait", "ms": 500}, {"cmd": "move", "who": "ren-lantern", "to": [7, 8]}, {"cmd": "spawn", "id": "hill-drone", "kind": "drone", "at": [14, 3], "face": "left"},
-          {"cmd": "move", "who": "hill-drone", "to": [10, 3], "async": true}, {"cmd": "face", "who": "ren-lantern", "dir": "up"}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"},
-          {"cmd": "move", "who": "hill-drone", "to": [19, 3]}, {"cmd": "despawn", "who": "hill-drone"}, {"cmd": "say", "who": "ren-lantern", "text": "Quiet, Pell. Nearly there."}],
-    "2": [{"cmd": "fx", "type": "hologram", "at": [7, 7], "ms": 1500}, {"cmd": "emote", "who": "ren-lantern", "icon": "!"}, {"cmd": "wait", "ms": 600}],
-    "3": [{"cmd": "face", "who": "ren-lantern", "dir": "down"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "wait", "ms": 600},
-          {"cmd": "face", "who": "ren-lantern", "dir": "right"}, {"cmd": "move", "who": "ren-lantern", "to": [19, 8]}],
-    "4": [{"cmd": "move", "who": "ren-lantern", "to": [10, 8]}, {"cmd": "fx", "type": "flash", "at": [10, 4]}, {"cmd": "emote", "who": "sentry1", "icon": "!", "async": true},
-          {"cmd": "emote", "who": "sentry2", "icon": "!"}, {"cmd": "say", "who": "sentry1", "text": "Halt. Halt there. Say who you are."}],
-    "5": [{"cmd": "say", "who": "ren-lantern", "text": "Ren Halden. I am alone. I have something the Lantern needs."},
-          {"cmd": "emote", "who": "sentry2", "icon": "?"}, {"cmd": "say", "who": "sentry2", "text": "Halden. The Margin man."}, {"cmd": "say", "who": "sentry1", "text": "Tomas."}],
-    "6": [{"cmd": "spawn", "id": "guard1", "kind": "worker", "at": [9, 4], "face": "down"}, {"cmd": "spawn", "id": "guard2", "kind": "rebel", "at": [12, 4], "face": "down"},
-          {"cmd": "move", "who": "guard1", "to": [9, 7], "async": true}, {"cmd": "move", "who": "guard2", "to": [12, 7]},
-          {"cmd": "fx", "type": "sparks", "at": [10, 8]}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"},
-          {"cmd": "spawn", "id": "pell", "at": [10, 9], "face": "up"}, {"cmd": "move", "who": "pell", "to": [10, 7]}, {"cmd": "say", "who": "pell", "text": "[BEEP. BEEP. BEEP-BEEP.]"}],
-    "7": [{"cmd": "spawn", "id": "isla", "at": [10, 4], "face": "down"}, {"cmd": "say", "who": "isla", "text": "Wait."}, {"cmd": "move", "who": "isla", "to": [11, 6]},
-          {"cmd": "face", "who": "ren-lantern", "dir": "up"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "emote", "who": "isla", "icon": "..."}],
-    "8": [{"cmd": "say", "who": "isla", "text": "He walked in. Wardens do not walk in."}, {"cmd": "spawn", "id": "gerd", "kind": "worker", "at": [13, 4], "face": "down"},
-          {"cmd": "move", "who": "gerd", "to": [13, 6]}, {"cmd": "say", "who": "gerd", "text": "Tomas worked my line three summers. I say we shoot this one."},
-          {"cmd": "emote", "who": "guard1", "icon": "anger"}, {"cmd": "say", "who": "isla", "text": "Shoot him after we hear what he carries, Gerd."}],
-    "9": [{"cmd": "move", "who": "ren-lantern", "to": [9, 7], "async": true}, {"cmd": "move", "who": "isla", "to": [9, 6], "async": true}, {"cmd": "move", "who": "pell", "to": [8, 7], "async": true},
-          {"cmd": "move", "who": "gerd", "to": [8, 8]}, {"cmd": "fx", "type": "sparks", "at": [12, 4]}, {"cmd": "emote", "who": "welder", "icon": "anger"},
-          {"cmd": "say", "who": "isla", "text": "Half this street would kill you if I let them."}, {"cmd": "say", "who": "ren-lantern", "text": "I know. I came anyway."},
-          {"cmd": "say", "who": "isla", "text": "That's you wanting someone to decide for you again."}, {"cmd": "say", "who": "isla", "text": "Not tonight. Tonight you are a prisoner."}],
-    "10": [{"cmd": "emote", "who": "pell", "icon": "?"}, {"cmd": "move", "who": "ren-lantern", "to": [7, 6]}, {"cmd": "face", "who": "ren-lantern", "dir": "down"},
-           {"cmd": "emote", "who": "ren-lantern", "icon": "light"}, {"cmd": "wait", "ms": 700}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
-    "11": [{"cmd": "spawn", "id": "kade", "at": [16, 5], "face": "left"}, {"cmd": "spawn", "id": "raider", "kind": "rebel", "at": [17, 6], "face": "left"},
-           {"cmd": "move", "who": "kade", "to": [12, 5]}, {"cmd": "emote", "who": "ren-lantern", "icon": "!"},
-           {"cmd": "say", "who": "kade", "text": "The Warden who hunted me is in a cupboard in my city."}, {"cmd": "emote", "who": "raider", "icon": "music"},
-           {"cmd": "say", "who": "kade", "text": "We joined at the Furnace Gate weeks ago. Two hundred of my people."}, {"cmd": "say", "who": "kade", "text": "I have a long memory. And a vote."},
-           {"cmd": "emote", "who": "pell", "icon": "sweat"}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "ironmere/wasteland",
+   "time": "night",
+   "weather": "ash",
+   "caption": "The slag hills outside Ironmere",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      1,
+      8
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 4,
+   "location": "ironmere/wall",
+   "time": "night",
+   "weather": "ash",
+   "caption": "Ironmere · the Slag Gate barricade",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      10,
+      11
+     ],
+     "face": "up"
+    },
+    {
+     "id": "sentry1",
+     "kind": "rebel",
+     "at": [
+      8,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "sentry2",
+     "kind": "rebel",
+     "at": [
+      11,
+      4
+     ],
+     "face": "down"
+    }
+   ]
+  },
+  {
+   "from_p": 9,
+   "location": "ironmere/street",
+   "time": "night",
+   "weather": "ash",
+   "caption": "Furnace Row, held by the Lantern",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      1,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      1,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "gerd",
+     "kind": "worker",
+     "at": [
+      0,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      0,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "old-mech",
+     "kind": "rebel-mech",
+     "at": [
+      13,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "welder",
+     "kind": "worker",
+     "at": [
+      12,
+      5
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 10,
+   "location": "ironmere/foundry",
+   "time": "night",
+   "caption": "Number Four Foundry · the storeroom",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      9,
+      6
+     ],
+     "face": "down"
+    },
+    {
+     "id": "pell",
+     "at": [
+      10,
+      7
+     ],
+     "face": "left"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "wait",
+    "ms": 500
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     7,
+     8
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "hill-drone",
+    "kind": "drone",
+    "at": [
+     14,
+     3
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "hill-drone",
+    "to": [
+     10,
+     3
+    ],
+    "async": true
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "move",
+    "who": "hill-drone",
+    "to": [
+     19,
+     3
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "hill-drone"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Quiet, Pell. Nearly there."
+   }
+  ],
+  "2": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     7,
+     7
+    ],
+    "ms": 1500
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   },
+   {
+    "cmd": "wait",
+    "ms": 600
+   }
+  ],
+  "3": [
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "wait",
+    "ms": 600
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     19,
+     8
+    ]
+   }
+  ],
+  "4": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     10,
+     8
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     10,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "sentry1",
+    "icon": "!",
+    "async": true
+   },
+   {
+    "cmd": "emote",
+    "who": "sentry2",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "sentry1",
+    "text": "Halt. Halt there. Say who you are."
+   }
+  ],
+  "5": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Ren Halden. I am alone. I have something the Lantern needs."
+   },
+   {
+    "cmd": "emote",
+    "who": "sentry2",
+    "icon": "?"
+   },
+   {
+    "cmd": "say",
+    "who": "sentry2",
+    "text": "Halden. The Margin man."
+   },
+   {
+    "cmd": "say",
+    "who": "sentry1",
+    "text": "Tomas."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "spawn",
+    "id": "guard1",
+    "kind": "worker",
+    "at": [
+     9,
+     4
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "spawn",
+    "id": "guard2",
+    "kind": "rebel",
+    "at": [
+     12,
+     4
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "move",
+    "who": "guard1",
+    "to": [
+     9,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "guard2",
+    "to": [
+     12,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     10,
+     8
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "spawn",
+    "id": "pell",
+    "at": [
+     10,
+     9
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "BEEP. BEEP. BEEP-BEEP."
+   }
+  ],
+  "7": [
+   {
+    "cmd": "spawn",
+    "id": "isla",
+    "at": [
+     10,
+     4
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Wait."
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     11,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "..."
+   }
+  ],
+  "8": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "He walked in. Wardens do not walk in."
+   },
+   {
+    "cmd": "spawn",
+    "id": "gerd",
+    "kind": "worker",
+    "at": [
+     13,
+     4
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "move",
+    "who": "gerd",
+    "to": [
+     13,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "gerd",
+    "text": "Tomas worked my line three summers. I say we shoot this one."
+   },
+   {
+    "cmd": "emote",
+    "who": "guard1",
+    "icon": "anger"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Shoot him after we hear what he carries, Gerd."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     9,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     9,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     8,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "gerd",
+    "to": [
+     8,
+     8
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     12,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "welder",
+    "icon": "anger"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Half this street would kill you if I let them."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "I know. I came anyway."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "That's you wanting someone to decide for you again."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Not tonight. Tonight you are a prisoner."
+   }
+  ],
+  "10": [
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "?"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     7,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "light"
+   },
+   {
+    "cmd": "wait",
+    "ms": 700
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "11": [
+   {
+    "cmd": "spawn",
+    "id": "kade",
+    "at": [
+     16,
+     5
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "raider",
+    "kind": "rebel",
+    "at": [
+     17,
+     6
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "kade",
+    "to": [
+     12,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "The Warden who hunted me is in a cupboard in my city."
+   },
+   {
+    "cmd": "emote",
+    "who": "raider",
+    "icon": "music"
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "We joined at the Furnace Gate weeks ago. Two hundred of my people."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "I have a long memory. And a vote."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "sweat"
+   }
+  ]
+ }
 }

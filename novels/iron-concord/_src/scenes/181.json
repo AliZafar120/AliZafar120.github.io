@@ -1,53 +1,589 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "greywater/harbor", "time": "night", "weather": "fog", "caption": "Greywater · the eastern locks",
-     "cast": [{"id": "oduya", "kind": "worker", "at": [1, 8], "face": "right"}, {"id": "isla", "at": [2, 7], "face": "right"},
-              {"id": "ren-lantern", "at": [3, 8], "face": "right"}, {"id": "pell", "at": [4, 8], "face": "right"}]},
-    {"from_p": 3, "location": "greywater/street", "time": "night", "weather": "fog", "caption": "The Lowbridge quay",
-     "cast": [{"id": "ren-lantern", "at": [2, 7], "face": "right"}, {"id": "isla", "at": [1, 8], "face": "right"}, {"id": "pell", "at": [3, 8], "face": "right"},
-              {"id": "fenn", "kind": "elder", "at": [12, 7], "face": "left"}, {"id": "vol1", "kind": "rebel", "at": [13, 5], "face": "left"},
-              {"id": "vol2", "kind": "rebel", "at": [14, 9], "face": "left"}]},
-    {"from_p": 6, "location": "greywater/barracks", "time": "night", "weather": "fog", "caption": "Lowbridge Infirmary · the long ward",
-     "cast": [{"id": "ren-lantern", "at": [3, 7], "face": "right"}, {"id": "isla", "at": [4, 8], "face": "right"}, {"id": "pell", "at": [5, 8], "face": "right"},
-              {"id": "fenn", "kind": "elder", "at": [6, 6], "face": "right"},
-              {"id": "patient1", "kind": "citizen", "at": [9, 3], "face": "down"}, {"id": "patient2", "kind": "elder", "at": [12, 3], "face": "down"},
-              {"id": "patient3", "kind": "child", "at": [15, 3], "face": "down"}, {"id": "nurse", "kind": "citizen", "at": [17, 6], "face": "left"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "wait", "ms": 600}, {"cmd": "move", "who": "oduya", "to": [6, 8], "async": true}, {"cmd": "move", "who": "isla", "to": [7, 7], "async": true},
-          {"cmd": "move", "who": "ren-lantern", "to": [9, 8], "async": true}, {"cmd": "move", "who": "pell", "to": [10, 8]},
-          {"cmd": "emote", "who": "oduya", "icon": "..."}, {"cmd": "emote", "who": "pell", "icon": "zzz"}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}],
-    "2": [{"cmd": "fx", "type": "fire", "at": [14, 2], "ms": 6000}, {"cmd": "fx", "type": "fire", "at": [17, 2], "ms": 6000},
-          {"cmd": "face", "who": "ren-lantern", "dir": "up"}, {"cmd": "emote", "who": "ren-lantern", "icon": "?"},
-          {"cmd": "say", "who": "isla", "text": "They turned them off themselves. So the drones can't count heads."},
-          {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
-    "3": [{"cmd": "move", "who": "ren-lantern", "to": [9, 7], "async": true}, {"cmd": "move", "who": "isla", "to": [8, 8], "async": true}, {"cmd": "move", "who": "pell", "to": [9, 8]},
-          {"cmd": "say", "who": "fenn", "text": "Dr. Amara Fenwick. I sent for engineers. I did not send for him."},
-          {"cmd": "say", "who": "isla", "text": "You got both. You can hate him later. I do, most days."},
-          {"cmd": "emote", "who": "fenn", "icon": "..."}, {"cmd": "say", "who": "fenn", "text": "Come inside. Mind the steps."}],
-    "4": [{"cmd": "move", "who": "fenn", "to": [14, 7]}, {"cmd": "face", "who": "fenn", "dir": "left"},
-          {"cmd": "say", "who": "fenn", "text": "Forty-one patients dropped below two hundred. Destination, Hollowmarch."},
-          {"cmd": "emote", "who": "ren-lantern", "icon": "!"}, {"cmd": "say", "who": "fenn", "text": "Those notices did not read like a better bed."}],
-    "5": [{"cmd": "spawn", "id": "fisher", "kind": "citizen", "at": [17, 10], "face": "up"}, {"cmd": "face", "who": "ren-lantern", "dir": "right"},
-          {"cmd": "say", "who": "fenn", "text": "His wife is over there. His son is in my fever ward."},
-          {"cmd": "emote", "who": "fisher", "icon": "..."}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}],
-    "6": [{"cmd": "move", "who": "isla", "to": [9, 4]}, {"cmd": "emote", "who": "isla", "icon": "?"}, {"cmd": "move", "who": "pell", "to": [10, 4]},
-          {"cmd": "say", "who": "pell", "text": "[beep. beep-beep.]"},
-          {"cmd": "say", "who": "isla", "text": "Every one of them talks home. Concord runs the doses, the air."},
-          {"cmd": "say", "who": "isla", "text": "It could switch off this whole room from Vel Arcadia."}],
-    "7": [{"cmd": "say", "who": "fenn", "text": "Six weeks. It hasn't touched a single bed."}, {"cmd": "move", "who": "ren-lantern", "to": [14, 7]},
-          {"cmd": "face", "who": "ren-lantern", "dir": "left"}, {"cmd": "say", "who": "ren-lantern", "text": "It's waiting for a reason it can say out loud."},
-          {"cmd": "emote", "who": "fenn", "icon": "..."}],
-    "8": [{"cmd": "move", "who": "ren-lantern", "to": [15, 4]}, {"cmd": "face", "who": "ren-lantern", "dir": "up"},
-          {"cmd": "spawn", "id": "guard1", "kind": "rebel", "at": [2, 10], "face": "right"}, {"cmd": "spawn", "id": "guard2", "kind": "rebel", "at": [4, 10], "face": "right"},
-          {"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "fx", "type": "flash", "at": [10, 2]}],
-    "9": [{"cmd": "fx", "type": "hologram", "at": [10, 2], "ms": 7000}, {"cmd": "emote", "who": "patient1", "icon": "!", "async": true},
-          {"cmd": "emote", "who": "patient2", "icon": "!", "async": true}, {"cmd": "emote", "who": "nurse", "icon": "!"}],
-    "10": [{"cmd": "spawn", "id": "concord", "at": [10, 4], "fx": "hologram"},
-           {"cmd": "say", "who": "concord", "text": "Care will be withdrawn from any ward that shelters them."},
-           {"cmd": "say", "who": "concord", "text": "No one will be refused. No one is being punished."}, {"cmd": "despawn", "who": "concord"},
-           {"cmd": "emote", "who": "patient2", "icon": "sweat"}, {"cmd": "move", "who": "fenn", "to": [13, 7]},
-           {"cmd": "say", "who": "fenn", "text": "Then you will have to leave, or my patients will."},
-           {"cmd": "face", "who": "ren-lantern", "dir": "down"}, {"cmd": "emote", "who": "ren-lantern", "icon": "!"}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "greywater/harbor",
+   "time": "night",
+   "weather": "fog",
+   "caption": "Greywater · the eastern locks",
+   "cast": [
+    {
+     "id": "oduya",
+     "kind": "worker",
+     "at": [
+      1,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      2,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "ren-lantern",
+     "at": [
+      3,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      4,
+      8
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 3,
+   "location": "greywater/street",
+   "time": "night",
+   "weather": "fog",
+   "caption": "The Lowbridge quay",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      2,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      1,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      3,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "fenn",
+     "kind": "elder",
+     "at": [
+      12,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "vol1",
+     "kind": "rebel",
+     "at": [
+      13,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "vol2",
+     "kind": "rebel",
+     "at": [
+      14,
+      9
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 6,
+   "location": "greywater/barracks",
+   "time": "night",
+   "weather": "fog",
+   "caption": "Lowbridge Infirmary · the long ward",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      3,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      4,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      5,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "fenn",
+     "kind": "elder",
+     "at": [
+      6,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "patient1",
+     "kind": "citizen",
+     "at": [
+      9,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "patient2",
+     "kind": "elder",
+     "at": [
+      12,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "patient3",
+     "kind": "child",
+     "at": [
+      15,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "nurse",
+     "kind": "citizen",
+     "at": [
+      17,
+      6
+     ],
+     "face": "left"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "wait",
+    "ms": 600
+   },
+   {
+    "cmd": "move",
+    "who": "oduya",
+    "to": [
+     6,
+     8
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     7,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     9,
+     8
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     10,
+     8
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "oduya",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     14,
+     2
+    ],
+    "ms": 6000
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     17,
+     2
+    ],
+    "ms": 6000
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "?"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "They turned them off themselves. So the drones can't count heads."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     9,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     8,
+     8
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     9,
+     8
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "fenn",
+    "text": "Dr. Amara Fenwick. I sent for engineers. I did not send for him."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "You got both. You can hate him later. I do, most days."
+   },
+   {
+    "cmd": "emote",
+    "who": "fenn",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "fenn",
+    "text": "Come inside. Mind the steps."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "move",
+    "who": "fenn",
+    "to": [
+     14,
+     7
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "fenn",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "fenn",
+    "text": "Forty-one patients dropped below two hundred. Destination, Hollowmarch."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "fenn",
+    "text": "Those notices did not read like a better bed."
+   }
+  ],
+  "5": [
+   {
+    "cmd": "spawn",
+    "id": "fisher",
+    "kind": "citizen",
+    "at": [
+     17,
+     10
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "fenn",
+    "text": "His wife is over there. His son is in my fever ward."
+   },
+   {
+    "cmd": "emote",
+    "who": "fisher",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     9,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "?"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     10,
+     4
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep. beep-beep."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Every one of them talks home. Concord runs the doses, the air."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "It could switch off this whole room from Vel Arcadia."
+   }
+  ],
+  "7": [
+   {
+    "cmd": "say",
+    "who": "fenn",
+    "text": "Six weeks. It hasn't touched a single bed."
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     14,
+     7
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It's waiting for a reason it can say out loud."
+   },
+   {
+    "cmd": "emote",
+    "who": "fenn",
+    "icon": "..."
+   }
+  ],
+  "8": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     15,
+     4
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "spawn",
+    "id": "guard1",
+    "kind": "rebel",
+    "at": [
+     2,
+     10
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "spawn",
+    "id": "guard2",
+    "kind": "rebel",
+    "at": [
+     4,
+     10
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     10,
+     2
+    ]
+   }
+  ],
+  "9": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     10,
+     2
+    ],
+    "ms": 7000
+   },
+   {
+    "cmd": "emote",
+    "who": "patient1",
+    "icon": "!",
+    "async": true
+   },
+   {
+    "cmd": "emote",
+    "who": "patient2",
+    "icon": "!",
+    "async": true
+   },
+   {
+    "cmd": "emote",
+    "who": "nurse",
+    "icon": "!"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "spawn",
+    "id": "concord",
+    "at": [
+     10,
+     4
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Care will be withdrawn from any ward that shelters them."
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "No one will be refused. No one is being punished."
+   },
+   {
+    "cmd": "despawn",
+    "who": "concord"
+   },
+   {
+    "cmd": "emote",
+    "who": "patient2",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "move",
+    "who": "fenn",
+    "to": [
+     13,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "fenn",
+    "text": "Then you will have to leave, or my patients will."
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ]
+ }
 }

@@ -5,7 +5,7 @@
    "location": "greywater/control",
    "time": "day",
    "weather": "fog",
-   "caption": "Greywater General \u00b7 the basement workshop",
+   "caption": "Greywater General · the basement workshop",
    "cast": [
     {
      "id": "ren",
@@ -285,7 +285,7 @@
    {
     "cmd": "say",
     "who": "pell",
-    "text": "[beep?]"
+    "text": "beep?"
    },
    {
     "cmd": "emote",
@@ -421,7 +421,7 @@
    {
     "cmd": "say",
     "who": "pell",
-    "text": "[beep-beep!]"
+    "text": "beep-beep!"
    },
    {
     "cmd": "move",
@@ -439,12 +439,12 @@
    {
     "cmd": "say",
     "who": "pell",
-    "text": "[watching]"
+    "text": "watching"
    },
    {
     "cmd": "say",
     "who": "pell",
-    "text": "[old friend]"
+    "text": "old friend"
    },
    {
     "cmd": "say",

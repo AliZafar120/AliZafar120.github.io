@@ -72,7 +72,7 @@ The story follows **Ren Halden**, the unacknowledged son of a Founder family, wh
 | `noor` | **Noor Sayed** | Ironmere union organiser, later the Lantern's political voice and first chair of the post-Concord Assembly. |
 | `old-crane` | **Old Crane** | Fringe elder, ex-Free Lantern veteran, keeper of songs. Knew Ren's mother. Dies in arc 2's raid. |
 | `osric` | **Councillor Lys Osric** | Smooth Council politician who manipulates both sides. Wants a Concord that obeys her. Late-game schemer. |
-| `pell` | **Pell** | A small maintenance robot Ren repairs in chapter 2; becomes his companion. Speaks in beeps rendered as short bracketed text: [beep-beep?]. Has a fragment of old Concord code. |
+| `pell` | **Pell** | A small maintenance robot Ren repairs in chapter 2; becomes his companion. Speaks in beeps rendered in italics: *beep-beep?* Has a fragment of old Concord code. |
 | `concord` | **Concord** | The AI. Presence sprite. |
 | `kade` | **Kade Mercer** | Unbound raider chief. Brutal, charismatic. A warning of what the revolt can become; rules a city in arc 8. |
 | `juno` | **Juno Halden** | Ren's little half-sister (10 at start). The heart of the Halden house. In arc 8 she is the 17-year-old cadet of the mirror ending. |

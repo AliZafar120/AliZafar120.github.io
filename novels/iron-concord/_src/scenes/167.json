@@ -1,46 +1,672 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "ironmere/street", "time": "night", "weather": "ash", "caption": "The south end of Furnace Row",
-     "cast": [{"id": "ren-lantern", "at": [3, 9], "face": "right"}, {"id": "pell", "at": [4, 10], "face": "right"}, {"id": "tib", "kind": "child", "at": [2, 10], "face": "right"},
-              {"id": "frame1", "kind": "concord-mech", "at": [16, 6], "face": "left"}, {"id": "frame2", "kind": "concord-mech", "at": [18, 8], "face": "left"},
-              {"id": "drone-x", "kind": "war-drone", "at": [14, 3], "face": "left"}]},
-    {"from_p": 8, "location": "ironmere/street", "time": "dawn", "weather": "ash", "caption": "Furnace Row at sunrise",
-     "cast": [{"id": "ren-lantern", "at": [6, 7], "face": "right"}, {"id": "pell", "at": [5, 8], "face": "right"},
-              {"id": "isla", "at": [9, 5], "face": "down"}, {"id": "cinder", "kind": "rebel-mech", "at": [10, 4], "face": "down"},
-              {"id": "cheer1", "kind": "worker", "at": [3, 9], "face": "right"}, {"id": "cheer2", "kind": "rebel", "at": [12, 9], "face": "left"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "say", "who": "ren-lantern", "text": "Isla, bring Cinder to the bend. Don't come round till I say."},
-          {"cmd": "say", "who": "ren-lantern", "text": "Number Four: open the main steam lines. All of it. Now."}, {"cmd": "emote", "who": "tib", "icon": "?"},
-          {"cmd": "move", "who": "frame1", "to": [14, 6], "async": true}, {"cmd": "move", "who": "frame2", "to": [17, 8]}],
-    "2": [{"cmd": "shake", "power": 2}, {"cmd": "fx", "type": "smoke", "at": [8, 7], "big": true}, {"cmd": "weather", "type": "fog"},
-          {"cmd": "fx", "type": "smoke", "at": [14, 7], "big": true}, {"cmd": "emote", "who": "drone-x", "icon": "?"}, {"cmd": "move", "who": "drone-x", "to": [11, 2]},
-          {"cmd": "emote", "who": "frame1", "icon": "?"}],
-    "3": [{"cmd": "say", "who": "ren-lantern", "text": "What is your name?"}, {"cmd": "say", "who": "tib", "text": "Tib."},
-          {"cmd": "spawn", "id": "enf-col", "kind": "enforcer", "at": [19, 6], "face": "left"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."},
-          {"cmd": "fx", "type": "explosion", "at": [19, 6], "big": true}, {"cmd": "despawn", "who": "enf-col", "fx": "explode"}, {"cmd": "shake", "power": 4}, {"cmd": "fx", "type": "smoke", "at": [18, 5]}],
-    "4": [{"cmd": "say", "who": "ren-lantern", "text": "Isla. Come round the bend."}, {"cmd": "spawn", "id": "cinder", "kind": "rebel-mech", "at": [0, 5], "face": "right"},
-          {"cmd": "spawn", "id": "isla", "at": [0, 4], "face": "right"}, {"cmd": "move", "who": "cinder", "to": [6, 5], "async": true}, {"cmd": "move", "who": "isla", "to": [6, 4]},
-          {"cmd": "shake", "power": 2}],
-    "5": [{"cmd": "say", "who": "isla", "text": "I can't see a thing."}, {"cmd": "say", "who": "ren-lantern", "text": "Neither can they. But Pell can hear them."},
-          {"cmd": "say", "who": "pell", "text": "[beep. beep-beep. beep.]"}, {"cmd": "fx", "type": "laser", "at": [14, 6], "to": [6, 3]}, {"cmd": "fx", "type": "explosion", "at": [6, 2]},
-          {"cmd": "say", "who": "ren-lantern", "text": "It's guessing. Step right, then go straight in."}],
-    "6": [{"cmd": "move", "who": "cinder", "to": [6, 7], "async": true}, {"cmd": "move", "who": "isla", "to": [6, 6]}, {"cmd": "fx", "type": "laser", "at": [14, 6], "to": [6, 5]},
-          {"cmd": "move", "who": "cinder", "to": [13, 7]}, {"cmd": "shake", "power": 3}, {"cmd": "fx", "type": "sparks", "at": [14, 6]},
-          {"cmd": "fx", "type": "gunfire", "at": [13, 7], "to": [14, 6]}, {"cmd": "despawn", "who": "frame1", "fx": "explode"}, {"cmd": "fx", "type": "fire", "at": [14, 6], "persist": true}],
-    "7": [{"cmd": "fx", "type": "laser", "at": [17, 8], "to": [4, 9]}, {"cmd": "fx", "type": "explosion", "at": [4, 9]}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"},
-          {"cmd": "move", "who": "frame2", "to": [8, 8]}, {"cmd": "spawn", "id": "bellwether", "kind": "rebel-mech", "at": [0, 8], "face": "right"},
-          {"cmd": "move", "who": "bellwether", "to": [7, 8]}, {"cmd": "fx", "type": "gunfire", "at": [13, 7], "to": [8, 8]},
-          {"cmd": "despawn", "who": "frame2", "fx": "explode"}, {"cmd": "shake", "power": 4}],
-    "8": [{"cmd": "fx", "type": "smoke", "at": [15, 4]}, {"cmd": "fx", "type": "hologram", "at": [6, 6], "ms": 2500}, {"cmd": "caption", "text": "Remaining components: referred to Civic Council"},
-          {"cmd": "emote", "who": "cheer1", "icon": "music", "async": true}, {"cmd": "emote", "who": "cheer2", "icon": "music"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
-    "9": [{"cmd": "spawn", "id": "kade", "at": [19, 7], "face": "left"}, {"cmd": "spawn", "id": "crawler", "kind": "robot", "at": [19, 8], "face": "left"},
-          {"cmd": "move", "who": "kade", "to": [13, 7], "async": true}, {"cmd": "move", "who": "crawler", "to": [14, 8]},
-          {"cmd": "say", "who": "kade", "text": "You see? It kept."}, {"cmd": "move", "who": "isla", "to": [11, 6]}, {"cmd": "face", "who": "isla", "dir": "right"},
-          {"cmd": "emote", "who": "isla", "icon": "anger"}, {"cmd": "emote", "who": "kade", "icon": "sweat"}],
-    "10": [{"cmd": "spawn", "id": "pim", "kind": "warden", "at": [0, 9], "face": "right"}, {"cmd": "spawn", "id": "pw2", "kind": "warden", "at": [0, 10], "face": "right"},
-           {"cmd": "move", "who": "pim", "to": [5, 9]}, {"cmd": "say", "who": "pim", "text": "Halden? Senior Warden Halden? Sir?"}, {"cmd": "face", "who": "ren-lantern", "dir": "down"},
-           {"cmd": "spawn", "id": "noor", "at": [8, 11], "face": "up"}, {"cmd": "move", "who": "kade", "to": [7, 9]},
-           {"cmd": "say", "who": "kade", "text": "These twelve are ours, I think. I would like to take them now."}, {"cmd": "emote", "who": "pim", "icon": "sweat"}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "ironmere/street",
+   "time": "night",
+   "weather": "ash",
+   "caption": "The south end of Furnace Row",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      3,
+      9
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      4,
+      10
+     ],
+     "face": "right"
+    },
+    {
+     "id": "tib",
+     "kind": "child",
+     "at": [
+      2,
+      10
+     ],
+     "face": "right"
+    },
+    {
+     "id": "frame1",
+     "kind": "concord-mech",
+     "at": [
+      16,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "frame2",
+     "kind": "concord-mech",
+     "at": [
+      18,
+      8
+     ],
+     "face": "left"
+    },
+    {
+     "id": "drone-x",
+     "kind": "war-drone",
+     "at": [
+      14,
+      3
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 8,
+   "location": "ironmere/street",
+   "time": "dawn",
+   "weather": "ash",
+   "caption": "Furnace Row at sunrise",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      6,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      5,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      9,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "cinder",
+     "kind": "rebel-mech",
+     "at": [
+      10,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "cheer1",
+     "kind": "worker",
+     "at": [
+      3,
+      9
+     ],
+     "face": "right"
+    },
+    {
+     "id": "cheer2",
+     "kind": "rebel",
+     "at": [
+      12,
+      9
+     ],
+     "face": "left"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Isla, bring Cinder to the bend. Don't come round till I say."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Number Four: open the main steam lines. All of it. Now."
+   },
+   {
+    "cmd": "emote",
+    "who": "tib",
+    "icon": "?"
+   },
+   {
+    "cmd": "move",
+    "who": "frame1",
+    "to": [
+     14,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "frame2",
+    "to": [
+     17,
+     8
+    ]
+   }
+  ],
+  "2": [
+   {
+    "cmd": "shake",
+    "power": 2
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     8,
+     7
+    ],
+    "big": true
+   },
+   {
+    "cmd": "weather",
+    "type": "fog"
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     14,
+     7
+    ],
+    "big": true
+   },
+   {
+    "cmd": "emote",
+    "who": "drone-x",
+    "icon": "?"
+   },
+   {
+    "cmd": "move",
+    "who": "drone-x",
+    "to": [
+     11,
+     2
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "frame1",
+    "icon": "?"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "What is your name?"
+   },
+   {
+    "cmd": "say",
+    "who": "tib",
+    "text": "Tib."
+   },
+   {
+    "cmd": "spawn",
+    "id": "enf-col",
+    "kind": "enforcer",
+    "at": [
+     19,
+     6
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     19,
+     6
+    ],
+    "big": true
+   },
+   {
+    "cmd": "despawn",
+    "who": "enf-col",
+    "fx": "explode"
+   },
+   {
+    "cmd": "shake",
+    "power": 4
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     18,
+     5
+    ]
+   }
+  ],
+  "4": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Isla. Come round the bend."
+   },
+   {
+    "cmd": "spawn",
+    "id": "cinder",
+    "kind": "rebel-mech",
+    "at": [
+     0,
+     5
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "spawn",
+    "id": "isla",
+    "at": [
+     0,
+     4
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "cinder",
+    "to": [
+     6,
+     5
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     6,
+     4
+    ]
+   },
+   {
+    "cmd": "shake",
+    "power": 2
+   }
+  ],
+  "5": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "I can't see a thing."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Neither can they. But Pell can hear them."
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep. beep-beep. beep."
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     14,
+     6
+    ],
+    "to": [
+     6,
+     3
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     6,
+     2
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It's guessing. Step right, then go straight in."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "move",
+    "who": "cinder",
+    "to": [
+     6,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     6,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     14,
+     6
+    ],
+    "to": [
+     6,
+     5
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "cinder",
+    "to": [
+     13,
+     7
+    ]
+   },
+   {
+    "cmd": "shake",
+    "power": 3
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     14,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     13,
+     7
+    ],
+    "to": [
+     14,
+     6
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "frame1",
+    "fx": "explode"
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     14,
+     6
+    ],
+    "persist": true
+   }
+  ],
+  "7": [
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     17,
+     8
+    ],
+    "to": [
+     4,
+     9
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     4,
+     9
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "move",
+    "who": "frame2",
+    "to": [
+     8,
+     8
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "bellwether",
+    "kind": "rebel-mech",
+    "at": [
+     0,
+     8
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "bellwether",
+    "to": [
+     7,
+     8
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     13,
+     7
+    ],
+    "to": [
+     8,
+     8
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "frame2",
+    "fx": "explode"
+   },
+   {
+    "cmd": "shake",
+    "power": 4
+   }
+  ],
+  "8": [
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     15,
+     4
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     6,
+     6
+    ],
+    "ms": 2500
+   },
+   {
+    "cmd": "caption",
+    "text": "Remaining components: referred to Civic Council"
+   },
+   {
+    "cmd": "emote",
+    "who": "cheer1",
+    "icon": "music",
+    "async": true
+   },
+   {
+    "cmd": "emote",
+    "who": "cheer2",
+    "icon": "music"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "spawn",
+    "id": "kade",
+    "at": [
+     19,
+     7
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "crawler",
+    "kind": "robot",
+    "at": [
+     19,
+     8
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "kade",
+    "to": [
+     13,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "crawler",
+    "to": [
+     14,
+     8
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "You see? It kept."
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     11,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "anger"
+   },
+   {
+    "cmd": "emote",
+    "who": "kade",
+    "icon": "sweat"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "spawn",
+    "id": "pim",
+    "kind": "warden",
+    "at": [
+     0,
+     9
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "spawn",
+    "id": "pw2",
+    "kind": "warden",
+    "at": [
+     0,
+     10
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "pim",
+    "to": [
+     5,
+     9
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "pim",
+    "text": "Halden? Senior Warden Halden? Sir?"
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "down"
+   },
+   {
+    "cmd": "spawn",
+    "id": "noor",
+    "at": [
+     8,
+     11
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "kade",
+    "to": [
+     7,
+     9
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "These twelve are ours, I think. I would like to take them now."
+   },
+   {
+    "cmd": "emote",
+    "who": "pim",
+    "icon": "sweat"
+   }
+  ]
+ }
 }

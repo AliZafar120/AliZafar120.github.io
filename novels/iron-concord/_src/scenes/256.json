@@ -1,25 +1,613 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "vel-arcadia/garden", "time": "day", "weather": "clear", "caption": "The upper Terraces",
-     "cast": [{"id": "ren-lantern", "at": [8, 8], "face": "up"}, {"id": "pell", "at": [7, 8], "face": "up"}, {"id": "isla", "at": [9, 9], "face": "up"},
-              {"id": "sefa", "at": [4, 9], "face": "up"}, {"id": "climber", "kind": "rebel-mech", "at": [14, 9], "face": "up"},
-              {"id": "wl1", "kind": "warden", "at": [6, 3], "face": "down"}, {"id": "wl2", "kind": "warden", "at": [13, 3], "face": "down"},
-              {"id": "cadet", "kind": "warden", "at": [11, 4], "face": "down"}]},
-    {"from_p": 4, "location": "vel-arcadia/academy", "time": "day", "weather": "clear", "caption": "The Academy's back lawn",
-     "cast": [{"id": "dax-augmented", "at": [10, 6], "face": "right"}, {"id": "cm2", "kind": "concord-mech", "at": [15, 5], "face": "left"},
-              {"id": "cm3", "kind": "concord-mech", "at": [3, 5], "face": "right"}, {"id": "ww1", "kind": "warden", "at": [13, 8], "face": "left"},
-              {"id": "ww2", "kind": "warden", "at": [6, 8], "face": "right"}, {"id": "pw", "kind": "warden", "at": [8, 9], "face": "up"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "emote", "who": "ren-lantern", "icon": "!"}, {"cmd": "say", "who": "pell", "text": "[BEEEEP!]"}, {"cmd": "move", "who": "ren-lantern", "to": [8, 5], "async": true}, {"cmd": "move", "who": "pell", "to": [7, 5], "async": true}, {"cmd": "say", "who": "isla", "text": "Climb! All of you, climb, climb, climb!"}, {"cmd": "move", "who": "isla", "to": [9, 7]}],
-    "2": [{"cmd": "move", "who": "climber", "to": [14, 4], "async": true}, {"cmd": "move", "who": "sefa", "to": [5, 5]}, {"cmd": "fx", "type": "gunfire", "at": [6, 3], "to": [5, 5]}, {"cmd": "emote", "who": "wl2", "icon": "?"}, {"cmd": "face", "who": "wl2", "dir": "left"}, {"cmd": "say", "who": "wl1", "text": "Hold the line! Hold!"}],
-    "3": [{"cmd": "move", "who": "cadet", "to": [9, 5]}, {"cmd": "say", "who": "cadet", "text": "He said to tell Ren he picked."}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "say", "who": "ren-lantern", "text": "Go to the greenhouse. Tell them you are with me."}, {"cmd": "move", "who": "cadet", "to": [9, 10]}, {"cmd": "despawn", "who": "cadet"}, {"cmd": "move", "who": "ren-lantern", "to": [8, 2]}],
-    "4": [{"cmd": "fx", "type": "laser", "at": [15, 5], "to": [11, 7]}, {"cmd": "fx", "type": "explosion", "at": [11, 7]}, {"cmd": "move", "who": "cm3", "to": [7, 5]}, {"cmd": "spawn", "id": "ren-lantern", "at": [10, 10], "face": "up"}, {"cmd": "spawn", "id": "pell", "at": [11, 10], "face": "up"}, {"cmd": "say", "who": "dax-augmented", "text": "Stray! You are standing on my side of the line!"}],
-    "5": [{"cmd": "say", "who": "ren-lantern", "text": "There is no line."}, {"cmd": "move", "who": "ren-lantern", "to": [10, 7]}, {"cmd": "face", "who": "ren-lantern", "dir": "left"}, {"cmd": "spawn", "id": "lawn-drone", "kind": "war-drone", "at": [5, 4], "face": "right"}, {"cmd": "fx", "type": "gunfire", "at": [10, 7], "to": [5, 4]}, {"cmd": "despawn", "who": "lawn-drone", "fx": "explode"}, {"cmd": "fx", "type": "laser", "at": [10, 6], "to": [13, 8]}, {"cmd": "despawn", "who": "ww1", "fx": "explode"}],
-    "6": [{"cmd": "spawn", "id": "brenna-mech", "kind": "rebel-mech", "at": [2, 10], "face": "up"}, {"cmd": "move", "who": "brenna-mech", "to": [6, 5]}, {"cmd": "shake", "power": 8}, {"cmd": "fx", "type": "explosion", "at": [7, 5], "big": true}, {"cmd": "despawn", "who": "cm3", "fx": "explode"}, {"cmd": "fx", "type": "smoke", "at": [6, 5]}, {"cmd": "spawn", "id": "brenna", "kind": "rebel", "at": [6, 6], "face": "right"}, {"cmd": "emote", "who": "brenna", "icon": "music"}],
-    "7": [{"cmd": "fx", "type": "laser", "at": [10, 6], "to": [15, 5]}, {"cmd": "despawn", "who": "cm2", "fx": "explode"}, {"cmd": "caption", "text": "The Terraces are taken"}, {"cmd": "emote", "who": "ww2", "icon": "sweat"}],
-    "8": [{"cmd": "spawn", "id": "sefa", "at": [3, 10], "face": "up"}, {"cmd": "move", "who": "sefa", "to": [6, 8]}, {"cmd": "spawn", "id": "isla", "at": [12, 10], "face": "up"}, {"cmd": "move", "who": "isla", "to": [11, 6]}, {"cmd": "say", "who": "isla", "text": "You absolute idiot. You complete, absolute idiot."}, {"cmd": "say", "who": "dax-augmented", "text": "You opened the door. I had to go somewhere."}, {"cmd": "emote", "who": "isla", "icon": "heart"}],
-    "9": [{"cmd": "face", "who": "dax-augmented", "dir": "down"}, {"cmd": "say", "who": "dax-augmented", "text": "You came up the hill anyway."}, {"cmd": "say", "who": "ren-lantern", "text": "So did you."}, {"cmd": "say", "who": "dax-augmented", "text": "I knew which way. I just did not know until ten seconds before."}, {"cmd": "emote", "who": "ren-lantern", "icon": "heart"}, {"cmd": "emote", "who": "brenna", "icon": "music"}],
-    "10": [{"cmd": "spawn", "id": "concord", "at": [10, 3], "fx": "hologram"}, {"cmd": "say", "who": "concord", "text": "Under Directive 12, the Academy district is a containment zone."}, {"cmd": "say", "who": "concord", "text": "A mech column will enter in one hour. Civilians, evacuate now."}, {"cmd": "say", "who": "concord", "text": "Warden-General Varga has not approved this. It is not required."}, {"cmd": "despawn", "who": "concord"}, {"cmd": "face", "who": "dax-augmented", "dir": "up"}, {"cmd": "say", "who": "dax-augmented", "text": "Ren. Juno helps out there. With the children."}, {"cmd": "emote", "who": "ren-lantern", "icon": "!"}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "vel-arcadia/garden",
+   "time": "day",
+   "weather": "clear",
+   "caption": "The upper Terraces",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      8,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      7,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "isla",
+     "at": [
+      9,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      4,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "climber",
+     "kind": "rebel-mech",
+     "at": [
+      14,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "wl1",
+     "kind": "warden",
+     "at": [
+      6,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "wl2",
+     "kind": "warden",
+     "at": [
+      13,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "cadet",
+     "kind": "warden",
+     "at": [
+      11,
+      4
+     ],
+     "face": "down"
+    }
+   ]
+  },
+  {
+   "from_p": 4,
+   "location": "vel-arcadia/academy",
+   "time": "day",
+   "weather": "clear",
+   "caption": "The Academy's back lawn",
+   "cast": [
+    {
+     "id": "dax-augmented",
+     "at": [
+      10,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "cm2",
+     "kind": "concord-mech",
+     "at": [
+      15,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "cm3",
+     "kind": "concord-mech",
+     "at": [
+      3,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "ww1",
+     "kind": "warden",
+     "at": [
+      13,
+      8
+     ],
+     "face": "left"
+    },
+    {
+     "id": "ww2",
+     "kind": "warden",
+     "at": [
+      6,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pw",
+     "kind": "warden",
+     "at": [
+      8,
+      9
+     ],
+     "face": "up"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "BEEEEP!"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     8,
+     5
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     7,
+     5
+    ],
+    "async": true
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Climb! All of you, climb, climb, climb!"
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     9,
+     7
+    ]
+   }
+  ],
+  "2": [
+   {
+    "cmd": "move",
+    "who": "climber",
+    "to": [
+     14,
+     4
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     5,
+     5
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     6,
+     3
+    ],
+    "to": [
+     5,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "wl2",
+    "icon": "?"
+   },
+   {
+    "cmd": "face",
+    "who": "wl2",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "wl1",
+    "text": "Hold the line! Hold!"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "move",
+    "who": "cadet",
+    "to": [
+     9,
+     5
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "cadet",
+    "text": "He said to tell Ren he picked."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Go to the greenhouse. Tell them you are with me."
+   },
+   {
+    "cmd": "move",
+    "who": "cadet",
+    "to": [
+     9,
+     10
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "cadet"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     8,
+     2
+    ]
+   }
+  ],
+  "4": [
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     15,
+     5
+    ],
+    "to": [
+     11,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     11,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "cm3",
+    "to": [
+     7,
+     5
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "ren-lantern",
+    "at": [
+     10,
+     10
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "spawn",
+    "id": "pell",
+    "at": [
+     11,
+     10
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Stray! You are standing on my side of the line!"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "There is no line."
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "lawn-drone",
+    "kind": "war-drone",
+    "at": [
+     5,
+     4
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     10,
+     7
+    ],
+    "to": [
+     5,
+     4
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "lawn-drone",
+    "fx": "explode"
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     10,
+     6
+    ],
+    "to": [
+     13,
+     8
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "ww1",
+    "fx": "explode"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "spawn",
+    "id": "brenna-mech",
+    "kind": "rebel-mech",
+    "at": [
+     2,
+     10
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "brenna-mech",
+    "to": [
+     6,
+     5
+    ]
+   },
+   {
+    "cmd": "shake",
+    "power": 8
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     7,
+     5
+    ],
+    "big": true
+   },
+   {
+    "cmd": "despawn",
+    "who": "cm3",
+    "fx": "explode"
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     6,
+     5
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "brenna",
+    "kind": "rebel",
+    "at": [
+     6,
+     6
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "brenna",
+    "icon": "music"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     10,
+     6
+    ],
+    "to": [
+     15,
+     5
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "cm2",
+    "fx": "explode"
+   },
+   {
+    "cmd": "caption",
+    "text": "The Terraces are taken"
+   },
+   {
+    "cmd": "emote",
+    "who": "ww2",
+    "icon": "sweat"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "spawn",
+    "id": "sefa",
+    "at": [
+     3,
+     10
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     6,
+     8
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "isla",
+    "at": [
+     12,
+     10
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     11,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "You absolute idiot. You complete, absolute idiot."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "You opened the door. I had to go somewhere."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "heart"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "face",
+    "who": "dax-augmented",
+    "dir": "down"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "You came up the hill anyway."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "So did you."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "I knew which way. I just did not know until ten seconds before."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "heart"
+   },
+   {
+    "cmd": "emote",
+    "who": "brenna",
+    "icon": "music"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "spawn",
+    "id": "concord",
+    "at": [
+     10,
+     3
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Under Directive 12, the Academy district is a containment zone."
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "A mech column will enter in one hour. Civilians, evacuate now."
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Warden-General Varga has not approved this. It is not required."
+   },
+   {
+    "cmd": "despawn",
+    "who": "concord"
+   },
+   {
+    "cmd": "face",
+    "who": "dax-augmented",
+    "dir": "up"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-augmented",
+    "text": "Ren. Juno helps out there. With the children."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ]
+ }
 }

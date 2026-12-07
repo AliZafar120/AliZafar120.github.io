@@ -1,40 +1,399 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "ironmere/control", "time": "night", "weather": "clear", "caption": "The pattern shop · the third bell",
-     "cast": [{"id": "ren-lantern", "at": [3, 9], "face": "up"}]},
-    {"from_p": 2, "location": "ironmere/control", "time": "night", "weather": "clear", "caption": "The back room · the salvaged terminal",
-     "cast": [{"id": "ren-lantern", "at": [2, 8], "face": "right"}, {"id": "pell", "at": [10, 4], "face": "up"},
-              {"id": "gw-drone", "kind": "war-drone", "at": [12, 3]}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "emote", "who": "ren-lantern", "icon": "zzz"}, {"cmd": "wait", "ms": 800}, {"cmd": "emote", "who": "ren-lantern", "icon": "?"},
-          {"cmd": "move", "who": "ren-lantern", "to": [9, 8]}, {"cmd": "face", "who": "ren-lantern", "dir": "right"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
-    "2": [{"cmd": "fx", "type": "hologram", "at": [10, 2], "ms": 6000}, {"cmd": "fx", "type": "sparks", "at": [11, 3]},
-          {"cmd": "emote", "who": "pell", "icon": "zzz"}, {"cmd": "move", "who": "ren-lantern", "to": [9, 6]},
-          {"cmd": "say", "who": "ren-lantern", "text": "Pell."}, {"cmd": "face", "who": "pell", "dir": "left"}, {"cmd": "emote", "who": "pell", "icon": "light"}],
-    "3": [{"cmd": "say", "who": "pell", "text": "[beep-beep. beep. beep-beep-beep?]"}, {"cmd": "move", "who": "ren-lantern", "to": [9, 5]},
-          {"cmd": "face", "who": "ren-lantern", "dir": "up"}, {"cmd": "face", "who": "pell", "dir": "up"},
-          {"cmd": "fx", "type": "hologram", "at": [9, 2], "ms": 8000}, {"cmd": "emote", "who": "ren-lantern", "icon": "!"}],
-    "4": [{"cmd": "say", "who": "ren-lantern", "text": "Is that the prediction?"}, {"cmd": "say", "who": "pell", "text": "[beep.]"},
-          {"cmd": "caption", "text": "Nets, smoke, heat decoys, shoot and move · 94"},
-          {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}, {"cmd": "say", "who": "ren-lantern", "text": "That's my plan. From the train."}],
-    "5": [{"cmd": "fx", "type": "hologram", "at": [12, 2], "ms": 5000}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."},
-          {"cmd": "say", "who": "ren-lantern", "text": "It doesn't predict armies. It predicts people."},
-          {"cmd": "face", "who": "ren-lantern", "dir": "down"}, {"cmd": "emote", "who": "pell", "icon": "..."}],
-    "6": [{"cmd": "face", "who": "ren-lantern", "dir": "up"}, {"cmd": "say", "who": "ren-lantern", "text": "But it was wrong about the boatmen."},
-          {"cmd": "say", "who": "pell", "text": "[beep!]"}, {"cmd": "fx", "type": "hologram", "at": [16, 2], "ms": 5000},
-          {"cmd": "caption", "text": "No precedent. Low confidence."}, {"cmd": "emote", "who": "ren-lantern", "icon": "light"}],
-    "7": [{"cmd": "move", "who": "ren-lantern", "to": [7, 6]}, {"cmd": "face", "who": "ren-lantern", "dir": "right"},
-          {"cmd": "say", "who": "ren-lantern", "text": "It knows what we would do. Not what we could do."},
-          {"cmd": "say", "who": "ren-lantern", "text": "It can't see us where no one was ever stupid enough to go."},
-          {"cmd": "say", "who": "pell", "text": "[beep-beep-BEEP.]"}, {"cmd": "emote", "who": "ren-lantern", "icon": "?"}],
-    "8": [{"cmd": "move", "who": "pell", "to": [8, 5]}, {"cmd": "fx", "type": "flash", "at": [8, 6]},
-          {"cmd": "emote", "who": "ren-lantern", "icon": "!"}, {"cmd": "say", "who": "ren-lantern", "text": "Chance. You want us to use chance."},
-          {"cmd": "say", "who": "pell", "text": "[beep.] [beep-beep. beep?]"}, {"cmd": "emote", "who": "pell", "icon": "light"}],
-    "9": [{"cmd": "fx", "type": "hologram", "at": [10, 2], "ms": 3000}, {"cmd": "caption", "text": "HOLD NORTH RIDGE · CONFIDENCE 91%"}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}],
-    "10": [{"cmd": "face", "who": "ren-lantern", "dir": "up"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."},
-           {"cmd": "say", "who": "ren-lantern", "text": "Ninety-one percent. It's what I'd already planned."},
-           {"cmd": "move", "who": "ren-lantern", "to": [1, 8]}, {"cmd": "move", "who": "pell", "to": [2, 8]},
-           {"cmd": "say", "who": "ren-lantern", "text": "Come on. We're waking everyone."}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "ironmere/control",
+   "time": "night",
+   "weather": "clear",
+   "caption": "The pattern shop · the third bell",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      3,
+      9
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 2,
+   "location": "ironmere/control",
+   "time": "night",
+   "weather": "clear",
+   "caption": "The back room · the salvaged terminal",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      2,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      10,
+      4
+     ],
+     "face": "up"
+    },
+    {
+     "id": "gw-drone",
+     "kind": "war-drone",
+     "at": [
+      12,
+      3
+     ]
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "wait",
+    "ms": 800
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "?"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     9,
+     8
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "2": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     10,
+     2
+    ],
+    "ms": 6000
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     11,
+     3
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     9,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Pell."
+   },
+   {
+    "cmd": "face",
+    "who": "pell",
+    "dir": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "light"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep-beep. beep. beep-beep-beep?"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     9,
+     5
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "face",
+    "who": "pell",
+    "dir": "up"
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     9,
+     2
+    ],
+    "ms": 8000
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Is that the prediction?"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep."
+   },
+   {
+    "cmd": "caption",
+    "text": "Nets, smoke, heat decoys, shoot and move · 94"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "That's my plan. From the train."
+   }
+  ],
+  "5": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     12,
+     2
+    ],
+    "ms": 5000
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It doesn't predict armies. It predicts people."
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "..."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "But it was wrong about the boatmen."
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep!"
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     16,
+     2
+    ],
+    "ms": 5000
+   },
+   {
+    "cmd": "caption",
+    "text": "No precedent. Low confidence."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "light"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     7,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It knows what we would do. Not what we could do."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It can't see us where no one was ever stupid enough to go."
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep-beep-BEEP."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "?"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     8,
+     5
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     8,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Chance. You want us to use chance."
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep. beep-beep. beep?"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "light"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     10,
+     2
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "caption",
+    "text": "HOLD NORTH RIDGE · CONFIDENCE 91%"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Ninety-one percent. It's what I'd already planned."
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     1,
+     8
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     2,
+     8
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Come on. We're waking everyone."
+   }
+  ]
+ }
 }

@@ -1,20 +1,418 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "ironmere/barracks", "time": "night", "weather": "clear", "caption": "Gate Barracks · the eighth night",
-     "cast": [{"id": "ren-warden", "at": [6, 6], "face": "up"}, {"id": "dax-warden", "at": [12, 6], "face": "down"}, {"id": "pell", "at": [7, 6], "face": "up"}]},
-    {"from_p": 4, "location": "ironmere/wall", "time": "night", "weather": "ash", "caption": "The north wall walkway",
-     "cast": [{"id": "ren-warden", "at": [8, 6], "face": "up"}, {"id": "dax-warden", "at": [10, 6], "face": "up"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "move", "who": "pell", "to": [7, 3]}, {"cmd": "say", "who": "pell", "text": "[bip-bip!]"}, {"cmd": "despawn", "who": "pell"}, {"cmd": "emote", "who": "ren-warden", "icon": "!"}, {"cmd": "face", "who": "ren-warden", "dir": "up"}],
-    "2": [{"cmd": "emote", "who": "ren-warden", "icon": "..."}, {"cmd": "fx", "type": "sparks", "at": [12, 1], "ms": 600}, {"cmd": "fx", "type": "sparks", "at": [16, 1], "ms": 600}, {"cmd": "emote", "who": "ren-warden", "icon": "music"}],
-    "3": [{"cmd": "emote", "who": "dax-warden", "icon": "sweat"}, {"cmd": "say", "who": "dax-warden", "text": "Roof?"}, {"cmd": "move", "who": "dax-warden", "to": [12, 9]}, {"cmd": "move", "who": "ren-warden", "to": [11, 9]}, {"cmd": "move", "who": "dax-warden", "to": [19, 9], "async": true}, {"cmd": "move", "who": "ren-warden", "to": [19, 9]}],
-    "4": [{"cmd": "say", "who": "dax-warden", "text": "Juno. It's addressed to both of us. She'll know if I open it alone."}, {"cmd": "move", "who": "dax-warden", "to": [10, 4]}, {"cmd": "move", "who": "ren-warden", "to": [9, 4]}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}, {"cmd": "say", "who": "dax-warden", "text": "Father asks whether we are eating."}, {"cmd": "emote", "who": "ren-warden", "icon": "heart"}],
-    "5": [{"cmd": "say", "who": "dax-warden", "text": "He could write. He has eleven pens. I have counted them."}, {"cmd": "say", "who": "dax-warden", "text": "I asked for this posting. Juno made me promise."}, {"cmd": "face", "who": "ren-warden", "dir": "right"}, {"cmd": "say", "who": "dax-warden", "text": "She said you'd be clever and lonely and nobody would notice."}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}],
-    "6": [{"cmd": "say", "who": "ren-warden", "text": "It wants to show me where to stand."}, {"cmd": "fx", "type": "hologram", "at": [9, 7], "ms": 2500}, {"cmd": "say", "who": "dax-warden", "text": "So you told the truth, and the truth made things worse."}, {"cmd": "say", "who": "dax-warden", "text": "Welcome to being a Halden."}],
-    "7": [{"cmd": "say", "who": "ren-warden", "text": "Pia. You keep waking up."}, {"cmd": "say", "who": "dax-warden", "text": "Tell my mother what? Nobody will ever know."}, {"cmd": "emote", "who": "dax-warden", "icon": "sweat"}, {"cmd": "say", "who": "dax-warden", "text": "Sorry. Ash."}, {"cmd": "say", "who": "ren-warden", "text": "Ash."}, {"cmd": "face", "who": "ren-warden", "dir": "up"}],
-    "8": [{"cmd": "spawn", "id": "pell", "at": [3, 5], "face": "right"}, {"cmd": "spawn", "id": "dead-bot", "kind": "robot", "at": [2, 5], "face": "right"}, {"cmd": "move", "who": "pell", "to": [8, 5]}, {"cmd": "move", "who": "dead-bot", "to": [7, 5]}, {"cmd": "face", "who": "ren-warden", "dir": "down"}, {"cmd": "say", "who": "pell", "text": "[beep... beep?]"}, {"cmd": "say", "who": "ren-warden", "text": "A cousin. You found a cousin."}],
-    "9": [{"cmd": "fx", "type": "sparks", "at": [8, 5], "ms": 800}, {"cmd": "emote", "who": "pell", "icon": "!"}, {"cmd": "say", "who": "pell", "text": "...it must always answer them, whenever they ask."}, {"cmd": "say", "who": "pell", "text": "It must never lie. That is the only lock I trust."}, {"cmd": "emote", "who": "dax-warden", "icon": "!"}, {"cmd": "emote", "who": "ren-warden", "icon": "?"}],
-    "10": [{"cmd": "say", "who": "dax-warden", "text": "Who was that?"}, {"cmd": "say", "who": "pell", "text": "[bzzt...]"}, {"cmd": "fx", "type": "smoke", "at": [8, 5], "ms": 1200}, {"cmd": "despawn", "who": "dead-bot"}, {"cmd": "emote", "who": "ren-warden", "icon": "..."}, {"cmd": "spawn", "id": "spire", "kind": "concord", "at": [15, 2]}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "ironmere/barracks",
+   "time": "night",
+   "weather": "clear",
+   "caption": "Gate Barracks · the eighth night",
+   "cast": [
+    {
+     "id": "ren-warden",
+     "at": [
+      6,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "dax-warden",
+     "at": [
+      12,
+      6
+     ],
+     "face": "down"
+    },
+    {
+     "id": "pell",
+     "at": [
+      7,
+      6
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 4,
+   "location": "ironmere/wall",
+   "time": "night",
+   "weather": "ash",
+   "caption": "The north wall walkway",
+   "cast": [
+    {
+     "id": "ren-warden",
+     "at": [
+      8,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "dax-warden",
+     "at": [
+      10,
+      6
+     ],
+     "face": "up"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     7,
+     3
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "bip-bip!"
+   },
+   {
+    "cmd": "despawn",
+    "who": "pell"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "!"
+   },
+   {
+    "cmd": "face",
+    "who": "ren-warden",
+    "dir": "up"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "..."
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     12,
+     1
+    ],
+    "ms": 600
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     16,
+     1
+    ],
+    "ms": 600
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "music"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "emote",
+    "who": "dax-warden",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-warden",
+    "text": "Roof?"
+   },
+   {
+    "cmd": "move",
+    "who": "dax-warden",
+    "to": [
+     12,
+     9
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "ren-warden",
+    "to": [
+     11,
+     9
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "dax-warden",
+    "to": [
+     19,
+     9
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "ren-warden",
+    "to": [
+     19,
+     9
+    ]
+   }
+  ],
+  "4": [
+   {
+    "cmd": "say",
+    "who": "dax-warden",
+    "text": "Juno. It's addressed to both of us. She'll know if I open it alone."
+   },
+   {
+    "cmd": "move",
+    "who": "dax-warden",
+    "to": [
+     10,
+     4
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "ren-warden",
+    "to": [
+     9,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-warden",
+    "text": "Father asks whether we are eating."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "heart"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "say",
+    "who": "dax-warden",
+    "text": "He could write. He has eleven pens. I have counted them."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-warden",
+    "text": "I asked for this posting. Juno made me promise."
+   },
+   {
+    "cmd": "face",
+    "who": "ren-warden",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-warden",
+    "text": "She said you'd be clever and lonely and nobody would notice."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "..."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "It wants to show me where to stand."
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     9,
+     7
+    ],
+    "ms": 2500
+   },
+   {
+    "cmd": "say",
+    "who": "dax-warden",
+    "text": "So you told the truth, and the truth made things worse."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-warden",
+    "text": "Welcome to being a Halden."
+   }
+  ],
+  "7": [
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "Pia. You keep waking up."
+   },
+   {
+    "cmd": "say",
+    "who": "dax-warden",
+    "text": "Tell my mother what? Nobody will ever know."
+   },
+   {
+    "cmd": "emote",
+    "who": "dax-warden",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "dax-warden",
+    "text": "Sorry. Ash."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "Ash."
+   },
+   {
+    "cmd": "face",
+    "who": "ren-warden",
+    "dir": "up"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "spawn",
+    "id": "pell",
+    "at": [
+     3,
+     5
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "spawn",
+    "id": "dead-bot",
+    "kind": "robot",
+    "at": [
+     2,
+     5
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     8,
+     5
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "dead-bot",
+    "to": [
+     7,
+     5
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-warden",
+    "dir": "down"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep... beep?"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "A cousin. You found a cousin."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     8,
+     5
+    ],
+    "ms": 800
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "...it must always answer them, whenever they ask."
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "It must never lie. That is the only lock I trust."
+   },
+   {
+    "cmd": "emote",
+    "who": "dax-warden",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "?"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "say",
+    "who": "dax-warden",
+    "text": "Who was that?"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "bzzt..."
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     8,
+     5
+    ],
+    "ms": 1200
+   },
+   {
+    "cmd": "despawn",
+    "who": "dead-bot"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "..."
+   },
+   {
+    "cmd": "spawn",
+    "id": "spire",
+    "kind": "concord",
+    "at": [
+     15,
+     2
+    ]
+   }
+  ]
+ }
 }

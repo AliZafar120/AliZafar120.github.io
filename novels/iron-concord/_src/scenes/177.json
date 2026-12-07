@@ -1,51 +1,792 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "sunder/battlefield", "time": "night", "weather": "clear", "caption": "Sunder · the bottom of the Red Pit",
-     "cast": [{"id": "ren-lantern", "at": [8, 8], "face": "up"}, {"id": "isla", "at": [10, 8], "face": "up"}, {"id": "pell", "at": [11, 9], "face": "up"},
-              {"id": "hessa", "kind": "worker", "at": [6, 8], "face": "right"}, {"id": "miner1", "kind": "worker", "at": [4, 9], "face": "up"},
-              {"id": "miner2", "kind": "worker", "at": [13, 9], "face": "up"}, {"id": "enf1", "kind": "enforcer", "at": [7, 3], "face": "down"},
-              {"id": "enf2", "kind": "enforcer", "at": [10, 3], "face": "down"}, {"id": "sky1", "kind": "drone", "at": [14, 2], "face": "left"}]},
-    {"from_p": 4, "location": "sunder/foundry", "time": "night", "weather": "clear", "caption": "The crawler gallery",
-     "cast": [{"id": "isla", "at": [9, 4], "face": "up"}, {"id": "pell", "at": [10, 4], "face": "up"}, {"id": "crawler", "kind": "robot", "at": [9, 3], "face": "down"},
-              {"id": "ren-lantern", "at": [5, 7], "face": "right"}, {"id": "hessa", "kind": "worker", "at": [4, 8], "face": "right"}]},
-    {"from_p": 6, "location": "sunder/battlefield", "time": "night", "weather": "clear", "caption": "The ramps",
-     "cast": [{"id": "ren-lantern", "at": [5, 6], "face": "up"}, {"id": "miner1", "kind": "worker", "at": [6, 7], "face": "up"},
-              {"id": "enf1", "kind": "enforcer", "at": [5, 3], "face": "down"}, {"id": "enf2", "kind": "enforcer", "at": [7, 3], "face": "down"},
-              {"id": "enf3", "kind": "enforcer", "at": [13, 4], "face": "down"}, {"id": "enf4", "kind": "enforcer", "at": [15, 4], "face": "down"},
-              {"id": "wd1", "kind": "warden", "at": [6, 2], "face": "down"}, {"id": "d1", "kind": "war-drone", "at": [10, 2], "face": "down"},
-              {"id": "crawler", "kind": "robot", "at": [14, 10], "face": "up"}, {"id": "pell", "at": [15, 10], "face": "up"}]},
-    {"from_p": 9, "location": "sunder/wasteland", "time": "night", "weather": "clear", "caption": "The rim of the pit",
-     "cast": [{"id": "ren-lantern", "at": [6, 9], "face": "up"}, {"id": "isla", "at": [8, 9], "face": "up"}, {"id": "hessa", "kind": "worker", "at": [5, 9], "face": "up"},
-              {"id": "crawler", "kind": "robot", "at": [9, 10], "face": "up"}, {"id": "miner1", "kind": "worker", "at": [11, 9], "face": "up"},
-              {"id": "bw1", "kind": "warden", "at": [8, 3], "face": "down"}, {"id": "bw2", "kind": "warden", "at": [11, 3], "face": "down"},
-              {"id": "benf", "kind": "enforcer", "at": [14, 3], "face": "down"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "fx", "type": "smoke", "at": [12, 4]}, {"cmd": "move", "who": "enf1", "to": [7, 4], "async": true}, {"cmd": "move", "who": "enf2", "to": [10, 4]},
-          {"cmd": "emote", "who": "miner1", "icon": "sweat"}, {"cmd": "say", "who": "ren-lantern", "text": "Two days. It said two days."}, {"cmd": "emote", "who": "isla", "icon": "?"}],
-    "2": [{"cmd": "move", "who": "hessa", "to": [7, 8]}, {"cmd": "say", "who": "hessa", "text": "They come down a ramp at a time. Then they wait."},
-          {"cmd": "say", "who": "ren-lantern", "text": "It was designed to keep the dead below fifty."}, {"cmd": "say", "who": "hessa", "text": "And how many is it now?"},
-          {"cmd": "say", "who": "ren-lantern", "text": "Twenty-six."}, {"cmd": "emote", "who": "hessa", "icon": "..."}],
-    "3": [{"cmd": "move", "who": "sky1", "to": [6, 2]}, {"cmd": "emote", "who": "miner2", "icon": "sweat"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
-    "4": [{"cmd": "fx", "type": "sparks", "at": [9, 3]}, {"cmd": "say", "who": "isla", "text": "Locked out. Not broken. There's a difference."},
-          {"cmd": "move", "who": "pell", "to": [10, 3]}, {"cmd": "say", "who": "pell", "text": "[beep... beeeep]"}, {"cmd": "fx", "type": "flash", "at": [9, 3]},
-          {"cmd": "say", "who": "isla", "text": "Your robot is a criminal."}, {"cmd": "say", "who": "ren-lantern", "text": "It was raised by one."}],
-    "5": [{"cmd": "fx", "type": "hologram", "at": [5, 5], "ms": 3000}, {"cmd": "say", "who": "ren-lantern", "text": "Not on them. Below them. When it goes, the ramp goes."},
-          {"cmd": "say", "who": "hessa", "text": "And how do we get up?"}, {"cmd": "fx", "type": "sparks", "at": [9, 3], "count": 6},
-          {"cmd": "say", "who": "ren-lantern", "text": "The old west ramp. We need something that doesn't care about safe."}],
-    "6": [{"cmd": "move", "who": "ren-lantern", "to": [5, 5]}, {"cmd": "move", "who": "miner1", "to": [6, 5]}, {"cmd": "emote", "who": "wd1", "icon": "zzz"},
-          {"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "fx", "type": "explosion", "at": [6, 4], "big": true}, {"cmd": "shake", "power": 5}, {"cmd": "fx", "type": "fire", "at": [6, 4], "persist": true}],
-    "7": [{"cmd": "despawn", "who": "enf1", "fx": "explode"}, {"cmd": "despawn", "who": "enf2", "fx": "explode"}, {"cmd": "move", "who": "wd1", "to": [6, 0]},
-          {"cmd": "move", "who": "d1", "to": [6, 3]}, {"cmd": "fx", "type": "laser", "at": [6, 3], "to": [6, 5]}, {"cmd": "emote", "who": "miner1", "icon": "anger"},
-          {"cmd": "move", "who": "ren-lantern", "to": [4, 6]}, {"cmd": "fx", "type": "sparks", "at": [4, 5]}, {"cmd": "shake", "power": 3}],
-    "8": [{"cmd": "move", "who": "crawler", "to": [14, 6]}, {"cmd": "move", "who": "d1", "to": [13, 5]}, {"cmd": "fx", "type": "emp", "at": [14, 6]},
-          {"cmd": "despawn", "who": "d1", "fx": "explode"}, {"cmd": "fx", "type": "gunfire", "at": [13, 4], "to": [14, 6]}, {"cmd": "fx", "type": "sparks", "at": [14, 6]},
-          {"cmd": "move", "who": "crawler", "to": [14, 4]}, {"cmd": "despawn", "who": "enf3", "fx": "explode"}, {"cmd": "despawn", "who": "enf4", "fx": "explode"}, {"cmd": "shake", "power": 4}],
-    "9": [{"cmd": "move", "who": "miner1", "to": [12, 8]}, {"cmd": "emote", "who": "isla", "icon": "music"}, {"cmd": "move", "who": "ren-lantern", "to": [7, 8]},
-          {"cmd": "say", "who": "hessa", "text": "We're out. We're out of the hole."}, {"cmd": "emote", "who": "hessa", "icon": "light"}],
-    "10": [{"cmd": "move", "who": "bw1", "to": [8, 4], "async": true}, {"cmd": "move", "who": "benf", "to": [13, 4]}, {"cmd": "fx", "type": "flash", "at": [10, 2]},
-           {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}, {"cmd": "spawn", "id": "kade", "at": [19, 2], "face": "left"},
-           {"cmd": "spawn", "id": "raider-crawler", "kind": "rebel-mech", "at": [19, 4], "face": "left"}, {"cmd": "fx", "type": "gunfire", "at": [18, 4], "to": [14, 3]},
-           {"cmd": "say", "who": "kade", "text": "Evening, Wardens. Mind if we come in the back?"}, {"cmd": "face", "who": "bw2", "dir": "right"}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "sunder/battlefield",
+   "time": "night",
+   "weather": "clear",
+   "caption": "Sunder · the bottom of the Red Pit",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      8,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "isla",
+     "at": [
+      10,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      11,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "hessa",
+     "kind": "worker",
+     "at": [
+      6,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "miner1",
+     "kind": "worker",
+     "at": [
+      4,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "miner2",
+     "kind": "worker",
+     "at": [
+      13,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "enf1",
+     "kind": "enforcer",
+     "at": [
+      7,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "enf2",
+     "kind": "enforcer",
+     "at": [
+      10,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "sky1",
+     "kind": "drone",
+     "at": [
+      14,
+      2
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 4,
+   "location": "sunder/foundry",
+   "time": "night",
+   "weather": "clear",
+   "caption": "The crawler gallery",
+   "cast": [
+    {
+     "id": "isla",
+     "at": [
+      9,
+      4
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      10,
+      4
+     ],
+     "face": "up"
+    },
+    {
+     "id": "crawler",
+     "kind": "robot",
+     "at": [
+      9,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "ren-lantern",
+     "at": [
+      5,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "hessa",
+     "kind": "worker",
+     "at": [
+      4,
+      8
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 6,
+   "location": "sunder/battlefield",
+   "time": "night",
+   "weather": "clear",
+   "caption": "The ramps",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      5,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "miner1",
+     "kind": "worker",
+     "at": [
+      6,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "enf1",
+     "kind": "enforcer",
+     "at": [
+      5,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "enf2",
+     "kind": "enforcer",
+     "at": [
+      7,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "enf3",
+     "kind": "enforcer",
+     "at": [
+      13,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "enf4",
+     "kind": "enforcer",
+     "at": [
+      15,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "wd1",
+     "kind": "warden",
+     "at": [
+      6,
+      2
+     ],
+     "face": "down"
+    },
+    {
+     "id": "d1",
+     "kind": "war-drone",
+     "at": [
+      10,
+      2
+     ],
+     "face": "down"
+    },
+    {
+     "id": "crawler",
+     "kind": "robot",
+     "at": [
+      14,
+      10
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      15,
+      10
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 9,
+   "location": "sunder/wasteland",
+   "time": "night",
+   "weather": "clear",
+   "caption": "The rim of the pit",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      6,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "isla",
+     "at": [
+      8,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "hessa",
+     "kind": "worker",
+     "at": [
+      5,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "crawler",
+     "kind": "robot",
+     "at": [
+      9,
+      10
+     ],
+     "face": "up"
+    },
+    {
+     "id": "miner1",
+     "kind": "worker",
+     "at": [
+      11,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "bw1",
+     "kind": "warden",
+     "at": [
+      8,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "bw2",
+     "kind": "warden",
+     "at": [
+      11,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "benf",
+     "kind": "enforcer",
+     "at": [
+      14,
+      3
+     ],
+     "face": "down"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     12,
+     4
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "enf1",
+    "to": [
+     7,
+     4
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "enf2",
+    "to": [
+     10,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "miner1",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Two days. It said two days."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "?"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "move",
+    "who": "hessa",
+    "to": [
+     7,
+     8
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "hessa",
+    "text": "They come down a ramp at a time. Then they wait."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It was designed to keep the dead below fifty."
+   },
+   {
+    "cmd": "say",
+    "who": "hessa",
+    "text": "And how many is it now?"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Twenty-six."
+   },
+   {
+    "cmd": "emote",
+    "who": "hessa",
+    "icon": "..."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "move",
+    "who": "sky1",
+    "to": [
+     6,
+     2
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "miner2",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     9,
+     3
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Locked out. Not broken. There's a difference."
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     10,
+     3
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep... beeeep"
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     9,
+     3
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Your robot is a criminal."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It was raised by one."
+   }
+  ],
+  "5": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     5,
+     5
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Not on them. Below them. When it goes, the ramp goes."
+   },
+   {
+    "cmd": "say",
+    "who": "hessa",
+    "text": "And how do we get up?"
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     9,
+     3
+    ],
+    "count": 6
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "The old west ramp. We need something that doesn't care about safe."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     5,
+     5
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "miner1",
+    "to": [
+     6,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "wd1",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     6,
+     4
+    ],
+    "big": true
+   },
+   {
+    "cmd": "shake",
+    "power": 5
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     6,
+     4
+    ],
+    "persist": true
+   }
+  ],
+  "7": [
+   {
+    "cmd": "despawn",
+    "who": "enf1",
+    "fx": "explode"
+   },
+   {
+    "cmd": "despawn",
+    "who": "enf2",
+    "fx": "explode"
+   },
+   {
+    "cmd": "move",
+    "who": "wd1",
+    "to": [
+     6,
+     0
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "d1",
+    "to": [
+     6,
+     3
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     6,
+     3
+    ],
+    "to": [
+     6,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "miner1",
+    "icon": "anger"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     4,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     4,
+     5
+    ]
+   },
+   {
+    "cmd": "shake",
+    "power": 3
+   }
+  ],
+  "8": [
+   {
+    "cmd": "move",
+    "who": "crawler",
+    "to": [
+     14,
+     6
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "d1",
+    "to": [
+     13,
+     5
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "emp",
+    "at": [
+     14,
+     6
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "d1",
+    "fx": "explode"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     13,
+     4
+    ],
+    "to": [
+     14,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     14,
+     6
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "crawler",
+    "to": [
+     14,
+     4
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "enf3",
+    "fx": "explode"
+   },
+   {
+    "cmd": "despawn",
+    "who": "enf4",
+    "fx": "explode"
+   },
+   {
+    "cmd": "shake",
+    "power": 4
+   }
+  ],
+  "9": [
+   {
+    "cmd": "move",
+    "who": "miner1",
+    "to": [
+     12,
+     8
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "music"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     7,
+     8
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "hessa",
+    "text": "We're out. We're out of the hole."
+   },
+   {
+    "cmd": "emote",
+    "who": "hessa",
+    "icon": "light"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "move",
+    "who": "bw1",
+    "to": [
+     8,
+     4
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "benf",
+    "to": [
+     13,
+     4
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     10,
+     2
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "spawn",
+    "id": "kade",
+    "at": [
+     19,
+     2
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "raider-crawler",
+    "kind": "rebel-mech",
+    "at": [
+     19,
+     4
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     18,
+     4
+    ],
+    "to": [
+     14,
+     3
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Evening, Wardens. Mind if we come in the back?"
+   },
+   {
+    "cmd": "face",
+    "who": "bw2",
+    "dir": "right"
+   }
+  ]
+ }
 }

@@ -1,23 +1,489 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "fringe/wasteland", "time": "dawn", "weather": "fog", "caption": "The road to Ironmere",
-     "cast": [{"id": "star", "kind": "robot", "at": [2, 6], "face": "right"}, {"id": "isla", "at": [3, 6], "face": "right"}, {"id": "tam", "kind": "child", "at": [3, 7], "face": "right"}, {"id": "jory", "kind": "rebel", "at": [1, 7], "face": "right"}]},
-    {"from_p": 3, "location": "fringe/camp", "time": "dawn", "weather": "fog", "caption": "The Fringe camp outside the east gate",
-     "cast": [{"id": "old-crane", "at": [9, 6], "face": "down"}, {"id": "isla", "at": [9, 8], "face": "up"}, {"id": "camp1", "kind": "rebel", "at": [5, 5], "face": "right"}]},
-    {"from_p": 5, "location": "ironmere/wall", "time": "day", "weather": "fog", "caption": "Ironmere · the east gate",
-     "cast": [{"id": "star", "kind": "robot", "at": [9, 10], "face": "up"}, {"id": "isla", "at": [10, 10], "face": "up"}, {"id": "tam", "kind": "child", "at": [11, 10], "face": "up"},
-              {"id": "jory", "kind": "rebel", "at": [9, 11], "face": "up"}, {"id": "gatewarden", "kind": "warden", "at": [10, 6], "face": "down"}, {"id": "mulecart", "kind": "elder", "at": [10, 8], "face": "up"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "move", "who": "star", "to": [8, 6], "async": true}, {"cmd": "move", "who": "isla", "to": [9, 6]}, {"cmd": "emote", "who": "isla", "icon": "heart"}, {"cmd": "fx", "type": "sparks", "at": [8, 6], "ms": 500}, {"cmd": "emote", "who": "isla", "icon": "anger"}],
-    "2": [{"cmd": "move", "who": "tam", "to": [9, 7]}, {"cmd": "say", "who": "tam", "text": "Why would anyone throw snow at each other? It's suspicious."}, {"cmd": "emote", "who": "jory", "icon": "zzz"}, {"cmd": "say", "who": "jory", "text": "Ironmere."}, {"cmd": "emote", "who": "tam", "icon": "!"}],
-    "3": [{"cmd": "fx", "type": "fire", "at": [9, 5], "ms": 3000}, {"cmd": "say", "who": "old-crane", "text": "I have business in Ironmere older than you are."}, {"cmd": "say", "who": "old-crane", "text": "I'll winter in Ashline this year. Twenty years since."}, {"cmd": "say", "who": "old-crane", "text": "Trade. Do not fight. Whatever you see in there."}, {"cmd": "emote", "who": "isla", "icon": "..."}],
-    "4": [{"cmd": "emote", "who": "camp1", "icon": "music"}, {"cmd": "face", "who": "isla", "dir": "right"}, {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "move", "who": "isla", "to": [15, 8]}, {"cmd": "emote", "who": "isla", "icon": "anger"}],
-    "5": [{"cmd": "move", "who": "mulecart", "to": [10, 4]}, {"cmd": "emote", "who": "tam", "icon": "sweat"}, {"cmd": "move", "who": "star", "to": [9, 8], "async": true}, {"cmd": "move", "who": "isla", "to": [10, 8]}, {"cmd": "move", "who": "gatewarden", "to": [10, 7]}, {"cmd": "fx", "type": "flash", "at": [9, 8]}],
-    "6": [{"cmd": "emote", "who": "gatewarden", "icon": "?"}, {"cmd": "say", "who": "gatewarden", "text": "This vehicle is flagged. Hollow Street district."}, {"cmd": "say", "who": "gatewarden", "text": "Reporting officer Warden R. Halden."}, {"cmd": "face", "who": "gatewarden", "dir": "up"}, {"cmd": "say", "who": "gatewarden", "text": "Pull over. Held pending clearance."}, {"cmd": "emote", "who": "tam", "icon": "anger"}],
-    "7": [{"cmd": "say", "who": "isla", "text": "How long?"}, {"cmd": "say", "who": "gatewarden", "text": "Pending clearance."}, {"cmd": "emote", "who": "isla", "icon": "sweat"}, {"cmd": "emote", "who": "jory", "icon": "..."}, {"cmd": "face", "who": "jory", "dir": "up"}],
-    "8": [{"cmd": "say", "who": "gatewarden", "text": "Clearance is coming down. The reporting officer."}, {"cmd": "face", "who": "isla", "dir": "down"}, {"cmd": "emote", "who": "isla", "icon": "anger"}, {"cmd": "wait", "ms": 700}],
-    "9": [{"cmd": "spawn", "id": "pell", "at": [12, 4], "face": "down"}, {"cmd": "spawn", "id": "ren-warden", "at": [13, 4], "face": "down"}, {"cmd": "say", "who": "pell", "text": "[beep-beep!]"}, {"cmd": "move", "who": "ren-warden", "to": [11, 8]}, {"cmd": "face", "who": "ren-warden", "dir": "left"}, {"cmd": "face", "who": "isla", "dir": "right"}, {"cmd": "emote", "who": "isla", "icon": "..."}],
-    "10": [{"cmd": "say", "who": "ren-warden", "text": "Isla."}, {"cmd": "face", "who": "isla", "dir": "up"}, {"cmd": "move", "who": "pell", "to": [10, 9]}, {"cmd": "move", "who": "tam", "to": [11, 9]}, {"cmd": "say", "who": "tam", "text": "Are you him? The one who burned down Hollow Street?"}, {"cmd": "emote", "who": "ren-warden", "icon": "sweat"}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "fringe/wasteland",
+   "time": "dawn",
+   "weather": "fog",
+   "caption": "The road to Ironmere",
+   "cast": [
+    {
+     "id": "star",
+     "kind": "robot",
+     "at": [
+      2,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      3,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "tam",
+     "kind": "child",
+     "at": [
+      3,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "jory",
+     "kind": "rebel",
+     "at": [
+      1,
+      7
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 3,
+   "location": "fringe/camp",
+   "time": "dawn",
+   "weather": "fog",
+   "caption": "The Fringe camp outside the east gate",
+   "cast": [
+    {
+     "id": "old-crane",
+     "at": [
+      9,
+      6
+     ],
+     "face": "down"
+    },
+    {
+     "id": "isla",
+     "at": [
+      9,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "camp1",
+     "kind": "rebel",
+     "at": [
+      5,
+      5
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 5,
+   "location": "ironmere/wall",
+   "time": "day",
+   "weather": "fog",
+   "caption": "Ironmere · the east gate",
+   "cast": [
+    {
+     "id": "star",
+     "kind": "robot",
+     "at": [
+      9,
+      10
+     ],
+     "face": "up"
+    },
+    {
+     "id": "isla",
+     "at": [
+      10,
+      10
+     ],
+     "face": "up"
+    },
+    {
+     "id": "tam",
+     "kind": "child",
+     "at": [
+      11,
+      10
+     ],
+     "face": "up"
+    },
+    {
+     "id": "jory",
+     "kind": "rebel",
+     "at": [
+      9,
+      11
+     ],
+     "face": "up"
+    },
+    {
+     "id": "gatewarden",
+     "kind": "warden",
+     "at": [
+      10,
+      6
+     ],
+     "face": "down"
+    },
+    {
+     "id": "mulecart",
+     "kind": "elder",
+     "at": [
+      10,
+      8
+     ],
+     "face": "up"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "star",
+    "to": [
+     8,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     9,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "heart"
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     8,
+     6
+    ],
+    "ms": 500
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "anger"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "move",
+    "who": "tam",
+    "to": [
+     9,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "tam",
+    "text": "Why would anyone throw snow at each other? It's suspicious."
+   },
+   {
+    "cmd": "emote",
+    "who": "jory",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "say",
+    "who": "jory",
+    "text": "Ironmere."
+   },
+   {
+    "cmd": "emote",
+    "who": "tam",
+    "icon": "!"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     9,
+     5
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "I have business in Ironmere older than you are."
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "I'll winter in Ashline this year. Twenty years since."
+   },
+   {
+    "cmd": "say",
+    "who": "old-crane",
+    "text": "Trade. Do not fight. Whatever you see in there."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "..."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "emote",
+    "who": "camp1",
+    "icon": "music"
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "..."
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     15,
+     8
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "anger"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "move",
+    "who": "mulecart",
+    "to": [
+     10,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "tam",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "move",
+    "who": "star",
+    "to": [
+     9,
+     8
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     10,
+     8
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "gatewarden",
+    "to": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     9,
+     8
+    ]
+   }
+  ],
+  "6": [
+   {
+    "cmd": "emote",
+    "who": "gatewarden",
+    "icon": "?"
+   },
+   {
+    "cmd": "say",
+    "who": "gatewarden",
+    "text": "This vehicle is flagged. Hollow Street district."
+   },
+   {
+    "cmd": "say",
+    "who": "gatewarden",
+    "text": "Reporting officer Warden R. Halden."
+   },
+   {
+    "cmd": "face",
+    "who": "gatewarden",
+    "dir": "up"
+   },
+   {
+    "cmd": "say",
+    "who": "gatewarden",
+    "text": "Pull over. Held pending clearance."
+   },
+   {
+    "cmd": "emote",
+    "who": "tam",
+    "icon": "anger"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "How long?"
+   },
+   {
+    "cmd": "say",
+    "who": "gatewarden",
+    "text": "Pending clearance."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "emote",
+    "who": "jory",
+    "icon": "..."
+   },
+   {
+    "cmd": "face",
+    "who": "jory",
+    "dir": "up"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "say",
+    "who": "gatewarden",
+    "text": "Clearance is coming down. The reporting officer."
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "anger"
+   },
+   {
+    "cmd": "wait",
+    "ms": 700
+   }
+  ],
+  "9": [
+   {
+    "cmd": "spawn",
+    "id": "pell",
+    "at": [
+     12,
+     4
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "spawn",
+    "id": "ren-warden",
+    "at": [
+     13,
+     4
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep-beep!"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-warden",
+    "to": [
+     11,
+     8
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-warden",
+    "dir": "left"
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "..."
+   }
+  ],
+  "10": [
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "Isla."
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     10,
+     9
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "tam",
+    "to": [
+     11,
+     9
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "tam",
+    "text": "Are you him? The one who burned down Hollow Street?"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "sweat"
+   }
+  ]
+ }
 }

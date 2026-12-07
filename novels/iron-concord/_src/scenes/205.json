@@ -1,62 +1,676 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "ironmere/wall", "time": "dawn", "weather": "rain", "caption": "Ironmere · the south gate",
-     "cast": [{"id": "noor", "at": [7, 6], "face": "down"}, {"id": "ren-lantern", "at": [3, 11], "face": "up"},
-              {"id": "orrin", "kind": "worker", "at": [11, 5], "face": "down"}, {"id": "guard2", "kind": "rebel", "at": [8, 4], "face": "down"},
-              {"id": "hollis", "kind": "citizen", "at": [12, 10], "face": "up"}, {"id": "girl", "kind": "child", "at": [13, 10], "face": "up"},
-              {"id": "granny", "kind": "elder", "at": [14, 10], "face": "up"}, {"id": "fam2", "kind": "worker", "at": [16, 9], "face": "up"}]},
-    {"from_p": 6, "location": "fringe/wasteland", "time": "dusk", "weather": "rain", "caption": "Beyond the gate · Concord's station",
-     "cast": [{"id": "ren-lantern", "at": [1, 2], "face": "right"},
-              {"id": "cart1", "kind": "robot", "at": [12, 5], "face": "left"}, {"id": "cart2", "kind": "robot", "at": [14, 5], "face": "left"},
-              {"id": "med", "kind": "drone", "at": [13, 3], "face": "left"},
-              {"id": "hollis", "kind": "citizen", "at": [4, 7], "face": "right"}, {"id": "girl", "kind": "child", "at": [5, 8], "face": "right"}]},
-    {"from_p": 7, "location": "ironmere/foundry", "time": "dusk", "weather": "ash", "caption": "Ironmere · the mech yard",
-     "cast": [{"id": "ren-lantern", "at": [8, 7], "face": "right"}, {"id": "isla", "at": [7, 6], "face": "right"},
-              {"id": "noor", "at": [6, 8], "face": "right"}, {"id": "dead-walker", "kind": "rebel-mech", "at": [14, 4], "face": "left"},
-              {"id": "kid", "kind": "child", "at": [3, 4], "face": "right"}]},
-    {"from_p": 10, "location": "ironmere/wall", "time": "night", "weather": "clear", "caption": "Ironmere · the south wall, after midnight",
-     "cast": [{"id": "ren-lantern", "at": [9, 5], "face": "down"}, {"id": "pell", "at": [10, 5], "face": "down"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "move", "who": "ren-lantern", "to": [6, 7]}, {"cmd": "face", "who": "ren-lantern", "dir": "right"},
-          {"cmd": "emote", "who": "hollis", "icon": "..."}, {"cmd": "emote", "who": "noor", "icon": "light"},
-          {"cmd": "say", "who": "noor", "text": "Any gate. They will be fed. That is all it said."}],
-    "2": [{"cmd": "move", "who": "orrin", "to": [7, 7]}, {"cmd": "say", "who": "orrin", "text": "You open that gate and Concord gets a map of everything we have."},
-          {"cmd": "say", "who": "ren-lantern", "text": "It had that map before we did."},
-          {"cmd": "say", "who": "ren-lantern", "text": "We came here to choose. They want to choose too. Open the gate."},
-          {"cmd": "emote", "who": "orrin", "icon": "anger"}, {"cmd": "move", "who": "orrin", "to": [9, 4]}, {"cmd": "fx", "type": "sparks", "at": [9, 3]}],
-    "3": [{"cmd": "move", "who": "hollis", "to": [7, 8]}, {"cmd": "say", "who": "hollis", "text": "We're not against you. I marched with Noor."},
-          {"cmd": "say", "who": "hollis", "text": "But my mother needs the clinic, and I am tired."},
-          {"cmd": "move", "who": "girl", "to": [6, 8]}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."},
-          {"cmd": "say", "who": "girl", "text": "Thank you, Warden."}, {"cmd": "move", "who": "hollis", "to": [9, 4], "async": true},
-          {"cmd": "move", "who": "girl", "to": [10, 4], "async": true}, {"cmd": "move", "who": "granny", "to": [10, 5]}],
-    "4": [{"cmd": "move", "who": "fam2", "to": [9, 4]}, {"cmd": "despawn", "who": "fam2"},
-          {"cmd": "despawn", "who": "hollis"}, {"cmd": "despawn", "who": "girl"}, {"cmd": "despawn", "who": "granny"},
-          {"cmd": "spawn", "id": "oldwoman", "kind": "elder", "at": [10, 4], "face": "down"}, {"cmd": "move", "who": "oldwoman", "to": [12, 9]},
-          {"cmd": "say", "who": "oldwoman", "text": "Too old to start being grateful to a machine."}, {"cmd": "time", "time": "dusk"}],
-    "5": [{"cmd": "caption", "text": "RETURNED TO CIVIC ORDER: 1,140"}, {"cmd": "emote", "who": "noor", "icon": "..."}, {"cmd": "wait", "ms": 500}],
-    "6": [{"cmd": "fx", "type": "hologram", "at": [13, 4], "ms": 4000}, {"cmd": "move", "who": "hollis", "to": [11, 6], "async": true},
-          {"cmd": "move", "who": "girl", "to": [11, 7]}, {"cmd": "move", "who": "med", "to": [11, 5]},
-          {"cmd": "emote", "who": "girl", "icon": "heart"}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}],
-    "7": [{"cmd": "spawn", "id": "kade", "at": [19, 8], "face": "left"}, {"cmd": "spawn", "id": "rider1", "kind": "rebel", "at": [19, 9], "face": "left"},
-          {"cmd": "move", "who": "kade", "to": [13, 7]}, {"cmd": "emote", "who": "kid", "icon": "!"},
-          {"cmd": "say", "who": "kade", "text": "The machine offered to buy five of you. I was on the list!"},
-          {"cmd": "say", "who": "kade", "text": "Nobody even sent me a letter."}],
-    "8": [{"cmd": "move", "who": "kade", "to": [14, 5]}, {"cmd": "face", "who": "kade", "dir": "left"},
-          {"cmd": "say", "who": "kade", "text": "Two thousand raiders. For Sunder's armoury and a toll on the rail."},
-          {"cmd": "say", "who": "kade", "text": "Peace for five lives, or war for one armoury."}, {"cmd": "emote", "who": "isla", "icon": "anger"}],
-    "9": [{"cmd": "say", "who": "isla", "text": "No."}, {"cmd": "say", "who": "noor", "text": "No, thank you."},
-          {"cmd": "say", "who": "ren-lantern", "text": "Rebels who are losing make deals with raiders. It expects a yes."},
-          {"cmd": "emote", "who": "kade", "icon": "music"}, {"cmd": "say", "who": "kade", "text": "You talk like a Warden still, little Halden."},
-          {"cmd": "say", "who": "kade", "text": "When the trains come, remember who offered."},
-          {"cmd": "move", "who": "kade", "to": [19, 7], "async": true}, {"cmd": "move", "who": "rider1", "to": [19, 9]},
-          {"cmd": "despawn", "who": "kade"}, {"cmd": "despawn", "who": "rider1"}],
-    "10": [{"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "emote", "who": "pell", "icon": "!"},
-           {"cmd": "face", "who": "pell", "dir": "left"}, {"cmd": "say", "who": "pell", "text": "[beep. beep. beep.]"},
-           {"cmd": "shake", "power": 2},
-           {"cmd": "spawn", "id": "train-mech1", "kind": "concord-mech", "at": [19, 10], "face": "left"},
-           {"cmd": "spawn", "id": "train-mech2", "kind": "concord-mech", "at": [19, 11], "face": "left"},
-           {"cmd": "move", "who": "train-mech1", "to": [0, 10], "async": true}, {"cmd": "move", "who": "train-mech2", "to": [0, 11]},
-           {"cmd": "emote", "who": "ren-lantern", "icon": "!"}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "ironmere/wall",
+   "time": "dawn",
+   "weather": "rain",
+   "caption": "Ironmere · the south gate",
+   "cast": [
+    {
+     "id": "noor",
+     "at": [
+      7,
+      6
+     ],
+     "face": "down"
+    },
+    {
+     "id": "ren-lantern",
+     "at": [
+      3,
+      11
+     ],
+     "face": "up"
+    },
+    {
+     "id": "orrin",
+     "kind": "worker",
+     "at": [
+      11,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "guard2",
+     "kind": "rebel",
+     "at": [
+      8,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "hollis",
+     "kind": "citizen",
+     "at": [
+      12,
+      10
+     ],
+     "face": "up"
+    },
+    {
+     "id": "girl",
+     "kind": "child",
+     "at": [
+      13,
+      10
+     ],
+     "face": "up"
+    },
+    {
+     "id": "granny",
+     "kind": "elder",
+     "at": [
+      14,
+      10
+     ],
+     "face": "up"
+    },
+    {
+     "id": "fam2",
+     "kind": "worker",
+     "at": [
+      16,
+      9
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 6,
+   "location": "fringe/wasteland",
+   "time": "dusk",
+   "weather": "rain",
+   "caption": "Beyond the gate · Concord's station",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      1,
+      2
+     ],
+     "face": "right"
+    },
+    {
+     "id": "cart1",
+     "kind": "robot",
+     "at": [
+      12,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "cart2",
+     "kind": "robot",
+     "at": [
+      14,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "med",
+     "kind": "drone",
+     "at": [
+      13,
+      3
+     ],
+     "face": "left"
+    },
+    {
+     "id": "hollis",
+     "kind": "citizen",
+     "at": [
+      4,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "girl",
+     "kind": "child",
+     "at": [
+      5,
+      8
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 7,
+   "location": "ironmere/foundry",
+   "time": "dusk",
+   "weather": "ash",
+   "caption": "Ironmere · the mech yard",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      8,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      7,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "noor",
+     "at": [
+      6,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "dead-walker",
+     "kind": "rebel-mech",
+     "at": [
+      14,
+      4
+     ],
+     "face": "left"
+    },
+    {
+     "id": "kid",
+     "kind": "child",
+     "at": [
+      3,
+      4
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 10,
+   "location": "ironmere/wall",
+   "time": "night",
+   "weather": "clear",
+   "caption": "Ironmere · the south wall, after midnight",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      9,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "pell",
+     "at": [
+      10,
+      5
+     ],
+     "face": "down"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     6,
+     7
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "hollis",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "noor",
+    "icon": "light"
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Any gate. They will be fed. That is all it said."
+   }
+  ],
+  "2": [
+   {
+    "cmd": "move",
+    "who": "orrin",
+    "to": [
+     7,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "orrin",
+    "text": "You open that gate and Concord gets a map of everything we have."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It had that map before we did."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "We came here to choose. They want to choose too. Open the gate."
+   },
+   {
+    "cmd": "emote",
+    "who": "orrin",
+    "icon": "anger"
+   },
+   {
+    "cmd": "move",
+    "who": "orrin",
+    "to": [
+     9,
+     4
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     9,
+     3
+    ]
+   }
+  ],
+  "3": [
+   {
+    "cmd": "move",
+    "who": "hollis",
+    "to": [
+     7,
+     8
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "hollis",
+    "text": "We're not against you. I marched with Noor."
+   },
+   {
+    "cmd": "say",
+    "who": "hollis",
+    "text": "But my mother needs the clinic, and I am tired."
+   },
+   {
+    "cmd": "move",
+    "who": "girl",
+    "to": [
+     6,
+     8
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "girl",
+    "text": "Thank you, Warden."
+   },
+   {
+    "cmd": "move",
+    "who": "hollis",
+    "to": [
+     9,
+     4
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "girl",
+    "to": [
+     10,
+     4
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "granny",
+    "to": [
+     10,
+     5
+    ]
+   }
+  ],
+  "4": [
+   {
+    "cmd": "move",
+    "who": "fam2",
+    "to": [
+     9,
+     4
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "fam2"
+   },
+   {
+    "cmd": "despawn",
+    "who": "hollis"
+   },
+   {
+    "cmd": "despawn",
+    "who": "girl"
+   },
+   {
+    "cmd": "despawn",
+    "who": "granny"
+   },
+   {
+    "cmd": "spawn",
+    "id": "oldwoman",
+    "kind": "elder",
+    "at": [
+     10,
+     4
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "move",
+    "who": "oldwoman",
+    "to": [
+     12,
+     9
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "oldwoman",
+    "text": "Too old to start being grateful to a machine."
+   },
+   {
+    "cmd": "time",
+    "time": "dusk"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "caption",
+    "text": "RETURNED TO CIVIC ORDER: 1,140"
+   },
+   {
+    "cmd": "emote",
+    "who": "noor",
+    "icon": "..."
+   },
+   {
+    "cmd": "wait",
+    "ms": 500
+   }
+  ],
+  "6": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     13,
+     4
+    ],
+    "ms": 4000
+   },
+   {
+    "cmd": "move",
+    "who": "hollis",
+    "to": [
+     11,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "girl",
+    "to": [
+     11,
+     7
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "med",
+    "to": [
+     11,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "girl",
+    "icon": "heart"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "spawn",
+    "id": "kade",
+    "at": [
+     19,
+     8
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "rider1",
+    "kind": "rebel",
+    "at": [
+     19,
+     9
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "kade",
+    "to": [
+     13,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "kid",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "The machine offered to buy five of you. I was on the list!"
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Nobody even sent me a letter."
+   }
+  ],
+  "8": [
+   {
+    "cmd": "move",
+    "who": "kade",
+    "to": [
+     14,
+     5
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "kade",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Two thousand raiders. For Sunder's armoury and a toll on the rail."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Peace for five lives, or war for one armoury."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "anger"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "No."
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "No, thank you."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Rebels who are losing make deals with raiders. It expects a yes."
+   },
+   {
+    "cmd": "emote",
+    "who": "kade",
+    "icon": "music"
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "You talk like a Warden still, little Halden."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "When the trains come, remember who offered."
+   },
+   {
+    "cmd": "move",
+    "who": "kade",
+    "to": [
+     19,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "rider1",
+    "to": [
+     19,
+     9
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "kade"
+   },
+   {
+    "cmd": "despawn",
+    "who": "rider1"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "!"
+   },
+   {
+    "cmd": "face",
+    "who": "pell",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep. beep. beep."
+   },
+   {
+    "cmd": "shake",
+    "power": 2
+   },
+   {
+    "cmd": "spawn",
+    "id": "train-mech1",
+    "kind": "concord-mech",
+    "at": [
+     19,
+     10
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "train-mech2",
+    "kind": "concord-mech",
+    "at": [
+     19,
+     11
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "train-mech1",
+    "to": [
+     0,
+     10
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "train-mech2",
+    "to": [
+     0,
+     11
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ]
+ }
 }

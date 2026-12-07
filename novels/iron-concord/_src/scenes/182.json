@@ -1,57 +1,634 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "greywater/barracks", "time": "night", "weather": "fog", "caption": "Lowbridge Infirmary · two in the morning",
-     "cast": [{"id": "isla", "at": [5, 4], "face": "up"}, {"id": "pell", "at": [6, 4], "face": "up"}, {"id": "teodor", "kind": "elder", "at": [5, 3], "face": "down"},
-              {"id": "fenn", "kind": "elder", "at": [16, 8], "face": "left"}, {"id": "ren-lantern", "at": [14, 9], "face": "left"},
-              {"id": "nurse1", "kind": "citizen", "at": [3, 6], "face": "right"}, {"id": "pia", "kind": "child", "at": [13, 3], "face": "down"}]},
-    {"from_p": 6, "location": "greywater/harbor", "time": "dawn", "weather": "fog", "caption": "The Canal of Lamps · the Tallow Bridge",
-     "cast": [{"id": "isla", "at": [2, 6], "face": "right"},
-              {"id": "w1", "kind": "warden", "at": [14, 4], "face": "left"}, {"id": "w2", "kind": "warden", "at": [14, 7], "face": "left"},
-              {"id": "mast", "kind": "drone", "at": [15, 3], "face": "left"},
-              {"id": "mother", "kind": "citizen", "at": [17, 5], "face": "left"}, {"id": "son", "kind": "worker", "at": [18, 7], "face": "left"},
-              {"id": "crowd1", "kind": "elder", "at": [17, 8], "face": "left"}]},
-    {"from_p": 8, "location": "greywater/control", "time": "day", "weather": "fog", "caption": "The Lowbridge cellar",
-     "cast": [{"id": "ren-lantern", "at": [10, 5], "face": "down"}, {"id": "isla", "at": [8, 7], "face": "up"}, {"id": "fenn", "kind": "elder", "at": [12, 7], "face": "up"}]},
-    {"from_p": 9, "location": "greywater/rooftop", "time": "dusk", "weather": "fog", "caption": "The Lowbridge roof",
-     "cast": [{"id": "isla", "at": [9, 5], "face": "up"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "emote", "who": "teodor", "icon": "zzz"}, {"cmd": "emote", "who": "pell", "icon": "light"}, {"cmd": "wait", "ms": 600},
-          {"cmd": "fx", "type": "sparks", "at": [5, 3]}, {"cmd": "emote", "who": "isla", "icon": "sweat"}, {"cmd": "wait", "ms": 500},
-          {"cmd": "emote", "who": "teodor", "icon": "zzz"}, {"cmd": "say", "who": "isla", "text": "One."}, {"cmd": "say", "who": "pell", "text": "[one.]"}],
-    "2": [{"cmd": "move", "who": "ren-lantern", "to": [14, 7]}, {"cmd": "say", "who": "ren-lantern", "text": "If we leave, Wardens cross by morning. If we stay, the machines stop."},
-          {"cmd": "say", "who": "fenn", "text": "Then make my machines deaf."}, {"cmd": "emote", "who": "isla", "icon": "..."},
-          {"cmd": "say", "who": "isla", "text": "No machine can't be run by a patient pair of hands."}],
-    "3": [{"cmd": "move", "who": "isla", "to": [9, 4]}, {"cmd": "fx", "type": "sparks", "at": [9, 3]}, {"cmd": "move", "who": "pell", "to": [10, 4]},
-          {"cmd": "move", "who": "nurse1", "to": [8, 5]}, {"cmd": "emote", "who": "nurse1", "icon": "music"},
-          {"cmd": "move", "who": "fenn", "to": [17, 6]}, {"cmd": "emote", "who": "fenn", "icon": "..."}],
-    "4": [{"cmd": "emote", "who": "pia", "icon": "!"}, {"cmd": "fx", "type": "sparks", "at": [13, 3]}, {"cmd": "move", "who": "isla", "to": [13, 4]},
-          {"cmd": "emote", "who": "isla", "icon": "!"}, {"cmd": "fx", "type": "smoke", "at": [13, 3]},
-          {"cmd": "move", "who": "nurse1", "to": [12, 4]}, {"cmd": "emote", "who": "pia", "icon": "zzz"}, {"cmd": "emote", "who": "isla", "icon": "sweat"}],
-    "5": [{"cmd": "move", "who": "ren-lantern", "to": [10, 8]}, {"cmd": "move", "who": "ren-lantern", "to": [6, 8]},
-          {"cmd": "face", "who": "isla", "dir": "down"}, {"cmd": "emote", "who": "isla", "icon": "heart"},
-          {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
-    "6": [{"cmd": "move", "who": "isla", "to": [7, 6]}, {"cmd": "say", "who": "mother", "text": "Pia! Pia Lund!"},
-          {"cmd": "say", "who": "son", "text": "Mother! Can you hear me?"}, {"cmd": "emote", "who": "w1", "icon": "..."},
-          {"cmd": "emote", "who": "isla", "icon": "sweat"}, {"cmd": "emote", "who": "crowd1", "icon": "..."}],
-    "7": [{"cmd": "spawn", "id": "fenn", "kind": "elder", "at": [0, 7], "face": "right"}, {"cmd": "move", "who": "fenn", "to": [3, 7]},
-          {"cmd": "say", "who": "fenn", "text": "The Wellhouse has its own list. Nineteen patients."},
-          {"cmd": "say", "who": "fenn", "text": "Their families want to bring them over at dawn. All together."},
-          {"cmd": "face", "who": "isla", "dir": "left"}, {"cmd": "emote", "who": "isla", "icon": "?"}],
-    "8": [{"cmd": "say", "who": "fenn", "text": "With families, perhaps a hundred and twenty."},
-          {"cmd": "say", "who": "ren-lantern", "text": "Anything over fifty deaths goes before the Council. Hours."},
-          {"cmd": "say", "who": "ren-lantern", "text": "They can't hit them without the Council watching."},
-          {"cmd": "say", "who": "isla", "text": "You're sure."}, {"cmd": "say", "who": "ren-lantern", "text": "It's the rule. It has never broken it."},
-          {"cmd": "emote", "who": "isla", "icon": "..."}],
-    "9": [{"cmd": "spawn", "id": "ren-lantern", "at": [0, 7], "face": "right"}, {"cmd": "move", "who": "ren-lantern", "to": [10, 5]},
-          {"cmd": "face", "who": "ren-lantern", "dir": "up"}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"},
-          {"cmd": "say", "who": "isla", "text": "You read Concord's mind and you can't find a hand."},
-          {"cmd": "say", "who": "ren-lantern", "text": "It's a smaller target."}, {"cmd": "emote", "who": "isla", "icon": "heart"}],
-    "10": [{"cmd": "weather", "type": "fog"}, {"cmd": "time", "time": "night"},
-           {"cmd": "spawn", "id": "far1", "kind": "warden", "at": [15, 3], "face": "left"}, {"cmd": "spawn", "id": "far2", "kind": "warden", "at": [17, 3], "face": "left"},
-           {"cmd": "spawn", "id": "fardrone", "kind": "drone", "at": [16, 4], "face": "left"},
-           {"cmd": "spawn", "id": "sefa-warden", "at": [18, 4], "face": "left"}, {"cmd": "emote", "who": "sefa-warden", "icon": "..."},
-           {"cmd": "face", "who": "isla", "dir": "right"}, {"cmd": "emote", "who": "isla", "icon": "!"},
-           {"cmd": "say", "who": "isla", "text": "Ren. Someone over there is looking for you."}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "greywater/barracks",
+   "time": "night",
+   "weather": "fog",
+   "caption": "Lowbridge Infirmary · two in the morning",
+   "cast": [
+    {
+     "id": "isla",
+     "at": [
+      5,
+      4
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      6,
+      4
+     ],
+     "face": "up"
+    },
+    {
+     "id": "teodor",
+     "kind": "elder",
+     "at": [
+      5,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "fenn",
+     "kind": "elder",
+     "at": [
+      16,
+      8
+     ],
+     "face": "left"
+    },
+    {
+     "id": "ren-lantern",
+     "at": [
+      14,
+      9
+     ],
+     "face": "left"
+    },
+    {
+     "id": "nurse1",
+     "kind": "citizen",
+     "at": [
+      3,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pia",
+     "kind": "child",
+     "at": [
+      13,
+      3
+     ],
+     "face": "down"
+    }
+   ]
+  },
+  {
+   "from_p": 6,
+   "location": "greywater/harbor",
+   "time": "dawn",
+   "weather": "fog",
+   "caption": "The Canal of Lamps · the Tallow Bridge",
+   "cast": [
+    {
+     "id": "isla",
+     "at": [
+      2,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "w1",
+     "kind": "warden",
+     "at": [
+      14,
+      4
+     ],
+     "face": "left"
+    },
+    {
+     "id": "w2",
+     "kind": "warden",
+     "at": [
+      14,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "mast",
+     "kind": "drone",
+     "at": [
+      15,
+      3
+     ],
+     "face": "left"
+    },
+    {
+     "id": "mother",
+     "kind": "citizen",
+     "at": [
+      17,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "son",
+     "kind": "worker",
+     "at": [
+      18,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "crowd1",
+     "kind": "elder",
+     "at": [
+      17,
+      8
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 8,
+   "location": "greywater/control",
+   "time": "day",
+   "weather": "fog",
+   "caption": "The Lowbridge cellar",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      10,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "isla",
+     "at": [
+      8,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "fenn",
+     "kind": "elder",
+     "at": [
+      12,
+      7
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 9,
+   "location": "greywater/rooftop",
+   "time": "dusk",
+   "weather": "fog",
+   "caption": "The Lowbridge roof",
+   "cast": [
+    {
+     "id": "isla",
+     "at": [
+      9,
+      5
+     ],
+     "face": "up"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "emote",
+    "who": "teodor",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "light"
+   },
+   {
+    "cmd": "wait",
+    "ms": 600
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     5,
+     3
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "wait",
+    "ms": 500
+   },
+   {
+    "cmd": "emote",
+    "who": "teodor",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "One."
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "one."
+   }
+  ],
+  "2": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     14,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "If we leave, Wardens cross by morning. If we stay, the machines stop."
+   },
+   {
+    "cmd": "say",
+    "who": "fenn",
+    "text": "Then make my machines deaf."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "No machine can't be run by a patient pair of hands."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     9,
+     4
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     9,
+     3
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     10,
+     4
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "nurse1",
+    "to": [
+     8,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "nurse1",
+    "icon": "music"
+   },
+   {
+    "cmd": "move",
+    "who": "fenn",
+    "to": [
+     17,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "fenn",
+    "icon": "..."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "emote",
+    "who": "pia",
+    "icon": "!"
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     13,
+     3
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     13,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "!"
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     13,
+     3
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "nurse1",
+    "to": [
+     12,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "pia",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "sweat"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     10,
+     8
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     6,
+     8
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "heart"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     7,
+     6
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "mother",
+    "text": "Pia! Pia Lund!"
+   },
+   {
+    "cmd": "say",
+    "who": "son",
+    "text": "Mother! Can you hear me?"
+   },
+   {
+    "cmd": "emote",
+    "who": "w1",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "emote",
+    "who": "crowd1",
+    "icon": "..."
+   }
+  ],
+  "7": [
+   {
+    "cmd": "spawn",
+    "id": "fenn",
+    "kind": "elder",
+    "at": [
+     0,
+     7
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "fenn",
+    "to": [
+     3,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "fenn",
+    "text": "The Wellhouse has its own list. Nineteen patients."
+   },
+   {
+    "cmd": "say",
+    "who": "fenn",
+    "text": "Their families want to bring them over at dawn. All together."
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "?"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "say",
+    "who": "fenn",
+    "text": "With families, perhaps a hundred and twenty."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Anything over fifty deaths goes before the Council. Hours."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "They can't hit them without the Council watching."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "You're sure."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It's the rule. It has never broken it."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "..."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "spawn",
+    "id": "ren-lantern",
+    "at": [
+     0,
+     7
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     10,
+     5
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "You read Concord's mind and you can't find a hand."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It's a smaller target."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "heart"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "weather",
+    "type": "fog"
+   },
+   {
+    "cmd": "time",
+    "time": "night"
+   },
+   {
+    "cmd": "spawn",
+    "id": "far1",
+    "kind": "warden",
+    "at": [
+     15,
+     3
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "far2",
+    "kind": "warden",
+    "at": [
+     17,
+     3
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "fardrone",
+    "kind": "drone",
+    "at": [
+     16,
+     4
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "spawn",
+    "id": "sefa-warden",
+    "at": [
+     18,
+     4
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "sefa-warden",
+    "icon": "..."
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Ren. Someone over there is looking for you."
+   }
+  ]
+ }
 }

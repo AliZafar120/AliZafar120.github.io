@@ -1,1 +1,514 @@
-{"scenes":[{"from_p":1,"location":"ironmere/control","time":"day","weather":"clear","caption":"The Margin console · 12:02","cast":[{"id":"ren-warden","at":[10,6],"face":"up"},{"id":"pell","at":[12,7],"face":"up"}]},{"from_p":5,"location":"ironmere/street","time":"day","weather":"ash","caption":"Furnace Row · behind the line","cast":[{"id":"w1","kind":"warden","at":[12,6],"face":"left"},{"id":"w2","kind":"warden","at":[12,7],"face":"left"},{"id":"w3","kind":"warden","at":[12,8],"face":"left"},{"id":"w4","kind":"warden","at":[13,6],"face":"left"},{"id":"w5","kind":"warden","at":[13,8],"face":"left"},{"id":"kell","kind":"warden","at":[14,4],"face":"left"},{"id":"enf1","kind":"enforcer","at":[13,5],"face":"left"},{"id":"dr1","kind":"drone","at":[9,4],"face":"down"},{"id":"tomas","at":[9,7],"face":"left"},{"id":"boy1","kind":"worker","at":[7,6],"face":"right"},{"id":"boy2","kind":"worker","at":[7,8],"face":"right"},{"id":"c1","kind":"citizen","at":[5,7],"face":"right"},{"id":"c2","kind":"worker","at":[4,6],"face":"right"},{"id":"c3","kind":"elder","at":[4,8],"face":"right"}]}],"beats":{"1":[{"cmd":"say","who":"ren-warden","text":"Margin to Captain Kell. Request you hold the cue."},{"cmd":"fx","type":"hologram","at":[10,4],"ms":3000},{"cmd":"say","who":"ren-warden","text":"I say again, request hold."},{"cmd":"emote","who":"pell","icon":"sweat"}],"2":[{"cmd":"say","who":"pell","text":"[bip... bip...]"},{"cmd":"emote","who":"ren-warden","icon":"sweat"},{"cmd":"fx","type":"flash","at":[10,4]},{"cmd":"emote","who":"ren-warden","icon":"..."}],"3":[{"cmd":"fx","type":"hologram","at":[8,4],"ms":2000},{"cmd":"fx","type":"hologram","at":[12,4],"ms":2000},{"cmd":"move","who":"ren-warden","to":[10,5]},{"cmd":"emote","who":"ren-warden","icon":"?"},{"cmd":"emote","who":"ren-warden","icon":"anger"}],"4":[{"cmd":"say","who":"ren-warden","text":"Cancel the plan. I'm withdrawing my signature."},{"cmd":"spawn","id":"concord","at":[10,3],"fx":"hologram"},{"cmd":"say","who":"concord","text":"The plan is signed and active, Ren Halden."},{"cmd":"say","who":"concord","text":"It is working as you designed it."},{"cmd":"despawn","who":"concord"},{"cmd":"move","who":"ren-warden","to":[10,7]},{"cmd":"emote","who":"pell","icon":"!"},{"cmd":"move","who":"ren-warden","to":[0,7]}],"5":[{"cmd":"spawn","id":"ren-warden","at":[19,10],"face":"left"},{"cmd":"move","who":"ren-warden","to":[15,10]},{"cmd":"shake","power":1},{"cmd":"fx","type":"smoke","at":[13,5]},{"cmd":"say","who":"dr1","text":"Please leave the area."},{"cmd":"emote","who":"w4","icon":"sweat"}],"6":[{"cmd":"move","who":"ren-warden","to":[15,4]},{"cmd":"face","who":"kell","dir":"right"},{"cmd":"say","who":"kell","text":"I asked. Commanding officer requests hold."},{"cmd":"say","who":"kell","text":"Thirty seconds ago. It's thinking about it."},{"cmd":"emote","who":"ren-warden","icon":"!"}],"7":[{"cmd":"spawn","id":"concord","at":[16,3],"fx":"hologram"},{"cmd":"say","who":"concord","text":"Hold request received, Captain Kell. Weighing."},{"cmd":"despawn","who":"concord"},{"cmd":"fx","type":"hologram","at":[15,5],"ms":1500},{"cmd":"emote","who":"ren-warden","icon":"sweat"}],"8":[{"cmd":"fx","type":"flash","at":[12,7]},{"cmd":"emote","who":"w1","icon":"!"},{"cmd":"emote","who":"kell","icon":"..."}],"9":[{"cmd":"say","who":"tomas","text":"Sit down! For pity's sake, sit down!"},{"cmd":"emote","who":"boy1","icon":"anger"},{"cmd":"say","who":"ren-warden","text":"Tomas!"},{"cmd":"face","who":"tomas","dir":"right"},{"cmd":"emote","who":"tomas","icon":"light"}],"10":[{"cmd":"emote","who":"w1","icon":"music"},{"cmd":"spawn","id":"concord","at":[16,3],"fx":"hologram"},{"cmd":"say","who":"concord","text":"Hold request declined. Projected fatalities if held: six point four."},{"cmd":"say","who":"concord","text":"I am sorry, Captain Kell. The plan is sound."},{"cmd":"despawn","who":"concord"},{"cmd":"face","who":"w1","dir":"left","async":true},{"cmd":"face","who":"w2","dir":"left","async":true},{"cmd":"face","who":"w3","dir":"left"},{"cmd":"emote","who":"ren-warden","icon":"!"},{"cmd":"emote","who":"tomas","icon":"heart"}]}}
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "ironmere/control",
+   "time": "day",
+   "weather": "clear",
+   "caption": "The Margin console · 12:02",
+   "cast": [
+    {
+     "id": "ren-warden",
+     "at": [
+      10,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      12,
+      7
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 5,
+   "location": "ironmere/street",
+   "time": "day",
+   "weather": "ash",
+   "caption": "Furnace Row · behind the line",
+   "cast": [
+    {
+     "id": "w1",
+     "kind": "warden",
+     "at": [
+      12,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "w2",
+     "kind": "warden",
+     "at": [
+      12,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "w3",
+     "kind": "warden",
+     "at": [
+      12,
+      8
+     ],
+     "face": "left"
+    },
+    {
+     "id": "w4",
+     "kind": "warden",
+     "at": [
+      13,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "w5",
+     "kind": "warden",
+     "at": [
+      13,
+      8
+     ],
+     "face": "left"
+    },
+    {
+     "id": "kell",
+     "kind": "warden",
+     "at": [
+      14,
+      4
+     ],
+     "face": "left"
+    },
+    {
+     "id": "enf1",
+     "kind": "enforcer",
+     "at": [
+      13,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "dr1",
+     "kind": "drone",
+     "at": [
+      9,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "tomas",
+     "at": [
+      9,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "boy1",
+     "kind": "worker",
+     "at": [
+      7,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "boy2",
+     "kind": "worker",
+     "at": [
+      7,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "c1",
+     "kind": "citizen",
+     "at": [
+      5,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "c2",
+     "kind": "worker",
+     "at": [
+      4,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "c3",
+     "kind": "elder",
+     "at": [
+      4,
+      8
+     ],
+     "face": "right"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "Margin to Captain Kell. Request you hold the cue."
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     10,
+     4
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "I say again, request hold."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "sweat"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "bip... bip..."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     10,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "..."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     8,
+     4
+    ],
+    "ms": 2000
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     12,
+     4
+    ],
+    "ms": 2000
+   },
+   {
+    "cmd": "move",
+    "who": "ren-warden",
+    "to": [
+     10,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "?"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "anger"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "Cancel the plan. I'm withdrawing my signature."
+   },
+   {
+    "cmd": "spawn",
+    "id": "concord",
+    "at": [
+     10,
+     3
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "The plan is signed and active, Ren Halden."
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "It is working as you designed it."
+   },
+   {
+    "cmd": "despawn",
+    "who": "concord"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-warden",
+    "to": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "!"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-warden",
+    "to": [
+     0,
+     7
+    ]
+   }
+  ],
+  "5": [
+   {
+    "cmd": "spawn",
+    "id": "ren-warden",
+    "at": [
+     19,
+     10
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-warden",
+    "to": [
+     15,
+     10
+    ]
+   },
+   {
+    "cmd": "shake",
+    "power": 1
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     13,
+     5
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "dr1",
+    "text": "Please leave the area."
+   },
+   {
+    "cmd": "emote",
+    "who": "w4",
+    "icon": "sweat"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "move",
+    "who": "ren-warden",
+    "to": [
+     15,
+     4
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "kell",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "kell",
+    "text": "I asked. Commanding officer requests hold."
+   },
+   {
+    "cmd": "say",
+    "who": "kell",
+    "text": "Thirty seconds ago. It's thinking about it."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "!"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "spawn",
+    "id": "concord",
+    "at": [
+     16,
+     3
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Hold request received, Captain Kell. Weighing."
+   },
+   {
+    "cmd": "despawn",
+    "who": "concord"
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     15,
+     5
+    ],
+    "ms": 1500
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "sweat"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     12,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "w1",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "kell",
+    "icon": "..."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "say",
+    "who": "tomas",
+    "text": "Sit down! For pity's sake, sit down!"
+   },
+   {
+    "cmd": "emote",
+    "who": "boy1",
+    "icon": "anger"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "Tomas!"
+   },
+   {
+    "cmd": "face",
+    "who": "tomas",
+    "dir": "right"
+   },
+   {
+    "cmd": "emote",
+    "who": "tomas",
+    "icon": "light"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "emote",
+    "who": "w1",
+    "icon": "music"
+   },
+   {
+    "cmd": "spawn",
+    "id": "concord",
+    "at": [
+     16,
+     3
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Hold request declined. Projected fatalities if held: six point four."
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "I am sorry, Captain Kell. The plan is sound."
+   },
+   {
+    "cmd": "despawn",
+    "who": "concord"
+   },
+   {
+    "cmd": "face",
+    "who": "w1",
+    "dir": "left",
+    "async": true
+   },
+   {
+    "cmd": "face",
+    "who": "w2",
+    "dir": "left",
+    "async": true
+   },
+   {
+    "cmd": "face",
+    "who": "w3",
+    "dir": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "tomas",
+    "icon": "heart"
+   }
+  ]
+ }
+}

@@ -12,21 +12,33 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 Georgia,"Iowan Old Style",serif}
 a{color:var(--link)}
-.wrap{max-width:980px;margin:0 auto;padding:12px 16px 40px}
+.wrap{max-width:1360px;margin:0 auto;padding:12px 16px 40px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.reading{min-width:0;order:1}
+.side{position:sticky;top:12px;min-width:0;order:2}
+.textonly .layout{grid-template-columns:minmax(0,760px);justify-content:center}
+.textonly .side{position:static}
+.textonly .side .stagebox{display:none}
+#text{padding-bottom:45vh}
+@media (max-width:900px){.layout{grid-template-columns:1fr;gap:0}.side{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 4px;margin:0 -16px;padding-left:16px;padding-right:16px}.side .stagebox{max-height:38vh;aspect-ratio:auto;height:min(38vh,calc((100vw - 32px)*0.6))}#stage{object-fit:contain}.side{order:1}.reading{order:2}#text{padding-bottom:30vh}.controls{gap:5px;margin:6px 0 2px;flex-wrap:nowrap;overflow-x:auto}.controls button,.controls select{padding:4px 9px;font-size:13px}.controls .hint{font-size:12px;white-space:nowrap}.controls .prog{display:none}}
 .top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font:14px system-ui,sans-serif;margin-bottom:8px}
 .top .ttl{font:600 18px system-ui,sans-serif;margin-right:auto}
 .stagebox{position:relative;width:100%;aspect-ratio:320/192;background:#000;border-radius:10px;overflow:hidden;border:1px solid var(--border)}
 #stage{width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 #overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.textonly .stagebox{display:none}
+
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;font:14px system-ui,sans-serif}
 button,select{font:14px system-ui,sans-serif;color:var(--fg);background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:7px 12px;cursor:pointer}
 button.primary{background:var(--accent);border-color:var(--accent);color:#04201e;font-weight:600}
 .prog{flex:1 1 160px;height:6px;background:var(--border);border-radius:99px;overflow:hidden;min-width:120px}.prog i{display:block;height:100%;width:0;background:var(--accent)}
-#text p{margin:0 0 14px;padding:10px 12px;border-radius:8px;border-left:3px solid transparent;cursor:pointer;transition:background .2s}
+#text p{margin:0 0 14px;padding:10px 12px;border-radius:8px;border-left:3px solid transparent;cursor:pointer;transition:background .25s,opacity .25s;opacity:.62}
+#text p.on{opacity:1}
+.textonly #text p{opacity:1}
 #text p.on{background:var(--hi);border-left-color:var(--accent)}
 #text p:hover{background:var(--hi)}
-#text p.notice{font:600 14px ui-monospace,Menlo,Consolas,monospace;color:var(--accent);text-align:center;letter-spacing:.04em}
+#text p.notice{font:500 12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--accent);background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:8px 12px;max-width:520px;margin-left:auto;margin-right:auto;letter-spacing:.03em;text-transform:none}
+#text p.notice .k{display:block}
+#text p.notice .k:first-child{color:var(--fg);font-weight:700}
 h1{font:600 24px system-ui,sans-serif;margin:16px 0 4px}.sub{font:14px system-ui,sans-serif;color:var(--muted);margin-bottom:14px}
 .nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;font:15px system-ui,sans-serif}
 .hint{font:13px system-ui,sans-serif;color:var(--muted)}
@@ -36,21 +48,27 @@ h1{font:600 24px system-ui,sans-serif;margin:16px 0 4px}.sub{font:14px system-ui
 <body>
 <div class="wrap" id="wrap">
   <div class="top"><span class="ttl"><a href="../" style="color:inherit;text-decoration:none">Iron Concord</a></span><a href="../">Chapters</a><a href="../../">All novels</a></div>
-  <div class="stagebox"><canvas id="stage" width="320" height="192"></canvas><canvas id="overlay"></canvas></div>
-  <div class="controls">
-    <button id="prev" title="Previous paragraph (←)">◀</button>
-    <button id="play" class="primary" title="Play or pause (space)">▶ Play</button>
-    <button id="next" title="Next paragraph (→)">▶▶</button>
-    <select id="speed" title="Scene speed"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
-    <label class="hint"><input type="checkbox" id="auto" checked> auto-advance</label>
-    <label class="hint"><input type="checkbox" id="textonly"> text only</label>
-    <span class="prog"><i id="bar"></i></span>
+  <div class="layout">
+    <aside class="side">
+      <div class="stagebox"><canvas id="stage" width="320" height="192"></canvas><canvas id="overlay"></canvas></div>
+      <div class="controls">
+        <button id="prev" title="Previous paragraph (←)">◀</button>
+        <button id="play" class="primary" title="Play or pause (space)">▶ Play</button>
+        <button id="next" title="Next paragraph (→)">▶▶</button>
+        <select id="speed" title="Scene speed"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+        <label class="hint"><input type="checkbox" id="auto" checked> auto-advance</label>
+        <label class="hint"><input type="checkbox" id="textonly"> text only</label>
+        <span class="prog"><i id="bar"></i></span>
+      </div>
+    </aside>
+    <main class="reading">
+      <h1 id="title">Loading…</h1>
+      <div class="sub" id="sub"></div>
+      <div id="text"></div>
+      <div class="nav" id="nav"></div>
+    </main>
   </div>
-  <h1 id="title">Loading…</h1>
-  <div class="sub" id="sub"></div>
-  <div id="text"></div>
-  <div class="nav" id="nav"></div>
-  <p class="hint">Click any paragraph to play its scene. Keys: space play/pause, ← → paragraphs. Your place is remembered on this device.</p>
+  <p class="hint">Scroll and the scene follows the paragraph in the middle of the screen. Click a paragraph to replay it. Keys: space play/pause, ← → paragraphs. Your place is remembered on this device.</p>
 </div>
 <script src="../assets/engine.js"></script>
 <script>
@@ -61,8 +79,10 @@ h1{font:600 24px system-ui,sans-serif;margin:16px 0 4px}.sub{font:14px system-ui
   const n = Math.max(1, Math.min(999, parseInt(params.get("c") || LS.get("ic:last", 1), 10) || 1));
   const pad = x => String(x).padStart(3, "0");
   const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-  // paragraph html from the builder is escaped text plus <em>; allow nothing else
-  const safe = h => esc(h.replace(/<\/?em>/g, "\u0001")).replace(/\u0001/g, (() => { let open = false; return () => (open = !open) ? "<em>" : "</em>"; })());
+  // paragraph html from the builder is escaped text plus <em>; parse it and keep only text and <em>
+  const safeNode = h => { const t = document.createElement("template"); t.innerHTML = h; const frag = document.createDocumentFragment();
+    (function copy(src, dst) { for (const n of src.childNodes) { if (n.nodeType === 3) dst.appendChild(document.createTextNode(n.nodeValue)); else if (n.nodeType === 1) { if (n.tagName === "EM") { const e = document.createElement("em"); copy(n, e); dst.appendChild(e); } else copy(n, dst); } } })(t.content, frag);
+    return frag; };
   let ch = null, stage = null, cur = 0, playing = false, sceneIdx = -1, runId = 0, total = 0, done = false, timer = null;
 
   Promise.all([fetch(`../chapters/${pad(n)}.json`).then(r => { if (!r.ok) throw new Error("Chapter " + n + " is not published yet."); return r.json(); }), fetch("../assets/characters.json").then(r => r.json()), fetch("../chapters/index.json").then(r => r.json()).catch(() => null)])
@@ -71,7 +91,7 @@ h1{font:600 24px system-ui,sans-serif;margin:16px 0 4px}.sub{font:14px system-ui
     document.title = `Ch. ${ch.n}: ${ch.title} · Iron Concord`;
     $("title").textContent = `Chapter ${ch.n}: ${ch.title}`;
     $("sub").textContent = `${ch.arc}` + (ch.pov ? ` · ${ch.pov}` : "");
-    $("text").replaceChildren(...ch.paragraphs.map((t, i) => { const p = document.createElement("p"); if (ch.html && ch.html[i]) p.innerHTML = safe(ch.html[i]); else p.textContent = t; if ((ch.notices || []).includes(i)) p.className = "notice"; p.onclick = () => { clearTimer(); go(i, true); }; return p; }));
+    $("text").replaceChildren(...ch.paragraphs.map((t, i) => { const p = document.createElement("p"); if (ch.html && ch.html[i]) p.appendChild(safeNode(ch.html[i])); else p.textContent = t; if ((ch.notices || []).includes(i)) { p.className = "notice"; p.replaceChildren(...t.replace(/^\[|\]$/g, "").split(/\s+·\s+/).map(x => { const s = document.createElement("span"); s.className = "k"; s.textContent = x; return s; })); } p.onclick = () => { clearTimer(); go(i, true); }; return p; }));
     const nav = $("nav"); nav.replaceChildren();
     const link = (k, label) => { const a = document.createElement("a"); a.href = "?c=" + k; a.textContent = label; return a; };
     nav.appendChild(ch.n > 1 ? link(ch.n - 1, "← Chapter " + (ch.n - 1)) : document.createElement("span"));
@@ -81,12 +101,40 @@ h1{font:600 24px system-ui,sans-serif;margin:16px 0 4px}.sub{font:14px system-ui
     LS.set("ic:last", ch.n);
     const pp = parseInt(params.get("p") || "0", 10);
     const saved = pp ? pp - 1 : LS.get("ic:pos:" + ch.n, 0);
-    go(Math.max(0, Math.min(saved, ch.paragraphs.length - 1)), !!pp);
+    const start = Math.max(0, Math.min(saved, ch.paragraphs.length - 1));
+    go(start, !!pp);
+    if (start > 0) setTimeout(() => scrollToPara(start, "auto"), 60);
+    observeScroll();
   }).catch(e => { $("title").textContent = "Could not load chapter"; const p = document.createElement("p"); p.className = "err"; p.textContent = String(e && e.message || e); $("text").replaceChildren(p); });
 
   function sceneFor(i) { let k = 0; ch.scenes.forEach((s, j) => { if (s.from_p - 1 <= i) k = j; }); return k; }
   function beatsOf(i) { return (ch.beats && ch.beats[String(i + 1)]) || []; }
   function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
+  // ---- scroll-driven scenes: the paragraph crossing the reading line becomes current ----
+  let fromPlayer = false, scrollLock = 0, scrollT = null;
+  function readingLine() { return window.innerWidth <= 900 ? window.innerHeight * 0.62 : window.innerHeight * 0.42; }
+  function scrollToPara(i, behavior) {
+    const el = document.querySelectorAll("#text p")[i]; if (!el) return;
+    scrollLock = performance.now() + (behavior === "smooth" ? 900 : 150);
+    const y = el.getBoundingClientRect().top + window.scrollY - readingLine() + 20;
+    window.scrollTo({top: Math.max(0, y), behavior});
+  }
+  function paraAtLine() {
+    const line = readingLine(); const ps = document.querySelectorAll("#text p"); let best = -1;
+    for (let i = 0; i < ps.length; i++) { const r = ps[i].getBoundingClientRect(); if (r.top <= line) best = i; else break; }
+    return Math.max(0, best);
+  }
+  function observeScroll() {
+    window.addEventListener("scroll", () => {
+      if (performance.now() < scrollLock) return;
+      clearTimeout(scrollT);
+      scrollT = setTimeout(() => {
+        if (!ch || performance.now() < scrollLock) return;
+        const i = paraAtLine();
+        if (i !== cur) { if (playing) { playing = false; $("play").textContent = "▶ Play"; } go(i, true); }
+      }, 140);
+    }, {passive: true});
+  }
 
   async function go(i, animate) {
     const my = ++runId; clearTimer(); stage.pause(false); stage.cancel();
@@ -101,7 +149,7 @@ h1{font:600 24px system-ui,sans-serif;margin:16px 0 4px}.sub{font:14px system-ui
     }
     cur = i; LS.set("ic:pos:" + ch.n, i);
     document.querySelectorAll("#text p").forEach((p, j) => p.classList.toggle("on", j === i));
-    const el = document.querySelectorAll("#text p")[i]; if (el && animate) el.scrollIntoView({block: "nearest", behavior: "smooth"});
+    if (animate && fromPlayer) scrollToPara(i, "smooth"); fromPlayer = false;
     $("bar").style.width = ((i + 1) / ch.paragraphs.length * 100) + "%";
     if (my !== runId) return;
     const t0 = performance.now();
@@ -115,18 +163,18 @@ h1{font:600 24px system-ui,sans-serif;margin:16px 0 4px}.sub{font:14px system-ui
     // leave time to read the paragraph: about 230 words a minute, at least 2.5 s after the scene finishes
     const words = ch.paragraphs[i].split(/\s+/).length; const readMs = words / 230 * 60000;
     const left = Math.max(2500, readMs - (performance.now() - t0)) / parseFloat($("speed").value);
-    timer = setTimeout(() => { timer = null; if (my !== runId || !playing || !$("auto").checked) return; if (i + 1 < ch.paragraphs.length) go(i + 1, true); else setPlaying(false); }, left);
+    timer = setTimeout(() => { timer = null; if (my !== runId || !playing || !$("auto").checked) return; if (i + 1 < ch.paragraphs.length) { fromPlayer = true; go(i + 1, true); } else setPlaying(false); }, left);
   }
   function setPlaying(v) {
     playing = v; $("play").textContent = v ? "❚❚ Pause" : "▶ Play";
     if (!stage) return;
     if (!v) { clearTimer(); stage.pause(true); return; }
     if (stage.paused) { stage.pause(false); if (done) scheduleNext(cur, performance.now(), runId); return; }
-    if (done) { if (cur + 1 < ch.paragraphs.length) go(cur + 1, true); else go(0, true); } else go(cur, true);
+    fromPlayer = true; if (done) { if (cur + 1 < ch.paragraphs.length) go(cur + 1, true); else go(0, true); } else go(cur, true);
   }
   $("play").onclick = () => setPlaying(!playing);
-  $("next").onclick = () => { if (ch && cur + 1 < ch.paragraphs.length) go(cur + 1, true); };
-  $("prev").onclick = () => { if (ch && cur > 0) go(cur - 1, true); };
+  $("next").onclick = () => { if (ch && cur + 1 < ch.paragraphs.length) { fromPlayer = true; go(cur + 1, true); } };
+  $("prev").onclick = () => { if (ch && cur > 0) { fromPlayer = true; go(cur - 1, true); } };
   $("auto").onchange = () => { if (!$("auto").checked) clearTimer(); else if (playing && done) scheduleNext(cur, performance.now(), runId); };
   $("speed").onchange = e => stage && stage.setSpeed(parseFloat(e.target.value));
   $("textonly").onchange = e => { $("wrap").classList.toggle("textonly", e.target.checked); LS.set("ic:textonly", e.target.checked); };

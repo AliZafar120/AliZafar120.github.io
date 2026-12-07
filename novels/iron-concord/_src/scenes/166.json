@@ -1,47 +1,660 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "ironmere/tunnel", "time": "night", "caption": "The pipe galleries beneath Furnace Row",
-     "cast": [{"id": "ren-lantern", "at": [10, 5], "face": "up"}, {"id": "pell", "at": [11, 5], "face": "up"},
-              {"id": "f1", "kind": "rebel", "at": [3, 4], "face": "right"}, {"id": "f2", "kind": "worker", "at": [5, 8], "face": "right"},
-              {"id": "f3", "kind": "rebel", "at": [15, 4], "face": "left"}, {"id": "f4", "kind": "worker", "at": [17, 8], "face": "left"}]},
-    {"from_p": 4, "location": "ironmere/street", "time": "night", "weather": "ash", "caption": "Furnace Row · component three",
-     "cast": [{"id": "enf1", "kind": "enforcer", "at": [1, 6], "face": "right"}, {"id": "enf2", "kind": "enforcer", "at": [1, 8], "face": "right"},
-              {"id": "enf3", "kind": "enforcer", "at": [0, 7], "face": "right"}, {"id": "wo1", "kind": "warden", "at": [0, 9], "face": "right"},
-              {"id": "drone-a", "kind": "drone", "at": [4, 3], "face": "right"}]},
-    {"from_p": 7, "location": "ironmere/tunnel", "time": "night", "caption": "The galleries · the Slag Gate run",
-     "cast": [{"id": "ren-lantern", "at": [2, 5], "face": "right"}, {"id": "pell", "at": [1, 5], "face": "right"}]},
-    {"from_p": 10, "location": "ironmere/wall", "time": "night", "weather": "ash", "caption": "The Slag Gate",
-     "cast": [{"id": "ren-lantern", "at": [4, 10], "face": "up"}, {"id": "pell", "at": [5, 11], "face": "up"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "fx", "type": "smoke", "at": [8, 3]}, {"cmd": "emote", "who": "f2", "icon": "sweat"}, {"cmd": "fx", "type": "hologram", "at": [10, 4], "ms": 2000},
-          {"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "emote", "who": "pell", "icon": "?"}],
-    "2": [{"cmd": "spawn", "id": "scan-drone", "kind": "drone", "at": [0, 3], "face": "right"}, {"cmd": "move", "who": "scan-drone", "to": [19, 3]},
-          {"cmd": "despawn", "who": "scan-drone"}, {"cmd": "say", "who": "pell", "text": "[beep.]"}, {"cmd": "say", "who": "ren-lantern", "text": "It is looking at them. Let it look."},
-          {"cmd": "emote", "who": "f1", "icon": "..."}],
-    "3": [{"cmd": "fx", "type": "explosion", "at": [6, 3]}, {"cmd": "shake", "power": 2}, {"cmd": "fx", "type": "explosion", "at": [14, 3]},
-          {"cmd": "fx", "type": "smoke", "at": [10, 3]}, {"cmd": "emote", "who": "f3", "icon": "sweat"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "shake", "power": 1}],
-    "4": [{"cmd": "move", "who": "enf1", "to": [8, 6], "async": true}, {"cmd": "move", "who": "enf2", "to": [8, 8], "async": true}, {"cmd": "move", "who": "enf3", "to": [7, 7], "async": true},
-          {"cmd": "move", "who": "wo1", "to": [5, 9]}, {"cmd": "fx", "type": "laser", "at": [8, 7], "to": [11, 7]}, {"cmd": "fx", "type": "sparks", "at": [11, 7]},
-          {"cmd": "say", "who": "wo1", "text": "Where are they?"}, {"cmd": "emote", "who": "enf1", "icon": "?"}],
-    "5": [{"cmd": "fx", "type": "flash", "at": [9, 4]}, {"cmd": "spawn", "id": "r1", "kind": "rebel", "at": [3, 6], "face": "right"}, {"cmd": "spawn", "id": "r2", "kind": "rebel", "at": [3, 9], "face": "right"},
-          {"cmd": "spawn", "id": "r3", "kind": "worker", "at": [12, 9], "face": "left"}, {"cmd": "fx", "type": "gunfire", "at": [3, 6], "to": [8, 6]},
-          {"cmd": "fx", "type": "gunfire", "at": [12, 9], "to": [8, 8]}, {"cmd": "despawn", "who": "enf2", "fx": "explode"},
-          {"cmd": "spawn", "id": "bellwether", "kind": "rebel-mech", "at": [16, 4], "face": "left"}, {"cmd": "shake", "power": 2}],
-    "6": [{"cmd": "move", "who": "bellwether", "to": [12, 6]}, {"cmd": "fx", "type": "gunfire", "at": [12, 6], "to": [4, 3]}, {"cmd": "despawn", "who": "drone-a", "fx": "explode"},
-          {"cmd": "move", "who": "bellwether", "to": [9, 6]}, {"cmd": "despawn", "who": "enf1", "fx": "explode"}, {"cmd": "despawn", "who": "enf3", "fx": "explode"},
-          {"cmd": "shake", "power": 3}, {"cmd": "say", "who": "wo1", "text": "Support! We need support on the Row!"}, {"cmd": "emote", "who": "wo1", "icon": "sweat"}],
-    "7": [{"cmd": "fx", "type": "hologram", "at": [3, 4], "ms": 3000}, {"cmd": "emote", "who": "ren-lantern", "icon": "light"},
-          {"cmd": "say", "who": "ren-lantern", "text": "Component three is failing. Next come the heavy frames."}, {"cmd": "say", "who": "ren-lantern", "text": "Through the Slag Gate. Where Kade is."}],
-    "8": [{"cmd": "emote", "who": "ren-lantern", "icon": "?"}, {"cmd": "say", "who": "ren-lantern", "text": "Slag Gate, this is Margin. Report."},
-          {"cmd": "fx", "type": "sparks", "at": [2, 4]}, {"cmd": "caption", "text": "Vosk: \"Kade says we are collecting our pay.\""},
-          {"cmd": "say", "who": "ren-lantern", "text": "Get back to the gate. Vosk. Now."}, {"cmd": "emote", "who": "ren-lantern", "icon": "anger"}],
-    "9": [{"cmd": "move", "who": "ren-lantern", "to": [15, 5], "async": true}, {"cmd": "move", "who": "pell", "to": [14, 5]}, {"cmd": "spawn", "id": "lone-boy", "kind": "child", "at": [17, 7], "face": "left"},
-          {"cmd": "say", "who": "lone-boy", "text": "They went up top. Kade said the gate would keep."}, {"cmd": "say", "who": "lone-boy", "text": "He said you always think too much."},
-          {"cmd": "shake", "power": 1}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}],
-    "10": [{"cmd": "spawn", "id": "frame1", "kind": "concord-mech", "at": [9, 4], "face": "down"}, {"cmd": "shake", "power": 3}, {"cmd": "move", "who": "frame1", "to": [9, 7]},
-           {"cmd": "spawn", "id": "frame2", "kind": "concord-mech", "at": [10, 4], "face": "down"}, {"cmd": "shake", "power": 3},
-           {"cmd": "spawn", "id": "enf4", "kind": "enforcer", "at": [11, 4], "face": "down"}, {"cmd": "emote", "who": "ren-lantern", "icon": "!"},
-           {"cmd": "caption", "text": "Isla: \"Cinder's legs are holding. Tell me where you need me.\""}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "ironmere/tunnel",
+   "time": "night",
+   "caption": "The pipe galleries beneath Furnace Row",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      10,
+      5
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      11,
+      5
+     ],
+     "face": "up"
+    },
+    {
+     "id": "f1",
+     "kind": "rebel",
+     "at": [
+      3,
+      4
+     ],
+     "face": "right"
+    },
+    {
+     "id": "f2",
+     "kind": "worker",
+     "at": [
+      5,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "f3",
+     "kind": "rebel",
+     "at": [
+      15,
+      4
+     ],
+     "face": "left"
+    },
+    {
+     "id": "f4",
+     "kind": "worker",
+     "at": [
+      17,
+      8
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 4,
+   "location": "ironmere/street",
+   "time": "night",
+   "weather": "ash",
+   "caption": "Furnace Row · component three",
+   "cast": [
+    {
+     "id": "enf1",
+     "kind": "enforcer",
+     "at": [
+      1,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "enf2",
+     "kind": "enforcer",
+     "at": [
+      1,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "enf3",
+     "kind": "enforcer",
+     "at": [
+      0,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "wo1",
+     "kind": "warden",
+     "at": [
+      0,
+      9
+     ],
+     "face": "right"
+    },
+    {
+     "id": "drone-a",
+     "kind": "drone",
+     "at": [
+      4,
+      3
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 7,
+   "location": "ironmere/tunnel",
+   "time": "night",
+   "caption": "The galleries · the Slag Gate run",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      2,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      1,
+      5
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 10,
+   "location": "ironmere/wall",
+   "time": "night",
+   "weather": "ash",
+   "caption": "The Slag Gate",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      4,
+      10
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      5,
+      11
+     ],
+     "face": "up"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     8,
+     3
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "f2",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     10,
+     4
+    ],
+    "ms": 2000
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "?"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "spawn",
+    "id": "scan-drone",
+    "kind": "drone",
+    "at": [
+     0,
+     3
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "scan-drone",
+    "to": [
+     19,
+     3
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "scan-drone"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It is looking at them. Let it look."
+   },
+   {
+    "cmd": "emote",
+    "who": "f1",
+    "icon": "..."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     6,
+     3
+    ]
+   },
+   {
+    "cmd": "shake",
+    "power": 2
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     14,
+     3
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     10,
+     3
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "f3",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "shake",
+    "power": 1
+   }
+  ],
+  "4": [
+   {
+    "cmd": "move",
+    "who": "enf1",
+    "to": [
+     8,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "enf2",
+    "to": [
+     8,
+     8
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "enf3",
+    "to": [
+     7,
+     7
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "wo1",
+    "to": [
+     5,
+     9
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     8,
+     7
+    ],
+    "to": [
+     11,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     11,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "wo1",
+    "text": "Where are they?"
+   },
+   {
+    "cmd": "emote",
+    "who": "enf1",
+    "icon": "?"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     9,
+     4
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "r1",
+    "kind": "rebel",
+    "at": [
+     3,
+     6
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "spawn",
+    "id": "r2",
+    "kind": "rebel",
+    "at": [
+     3,
+     9
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "spawn",
+    "id": "r3",
+    "kind": "worker",
+    "at": [
+     12,
+     9
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     3,
+     6
+    ],
+    "to": [
+     8,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     12,
+     9
+    ],
+    "to": [
+     8,
+     8
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "enf2",
+    "fx": "explode"
+   },
+   {
+    "cmd": "spawn",
+    "id": "bellwether",
+    "kind": "rebel-mech",
+    "at": [
+     16,
+     4
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "shake",
+    "power": 2
+   }
+  ],
+  "6": [
+   {
+    "cmd": "move",
+    "who": "bellwether",
+    "to": [
+     12,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     12,
+     6
+    ],
+    "to": [
+     4,
+     3
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "drone-a",
+    "fx": "explode"
+   },
+   {
+    "cmd": "move",
+    "who": "bellwether",
+    "to": [
+     9,
+     6
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "enf1",
+    "fx": "explode"
+   },
+   {
+    "cmd": "despawn",
+    "who": "enf3",
+    "fx": "explode"
+   },
+   {
+    "cmd": "shake",
+    "power": 3
+   },
+   {
+    "cmd": "say",
+    "who": "wo1",
+    "text": "Support! We need support on the Row!"
+   },
+   {
+    "cmd": "emote",
+    "who": "wo1",
+    "icon": "sweat"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     3,
+     4
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "light"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Component three is failing. Next come the heavy frames."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Through the Slag Gate. Where Kade is."
+   }
+  ],
+  "8": [
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "?"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Slag Gate, this is Margin. Report."
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     2,
+     4
+    ]
+   },
+   {
+    "cmd": "caption",
+    "text": "Vosk: \"Kade says we are collecting our pay.\""
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Get back to the gate. Vosk. Now."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "anger"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     15,
+     5
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     14,
+     5
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "lone-boy",
+    "kind": "child",
+    "at": [
+     17,
+     7
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "lone-boy",
+    "text": "They went up top. Kade said the gate would keep."
+   },
+   {
+    "cmd": "say",
+    "who": "lone-boy",
+    "text": "He said you always think too much."
+   },
+   {
+    "cmd": "shake",
+    "power": 1
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "spawn",
+    "id": "frame1",
+    "kind": "concord-mech",
+    "at": [
+     9,
+     4
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "shake",
+    "power": 3
+   },
+   {
+    "cmd": "move",
+    "who": "frame1",
+    "to": [
+     9,
+     7
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "frame2",
+    "kind": "concord-mech",
+    "at": [
+     10,
+     4
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "shake",
+    "power": 3
+   },
+   {
+    "cmd": "spawn",
+    "id": "enf4",
+    "kind": "enforcer",
+    "at": [
+     11,
+     4
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   },
+   {
+    "cmd": "caption",
+    "text": "Isla: \"Cinder's legs are holding. Tell me where you need me.\""
+   }
+  ]
+ }
 }

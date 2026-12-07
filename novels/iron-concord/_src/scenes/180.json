@@ -1,30 +1,345 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "sunder/rooftop", "time": "night", "weather": "clear", "caption": "Sunder · the signal tower, midnight",
-     "cast": [{"id": "ren-lantern", "at": [9, 5], "face": "up"}, {"id": "pell", "at": [3, 9], "face": "right"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "move", "who": "ren-lantern", "to": [6, 5]}, {"cmd": "face", "who": "ren-lantern", "dir": "up"}, {"cmd": "move", "who": "ren-lantern", "to": [13, 5]},
-          {"cmd": "face", "who": "ren-lantern", "dir": "up"}, {"cmd": "emote", "who": "ren-lantern", "icon": "light"}],
-    "2": [{"cmd": "spawn", "id": "isla", "at": [3, 10], "face": "up"}, {"cmd": "move", "who": "isla", "to": [12, 5]},
-          {"cmd": "say", "who": "isla", "text": "You were in that smelter a long time."}, {"cmd": "say", "who": "ren-lantern", "text": "He showed me his book."},
-          {"cmd": "say", "who": "ren-lantern", "text": "I think he's right about almost everything. Except what to do."}, {"cmd": "emote", "who": "isla", "icon": "..."}],
-    "3": [{"cmd": "fx", "type": "flash", "at": [9, 1]}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "face", "who": "ren-lantern", "dir": "left"}],
-    "4": [{"cmd": "say", "who": "isla", "text": "Some keep lists of the dead to remember. Some to spend them."},
-          {"cmd": "say", "who": "isla", "text": "He dug his sisters out with his hands."}, {"cmd": "face", "who": "isla", "dir": "right"},
-          {"cmd": "say", "who": "isla", "text": "That's not the Lantern. I don't know what that is."}, {"cmd": "emote", "who": "ren-lantern", "icon": "?"}],
-    "5": [{"cmd": "say", "who": "ren-lantern", "text": "It's not courage. It's more like arithmetic."}, {"cmd": "say", "who": "ren-lantern", "text": "I don't want to be good at that anymore."},
-          {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}, {"cmd": "say", "who": "isla", "text": "You could start by not doing the arithmetic alone."}],
-    "6": [{"cmd": "face", "who": "ren-lantern", "dir": "left"}, {"cmd": "emote", "who": "isla", "icon": "..."}, {"cmd": "wait", "ms": 800}, {"cmd": "emote", "who": "ren-lantern", "icon": "heart"}],
-    "7": [{"cmd": "move", "who": "isla", "to": [12, 5]}, {"cmd": "emote", "who": "isla", "icon": "heart"}, {"cmd": "emote", "who": "ren-lantern", "icon": "heart"},
-          {"cmd": "spawn", "id": "ore-train", "kind": "robot", "at": [0, 10], "face": "right"}, {"cmd": "move", "who": "ore-train", "to": [19, 10]}, {"cmd": "despawn", "who": "ore-train"}],
-    "8": [{"cmd": "say", "who": "isla", "text": "That took twelve years. I counted."}, {"cmd": "say", "who": "ren-lantern", "text": "You hated me for two of them."},
-          {"cmd": "say", "who": "isla", "text": "I hated you very attentively."}, {"cmd": "emote", "who": "ren-lantern", "icon": "music"}],
-    "9": [{"cmd": "say", "who": "pell", "text": "[BEEP-beep-BEEP!]"}, {"cmd": "move", "who": "pell", "to": [12, 8]}, {"cmd": "move", "who": "isla", "to": [11, 6]},
-          {"cmd": "fx", "type": "hologram", "at": [12, 7], "ms": 4000}, {"cmd": "say", "who": "isla", "text": "Greywater. Pell, what is it?"},
-          {"cmd": "say", "who": "pell", "text": "Doctor Amara Fenwick, Lowbridge. The hospitals have divided."}, {"cmd": "say", "who": "pell", "text": "We ask the Lantern's protection."}],
-    "10": [{"cmd": "fx", "type": "hologram", "at": [12, 7], "ms": 3000}, {"cmd": "say", "who": "pell", "text": "Transport W-17. Captain S. Okoro. Subject Halden, R."},
-           {"cmd": "emote", "who": "ren-lantern", "icon": "!"}, {"cmd": "say", "who": "isla", "text": "Sefa. Your Sefa. From the squad."},
-           {"cmd": "say", "who": "ren-lantern", "text": "Not mine. Not anymore. She's Varga's."}, {"cmd": "face", "who": "ren-lantern", "dir": "left"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "sunder/rooftop",
+   "time": "night",
+   "weather": "clear",
+   "caption": "Sunder · the signal tower, midnight",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      9,
+      5
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      3,
+      9
+     ],
+     "face": "right"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     6,
+     5
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     13,
+     5
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "light"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "spawn",
+    "id": "isla",
+    "at": [
+     3,
+     10
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     12,
+     5
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "You were in that smelter a long time."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "He showed me his book."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "I think he's right about almost everything. Except what to do."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "..."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     9,
+     1
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "left"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Some keep lists of the dead to remember. Some to spend them."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "He dug his sisters out with his hands."
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "That's not the Lantern. I don't know what that is."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "?"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "It's not courage. It's more like arithmetic."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "I don't want to be good at that anymore."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "You could start by not doing the arithmetic alone."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "..."
+   },
+   {
+    "cmd": "wait",
+    "ms": 800
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "heart"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     12,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "heart"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "heart"
+   },
+   {
+    "cmd": "spawn",
+    "id": "ore-train",
+    "kind": "robot",
+    "at": [
+     0,
+     10
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "ore-train",
+    "to": [
+     19,
+     10
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "ore-train"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "That took twelve years. I counted."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "You hated me for two of them."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "I hated you very attentively."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "music"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "BEEP-beep-BEEP!"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     12,
+     8
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "isla",
+    "to": [
+     11,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     12,
+     7
+    ],
+    "ms": 4000
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Greywater. Pell, what is it?"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "Doctor Amara Fenwick, Lowbridge. The hospitals have divided."
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "We ask the Lantern's protection."
+   }
+  ],
+  "10": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     12,
+     7
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "Transport W-17. Captain S. Okoro. Subject Halden, R."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Sefa. Your Sefa. From the squad."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Not mine. Not anymore. She's Varga's."
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ]
+ }
 }

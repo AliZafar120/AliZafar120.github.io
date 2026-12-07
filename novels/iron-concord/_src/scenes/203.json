@@ -5,7 +5,7 @@
    "location": "greywater/harbor",
    "time": "day",
    "weather": "fog",
-   "caption": "Greywater \u00b7 the Physic Bridge",
+   "caption": "Greywater · the Physic Bridge",
    "cast": [
     {
      "id": "ren-lantern",
@@ -92,7 +92,7 @@
    "location": "greywater/street",
    "time": "dusk",
    "weather": "fog",
-   "caption": "Greywater \u00b7 the East Cut",
+   "caption": "Greywater · the East Cut",
    "cast": [
     {
      "id": "ren-lantern",
@@ -529,7 +529,7 @@
    {
     "cmd": "say",
     "who": "pell",
-    "text": "[bzzt. beep.]"
+    "text": "bzzt. beep."
    },
    {
     "cmd": "say",
@@ -589,7 +589,7 @@
   "9": [
    {
     "cmd": "caption",
-    "text": "DRONE UNIT 7-114 \u00b7 LINK RESTORED"
+    "text": "DRONE UNIT 7-114 · LINK RESTORED"
    },
    {
     "cmd": "fx",
@@ -657,7 +657,7 @@
    {
     "cmd": "say",
     "who": "pell",
-    "text": "[SQUEEEE!]"
+    "text": "SQUEEEE!"
    },
    {
     "cmd": "face",

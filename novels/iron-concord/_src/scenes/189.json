@@ -1,55 +1,613 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "greywater/barracks", "time": "night", "weather": "fog", "caption": "Greywater · the Archive Quay warehouses",
-     "cast": [{"id": "ren-lantern", "at": [1, 7], "face": "right"}, {"id": "pell", "at": [0, 8], "face": "right"}, {"id": "kade", "at": [5, 6], "face": "left"},
-              {"id": "p1", "kind": "warden", "at": [9, 4], "face": "down"}, {"id": "p2", "kind": "warden", "at": [11, 4], "face": "down"},
-              {"id": "p3", "kind": "warden", "at": [13, 4], "face": "down"}, {"id": "boy", "kind": "warden", "at": [15, 7], "face": "down"},
-              {"id": "guard", "kind": "rebel", "at": [2, 4], "face": "right"}]},
-    {"from_p": 3, "location": "greywater/harbor", "time": "day", "weather": "fog", "caption": "Noor arrives from Ironmere",
-     "cast": [{"id": "ren-lantern", "at": [5, 5], "face": "right"}, {"id": "isla", "at": [4, 6], "face": "right"}, {"id": "sefa", "at": [6, 7], "face": "right"},
-              {"id": "noor", "at": [17, 7], "face": "left"}, {"id": "delegate", "kind": "worker", "at": [18, 6], "face": "left"}]},
-    {"from_p": 4, "location": "greywater/council", "time": "day", "weather": "fog", "caption": "The old Mint hall",
-     "cast": [{"id": "noor", "at": [10, 3], "face": "down"}, {"id": "isla", "at": [7, 5], "face": "right"}, {"id": "ren-lantern", "at": [7, 7], "face": "right"},
-              {"id": "kade", "at": [13, 5], "face": "left"}, {"id": "vosk", "kind": "rebel", "at": [13, 7], "face": "left"},
-              {"id": "fenn", "kind": "elder", "at": [9, 9], "face": "up"}, {"id": "tamsin", "kind": "worker", "at": [11, 9], "face": "up"},
-              {"id": "sefa", "at": [2, 4], "face": "right"}, {"id": "pell", "at": [8, 8], "face": "right"}]},
-    {"from_p": 9, "location": "greywater/street", "time": "night", "weather": "fog", "caption": "The Mint steps",
-     "cast": [{"id": "ren-lantern", "at": [8, 5], "face": "down"}, {"id": "isla", "at": [9, 5], "face": "down"}, {"id": "pell", "at": [8, 6], "face": "down"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "move", "who": "ren-lantern", "to": [6, 7]}, {"cmd": "fx", "type": "fire", "at": [7, 3], "ms": 6000}, {"cmd": "fx", "type": "fire", "at": [16, 3], "ms": 6000},
-          {"cmd": "move", "who": "kade", "to": [10, 6]}, {"cmd": "move", "who": "ren-lantern", "to": [9, 7]},
-          {"cmd": "say", "who": "kade", "text": "Same as Sunder. I keep my things in good order, Halden."},
-          {"cmd": "say", "who": "kade", "text": "There'll be a council. Everybody gets to talk."}],
-    "2": [{"cmd": "say", "who": "ren-lantern", "text": "You tied up four of Isla's people to take them."},
-          {"cmd": "say", "who": "kade", "text": "Gently. I tied them up gently."}, {"cmd": "move", "who": "kade", "to": [14, 7]},
-          {"cmd": "say", "who": "kade", "text": "I ask them all where they're from. It's the first page of a ledger."},
-          {"cmd": "emote", "who": "boy", "icon": "sweat"}, {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
-    "3": [{"cmd": "move", "who": "noor", "to": [8, 6]}, {"cmd": "emote", "who": "isla", "icon": "heart"},
-          {"cmd": "say", "who": "noor", "text": "Captain. No, not any more, I suppose. Sefa, then."},
-          {"cmd": "face", "who": "noor", "dir": "left"}, {"cmd": "say", "who": "noor", "text": "The bridge. I'm sorry. Where is he keeping them?"},
-          {"cmd": "emote", "who": "ren-lantern", "icon": "..."}],
-    "4": [{"cmd": "say", "who": "kade", "text": "Is the Warden on the council now?"}, {"cmd": "say", "who": "noor", "text": "She is a witness."},
-          {"cmd": "emote", "who": "kade", "icon": "music"}, {"cmd": "emote", "who": "pell", "icon": "light"}],
-    "5": [{"cmd": "spawn", "id": "elric", "kind": "worker", "at": [10, 10], "face": "up"}, {"cmd": "move", "who": "elric", "to": [10, 8]},
-          {"cmd": "say", "who": "elric", "text": "Somebody in white did that. I want somebody in white to answer."},
-          {"cmd": "spawn", "id": "ana", "kind": "citizen", "at": [17, 9], "face": "left"}, {"cmd": "emote", "who": "ana", "icon": "..."},
-          {"cmd": "say", "who": "kade", "text": "Forty in white. Forty-seven in the canal."}],
-    "6": [{"cmd": "say", "who": "noor", "text": "Prisoners are the Lantern's, not any captain's."},
-          {"cmd": "say", "who": "noor", "text": "Kill people for their coats and we've made a Concord with worse aim."},
-          {"cmd": "emote", "who": "tamsin", "icon": "light"}, {"cmd": "say", "who": "fenn", "text": "I won't sew up prisoners shot in the back of the head."},
-          {"cmd": "emote", "who": "vosk", "icon": "anger"}],
-    "7": [{"cmd": "move", "who": "sefa", "to": [5, 6]}, {"cmd": "face", "who": "kade", "dir": "left"},
-          {"cmd": "say", "who": "sefa", "text": "I was there. I was in white. I'm right here."},
-          {"cmd": "say", "who": "kade", "text": "You'd stand in for them, Warden?"}, {"cmd": "say", "who": "sefa", "text": "I'd stand in front of them. It seems to be catching."},
-          {"cmd": "emote", "who": "ren-lantern", "icon": "!"}],
-    "8": [{"cmd": "time", "time": "night"}, {"cmd": "say", "who": "isla", "text": "Touch those forty and my crews walk out that same hour."},
-          {"cmd": "emote", "who": "kade", "icon": "..."}, {"cmd": "say", "who": "noor", "text": "The prisoners stay unharmed until the assembly sits. Agreed?"},
-          {"cmd": "say", "who": "kade", "text": "Agreed. Until the assembly."}],
-    "9": [{"cmd": "say", "who": "isla", "text": "He agreed too fast."}, {"cmd": "face", "who": "isla", "dir": "left"}, {"cmd": "emote", "who": "isla", "icon": "zzz"},
-          {"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "time", "time": "dawn"}, {"cmd": "emote", "who": "pell", "icon": "?"}],
-    "10": [{"cmd": "say", "who": "pell", "text": "[beep. BEEP.]"}, {"cmd": "fx", "type": "gunfire", "at": [19, 2], "to": [17, 2]}, {"cmd": "shake", "power": 1},
-           {"cmd": "emote", "who": "isla", "icon": "!"}, {"cmd": "fx", "type": "gunfire", "at": [19, 3], "to": [17, 3]},
-           {"cmd": "move", "who": "ren-lantern", "to": [19, 6]}, {"cmd": "despawn", "who": "ren-lantern"}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "greywater/barracks",
+   "time": "night",
+   "weather": "fog",
+   "caption": "Greywater · the Archive Quay warehouses",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      1,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      0,
+      8
+     ],
+     "face": "right"
+    },
+    {
+     "id": "kade",
+     "at": [
+      5,
+      6
+     ],
+     "face": "left"
+    },
+    {
+     "id": "p1",
+     "kind": "warden",
+     "at": [
+      9,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "p2",
+     "kind": "warden",
+     "at": [
+      11,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "p3",
+     "kind": "warden",
+     "at": [
+      13,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "boy",
+     "kind": "warden",
+     "at": [
+      15,
+      7
+     ],
+     "face": "down"
+    },
+    {
+     "id": "guard",
+     "kind": "rebel",
+     "at": [
+      2,
+      4
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 3,
+   "location": "greywater/harbor",
+   "time": "day",
+   "weather": "fog",
+   "caption": "Noor arrives from Ironmere",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      5,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      4,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      6,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "noor",
+     "at": [
+      17,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "delegate",
+     "kind": "worker",
+     "at": [
+      18,
+      6
+     ],
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "from_p": 4,
+   "location": "greywater/council",
+   "time": "day",
+   "weather": "fog",
+   "caption": "The old Mint hall",
+   "cast": [
+    {
+     "id": "noor",
+     "at": [
+      10,
+      3
+     ],
+     "face": "down"
+    },
+    {
+     "id": "isla",
+     "at": [
+      7,
+      5
+     ],
+     "face": "right"
+    },
+    {
+     "id": "ren-lantern",
+     "at": [
+      7,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "kade",
+     "at": [
+      13,
+      5
+     ],
+     "face": "left"
+    },
+    {
+     "id": "vosk",
+     "kind": "rebel",
+     "at": [
+      13,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "fenn",
+     "kind": "elder",
+     "at": [
+      9,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "tamsin",
+     "kind": "worker",
+     "at": [
+      11,
+      9
+     ],
+     "face": "up"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      2,
+      4
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      8,
+      8
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 9,
+   "location": "greywater/street",
+   "time": "night",
+   "weather": "fog",
+   "caption": "The Mint steps",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      8,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "isla",
+     "at": [
+      9,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "pell",
+     "at": [
+      8,
+      6
+     ],
+     "face": "down"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     6,
+     7
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     7,
+     3
+    ],
+    "ms": 6000
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     16,
+     3
+    ],
+    "ms": 6000
+   },
+   {
+    "cmd": "move",
+    "who": "kade",
+    "to": [
+     10,
+     6
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     9,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Same as Sunder. I keep my things in good order, Halden."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "There'll be a council. Everybody gets to talk."
+   }
+  ],
+  "2": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "You tied up four of Isla's people to take them."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Gently. I tied them up gently."
+   },
+   {
+    "cmd": "move",
+    "who": "kade",
+    "to": [
+     14,
+     7
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "I ask them all where they're from. It's the first page of a ledger."
+   },
+   {
+    "cmd": "emote",
+    "who": "boy",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "move",
+    "who": "noor",
+    "to": [
+     8,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "heart"
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Captain. No, not any more, I suppose. Sefa, then."
+   },
+   {
+    "cmd": "face",
+    "who": "noor",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "The bridge. I'm sorry. Where is he keeping them?"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Is the Warden on the council now?"
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "She is a witness."
+   },
+   {
+    "cmd": "emote",
+    "who": "kade",
+    "icon": "music"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "light"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "spawn",
+    "id": "elric",
+    "kind": "worker",
+    "at": [
+     10,
+     10
+    ],
+    "face": "up"
+   },
+   {
+    "cmd": "move",
+    "who": "elric",
+    "to": [
+     10,
+     8
+    ]
+   },
+   {
+    "cmd": "say",
+    "who": "elric",
+    "text": "Somebody in white did that. I want somebody in white to answer."
+   },
+   {
+    "cmd": "spawn",
+    "id": "ana",
+    "kind": "citizen",
+    "at": [
+     17,
+     9
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "ana",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Forty in white. Forty-seven in the canal."
+   }
+  ],
+  "6": [
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Prisoners are the Lantern's, not any captain's."
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Kill people for their coats and we've made a Concord with worse aim."
+   },
+   {
+    "cmd": "emote",
+    "who": "tamsin",
+    "icon": "light"
+   },
+   {
+    "cmd": "say",
+    "who": "fenn",
+    "text": "I won't sew up prisoners shot in the back of the head."
+   },
+   {
+    "cmd": "emote",
+    "who": "vosk",
+    "icon": "anger"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "move",
+    "who": "sefa",
+    "to": [
+     5,
+     6
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "kade",
+    "dir": "left"
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "I was there. I was in white. I'm right here."
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "You'd stand in for them, Warden?"
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "I'd stand in front of them. It seems to be catching."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "time",
+    "time": "night"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Touch those forty and my crews walk out that same hour."
+   },
+   {
+    "cmd": "emote",
+    "who": "kade",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "The prisoners stay unharmed until the assembly sits. Agreed?"
+   },
+   {
+    "cmd": "say",
+    "who": "kade",
+    "text": "Agreed. Until the assembly."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "He agreed too fast."
+   },
+   {
+    "cmd": "face",
+    "who": "isla",
+    "dir": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "time",
+    "time": "dawn"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "?"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep. BEEP."
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     19,
+     2
+    ],
+    "to": [
+     17,
+     2
+    ]
+   },
+   {
+    "cmd": "shake",
+    "power": 1
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "!"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     19,
+     3
+    ],
+    "to": [
+     17,
+     3
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     19,
+     6
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "ren-lantern"
+   }
+  ]
+ }
 }

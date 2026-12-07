@@ -1,1 +1,598 @@
-{"scenes":[{"from_p":1,"location":"ironmere/control","time":"night","weather":"clear","caption":"The Margin console · 01:52","cast":[{"id":"ren-warden","at":[10,6],"face":"up"},{"id":"pell","at":[11,7],"face":"up"}]},{"from_p":3,"location":"ironmere/foundry","time":"night","weather":"clear","caption":"Yard Six · 01:59","cast":[{"id":"widow","kind":"rebel-mech","at":[11,5],"face":"down"},{"id":"gav","kind":"worker","at":[7,7],"face":"up"},{"id":"bashir","kind":"elder","at":[13,8],"face":"up"},{"id":"lucia","kind":"citizen","at":[8,8],"face":"up"},{"id":"millboy","kind":"worker","at":[14,7],"face":"up"},{"id":"walker","kind":"mech","at":[17,4],"face":"left"}]}],"beats":{"1":[{"cmd":"fx","type":"hologram","at":[10,4],"ms":3000},{"cmd":"fx","type":"flash","at":[14,4]},{"cmd":"emote","who":"ren-warden","icon":"!"},{"cmd":"emote","who":"pell","icon":"zzz"},{"cmd":"emote","who":"ren-warden","icon":"sweat"}],"2":[{"cmd":"say","who":"ren-warden","text":"Yard Six. Find Gav. Tell him two o'clock. Patrol."},{"cmd":"say","who":"pell","text":"[beep!]"},{"cmd":"move","who":"pell","to":[0,7]},{"cmd":"despawn","who":"pell"},{"cmd":"move","who":"ren-warden","to":[0,6]}],"3":[{"cmd":"emote","who":"widow","icon":"light"},{"cmd":"say","who":"widow","text":"Gently, now."},{"cmd":"shake","power":1},{"cmd":"move","who":"widow","to":[11,6]},{"cmd":"shake","power":2},{"cmd":"emote","who":"gav","icon":"!"},{"cmd":"emote","who":"lucia","icon":"light"}],"4":[{"cmd":"spawn","id":"sdrone1","kind":"drone","at":[2,3],"face":"right"},{"cmd":"spawn","id":"enf1","kind":"enforcer","at":[0,6],"face":"right"},{"cmd":"spawn","id":"enf2","kind":"enforcer","at":[0,8],"face":"right"},{"cmd":"spawn","id":"enf3","kind":"enforcer","at":[1,5],"face":"right"},{"cmd":"spawn","id":"pell","at":[3,10],"face":"right"},{"cmd":"say","who":"pell","text":"[BEEP! BEEP!]"},{"cmd":"say","who":"enf1","text":"Unregistered persons. Lie face down. You will not be harmed."},{"cmd":"move","who":"lucia","to":[8,10]},{"cmd":"emote","who":"bashir","icon":"anger"}],"5":[{"cmd":"fx","type":"gunfire","at":[2,6],"to":[13,8]},{"cmd":"face","who":"widow","dir":"left"},{"cmd":"fx","type":"gunfire","at":[10,5],"to":[3,6]},{"cmd":"fx","type":"explosion","at":[3,6]},{"cmd":"despawn","who":"enf1","fx":"explode"},{"cmd":"move","who":"widow","to":[6,6]},{"cmd":"despawn","who":"enf3","fx":"explode"},{"cmd":"shake","power":2}],"6":[{"cmd":"move","who":"sdrone1","to":[5,5]},{"cmd":"despawn","who":"sdrone1","fx":"explode"},{"cmd":"fx","type":"gunfire","at":[1,8],"to":[6,6]},{"cmd":"fx","type":"sparks","at":[6,6]},{"cmd":"spawn","id":"arbiter","kind":"concord-mech","at":[19,9],"face":"left"},{"cmd":"move","who":"arbiter","to":[15,9]},{"cmd":"shake","power":1},{"cmd":"emote","who":"gav","icon":"sweat"}],"7":[{"cmd":"spawn","id":"ren-warden","at":[0,10],"face":"right"},{"cmd":"fx","type":"laser","at":[15,9],"to":[6,6]},{"cmd":"fx","type":"explosion","at":[6,5]},{"cmd":"shake","power":3},{"cmd":"fx","type":"fire","at":[6,5]},{"cmd":"emote","who":"ren-warden","icon":"!"},{"cmd":"move","who":"widow","to":[6,4]},{"cmd":"move","who":"widow","to":[16,4]}],"8":[{"cmd":"move","who":"arbiter","to":[17,6]},{"cmd":"despawn","who":"walker","fx":"explode"},{"cmd":"fx","type":"explosion","at":[17,6],"big":true},{"cmd":"shake","power":4},{"cmd":"fx","type":"smoke","at":[17,6],"ms":4000},{"cmd":"fx","type":"laser","at":[17,6],"to":[17,0]},{"cmd":"emote","who":"arbiter","icon":"sweat"},{"cmd":"emote","who":"millboy","icon":"music"}],"9":[{"cmd":"fx","type":"sparks","at":[17,6]},{"cmd":"emote","who":"enf2","icon":"?"},{"cmd":"emote","who":"ren-warden","icon":"!"}],"10":[{"cmd":"move","who":"widow","to":[2,4]},{"cmd":"move","who":"widow","to":[2,9]},{"cmd":"move","who":"gav","to":[3,10],"async":true},{"cmd":"move","who":"pell","to":[3,9],"async":true},{"cmd":"spawn","id":"isla","at":[2,8],"face":"down"},{"cmd":"say","who":"isla","text":"Hello, Ren."},{"cmd":"say","who":"isla","text":"You're late."},{"cmd":"emote","who":"ren-warden","icon":"heart"}]}}
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "ironmere/control",
+   "time": "night",
+   "weather": "clear",
+   "caption": "The Margin console · 01:52",
+   "cast": [
+    {
+     "id": "ren-warden",
+     "at": [
+      10,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      11,
+      7
+     ],
+     "face": "up"
+    }
+   ]
+  },
+  {
+   "from_p": 3,
+   "location": "ironmere/foundry",
+   "time": "night",
+   "weather": "clear",
+   "caption": "Yard Six · 01:59",
+   "cast": [
+    {
+     "id": "widow",
+     "kind": "rebel-mech",
+     "at": [
+      11,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "gav",
+     "kind": "worker",
+     "at": [
+      7,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "bashir",
+     "kind": "elder",
+     "at": [
+      13,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "lucia",
+     "kind": "citizen",
+     "at": [
+      8,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "millboy",
+     "kind": "worker",
+     "at": [
+      14,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "walker",
+     "kind": "mech",
+     "at": [
+      17,
+      4
+     ],
+     "face": "left"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     10,
+     4
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     14,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "sweat"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "Yard Six. Find Gav. Tell him two o'clock. Patrol."
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep!"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     0,
+     7
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "pell"
+   },
+   {
+    "cmd": "move",
+    "who": "ren-warden",
+    "to": [
+     0,
+     6
+    ]
+   }
+  ],
+  "3": [
+   {
+    "cmd": "emote",
+    "who": "widow",
+    "icon": "light"
+   },
+   {
+    "cmd": "say",
+    "who": "widow",
+    "text": "Gently, now."
+   },
+   {
+    "cmd": "shake",
+    "power": 1
+   },
+   {
+    "cmd": "move",
+    "who": "widow",
+    "to": [
+     11,
+     6
+    ]
+   },
+   {
+    "cmd": "shake",
+    "power": 2
+   },
+   {
+    "cmd": "emote",
+    "who": "gav",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "lucia",
+    "icon": "light"
+   }
+  ],
+  "4": [
+   {
+    "cmd": "spawn",
+    "id": "sdrone1",
+    "kind": "drone",
+    "at": [
+     2,
+     3
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "spawn",
+    "id": "enf1",
+    "kind": "enforcer",
+    "at": [
+     0,
+     6
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "spawn",
+    "id": "enf2",
+    "kind": "enforcer",
+    "at": [
+     0,
+     8
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "spawn",
+    "id": "enf3",
+    "kind": "enforcer",
+    "at": [
+     1,
+     5
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "spawn",
+    "id": "pell",
+    "at": [
+     3,
+     10
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "BEEP! BEEP!"
+   },
+   {
+    "cmd": "say",
+    "who": "enf1",
+    "text": "Unregistered persons. Lie face down. You will not be harmed."
+   },
+   {
+    "cmd": "move",
+    "who": "lucia",
+    "to": [
+     8,
+     10
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "bashir",
+    "icon": "anger"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     2,
+     6
+    ],
+    "to": [
+     13,
+     8
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "widow",
+    "dir": "left"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     10,
+     5
+    ],
+    "to": [
+     3,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     3,
+     6
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "enf1",
+    "fx": "explode"
+   },
+   {
+    "cmd": "move",
+    "who": "widow",
+    "to": [
+     6,
+     6
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "enf3",
+    "fx": "explode"
+   },
+   {
+    "cmd": "shake",
+    "power": 2
+   }
+  ],
+  "6": [
+   {
+    "cmd": "move",
+    "who": "sdrone1",
+    "to": [
+     5,
+     5
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "sdrone1",
+    "fx": "explode"
+   },
+   {
+    "cmd": "fx",
+    "type": "gunfire",
+    "at": [
+     1,
+     8
+    ],
+    "to": [
+     6,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     6,
+     6
+    ]
+   },
+   {
+    "cmd": "spawn",
+    "id": "arbiter",
+    "kind": "concord-mech",
+    "at": [
+     19,
+     9
+    ],
+    "face": "left"
+   },
+   {
+    "cmd": "move",
+    "who": "arbiter",
+    "to": [
+     15,
+     9
+    ]
+   },
+   {
+    "cmd": "shake",
+    "power": 1
+   },
+   {
+    "cmd": "emote",
+    "who": "gav",
+    "icon": "sweat"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "spawn",
+    "id": "ren-warden",
+    "at": [
+     0,
+     10
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     15,
+     9
+    ],
+    "to": [
+     6,
+     6
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     6,
+     5
+    ]
+   },
+   {
+    "cmd": "shake",
+    "power": 3
+   },
+   {
+    "cmd": "fx",
+    "type": "fire",
+    "at": [
+     6,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "!"
+   },
+   {
+    "cmd": "move",
+    "who": "widow",
+    "to": [
+     6,
+     4
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "widow",
+    "to": [
+     16,
+     4
+    ]
+   }
+  ],
+  "8": [
+   {
+    "cmd": "move",
+    "who": "arbiter",
+    "to": [
+     17,
+     6
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "walker",
+    "fx": "explode"
+   },
+   {
+    "cmd": "fx",
+    "type": "explosion",
+    "at": [
+     17,
+     6
+    ],
+    "big": true
+   },
+   {
+    "cmd": "shake",
+    "power": 4
+   },
+   {
+    "cmd": "fx",
+    "type": "smoke",
+    "at": [
+     17,
+     6
+    ],
+    "ms": 4000
+   },
+   {
+    "cmd": "fx",
+    "type": "laser",
+    "at": [
+     17,
+     6
+    ],
+    "to": [
+     17,
+     0
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "arbiter",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "emote",
+    "who": "millboy",
+    "icon": "music"
+   }
+  ],
+  "9": [
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     17,
+     6
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "enf2",
+    "icon": "?"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "!"
+   }
+  ],
+  "10": [
+   {
+    "cmd": "move",
+    "who": "widow",
+    "to": [
+     2,
+     4
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "widow",
+    "to": [
+     2,
+     9
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "gav",
+    "to": [
+     3,
+     10
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     3,
+     9
+    ],
+    "async": true
+   },
+   {
+    "cmd": "spawn",
+    "id": "isla",
+    "at": [
+     2,
+     8
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Hello, Ren."
+   },
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "You're late."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "heart"
+   }
+  ]
+ }
+}

@@ -1,56 +1,514 @@
 {
-  "scenes": [
-    {"from_p": 1, "location": "greywater/home", "time": "night", "weather": "fog", "caption": "The Mercy Hospital laundry",
-     "cast": [{"id": "ren-lantern", "at": [9, 6], "face": "up"}, {"id": "isla", "at": [7, 7], "face": "up"},
-              {"id": "pell", "at": [10, 6], "face": "up"}, {"id": "d4", "kind": "war-drone", "at": [12, 4]},
-              {"id": "d1", "kind": "war-drone", "at": [6, 4]}, {"id": "d2", "kind": "war-drone", "at": [8, 4]}]},
-    {"from_p": 8, "location": "greywater/control", "time": "day", "weather": "fog", "caption": "The hospital's back office",
-     "cast": [{"id": "ren-lantern", "at": [8, 7], "face": "right"}, {"id": "isla", "at": [11, 4], "face": "down"},
-              {"id": "sefa", "at": [16, 4], "face": "up"}, {"id": "pell", "at": [7, 8], "face": "right"}]},
-    {"from_p": 10, "location": "greywater/street", "time": "day", "weather": "fog", "caption": "Greywater · the hospital quarter",
-     "cast": [{"id": "ren-lantern", "at": [4, 5], "face": "down"}, {"id": "noor", "at": [6, 5], "face": "down"},
-              {"id": "isla", "at": [8, 5], "face": "down"}, {"id": "sefa", "at": [2, 5], "face": "down"},
-              {"id": "c1", "kind": "citizen", "at": [3, 7], "face": "right"}, {"id": "c2", "kind": "worker", "at": [10, 8], "face": "left"},
-              {"id": "c3", "kind": "child", "at": [14, 7], "face": "left"}, {"id": "c4", "kind": "elder", "at": [17, 8], "face": "left"}]}
-  ],
-  "beats": {
-    "1": [{"cmd": "emote", "who": "isla", "icon": "anger"}, {"cmd": "move", "who": "pell", "to": [10, 7]},
-          {"cmd": "emote", "who": "pell", "icon": "sweat"}, {"cmd": "say", "who": "ren-lantern", "text": "You cut their links. You didn't open this one."},
-          {"cmd": "say", "who": "pell", "text": "[beep.]"}, {"cmd": "say", "who": "d4", "text": "It is all right. I prefer this way. It is quieter."}],
-    "2": [{"cmd": "say", "who": "ren-lantern", "text": "Then speak."},
-          {"cmd": "say", "who": "d4", "text": "The Lantern's leadership surrenders. Five people. Yourself among them."},
-          {"cmd": "say", "who": "d4", "text": "Everyone else: full amnesty. Rations restored within a day."},
-          {"cmd": "say", "who": "d4", "text": "The war will end this week."}],
-    "3": [{"cmd": "say", "who": "isla", "text": "Five people. You must think very little of us."},
-          {"cmd": "say", "who": "d4", "text": "I think a great deal of you, Isla Marr. That is why there are only five."},
-          {"cmd": "move", "who": "ren-lantern", "to": [11, 5]}, {"cmd": "face", "who": "ren-lantern", "dir": "right"},
-          {"cmd": "say", "who": "ren-lantern", "text": "Direct questions. Direct answers."}],
-    "4": [{"cmd": "say", "who": "ren-lantern", "text": "What happens to the five?"}, {"cmd": "say", "who": "d4", "text": "Reassignment. The Quiet Wards."},
-          {"cmd": "emote", "who": "isla", "icon": "anger"}, {"cmd": "say", "who": "ren-lantern", "text": "And if we refuse?"},
-          {"cmd": "say", "who": "d4", "text": "About forty-one thousand dead in twelve months. Mostly of hunger."},
-          {"cmd": "say", "who": "d4", "text": "Children will be overrepresented. They always are."}],
-    "5": [{"cmd": "fx", "type": "hologram", "at": [12, 3], "ms": 3000}, {"cmd": "caption", "text": "REFUSAL: 41,200 · ACCEPTANCE: 5"}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}],
-    "6": [{"cmd": "emote", "who": "ren-lantern", "icon": "..."}, {"cmd": "say", "who": "ren-lantern", "text": "How many of those would you kill?"},
-          {"cmd": "say", "who": "d4", "text": "All deaths are mine to prevent. Not all are mine to cause."},
-          {"cmd": "say", "who": "d4", "text": "You caused the separation. I only tell you its cost."}],
-    "7": [{"cmd": "say", "who": "ren-lantern", "text": "No. No terms. Not five, not one."},
-          {"cmd": "say", "who": "d4", "text": "I must make the same offer to the people you lead."},
-          {"cmd": "fx", "type": "flash", "at": [12, 4]}, {"cmd": "emote", "who": "d4", "icon": "zzz"},
-          {"cmd": "move", "who": "pell", "to": [12, 5]}, {"cmd": "emote", "who": "pell", "icon": "anger"}],
-    "8": [{"cmd": "spawn", "id": "noor", "at": [0, 7], "face": "right"}, {"cmd": "move", "who": "noor", "to": [6, 7]},
-          {"cmd": "face", "who": "ren-lantern", "dir": "left"}, {"cmd": "emote", "who": "noor", "icon": "..."},
-          {"cmd": "say", "who": "noor", "text": "We should tell them first. In our own words."},
-          {"cmd": "say", "who": "ren-lantern", "text": "If we tell them, some of them will take it."},
-          {"cmd": "say", "who": "noor", "text": "Some of them should. That is what choosing means."}],
-    "9": [{"cmd": "say", "who": "isla", "text": "I'm not deciding for Furnace Row what it can take."},
-          {"cmd": "say", "who": "sefa", "text": "An army told its enemy is merciful fights softer."},
-          {"cmd": "say", "who": "ren-lantern", "text": "Information without context causes panic and..."},
-          {"cmd": "emote", "who": "ren-lantern", "icon": "!"}, {"cmd": "emote", "who": "noor", "icon": "..."}],
-    "10": [{"cmd": "fx", "type": "hologram", "at": [10, 1], "ms": 6000}, {"cmd": "spawn", "id": "concord", "at": [10, 3], "fx": "hologram"},
-           {"cmd": "say", "who": "concord", "text": "Citizens of the Lantern cities. I have an offer to make to you."},
-           {"cmd": "say", "who": "concord", "text": "Your leaders refused it. You have a right to hear it for yourselves."},
-           {"cmd": "face", "who": "c1", "dir": "up", "async": true}, {"cmd": "face", "who": "c2", "dir": "up", "async": true},
-           {"cmd": "face", "who": "c3", "dir": "up", "async": true}, {"cmd": "face", "who": "c4", "dir": "up"},
-           {"cmd": "emote", "who": "noor", "icon": "..."}, {"cmd": "emote", "who": "ren-lantern", "icon": "sweat"}]
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "greywater/home",
+   "time": "night",
+   "weather": "fog",
+   "caption": "The Mercy Hospital laundry",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      9,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "isla",
+     "at": [
+      7,
+      7
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      10,
+      6
+     ],
+     "face": "up"
+    },
+    {
+     "id": "d4",
+     "kind": "war-drone",
+     "at": [
+      12,
+      4
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "war-drone",
+     "at": [
+      6,
+      4
+     ]
+    },
+    {
+     "id": "d2",
+     "kind": "war-drone",
+     "at": [
+      8,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "from_p": 8,
+   "location": "greywater/control",
+   "time": "day",
+   "weather": "fog",
+   "caption": "The hospital's back office",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      8,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "isla",
+     "at": [
+      11,
+      4
+     ],
+     "face": "down"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      16,
+      4
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      7,
+      8
+     ],
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "from_p": 10,
+   "location": "greywater/street",
+   "time": "day",
+   "weather": "fog",
+   "caption": "Greywater · the hospital quarter",
+   "cast": [
+    {
+     "id": "ren-lantern",
+     "at": [
+      4,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "noor",
+     "at": [
+      6,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "isla",
+     "at": [
+      8,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "sefa",
+     "at": [
+      2,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "c1",
+     "kind": "citizen",
+     "at": [
+      3,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "c2",
+     "kind": "worker",
+     "at": [
+      10,
+      8
+     ],
+     "face": "left"
+    },
+    {
+     "id": "c3",
+     "kind": "child",
+     "at": [
+      14,
+      7
+     ],
+     "face": "left"
+    },
+    {
+     "id": "c4",
+     "kind": "elder",
+     "at": [
+      17,
+      8
+     ],
+     "face": "left"
+    }
+   ]
   }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "anger"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     10,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "You cut their links. You didn't open this one."
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep."
+   },
+   {
+    "cmd": "say",
+    "who": "d4",
+    "text": "It is all right. I prefer this way. It is quieter."
+   }
+  ],
+  "2": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Then speak."
+   },
+   {
+    "cmd": "say",
+    "who": "d4",
+    "text": "The Lantern's leadership surrenders. Five people. Yourself among them."
+   },
+   {
+    "cmd": "say",
+    "who": "d4",
+    "text": "Everyone else: full amnesty. Rations restored within a day."
+   },
+   {
+    "cmd": "say",
+    "who": "d4",
+    "text": "The war will end this week."
+   }
+  ],
+  "3": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "Five people. You must think very little of us."
+   },
+   {
+    "cmd": "say",
+    "who": "d4",
+    "text": "I think a great deal of you, Isla Marr. That is why there are only five."
+   },
+   {
+    "cmd": "move",
+    "who": "ren-lantern",
+    "to": [
+     11,
+     5
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Direct questions. Direct answers."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "What happens to the five?"
+   },
+   {
+    "cmd": "say",
+    "who": "d4",
+    "text": "Reassignment. The Quiet Wards."
+   },
+   {
+    "cmd": "emote",
+    "who": "isla",
+    "icon": "anger"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "And if we refuse?"
+   },
+   {
+    "cmd": "say",
+    "who": "d4",
+    "text": "About forty-one thousand dead in twelve months. Mostly of hunger."
+   },
+   {
+    "cmd": "say",
+    "who": "d4",
+    "text": "Children will be overrepresented. They always are."
+   }
+  ],
+  "5": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     12,
+     3
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "caption",
+    "text": "REFUSAL: 41,200 · ACCEPTANCE: 5"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ],
+  "6": [
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "How many of those would you kill?"
+   },
+   {
+    "cmd": "say",
+    "who": "d4",
+    "text": "All deaths are mine to prevent. Not all are mine to cause."
+   },
+   {
+    "cmd": "say",
+    "who": "d4",
+    "text": "You caused the separation. I only tell you its cost."
+   }
+  ],
+  "7": [
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "No. No terms. Not five, not one."
+   },
+   {
+    "cmd": "say",
+    "who": "d4",
+    "text": "I must make the same offer to the people you lead."
+   },
+   {
+    "cmd": "fx",
+    "type": "flash",
+    "at": [
+     12,
+     4
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "d4",
+    "icon": "zzz"
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     12,
+     5
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "anger"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "spawn",
+    "id": "noor",
+    "at": [
+     0,
+     7
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "noor",
+    "to": [
+     6,
+     7
+    ]
+   },
+   {
+    "cmd": "face",
+    "who": "ren-lantern",
+    "dir": "left"
+   },
+   {
+    "cmd": "emote",
+    "who": "noor",
+    "icon": "..."
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "We should tell them first. In our own words."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "If we tell them, some of them will take it."
+   },
+   {
+    "cmd": "say",
+    "who": "noor",
+    "text": "Some of them should. That is what choosing means."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "say",
+    "who": "isla",
+    "text": "I'm not deciding for Furnace Row what it can take."
+   },
+   {
+    "cmd": "say",
+    "who": "sefa",
+    "text": "An army told its enemy is merciful fights softer."
+   },
+   {
+    "cmd": "say",
+    "who": "ren-lantern",
+    "text": "Information without context causes panic and..."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "!"
+   },
+   {
+    "cmd": "emote",
+    "who": "noor",
+    "icon": "..."
+   }
+  ],
+  "10": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     10,
+     1
+    ],
+    "ms": 6000
+   },
+   {
+    "cmd": "spawn",
+    "id": "concord",
+    "at": [
+     10,
+     3
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Citizens of the Lantern cities. I have an offer to make to you."
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "Your leaders refused it. You have a right to hear it for yourselves."
+   },
+   {
+    "cmd": "face",
+    "who": "c1",
+    "dir": "up",
+    "async": true
+   },
+   {
+    "cmd": "face",
+    "who": "c2",
+    "dir": "up",
+    "async": true
+   },
+   {
+    "cmd": "face",
+    "who": "c3",
+    "dir": "up",
+    "async": true
+   },
+   {
+    "cmd": "face",
+    "who": "c4",
+    "dir": "up"
+   },
+   {
+    "cmd": "emote",
+    "who": "noor",
+    "icon": "..."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-lantern",
+    "icon": "sweat"
+   }
+  ]
+ }
 }

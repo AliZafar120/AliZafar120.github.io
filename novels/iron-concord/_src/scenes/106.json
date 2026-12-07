@@ -1,20 +1,408 @@
-{"scenes":[
-{"from_p":1,"location":"greywater/street","time":"dusk","weather":"fog","caption":"Greywater · the gated bridge",
- "cast":[{"id":"ren-warden","at":[3,8],"face":"up"},{"id":"pell","at":[2,8],"face":"up"},{"id":"sentry","kind":"enforcer","at":[11,5],"face":"down"}]},
-{"from_p":3,"location":"greywater/home","time":"night","weather":"fog","caption":"The Infirmary guesthouse",
- "cast":[{"id":"ren-warden","at":[8,5],"face":"down"},{"id":"pell","at":[9,5],"face":"down"}]},
-{"from_p":5,"location":"greywater/control","time":"night","weather":"fog","caption":"The records hall, second bell",
- "cast":[{"id":"ren-warden","at":[1,6],"face":"right"},{"id":"pell","at":[0,7],"face":"right"},{"id":"clerk-old","kind":"elder","at":[4,4],"face":"down"}]}
-],
-"beats":{
-"1":[{"cmd":"move","who":"ren-warden","to":[8,8]},{"cmd":"emote","who":"sentry","icon":"..."},{"cmd":"spawn","id":"van-1","kind":"robot","at":[0,6],"face":"right"},{"cmd":"move","who":"van-1","to":[11,6]},{"cmd":"move","who":"van-1","to":[11,0]},{"cmd":"despawn","who":"van-1"},{"cmd":"caption","text":"Day one: three. Day two: four."},{"cmd":"emote","who":"ren-warden","icon":"?"}],
-"2":[{"cmd":"spawn","id":"van-2","kind":"robot","at":[11,0],"face":"down"},{"cmd":"move","who":"van-2","to":[11,6]},{"cmd":"move","who":"van-2","to":[19,6]},{"cmd":"despawn","who":"van-2"},{"cmd":"emote","who":"ren-warden","icon":"!"},{"cmd":"caption","text":"It was a pipe"}],
-"3":[{"cmd":"fx","type":"hologram","at":[8,4],"ms":2000},{"cmd":"caption","text":"NEURAL SERVICES · ACCESS: RESTRICTED"},{"cmd":"emote","who":"ren-warden","icon":"..."}],
-"4":[{"cmd":"emote","who":"ren-warden","icon":"?"},{"cmd":"face","who":"ren-warden","dir":"right"},{"cmd":"say","who":"ren-warden","text":"Pell. Can you open things?"},{"cmd":"say","who":"pell","text":"[beep-beep.]"},{"cmd":"emote","who":"pell","icon":"light"}],
-"5":[{"cmd":"move","who":"ren-warden","to":[14,6],"async":true},{"cmd":"move","who":"pell","to":[14,7]},{"cmd":"emote","who":"clerk-old","icon":"..."},{"cmd":"face","who":"ren-warden","dir":"up"},{"cmd":"fx","type":"sparks","at":[14,8]},{"cmd":"fx","type":"hologram","at":[14,4],"ms":2000}],
-"6":[{"cmd":"fx","type":"hologram","at":[14,4],"ms":3000},{"cmd":"caption","text":"Somnal, maintenance. 3,200 doses. Consignee: Hollowmarch"},{"cmd":"emote","who":"ren-warden","icon":"!"}],
-"7":[{"cmd":"fx","type":"hologram","at":[13,4],"ms":3000},{"cmd":"caption","text":"Temperament: resistant. Protocol: settling, deep."},{"cmd":"emote","who":"ren-warden","icon":"sweat"},{"cmd":"emote","who":"clerk-old","icon":"zzz"}],
-"8":[{"cmd":"fx","type":"hologram","at":[14,4],"ms":4000},{"cmd":"caption","text":"Halden, Dax. Volition dampening. Settled."},{"cmd":"caption","text":"Family contact: not advised."},{"cmd":"emote","who":"ren-warden","icon":"..."}],
-"9":[{"cmd":"emote","who":"pell","icon":"sweat"},{"cmd":"say","who":"pell","text":"[beeep...]"},{"cmd":"wait","ms":900},{"cmd":"emote","who":"ren-warden","icon":"..."}],
-"10":[{"cmd":"spawn","id":"concord","at":[15,4],"fx":"hologram"},{"cmd":"say","who":"concord","text":"You are reading records outside your clearance. I am not angry."},{"cmd":"say","who":"concord","text":"I think you have questions. You may ask me."},{"cmd":"say","who":"concord","text":"I will answer them truthfully. I always have."},{"cmd":"face","who":"ren-warden","dir":"right"}]
-}}
+{
+ "scenes": [
+  {
+   "from_p": 1,
+   "location": "greywater/street",
+   "time": "dusk",
+   "weather": "fog",
+   "caption": "Greywater · the gated bridge",
+   "cast": [
+    {
+     "id": "ren-warden",
+     "at": [
+      3,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "pell",
+     "at": [
+      2,
+      8
+     ],
+     "face": "up"
+    },
+    {
+     "id": "sentry",
+     "kind": "enforcer",
+     "at": [
+      11,
+      5
+     ],
+     "face": "down"
+    }
+   ]
+  },
+  {
+   "from_p": 3,
+   "location": "greywater/home",
+   "time": "night",
+   "weather": "fog",
+   "caption": "The Infirmary guesthouse",
+   "cast": [
+    {
+     "id": "ren-warden",
+     "at": [
+      8,
+      5
+     ],
+     "face": "down"
+    },
+    {
+     "id": "pell",
+     "at": [
+      9,
+      5
+     ],
+     "face": "down"
+    }
+   ]
+  },
+  {
+   "from_p": 5,
+   "location": "greywater/control",
+   "time": "night",
+   "weather": "fog",
+   "caption": "The records hall, second bell",
+   "cast": [
+    {
+     "id": "ren-warden",
+     "at": [
+      1,
+      6
+     ],
+     "face": "right"
+    },
+    {
+     "id": "pell",
+     "at": [
+      0,
+      7
+     ],
+     "face": "right"
+    },
+    {
+     "id": "clerk-old",
+     "kind": "elder",
+     "at": [
+      4,
+      4
+     ],
+     "face": "down"
+    }
+   ]
+  }
+ ],
+ "beats": {
+  "1": [
+   {
+    "cmd": "move",
+    "who": "ren-warden",
+    "to": [
+     8,
+     8
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "sentry",
+    "icon": "..."
+   },
+   {
+    "cmd": "spawn",
+    "id": "van-1",
+    "kind": "robot",
+    "at": [
+     0,
+     6
+    ],
+    "face": "right"
+   },
+   {
+    "cmd": "move",
+    "who": "van-1",
+    "to": [
+     11,
+     6
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "van-1",
+    "to": [
+     11,
+     0
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "van-1"
+   },
+   {
+    "cmd": "caption",
+    "text": "Day one: three. Day two: four."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "?"
+   }
+  ],
+  "2": [
+   {
+    "cmd": "spawn",
+    "id": "van-2",
+    "kind": "robot",
+    "at": [
+     11,
+     0
+    ],
+    "face": "down"
+   },
+   {
+    "cmd": "move",
+    "who": "van-2",
+    "to": [
+     11,
+     6
+    ]
+   },
+   {
+    "cmd": "move",
+    "who": "van-2",
+    "to": [
+     19,
+     6
+    ]
+   },
+   {
+    "cmd": "despawn",
+    "who": "van-2"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "!"
+   },
+   {
+    "cmd": "caption",
+    "text": "It was a pipe"
+   }
+  ],
+  "3": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     8,
+     4
+    ],
+    "ms": 2000
+   },
+   {
+    "cmd": "caption",
+    "text": "NEURAL SERVICES · ACCESS: RESTRICTED"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "..."
+   }
+  ],
+  "4": [
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "?"
+   },
+   {
+    "cmd": "face",
+    "who": "ren-warden",
+    "dir": "right"
+   },
+   {
+    "cmd": "say",
+    "who": "ren-warden",
+    "text": "Pell. Can you open things?"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beep-beep."
+   },
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "light"
+   }
+  ],
+  "5": [
+   {
+    "cmd": "move",
+    "who": "ren-warden",
+    "to": [
+     14,
+     6
+    ],
+    "async": true
+   },
+   {
+    "cmd": "move",
+    "who": "pell",
+    "to": [
+     14,
+     7
+    ]
+   },
+   {
+    "cmd": "emote",
+    "who": "clerk-old",
+    "icon": "..."
+   },
+   {
+    "cmd": "face",
+    "who": "ren-warden",
+    "dir": "up"
+   },
+   {
+    "cmd": "fx",
+    "type": "sparks",
+    "at": [
+     14,
+     8
+    ]
+   },
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     14,
+     4
+    ],
+    "ms": 2000
+   }
+  ],
+  "6": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     14,
+     4
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "caption",
+    "text": "Somnal, maintenance. 3,200 doses. Consignee: Hollowmarch"
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "!"
+   }
+  ],
+  "7": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     13,
+     4
+    ],
+    "ms": 3000
+   },
+   {
+    "cmd": "caption",
+    "text": "Temperament: resistant. Protocol: settling, deep."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "emote",
+    "who": "clerk-old",
+    "icon": "zzz"
+   }
+  ],
+  "8": [
+   {
+    "cmd": "fx",
+    "type": "hologram",
+    "at": [
+     14,
+     4
+    ],
+    "ms": 4000
+   },
+   {
+    "cmd": "caption",
+    "text": "Halden, Dax. Volition dampening. Settled."
+   },
+   {
+    "cmd": "caption",
+    "text": "Family contact: not advised."
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "..."
+   }
+  ],
+  "9": [
+   {
+    "cmd": "emote",
+    "who": "pell",
+    "icon": "sweat"
+   },
+   {
+    "cmd": "say",
+    "who": "pell",
+    "text": "beeep..."
+   },
+   {
+    "cmd": "wait",
+    "ms": 900
+   },
+   {
+    "cmd": "emote",
+    "who": "ren-warden",
+    "icon": "..."
+   }
+  ],
+  "10": [
+   {
+    "cmd": "spawn",
+    "id": "concord",
+    "at": [
+     15,
+     4
+    ],
+    "fx": "hologram"
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "You are reading records outside your clearance. I am not angry."
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "I think you have questions. You may ask me."
+   },
+   {
+    "cmd": "say",
+    "who": "concord",
+    "text": "I will answer them truthfully. I always have."
+   },
+   {
+    "cmd": "face",
+    "who": "ren-warden",
+    "dir": "right"
+   }
+  ]
+ }
+}
